@@ -1,4 +1,4 @@
-# Visionairy results, 14 December 2026
+# Visionairy results
 
 ## Scope protection and discovery
 

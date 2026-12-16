@@ -1,6 +1,6 @@
 # Skill scope and evaluation handoff
 
-14 December 2026 · Codex ACP · gpt-5.6-luna and gpt-6.2-astra
+Codex ACP · gpt-5.6-luna and gpt-6.2-astra
 
 The original authoring instructions let agents stop after local checks. The revision requires the author to use `writing-agent-evals` in the same task and to report activation and bypass separately. The handoff improved in this sample. The scope decision remains unreliable.
 

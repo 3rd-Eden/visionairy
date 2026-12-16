@@ -47,4 +47,4 @@ Run the formatter, [the Biome check](references/readability.md#run-the-check) an
 
 For npm, run `npm pack` and install the tarball in an empty project. Check what the editor suggests, what the types say comes back and what actually happens on the second call. Ask [Synthetic Developer Testing](../synthetic-developer-testing/README.md) to watch someone try it with just the README and the installed build.
 
-I want another agent to be able to replace the implementation using the public documentation and integration tests. That’s the idea behind [Writing Tests](../writing-tests/README.md), which is still a design note.
+I want another agent to be able to replace the implementation using the public documentation and integration tests.

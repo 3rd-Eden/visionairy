@@ -44,15 +44,13 @@ flowchart TD
 
 `npm install echo-scout`
 
-On 14 December 2026, I checked these unscoped names on the [public npm registry](https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md). Each exact request and each variant returned HTTP 404. As controls, [primus](https://registry.npmjs.org/primus) and [@babel/core](https://registry.npmjs.org/@babel%2fcore) returned matching records.
-
-I checked the spelling variants on npm and searched GitHub for each quoted name with `in:name`.
+In this example, the [npm registry](https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md) returned HTTP 404 for each name and spelling variant. The controls [primus](https://registry.npmjs.org/primus) and [@babel/core](https://registry.npmjs.org/@babel%2fcore) returned matching records. I also searched GitHub for each quoted name with `in:name`.
 
 - `double-take-files` — I checked `doubletakefiles`, `doubletake-files` on npm. I found no GitHub matches.
 - `file-twins` — I checked `filetwins`, `files-twins` on npm. I found one GitHub match. [file_twins](https://github.com/zhtut/file_twins) also works with files.
 - `echo-scout` — I checked `echoscout`, `echo-scouts` on npm. I found seven GitHub matches, including [echo-scout](https://github.com/hhaquang4/echo-scout).
 
-The first ten npm search results for each candidate contained no exact match. GitHub results show potential confusion even when npm has no visible record. These checks cannot promise availability or legal clearance.
+The first ten npm search results for each candidate contained no exact match. Check npm and GitHub again before choosing a name. Legal clearance is a separate check.
 
 ## What makes a family?
 

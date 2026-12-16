@@ -1,6 +1,6 @@
 # Unprompted skill authoring and evaluation
 
-14 December 2026 · Codex ACP · gpt-5.6-luna and gpt-6.2-astra
+Codex ACP · gpt-5.6-luna and gpt-6.2-astra
 
 The final author chose the correct scope in **20 of 20** trials. Ten needed a split and ten needed one skill. Two additional trials specified a skill name and tested creation only. In **22 of 22** trials, the author read both skills, saved cases and completed live activation and bypass runs for all 32 delivered skills. There were no user follow-ups. These are repeated tests of seven briefs on two models. They do not establish a production success rate.
 

@@ -1,6 +1,6 @@
 # Can Schmear or CodexBar replace the subscription scripts?
 
-Reviewed on 13 December 2026 with Node 24.9 on macOS arm64.
+Tested with Node 24.9 on macOS arm64.
 
 **Use Schmear for worker execution.** Its standard delegate sends the prompt before the caller can check the final session settings. The lower-level [withAcp function](https://github.com/kevin1chun/schmear/blob/v0.9.1/src/acp.ts) accepts a callback. We use that callback to apply the checks in the live session.
 

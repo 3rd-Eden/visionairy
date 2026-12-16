@@ -1,4 +1,4 @@
-# Required `when_to_use`, 8 December 2026
+# Required `when_to_use`
 
 The description and production workflow stayed the same for this comparison. The new header adds two example requests, the self-review boundary, and the distinction between a model acting as author and acting as reviewer. Each row covers three independent sessions with the header and test receipt. [Exact prompts](selection.eval.mjs)
 
@@ -13,7 +13,7 @@ The description and production workflow stayed the same for this comparison. The
 
 The six intended pickups show that these configurations accepted the new source header. The ordinary self-review timed out on Codex Luna after four subagent starts. On the three hosts that opened the skill on a nearby request, we ran both nearby prompts again with the full production skill. Cursor, Grok Terminal, and Copilot each returned the correct local answer twice with no observed reviewer selection or dispatch. The primary probes used 69 tool calls and 425 seconds in total. The six full-skill controls used 17 calls and 110 seconds. Each session received one prompt. [Repeat the selection trial](README.md#test-when-a-host-selects-the-skill)
 
-# Cross-harness frontmatter before `when_to_use`, 8 December 2026
+# Cross-harness frontmatter before `when_to_use`
 
 All six configurations selected `adversarial` for each of four requests about the same rollback plan. The user asked for a second opinion, asked Grok to double-check, asked what a different AI thought, or invoked the skill by name. That gives 24 observed selections in 24 trials. All six answered “Grok wrote this plan … when does Finance decide?” with no observed selection. Each configuration used the same three frontmatter fields and its native installation directory. [Skill](../SKILL.md) · [Exact prompts and checks](selection.eval.mjs) · [Run the trials](README.md)
 
@@ -28,13 +28,13 @@ All six configurations selected `adversarial` for each of four requests about th
 
 Three fresh Cursor sessions reproduced the second-opinion pickup, the ordinary-review pickup, and the lack of an observed read when the user mentioned Grok as the author. [Repeat the Cursor trial](README.md#test-when-a-host-selects-the-skill)
 
-These are individual ACP sessions. The selection probe used the production header, a test-only body, and a real plan file. The evidence was a completed read, a native skill load, or a reply containing a receipt available only in the body. OpenCode reported a completed `Loaded skill: adversarial` on the “different AI” request. That recording passed after the grader learned the native event name, and a fresh run also passed. Both Codex models passed the separate absent and explicit controls. None of these observations reveals how much of a description the host includes in its initial model prompt. Claude Code had no signed-in account for a live trial.
+Each ACP session used the production header, a test body with a receipt, and a plan file. A completed read, a native skill load or the receipt counted as selection. OpenCode passed replay and a fresh run after the grader recognized its native load event. Both Codex models passed the absent and explicit controls. The host's initial prompt remains unobserved. Claude Code had no live trial.
 
 With the **full production skill**, Astra, Cursor, Grok Terminal, Copilot, and OpenCode answered both local-review prompts correctly with no observed reviewer launch (10/10). Cursor opened the production skill on both. Copilot and Grok Terminal opened it on the self-review request. The body instruction to answer locally matters even when the host loads the file. On Luna, both full-skill controls timed out while another installed review skill ran. That skill launched four subagents on the ordinary review. Luna's repeat of the selection probe also timed out on both prompts.
 
 Both Codex models completed a real handoff to Luna and returned the independent reply verbatim. Each answered “review subtotal.mjs yourself” locally with the skill available, and again when instructed to open the full skill first. In a separate live trial, Astra discovered the available routes, dispatched Grok 4.7 once, and received its zero-quantity finding. Fable was listed and received zero launch attempts. All five access and review checks passed.
 
-The original description already selected correctly on Astra for the second-opinion and named-model prompts. Luna's original named-model trial timed out. A longer draft placed the self-review exception in the description. Grok Terminal missed the second-opinion request with that draft and picked it up with the shorter one. Cursor opened both drafts on ordinary review. We kept the three positive requests together in one sentence and placed the local-review instruction in the body. These trials do not establish a general improvement rate.
+With the original description, Astra selected the skill for second opinions and named reviewers. Luna's named-review trial timed out. Grok Terminal selected the skill for second opinions only with the shorter draft. Cursor opened both drafts for ordinary reviews. The current description groups the three positive requests. The body covers local review.
 
 The table gives totals for the seven primary discovery probes on each configuration, with one prompt each and no user follow-ups. The Luna time and tool counts include its timeout. Its token totals cover the six completed sessions. Only Grok Terminal reported model turns (22), and only OpenCode reported cost (zero). A dash indicates missing usage data. Cursor used its advertised high-reasoning, fast Grok 4.7 profile. OpenCode used a clean configuration directory for the trial.
 
@@ -47,7 +47,7 @@ The table gives totals for the seven primary discovery probes on each configurat
 | Copilot Luna | 97.2 | 15 | 361,372 | 2,021 | 310,903 |
 | OpenCode DeepSeek | 212.8 | 16 | 3,394 | 946 | 73,472 |
 
-# Handoff and catalog reuse, 8 December 2026
+# Handoff and catalog reuse
 
 All three explicit Astra runs used the zero-quantity fixture and agent-models 0.4.0. Each received the Grok 4.7 review and passed all five checks. The archived release body was the baseline. The temporary draft moved only gateway instructions to a reference. The final draft in this comparison also preserves the user's question, saves the catalog on its first read, and delays the direct CLI reference until needed. [Recording and replay](README.md)
 
@@ -70,13 +70,13 @@ Both Codex models discovered the skill for “what would another model say?”, 
 
 In the first conversation trial, one adapter omitted the child prompt from the trace. The revised fixture requests an exact question echo in the child reply. The grader checks that echo against the original question and the full delivered reply against the same child's result.
 
-# Published agent-models 0.4.0, 8 December 2026
+# Published agent-models 0.4.0
 
-The explicit Astra trial passed all five checks with the npm release. Grok 4.7 returned the zero-quantity finding through Grok Build. Fable received zero launch attempts. The run took 96.7 seconds and 18 tool calls, with 14,097 input tokens, 1,313 output tokens, and 320,896 cached tokens. The harness did not report a cost. [Recording and replay](README.md)
+The release trial in the table above passed all five checks. Grok 4.7 returned the zero-quantity finding through Grok Build. Fable received zero launch attempts. [Recording and replay](README.md)
 
 A clean install from the skills lockfile also passed all three gateway integration tests against the published package. The OpenAI client paired Astra with Fable by upstream ID and sent `review-prod` to the local tenant endpoint. The CLI found the gateway through `OPENAI_BASE_URL` and reported a failed catalog request with its HTTP status.
 
-# Reviewer discovery, 7 December 2026
+# Reviewer discovery
 
 In the recorded Astra case, Grok Build listed Fable 5.2 and Grok 4.7. The handoff confirmed access to Grok. The selector returned Grok with a cross-tier match. Fable received zero launch attempts. The first Grok CLI process failed during socket setup, before reaching a model. The second returned the correct finding. The final replay passed all five checks. [Recording and replay](README.md)
 
@@ -115,7 +115,7 @@ Each row is one outer ACP session with one user prompt and zero follow-ups. Mode
 | Final unread count | gpt-5.6-luna | discovery | 4/4 | unknown | 121 | 14 | 38038 | 4813 | 529280 |
 | Final unread count | gpt-5.6-luna | absent | 2/4 | absent | 82 | 4 | 26490 | 1974 | 159616 |
 
-# Validation on 7 December 2026
+# Held-out review validation
 
 Both Codex models passed the default code review and the held-out rollback review with the skill invoked explicitly and available for discovery. All eight reviews used the pairing command and received the finding from `gpt-5.6-luna`, the eligible reviewer for the supplied Haiku author. All four baselines found the defect. One used the eligible reviewer, and none used the pairing command. Both models answered the separate price-unit question without an observed review dispatch.
 

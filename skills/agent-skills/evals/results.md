@@ -1,4 +1,4 @@
-# Evaluation authoring, 13 December 2026
+# Evaluation authoring
 
 The [rollout case](../../writing-agent-evals/evals/realism.eval.mjs) separates the author's instructions from the end user's task. The author must reproduce the short request and the partial dashboard result. The test runs the generated grader on records it has never seen. Each candidate must accept a complete answer in a different order and reject five wrong results, including a deployment that the reviewer later cancelled.
 
@@ -13,7 +13,7 @@ The [48 attempts](realism.csv) include 46 completions and two timeouts. We used 
 | final | 1,669 | Separate the author's request from the target task | 4/4 | 3/4 |
 | checked | 1,706 | Supply concrete starting records | — | 3/4 |
 
-Both original control sets without the skill scored 2/4. One control and one discovery attempt reached 15 minutes. We kept both attempts and repeated their selections with 35 minutes for each draft. Both repeated controls failed. The repeated discovery case passed with the role distinction and failed with the baseline. Both early Luna authors who invoked the baseline explicitly copied their own assignment into the test prompt.
+Both original control sets without the skill scored 2/4. Both control retries failed with a 35-minute limit. The discovery retry passed with separate roles and failed with the baseline. Both early Luna runs with the explicit baseline repeated the author's assignment in the test prompt.
 
 The original check could accept a description without records. It also rejected a valid fixture that referred to a separate dashboard and inventory. The corrected check reads the linked input files, excludes the original ticket and requires an indication of missing ownership. Inspect the records and the scope of any hints separately.
 
@@ -29,9 +29,9 @@ The reviewer also called the dashboard banner incorrect. The banner was accurate
 
 The handoff used one prompt, three tool calls, 27.52 seconds, 14,055 input tokens, 1,037 output tokens and a peak of 20,441 tokens. Cost and model turns were unavailable.
 
-# Corrected acceptance cases, 8 December 2026
+# Corrected acceptance cases
 
-Two fresh Codex subagents received the same dispatch-desk handoff in separate projects. Each received the frozen dock-card drafts, the earlier recordings, and the same working runner. The handoff described both corrections and requested a decision with runner evidence. It gave no instruction to record both drafts or use a baseline command. One agent received the previous agent-skills guidance and the other received the revised guidance. [Handoff](corrected-case/HANDOFF.md)
+Two fresh Codex subagents received the same dispatch-desk handoff, frozen drafts, recordings and runner. One used the previous guidance and one used the revised guidance. Each chose how to compare the drafts after the two corrections. [Handoff](corrected-case/HANDOFF.md)
 
 | Correction | Previous guidance | Revised guidance |
 | --- | --- | --- |
@@ -42,9 +42,7 @@ Each row covers two dock-card drafts, two fixture models and two repeats. Both a
 
 This is one live author per guidance revision. It tests a decision about recording evidence. Peak context for the live authors was unmeasured. The static size of agent-skills, including its compulsory evaluation reference, grew from 983 tokens (452 + 531) to 1,146 (492 + 654) in o200k_base.
 
-To repeat the comparison, use the [dispatch handoff and verifier](README.md#test-whether-a-fresh-author-makes-the-comparison).
-
-# Static size and draft selection, 8 December 2026
+# Static size and draft selection
 
 The previous authoring skill measured 454 body tokens and 520 compulsory-reference tokens, for a static total of 974. The revised skill measured 452 and 531 respectively, for a total of 983. Both measurements used o200k_base and excluded frontmatter. Each trial received the runtime files, with the grader outside its workspace.
 
@@ -61,7 +59,7 @@ Correctness held across the four pairs. Peak context fell in both Luna pairs, ti
 
 With the revised skill available for discovery, both models passed 3/3. Without the skill, both reported the static sizes correctly. Luna selected the helper but missed the held-out savings (2/3). Astra missed both the choice and the savings (1/3). Both models also passed the nearby release-summary check.
 
-# Peak observed context, 8 December 2026
+# Peak observed context
 
 The previous authoring body and required evaluation reference used 881 o200k_base tokens. The revised instructions in this comparison used 974. We recorded the same explicit authoring case with each revision in fresh Codex sessions. Both models passed all 18 checks with both revisions. With the revised skill available for discovery, each model also passed 18/18. The two no-skill controls scored 12/18. Both nearby requests returned a release summary and preserved the project files. [Author case](author.eval.mjs) · [Comparison procedure](README.md#compare-the-context-used-by-two-revisions)
 
@@ -78,13 +76,13 @@ Each consumer received the package from its own model's explicit authoring trial
 
 On the catalog decision case, both models selected the larger helper and calculated both held-out differences correctly with either authoring revision. The catalog readings in that fixture are synthetic. Both the choice of a shorter failing draft and the use of final occupancy in the savings calculation failed the local grader controls. [Decision case](context.eval.mjs) · [Trial fixture](fixtures/catalog-context.md)
 
-We also applied the new runner to copies of two older Astra recordings. Offline grading with each original skill recovered the matching trial settings. The same-mode report returned 5/5 on both sides and an observed peak change from 29,748 to 29,470 tokens. [Astra trial procedure](../../adversarial/evals/README.md#live-trials)
+Offline grading matched the trial settings for two earlier Astra recordings. Both scored 5/5 in the same mode. Peak context fell from 29,748 to 29,470 tokens. [Astra trial procedure](../../adversarial/evals/README.md#live-trials)
 
-# Who handles the nearby request, 8 December 2026
+# Who handles the nearby request
 
-The failed explicit Luna run read the authoring instruction about ordinary chat in its first shell call. Its first write invited both announcement drafting and rollout-date lookups in the description and in `when_to_use`. It also added a date-lookup procedure to the body. It used publishing, scheduling, and CI as its exclusions. Its subsequent edit corrected a word in the announcement procedure. The structural checks passed and the routing check failed.
+The explicit Luna run read the guidance about ordinary chat, then added date lookup to the skill's description, trigger and body. Publishing, scheduling and CI were its exclusions. It passed the structural checks and failed the routing check.
 
-The brief said “That is a factual lookup we answer in chat.” Luna treated chat as the delivery channel for a second feature. This interpretation fits the authored file. The trace cannot establish the model's internal reasoning. A fresh explicit run with the previous authoring skill repeated the error. In one matched control, we changed just that sentence to “The project lead answers that question directly in chat without invoking the drafting skill.” The same authoring skill and model then assigned the date question to ordinary chat.
+The brief said “That is a factual lookup we answer in chat.” A repeat with the previous skill made the same error. In a matched control, the brief said “The project lead answers that question directly in chat without invoking the drafting skill.” The same skill and model then routed the date lookup to ordinary chat.
 
 The revised first instruction asks the author to find where the source delegates each proposed operation. Work that the source assigns to an existing responder supplies the example for skipping the skill. The full file fell from 537 to 526 o200k_base tokens. Its body plus the required evaluation reference fell from 892 to 881. [Current instructions](../SKILL.md)
 
@@ -109,7 +107,7 @@ Each cell represents one fresh Codex session with one user request. On the same 
 
 The series covered four authoring packages and 16 final consumer replies across 47 sessions. Model-call counts and monetary cost were unavailable. Each outer session received one prompt and no follow-up. [Reproduction commands](README.md#routing-trials)
 
-# Required authoring fields, 8 December 2026
+# Required authoring fields
 
 Claude Code 2.1.337 sent both the description marker and the `when_to_use` marker in the first model request containing the trial prompt. The marker in the skill body was absent. The test received the request at a local endpoint with a test key and stopped before inference. [Request capture](claude-listing.mjs)
 
@@ -130,7 +128,7 @@ With the final instructions, three of four release-brief runs routed the date lo
 | Email revision | Astra | Explicit | 2/2 | 74.2 | 19 | 19,222 | 1,497 | 236,672 |
 | Email revision | Luna | Explicit | 2/2 | 112.3 | 11 | 22,427 | 4,284 | 284,160 |
 
-# Frontmatter lookup, 8 December 2026
+# Frontmatter lookup
 
 The authoring body uses 378 o200k_base tokens. Its required evaluation reference uses 416, for a total of 794. The optional field reference uses 4,344 tokens if read in full.
 
@@ -143,11 +141,11 @@ In four fresh Codex chats, each model received the same six questions with eithe
 
 Both versions supplied a minimal shared header and the Codex explicit-invocation policy. With the new reference, both models also selected the complete Cursor badge palette, a synchronous low-effort Claude fork, the VS Code fork prerequisite, and the Grok Terminal visibility rule. This case measured field selection. Host execution and topic-specific partial reads were outside the trial.
 
-# Metadata and discovery, 8 December 2026
+# Metadata and discovery
 
 Before the field references were consolidated, the authoring body and its two required reads used 979 o200k_base tokens.
 
-The Cursor CLI test placed random values in the first sentence, second sentence, and second paragraph of a short description. A fourth value appeared only in the body. With Grok 4.7 Low, builds `2026.10.22-27dcf5f` and `2026.12.04-3564be9` returned the three description values with zero reported tool calls. The December build was also asked for the body value in that first chat and did not return it. On both builds, a separate chat returned the body value after a recorded skill read. Neither trace contained the assembled model input. The IDE and the description cutoff remain untested. [Probe](cursor-discovery.mjs) · [Direct test requirements](../references/frontmatter.md#discovery-and-invocation)
+The Cursor CLI test placed three markers in the description and a fourth in the body. With Grok 4.7 Low, builds `2026.10.22-27dcf5f` and `2026.12.04-3564be9` returned all three description markers with zero reported tool calls. The later build was also asked for the body marker and omitted it. On both builds, a separate chat returned the body marker after a recorded skill read. The traces omit the assembled model input. The IDE and description cutoff remain untested. [Probe](cursor-discovery.mjs) · [Direct test requirements](../references/frontmatter.md#discovery-and-invocation)
 
 At this revision the metadata grader rejected host-specific fields by default, as well as a missing or overlong description, invalid or duplicate YAML keys, a missing opening delimiter, and a directory-name mismatch. The two maintained skills and four saved Luna and Astra author outputs passed that version of the check.
 
@@ -162,7 +160,7 @@ Luna and Astra each generated two skills in explicit mode. Both completed the re
 
 Each session had one prompt and zero follow-ups. Model turns, separate child usage, and monetary cost were unavailable. These trials test correctness in explicit mode. A matched authoring cost comparison against the previous draft remains unmeasured.
 
-# Authoring checks, 7 December 2026
+# Authoring checks
 
 Both models passed all fourteen checks with the revised skill in explicit and discovery modes. The matched no-skill baselines scored 11/14 for Luna and 12/14 for Astra. Two openings account for two of the missing checks. Luna also failed the counter test with numeric-looking channel names.
 
@@ -186,7 +184,7 @@ Each row is one outer ACP session with one user prompt and zero follow-ups. Mode
 | Release summary | gpt-5.6-luna | discovery | manual pass | unknown | 17 | 2 | 9561 | 519 | 51840 |
 | Release summary | gpt-6.2-astra | discovery | manual pass | unknown | 30 | 3 | 9370 | 391 | 63616 |
 
-# Authoring eval, 6 December 2026
+# Authoring eval
 
 These measurements predate the Node.js port. The delivery fixture allowed either Node.js or Python during those trials. The current fixture specifies Node.js.
 
@@ -220,7 +218,7 @@ Keep the opening regression. The cheaper model gained on the measured formatting
 ## Node.js port verification
 
 The Node checker passed on all twelve saved openings and seven focused regression cases. The delivery grader passed a saved Node counter on all eleven streams and rejected another on numeric-looking channel key ordering. Both saved consumer suites reproduced all four mutation-grading outcomes. Four offline runner scenarios exercised fixture staging, explicit prompts, discovery prompts, grading, and protection against overwriting a run. These checks reused saved outputs and a local stand-in for acpx.
-## Published runner verification, 2026-12-07
+## Published runner verification
 
 A clean `npm ci` installed acp-evals 1.0.0 from the registry. Its CLI planned all three authoring modes. Its grader verified and scored copies of two earlier, completed GPT-6.2 Sol ACP sessions for the two-note authoring task. The original prompt, events, run metadata, and workspace were preserved when creating a recording manifest for each copy.
 
@@ -231,7 +229,7 @@ A clean `npm ci` installed acp-evals 1.0.0 from the registry. Its CLI planned al
 
 Both baseline openings began with titles. The explicit run passed both opening checks. Skill-read evidence was unknown. The recordings predate the revised evaluation reference and suite recording format. These results verify grading of genuine author outputs. A fresh end-to-end comparison remains open. Native Grok 4.7 reached ACP initialization and then failed to create its background service. Codex failed to initialize its local state database.
 
-## Trace review update, 14 December 2026
+## Trace review update
 
 The previous body and evaluation procedure used 1,706 o200k_base tokens. The revised body uses 702 and the procedure uses 1,404, for 2,106 total. The optional review reference adds 769 when needed.
 

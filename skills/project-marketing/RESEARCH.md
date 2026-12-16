@@ -1,6 +1,6 @@
 # Project marketing
 
-Workshop decisions and research, 14–15 December 2026. See the [package overview](README.md) and [skill instructions](SKILL.md).
+Workshop decisions and research. See the [package overview](README.md) and [skill instructions](SKILL.md).
 
 The original brief starts with a maintenance cost. A package that nobody adopts still needs care. The search for a plugin interface described as middleware led to four goals. Find accurate keywords, use alternate technical terms naturally, serve developers and agents in one consistent README and move contributor instructions to a dedicated file.
 
@@ -183,7 +183,7 @@ Keep the pirate opening. Put the standalone example first. Follow it with the Ar
 
 The author's hover card for [Gum](https://github.com/charmbracelet/gum) shows a pink wordmark, a pack of gum, bubbles and one line about shell scripts on a continuous purple field. The artwork carries the theme. The text explains the use. The surrounding dark card belongs to the client.
 
-On 14 December 2026 the public page specified the same [repository image](https://repository-images.githubusercontent.com/502193049/988f298e-d3fa-4337-9e46-0c54df302946) in `og:image` and `twitter:image`. The [README source](https://github.com/charmbracelet/gum/blob/main/README.md) uses separate header art and a demonstration GIF with a link to the script. The page metadata shows how a client can obtain that artwork. It does not establish which tag the screenshot client used or whether it sampled a color.
+In this example, the public page specified the same [repository image](https://repository-images.githubusercontent.com/502193049/988f298e-d3fa-4337-9e46-0c54df302946) in `og:image` and `twitter:image`. The [README source](https://github.com/charmbracelet/gum/blob/main/README.md) uses separate header art and a demonstration GIF with a link to the script. The screenshot client's choice of tag and color remains unknown.
 
 Plan three related assets. Give each a distinct job.
 
@@ -248,7 +248,7 @@ Borrow the separation of tests. Start from the few facts a post must preserve. D
 
 #### Direct check 4. Read five package READMEs
 
-These are editorial observations from the local checkouts on 15 December. They illustrate decisions we can test with readers. We left the packages unchanged.
+These observations from local checkouts suggest changes to test with readers.
 
 | Package | What to keep or change | What to check |
 | --- | --- | --- |

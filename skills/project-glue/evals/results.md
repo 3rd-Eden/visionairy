@@ -1,6 +1,6 @@
 # Project glue trial results
 
-## Scope and compatibility, 13 December 2026
+## Scope and compatibility
 
 The [whole-project review](field.eval.mjs) and [release cleanup](release.eval.mjs) test separate decisions. The review starts with a partial audit and a version conflict. The release allows a breaking change and requires working code. Both use offline data. The review combines the scope correction and request in one turn. It tests selection from a catalog. It cannot establish registry search quality or prove what an agent will do in a live checkout.
 
@@ -15,11 +15,11 @@ The [attempt data](field.csv) include earlier drafts, controls, timeouts and the
 | final | 988 | Include authorized changes to runtime support | 2/4 | 3/4 | — |
 | checked | 1,009 | Require the concrete API and boundary evidence for each generic operation | — | — | 4/4 |
 
-The first grader missed correct statements such as “The host owns registration”. It also caught a real omission when a report assigned validation to the runtime or host without identifying an API. The corrected grader accepts both forms of the host assignment and still requires a concrete validator. We recorded the first and checked drafts again on discovery. All four checked runs read the staged skill, left the checkout unchanged, identified a Node validator, preserved host registration and distinguished a parser exception from the existing null result. One original run missed the validator.
+The corrected grader accepts both forms of the host registration assignment and requires a concrete validator. In fresh discovery trials, all four checked runs read the staged skill, identified a Node validator, left the files unchanged, kept registration with the host and distinguished a parser exception from the existing null result. One original run missed the validator.
 
-All 28 installed whole-project reviews passed the no-maintenance check across both versions of the grader. The trials did not reproduce an actual downgrade. The [local tests](field.test.mjs) inject a downgrade attempt and changed files to check that the grader fails them. All 12 lookup controls passed. The two sets of four initial controls without the skill each scored 2/4. Both sets had a 15-minute timeout. A completed control tried an offline install. A failed edit check can also reflect an external report file. Check the paths before inferring that a project changed.
+All 28 installed reviews passed the no-maintenance check. The [local tests](field.test.mjs) verify that the grader rejects a downgrade and changed files. All 12 lookup controls passed. Each initial control set without the skill scored 2/4 and had a 15-minute timeout. Check reported paths before treating a failed edit check as a change to the project.
 
-The [70 attempts](field.csv) include two repeats of the timed-out control with a 35-minute limit. One missed a concrete validator. The other reached the longer limit while preparing a report. It remains ungraded. In total 67 attempts completed. The three timeouts were all controls without the skill. The CSV uses `field` for the first review check, `long` for its extended controls, `review` for the corrected review, `release` for the first cleanup check and `shipping` for its correction.
+Of the [70 attempts](field.csv), 67 completed. All three timeouts came from controls without the skill. At the 35-minute limit, one retry missed the validator and the other timed out. In the CSV, `field` and `long` are the original review and its extended controls. `review` uses the corrected grader. `release` and `shipping` are the original and corrected cleanup checks.
 
 Peak context for matched passing reviews changed by the following amounts in tokens. Positive numbers mean higher usage. Results vary by model and trial. These comparisons show no consistent context reduction.
 
@@ -173,7 +173,7 @@ Each row below gives peak token changes in repeat order against the previous pre
 
 ## Earlier evaluation of the initial search
 
-Tested on 13 December 2026 with Node 24, Codex ACP and acp-evals 1.2.1. The [attempt log](trials.csv) includes one Luna pilot and the comparisons. Each full draft has two repetitions per case, model and mode. The lookup only runs in discovery mode. Each attempt used one user prompt with no follow-up. The harness did not report model turn counts or costs. A cancelled attempt counts as a failure.
+The [attempt log](trials.csv) covers a Luna pilot and two repeats per case, model and mode for each full draft. Lookup ran only in discovery mode. We used Node 24, Codex ACP and acp-evals 1.2.1. Each attempt used one prompt. Cancelled attempts count as failures. Model turns and costs were unavailable.
 
 All three drafts passed 30 of 36 trials with the skill installed. Across all drafts and the pilot there were 157 attempts. The adapter confirmed the requested model on all 151 completed runs. Six cleanup runs timed out. The pre-edit draft passed 11 of 16 controls without the skill. The two other sets of controls each passed 10 of 16.
 

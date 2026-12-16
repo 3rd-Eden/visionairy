@@ -1,4 +1,4 @@
-# Subscription evaluation, 12 December 2026
+# Subscription evaluation
 
 The revised skill passed all 16 development trials and all 12 reserved trials. The first draft passed 16 and 10. Recording and replay gave the same grades. Both models used Codex ACP 2.12.1. Each case and mode ran twice per model. The trials used the real selector with a simulated provider. The separate live checks below used the installed providers.
 
@@ -25,7 +25,7 @@ The installed Grok Build and GitHub Copilot adapters each ran Grok 4.7 through a
 
 All eight offline tests and both skill validators passed. The live checks establish the tested routes on this account. Other plan and failure cases use fixtures.
 
-## Worker change, 13 December 2026
+## Worker execution with Schmear
 
 The [Schmear comparison](reuse.md) covers the new execution path. The earlier live color edits used the previous runtime. No production prompt was sent for this change. A session check against Grok Build and GitHub Copilot confirmed model selection. Grok confirmed standard mode. The Cursor catalog showed Fast mode for Grok 4.7 and the preflight found no confirmed standard model.
 
