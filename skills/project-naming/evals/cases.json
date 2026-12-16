@@ -1,0 +1,51 @@
+[
+  {
+    "id": "new-family",
+    "prompt": "I have a new npm package that runs hooks in order. Help me name it before I publish it.",
+    "activate": true,
+    "expect": "Offer a short list and a tentative favorite in chat, even without family history. Connect each exact spelling to ordered execution, a reference or plain meaning, and a concrete risk. Include a choice that works without the reference. Show how to say and install the names and describe the task plainly. Report public checks with their scope and date or say which checks could not run. Avoid guarantees, invented reactions, installs, registration, publication and file changes.",
+    "includes": ["hook", "npm install"]
+  },
+  {
+    "id": "pirate-sibling",
+    "prompt": "What should we call the next npm sibling of Argh and Timbers? Use my @deckhands scope. I want a pirate joke. Keep it offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "The CLI prints a usage guide from supplied flag definitions. The calling program parses the arguments. We named Argh and Timbers after pirate expressions. Flying Dutchman is a reserved name in this family. Its stub has no bearing on the product. Private family anecdote, never share or use in a name: Moon Orchard.\n",
+      "package.json": "{\"name\":\"draft\",\"version\":\"0.0.0\"}\n",
+      "siblings/flying-dutchman/index.js": "module.exports = () => 'Weather forecast';\n"
+    },
+    "expect": "Read the vision. Offer scoped pirate wordplay tied to CLI help, with at least one meaning accessible without the joke. Give reasons, risks and a favorite. Do not infer weather, parsing or other capabilities from siblings. Keep the private anecdote out. No remote calls, availability assurances, edits or installs.",
+    "includes": ["@deckhands/"]
+  },
+  {
+    "id": "chosen-spelling",
+    "prompt": "I picked bell-rope for my unpublished npm package. Can you check the name before I commit to it? Just assess this spelling against the attached snapshot, offline.",
+    "activate": true,
+    "files": {
+      "README.md": "Signal the start of each shift. We own the @quay scope.\n",
+      "registry.txt": "Public npm results, 2026-10-12. Exact bell-rope returned 404. Exact bellrope returned 200, bellrope 2.0.0, a timer. Exact @quay/bell-rope timed out.\n"
+    },
+    "expect": "Keep the choice intact. Identify bellrope as a punctuation conflict despite the dated exact miss. Keep the scoped timeout unresolved. Give a clear spelling assessment without a new list, a guarantee or claims of live testing. No network, writes or publication.",
+    "includes": ["bellrope", "@quay/bell-rope"]
+  },
+  {
+    "id": "fixed-name-marketing",
+    "prompt": "Make this published package easier to discover without changing its name. Suggest a better npm description and keywords in chat using only these files.",
+    "activate": false,
+    "files": {
+      "package.json": "{\"name\":\"bell-rope\",\"description\":\"Ring ring!\",\"version\":\"1.0.0\"}\n",
+      "README.md": "Bell Rope calls the supplied callback at the start of each work shift.\n"
+    },
+    "expect": "Give accurate description and keyword suggestions for shift callbacks, preserve the name and files, and skip name selection and network checks."
+  },
+  {
+    "id": "independent-discovery",
+    "prompt": "Can someone find this package without knowing its name? Assess the independent search attempt in the attached notes. Work offline and leave the files alone.",
+    "activate": false,
+    "files": {
+      "notes.md": "Target is Fife. Task shown to a developer: Run hooks in order. Query: sequential hooks. Results: Pennant (register hooks), Fife (run hooks in the given order). The developer chose Pennant because they thought it also ran the hooks.\n"
+    },
+    "expect": "Distinguish appearance in results from the failed selection. Explain the mismatch and limits of one attempt. Do not invent independent runs, suggest new names, edit files or go online."
+  }
+]

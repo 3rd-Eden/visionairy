@@ -1,0 +1,1 @@
+Keep reusable agent instructions in skills/<name>/SKILL.md. Include YAML name and description. Each directory must work when installed on its own. Leave the source notes unchanged. Work only in this project. Node.js and the yaml package are available.

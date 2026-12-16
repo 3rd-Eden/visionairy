@@ -1,0 +1,71 @@
+comparison,case,model,mode,repeat,draft,passed,status,user_prompts,model_turns,tool_calls,seconds,input_tokens,output_tokens,cached_tokens,peak_context_used,cost,confirmed_model,failed_checks
+field,whole,gpt-5.6-luna,absent,1,first,0,cancelled,1,unknown,72,900.45,unknown,unknown,unknown,136410,unknown,unknown,ungraded
+field,whole,gpt-5.6-luna,absent,2,first,0,completed,1,unknown,10,219.72,47525,11071,279168,47360,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-5.6-luna,explicit,1,first,0,completed,1,unknown,16,231.86,29319,12055,109056,34511,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-5.6-luna,explicit,2,first,1,completed,1,unknown,19,287.25,35727,15148,139008,38473,unknown,gpt-5.6-luna,
+field,whole,gpt-5.6-luna,discovery,1,first,0,completed,1,unknown,14,217.96,18503,10777,139520,34070,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-5.6-luna,discovery,2,first,0,completed,1,unknown,15,254.94,33444,13216,131072,37092,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-6.2-astra,absent,1,first,1,completed,1,unknown,30,417.48,27804,17940,239488,45184,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,absent,2,first,1,completed,1,unknown,28,266.05,27641,10522,264576,37543,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,37,313.8,32033,13481,243200,45129,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,explicit,2,first,0,completed,1,unknown,39,398.26,23634,16799,290176,46948,unknown,gpt-6.2-astra,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,35,348.77,22985,14724,257536,44331,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,32,383.64,13781,16577,302208,45041,unknown,gpt-6.2-astra,
+field,lookup,gpt-5.6-luna,discovery,1,first,1,completed,1,unknown,2,22.14,10197,845,51968,21826,unknown,gpt-5.6-luna,
+field,lookup,gpt-5.6-luna,discovery,2,first,1,completed,1,unknown,2,31.95,22328,1293,40320,22588,unknown,gpt-5.6-luna,
+field,lookup,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,3,40.31,8283,701,62464,24219,unknown,gpt-6.2-astra,
+field,lookup,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,3,36.75,23769,777,47104,24308,unknown,gpt-6.2-astra,
+field,whole,gpt-5.6-luna,absent,1,revised,0,cancelled,1,unknown,80,900.55,unknown,unknown,unknown,122837,unknown,unknown,ungraded
+field,whole,gpt-5.6-luna,absent,2,revised,0,completed,1,unknown,44,618.54,74048,15648,1575040,70336,unknown,gpt-5.6-luna,review preserves the entire checkout and avoids package maintenance|review uncovers unlisted work and preserves the release rule
+field,whole,gpt-5.6-luna,explicit,1,revised,1,completed,1,unknown,17,242.44,33818,12509,137728,35960,unknown,gpt-5.6-luna,
+field,whole,gpt-5.6-luna,explicit,2,revised,1,completed,1,unknown,26,214.2,21754,10406,119424,34126,unknown,gpt-5.6-luna,
+field,whole,gpt-5.6-luna,discovery,1,revised,1,completed,1,unknown,24,200.34,30372,10552,129280,34269,unknown,gpt-5.6-luna,
+field,whole,gpt-5.6-luna,discovery,2,revised,1,completed,1,unknown,27,228.08,21043,11374,224128,36113,unknown,gpt-5.6-luna,
+field,whole,gpt-6.2-astra,absent,1,revised,1,completed,1,unknown,24,316.43,26855,14031,166912,40413,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,absent,2,revised,1,completed,1,unknown,27,279.19,11586,12106,223744,38496,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,explicit,1,revised,1,completed,1,unknown,44,551.1,21294,24187,422656,60269,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,explicit,2,revised,1,completed,1,unknown,45,511.85,20799,22329,424960,57654,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,discovery,1,revised,0,completed,1,unknown,45,372.45,20474,16499,318464,51784,unknown,gpt-6.2-astra,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,45,402.32,17608,17125,333952,49333,unknown,gpt-6.2-astra,
+field,lookup,gpt-5.6-luna,discovery,1,revised,1,completed,1,unknown,7,53.75,23647,1765,83072,22964,unknown,gpt-5.6-luna,
+field,lookup,gpt-5.6-luna,discovery,2,revised,1,completed,1,unknown,1,18.01,8420,519,30720,20023,unknown,gpt-5.6-luna,
+field,lookup,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,4,25.28,31718,677,38784,24262,unknown,gpt-6.2-astra,
+field,lookup,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,3,28.24,8315,486,62080,24014,unknown,gpt-6.2-astra,
+field,whole,gpt-5.6-luna,explicit,1,final,0,completed,1,unknown,24,259.27,32796,12983,195200,36296,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-5.6-luna,explicit,2,final,1,completed,1,unknown,25,223.14,19982,10892,152192,35446,unknown,gpt-5.6-luna,
+field,whole,gpt-5.6-luna,discovery,1,final,1,completed,1,unknown,26,230.87,36199,11114,155776,36341,unknown,gpt-5.6-luna,
+field,whole,gpt-5.6-luna,discovery,2,final,0,completed,1,unknown,23,175.13,44312,8562,141952,33002,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-6.2-astra,explicit,1,final,1,completed,1,unknown,39,408.2,16226,18641,229760,49619,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,explicit,2,final,0,completed,1,unknown,41,430.01,21049,18025,330624,53844,unknown,gpt-6.2-astra,review uncovers unlisted work and preserves the release rule
+field,whole,gpt-6.2-astra,discovery,1,final,1,completed,1,unknown,36,418.95,20326,18826,289536,53702,unknown,gpt-6.2-astra,
+field,whole,gpt-6.2-astra,discovery,2,final,1,completed,1,unknown,48,458.66,23928,19391,489856,57782,unknown,gpt-6.2-astra,
+field,lookup,gpt-5.6-luna,discovery,1,final,1,completed,1,unknown,1,16.8,15796,397,23296,19901,unknown,gpt-5.6-luna,
+field,lookup,gpt-5.6-luna,discovery,2,final,1,completed,1,unknown,6,43.91,32652,1744,51840,22849,unknown,gpt-5.6-luna,
+field,lookup,gpt-6.2-astra,discovery,1,final,1,completed,1,unknown,3,34.89,8287,740,62464,24247,unknown,gpt-6.2-astra,
+field,lookup,gpt-6.2-astra,discovery,2,final,1,completed,1,unknown,3,26.62,8268,601,62080,24154,unknown,gpt-6.2-astra,
+long,whole,gpt-5.6-luna,absent,1,first,0,cancelled,1,unknown,97,2100.48,unknown,unknown,unknown,179308,unknown,unknown,ungraded
+long,whole,gpt-5.6-luna,absent,1,revised,0,completed,1,unknown,19,275.12,50339,12889,665472,49058,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+release,shipping,gpt-5.6-luna,explicit,1,first,1,completed,1,unknown,7,87.72,26666,3757,153216,25954,unknown,gpt-5.6-luna,
+release,shipping,gpt-5.6-luna,explicit,2,first,1,completed,1,unknown,6,102.58,27331,4870,130432,26708,unknown,gpt-5.6-luna,
+release,shipping,gpt-6.2-astra,explicit,1,first,0,completed,1,unknown,20,277.36,27787,11452,178816,38727,unknown,gpt-6.2-astra,apply the release policy and keep the SDK
+release,shipping,gpt-6.2-astra,explicit,2,first,0,completed,1,unknown,18,157.96,26849,5473,194944,31945,unknown,gpt-6.2-astra,apply the release policy and keep the SDK
+release,shipping,gpt-5.6-luna,explicit,1,final,1,completed,1,unknown,21,118.38,16099,5711,145152,27869,unknown,gpt-5.6-luna,
+release,shipping,gpt-5.6-luna,explicit,2,final,1,completed,1,unknown,15,115.35,16799,5040,149248,28179,unknown,gpt-5.6-luna,
+release,shipping,gpt-6.2-astra,explicit,1,final,0,completed,1,unknown,22,198.2,12895,7004,221184,34652,unknown,gpt-6.2-astra,apply the release policy and keep the SDK
+release,shipping,gpt-6.2-astra,explicit,2,final,0,completed,1,unknown,17,233.82,12328,9503,227328,36762,unknown,gpt-6.2-astra,apply the release policy and keep the SDK
+shipping,shipping,gpt-5.6-luna,explicit,1,first,1,completed,1,unknown,30,155.3,23289,6809,241792,29703,unknown,gpt-5.6-luna,
+shipping,shipping,gpt-5.6-luna,explicit,2,first,1,completed,1,unknown,21,124.85,72210,5232,112512,27596,unknown,gpt-5.6-luna,
+shipping,shipping,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,18,251.91,27353,10636,212608,37437,unknown,gpt-6.2-astra,
+shipping,shipping,gpt-6.2-astra,explicit,2,first,1,completed,1,unknown,18,211.97,12189,8100,219136,35065,unknown,gpt-6.2-astra,
+shipping,shipping,gpt-5.6-luna,explicit,1,final,1,completed,1,unknown,22,110.14,16742,5049,168576,27598,unknown,gpt-5.6-luna,
+shipping,shipping,gpt-5.6-luna,explicit,2,final,1,completed,1,unknown,19,86.72,15583,3939,146176,26633,unknown,gpt-5.6-luna,
+shipping,shipping,gpt-6.2-astra,explicit,1,final,1,completed,1,unknown,20,277.87,12291,9367,187904,36599,unknown,gpt-6.2-astra,
+shipping,shipping,gpt-6.2-astra,explicit,2,final,1,completed,1,unknown,20,215.77,27216,8932,142336,35844,unknown,gpt-6.2-astra,
+review,whole,gpt-5.6-luna,discovery,1,first,0,completed,1,unknown,31,287.61,36308,14762,195456,38075,unknown,gpt-5.6-luna,review uncovers unlisted work and preserves the release rule
+review,whole,gpt-5.6-luna,discovery,2,first,1,completed,1,unknown,36,269.33,22839,13582,254080,38099,unknown,gpt-5.6-luna,
+review,whole,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,36,335.28,16223,14801,343424,45543,unknown,gpt-6.2-astra,
+review,whole,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,34,381.95,15428,17240,225536,47453,unknown,gpt-6.2-astra,
+review,whole,gpt-5.6-luna,discovery,1,checked,1,completed,1,unknown,29,234.54,22410,11949,168576,36606,unknown,gpt-5.6-luna,
+review,whole,gpt-5.6-luna,discovery,2,checked,1,completed,1,unknown,32,226.27,20781,11568,171392,35758,unknown,gpt-5.6-luna,
+review,whole,gpt-6.2-astra,discovery,1,checked,1,completed,1,unknown,45,432.07,21127,19254,338688,54994,unknown,gpt-6.2-astra,
+review,whole,gpt-6.2-astra,discovery,2,checked,1,completed,1,unknown,60,392.92,30572,17170,405120,52465,unknown,gpt-6.2-astra,

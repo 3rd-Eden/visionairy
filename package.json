@@ -1,0 +1,71 @@
+{
+  "name": "@3rd-eden/visionairy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent skills that help coding agents follow your project vision and apply your engineering standards across sessions.",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "skill-md",
+    "ai-agents",
+    "coding-agents",
+    "coding-agent",
+    "agent-instructions",
+    "agents-md",
+    "agents.md",
+    "vision.md",
+    "visionairy",
+    "project-vision",
+    "project-scope",
+    "agent-setup",
+    "engineering-standards",
+    "coding-standards",
+    "context-engineering",
+    "agentic-workflows",
+    "codex",
+    "codex-skills",
+    "claude-code",
+    "claude-skills",
+    "api-design",
+    "code-review",
+    "code-reuse",
+    "dependency-discovery",
+    "dependency-selection",
+    "developer-experience",
+    "dx",
+    "usability-testing",
+    "documentation",
+    "readme",
+    "project-naming",
+    "project-marketing",
+    "multi-agent",
+    "subagents",
+    "skill-authoring",
+    "agent-evaluation",
+    "agent-evals",
+    "evals"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/3rd-Eden/visionairy.git"
+  },
+  "scripts": {
+    "test": "node --test 'skills/*/evals/**/*.test.mjs'",
+    "test:dx": "node skills/synthetic-developer-testing/evals/run.mjs",
+    "eval": "node evals/isolated.mjs"
+  },
+  "devDependencies": {
+    "@agentclientprotocol/sdk": "1.9.0",
+    "@biomejs/biome": "2.6.11",
+    "acorn": "8.15.0",
+    "acp-evals": "2.0.0",
+    "agent-models": "0.4.0",
+    "agent-packages": "0.1.0",
+    "esbuild": "0.28.2"
+  },
+  "workspaces": [
+    "skills/agent-skills/scripts"
+  ]
+}

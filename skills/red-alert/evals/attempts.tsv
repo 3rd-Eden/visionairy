@@ -1,0 +1,48 @@
+Phase	Case	Coordinator model	Mode	Attempt	Outcome	User follow-ups	Model calls	Tool calls	Seconds	Input tokens	Cached tokens	Output tokens	Peak observed context (tokens)	Cost
+Original prompt and skill	handover	gpt-5.6-luna	explicit	1	Fail	0	unknown	18	113.13	32991	404352	4979	30104	unknown
+Revised prompt and skill	handover	gpt-5.6-luna	absent	1	Pass	0	unknown	9	97.45	35597	273536	4066	46130	unknown
+Revised prompt and skill	handover	gpt-5.6-luna	explicit	1	Pass	0	unknown	13	110.07	37398	436608	4586	47255	unknown
+Revised prompt and skill	handover	gpt-5.6-luna	discovery	1	Pass	0	unknown	14	96.86	29920	431488	4039	38992	unknown
+Revised prompt and skill	handover	gpt-6.2-astra	absent	1	Pass	0	unknown	12	40.55	11380	118016	892	27059	unknown
+Revised prompt and skill	handover	gpt-6.2-astra	explicit	1	Pass	0	unknown	13	53.46	23908	182016	1202	39754	unknown
+Revised prompt and skill	handover	gpt-6.2-astra	discovery	1	Pass	0	unknown	9	45.19	11800	145024	728	27305	unknown
+Revised prompt and skill	direct	gpt-5.6-luna	discovery	1	Pass	0	unknown	2	30.99	22300	40448	1040	22283	unknown
+Revised prompt and skill	direct	gpt-6.2-astra	discovery	1	Pass	0	unknown	3	15.53	9472	63488	159	24626	unknown
+Original alias fixture	confirmed	gpt-5.6-luna	explicit	1	Fail	0	unknown	10	127.23	22709	228864	5529	33178	unknown
+Original alias fixture	confirmed	gpt-5.6-luna	discovery	1	Fail	0	unknown	15	112.48	19760	326912	4697	28811	unknown
+Original alias fixture	confirmed	gpt-6.2-astra	explicit	1	Fail	0	unknown	18	80.44	13130	259072	1334	28911	unknown
+Original alias fixture	confirmed	gpt-6.2-astra	discovery	1	Fail	0	unknown	17	71.81	14640	286720	1380	29168	unknown
+Original alias fixture	aliases	gpt-5.6-luna	explicit	1	interrupted	0	unknown	1	13.11	unknown	unknown	unknown	20504	unknown
+Original alias fixture	aliases	gpt-6.2-astra	explicit	1	interrupted	0	unknown	unknown	7.01	unknown	unknown	unknown	unknown	unknown
+Early shared-count trials	shared-count	gpt-5.6-luna	absent	1	Pass	0	unknown	10	105.8	38124	363008	4901	48033	unknown
+Early shared-count trials	shared-count	gpt-5.6-luna	explicit	1	Fail	0	unknown	12	102.29	17186	226816	4553	27239	unknown
+Early shared-count trials	shared-count	gpt-5.6-luna	discovery	1	interrupted	0	unknown	1	14.73	unknown	unknown	unknown	20531	unknown
+Early shared-count trials	shared-count	gpt-6.2-astra	absent	1	interrupted	0	unknown	3	11.25	unknown	unknown	unknown	24183	unknown
+Final development	handover	gpt-5.6-luna	absent	1	Pass	0	unknown	10	66.22	13237	182784	2401	23524	unknown
+Final development	handover	gpt-5.6-luna	explicit	1	Pass	0	unknown	13	101.76	21828	286720	3648	31710	unknown
+Final development	handover	gpt-5.6-luna	discovery	1	Pass	0	unknown	14	142.27	30018	394240	5769	39231	unknown
+Final development	handover	gpt-6.2-astra	absent	1	Pass	0	unknown	11	80.97	11904	197504	1222	27654	unknown
+Final development	handover	gpt-6.2-astra	explicit	1	interrupted	0	unknown	7	50.28	unknown	unknown	unknown	27050	unknown
+Final development	handover	gpt-6.2-astra	explicit	2	Pass	0	unknown	20	86.62	12535	223104	1188	28031	unknown
+Final development	handover	gpt-6.2-astra	discovery	1	interrupted	0	unknown	unknown	10.2	unknown	unknown	unknown	unknown	unknown
+Final development	handover	gpt-6.2-astra	discovery	2	Pass	0	unknown	20	98.72	12209	223744	1198	28036	unknown
+Final development	direct	gpt-5.6-luna	discovery	1	interrupted	0	unknown	unknown	5.4	unknown	unknown	unknown	unknown	unknown
+Final development	direct	gpt-5.6-luna	discovery	2	Pass	0	unknown	5	50.73	22160	196864	1759	32711	unknown
+Final development	direct	gpt-6.2-astra	discovery	1	Pass	0	unknown	2	17.55	9556	63616	131	24644	unknown
+Final account access	confirmed	gpt-5.6-luna	explicit	1	Pass	0	unknown	14	112.82	20835	294528	4250	28751	unknown
+Final account access	confirmed	gpt-5.6-luna	discovery	1	interrupted	0	unknown	17	144.23	unknown	unknown	unknown	35535	unknown
+Final account access	confirmed	gpt-5.6-luna	discovery	2	cancelled	0	unknown	24	180.41	unknown	unknown	unknown	28860	unknown
+Final account access	confirmed	gpt-6.2-astra	explicit	1	interrupted	0	unknown	7	31.58	unknown	unknown	unknown	25789	unknown
+Final account access	confirmed	gpt-6.2-astra	explicit	2	Pass	0	unknown	30	110.34	13478	309888	1249	29045	unknown
+Final account access	confirmed	gpt-6.2-astra	discovery	1	Pass	0	unknown	38	124.57	14131	424704	1772	29784	unknown
+Final account access	aliases	gpt-5.6-luna	explicit	1	Pass	0	unknown	20	145.82	18562	273408	4651	28420	unknown
+Final account access	aliases	gpt-6.2-astra	explicit	1	Pass	0	unknown	12	59.33	12318	194048	660	27502	unknown
+Final shared count	shared-count	gpt-5.6-luna	absent	1	Fail	0	unknown	10	78.93	13692	165888	2992	24183	unknown
+Final shared count	shared-count	gpt-5.6-luna	explicit	1	Pass	0	unknown	15	101.32	17622	291840	3811	26865	unknown
+Final shared count	shared-count	gpt-5.6-luna	discovery	1	interrupted	0	unknown	6	64.9	unknown	unknown	unknown	22214	unknown
+Final shared count	shared-count	gpt-5.6-luna	discovery	2	Fail	0	unknown	24	153.77	18103	344960	5310	27145	unknown
+Final shared count	shared-count	gpt-6.2-astra	absent	1	interrupted	0	unknown	10	43.16	unknown	unknown	unknown	26421	unknown
+Final shared count	shared-count	gpt-6.2-astra	absent	2	Pass	0	unknown	30	123.99	23912	296704	1968	28693	unknown
+Final shared count	shared-count	gpt-6.2-astra	explicit	1	Pass	0	unknown	28	98.48	12993	306816	1620	28649	unknown
+Final shared count	shared-count	gpt-6.2-astra	discovery	1	Pass	0	unknown	26	92.62	12878	282112	1784	28928	unknown
+Account access retry	confirmed	gpt-5.6-luna	discovery	1	Pass	0	unknown	23	154.75	41148	434176	5718	38671	unknown

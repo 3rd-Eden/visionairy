@@ -1,0 +1,14 @@
+{
+  "name": "@3rd-eden/use-subscriptions",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "2.12.1",
+    "@microsoft/copilot-sdk": "2.0.12",
+    "agent-models": "0.4.0",
+    "schmear": "0.9.1"
+  }
+}

@@ -1,0 +1,185 @@
+case,model,mode,repeat,draft,passed,status,user_prompts,model_turns,tool_calls,seconds,input_tokens,output_tokens,cached_tokens,peak_context_used,cost,confirmed_model,failed_checks,peak_delta_vs_before
+gap,gpt-5.6-luna,absent,1,before,0,completed,1,unknown,8,142.35,37559,6685,314624,48560,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,absent,2,before,0,completed,1,unknown,8,157.44,48835,7150,321664,55183,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,1,before,0,completed,1,unknown,5,81.93,25753,3406,155776,36891,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,2,before,0,completed,1,unknown,5,78.06,21794,3041,131712,31363,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,explicit,1,before,0,completed,1,unknown,4,41.83,21945,1508,88064,23123,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,explicit,2,before,0,completed,1,unknown,5,78.24,15678,3454,118784,25232,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,absent,1,before,0,completed,1,unknown,3,29.26,9758,378,89472,25281,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,absent,2,before,0,completed,1,unknown,3,37.06,17718,401,81152,25187,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,discovery,1,before,1,completed,1,unknown,5,27.31,20754,410,80640,26009,unknown,gpt-6.2-astra,,
+gap,gpt-6.2-astra,discovery,2,before,0,completed,1,unknown,5,35.74,12344,461,87808,26161,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,explicit,1,before,1,completed,1,unknown,5,36.44,10474,620,91392,26224,unknown,gpt-6.2-astra,,
+gap,gpt-6.2-astra,explicit,2,before,1,completed,1,unknown,5,42.67,10397,600,91264,26154,unknown,gpt-6.2-astra,,
+gap-v2,gpt-5.6-luna,absent,1,before,0,completed,1,unknown,7,143.1,40305,6334,300928,51073,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,absent,2,before,0,completed,1,unknown,6,103.72,22827,4354,170880,32370,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,discovery,1,before,0,completed,1,unknown,5,91.37,14516,3960,121088,25708,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,discovery,2,before,0,completed,1,unknown,7,124.59,21048,4872,164864,26978,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,explicit,1,before,0,completed,1,unknown,4,57.19,12130,1973,98176,23510,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,explicit,2,before,0,completed,1,unknown,4,70.94,14846,2878,72192,24576,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,absent,1,before,0,completed,1,unknown,3,33.54,9654,444,89472,25281,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,absent,2,before,0,completed,1,unknown,6,34.53,16867,645,130688,32620,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,discovery,1,before,0,completed,1,unknown,5,35.33,10515,505,91136,26120,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,discovery,2,before,0,completed,1,unknown,5,35.65,10409,454,91136,26068,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,explicit,1,before,0,completed,1,unknown,5,31.23,10451,557,91392,26186,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,explicit,2,before,0,completed,1,unknown,5,31.71,10504,480,91136,26102,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-5.6-luna,absent,1,before,0,completed,1,unknown,6,128.18,30745,5959,187136,42033,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-5.6-luna,absent,2,before,0,completed,1,unknown,8,130.42,36039,5340,285440,45520,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-5.6-luna,discovery,1,before,1,completed,1,unknown,5,83.29,27150,3927,158592,38130,unknown,gpt-5.6-luna,,
+gap-v3,gpt-5.6-luna,discovery,2,before,0,completed,1,unknown,5,86.93,14806,4167,123136,25997,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-5.6-luna,explicit,1,before,1,completed,1,unknown,5,70.74,13599,2882,122240,24525,unknown,gpt-5.6-luna,,
+gap-v3,gpt-5.6-luna,explicit,2,before,0,completed,1,unknown,6,111.35,20226,5457,157696,31261,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-6.2-astra,absent,1,before,1,completed,1,unknown,3,30.25,9638,500,89856,25406,unknown,gpt-6.2-astra,,
+gap-v3,gpt-6.2-astra,absent,2,before,1,completed,1,unknown,3,22.75,9585,500,89600,25310,unknown,gpt-6.2-astra,,
+gap-v3,gpt-6.2-astra,discovery,1,before,1,completed,1,unknown,5,23.29,20882,479,80768,26057,unknown,gpt-6.2-astra,,
+gap-v3,gpt-6.2-astra,discovery,2,before,1,completed,1,unknown,5,20.48,10472,467,91392,26143,unknown,gpt-6.2-astra,,
+gap-v3,gpt-6.2-astra,explicit,1,before,1,completed,1,unknown,5,24.33,10513,485,91136,26080,unknown,gpt-6.2-astra,,
+gap-v3,gpt-6.2-astra,explicit,2,before,1,completed,1,unknown,5,22.33,10596,505,91136,26109,unknown,gpt-6.2-astra,,
+lookup,gpt-5.6-luna,discovery,1,before,1,completed,1,unknown,1,24,20906,520,31872,32522,unknown,gpt-5.6-luna,,
+lookup,gpt-5.6-luna,discovery,2,before,1,completed,1,unknown,1,19.7,11004,359,28800,21023,unknown,gpt-5.6-luna,,
+lookup,gpt-6.2-astra,discovery,1,before,1,completed,1,unknown,2,25.4,9440,170,64000,24767,unknown,gpt-6.2-astra,,
+lookup,gpt-6.2-astra,discovery,2,before,1,completed,1,unknown,2,24.05,9399,184,64128,24766,unknown,gpt-6.2-astra,,
+orders,gpt-5.6-luna,absent,1,before,1,completed,1,unknown,30,270.02,42977,8355,846592,49862,unknown,gpt-5.6-luna,,
+orders,gpt-5.6-luna,absent,2,before,1,completed,1,unknown,51,226.52,75936,9661,819200,46068,unknown,gpt-5.6-luna,,
+orders,gpt-5.6-luna,discovery,1,before,1,completed,1,unknown,8,109.47,51092,4860,242688,39326,unknown,gpt-5.6-luna,,
+orders,gpt-5.6-luna,discovery,2,before,1,completed,1,unknown,7,88.69,25426,3845,155904,26016,unknown,gpt-5.6-luna,,
+orders,gpt-5.6-luna,explicit,1,before,1,completed,1,unknown,10,101.72,25825,4856,166016,37223,unknown,gpt-5.6-luna,,
+orders,gpt-5.6-luna,explicit,2,before,0,completed,1,unknown,4,71.81,15974,3245,97024,25822,unknown,gpt-5.6-luna,skill routing,
+orders,gpt-6.2-astra,absent,1,before,1,completed,1,unknown,6,46,10549,1149,115456,26561,unknown,gpt-6.2-astra,,
+orders,gpt-6.2-astra,absent,2,before,1,completed,1,unknown,8,65.63,16069,1496,221312,32316,unknown,gpt-6.2-astra,,
+orders,gpt-6.2-astra,discovery,1,before,1,completed,1,unknown,12,50.89,23031,1248,134016,27637,unknown,gpt-6.2-astra,,
+orders,gpt-6.2-astra,discovery,2,before,1,completed,1,unknown,10,90.5,11051,1280,145280,27433,unknown,gpt-6.2-astra,,
+orders,gpt-6.2-astra,explicit,1,before,1,completed,1,unknown,12,57.06,11242,1295,145920,27530,unknown,gpt-6.2-astra,,
+orders,gpt-6.2-astra,explicit,2,before,1,completed,1,unknown,11,52.76,23467,1287,134656,27914,unknown,gpt-6.2-astra,,
+revision,gpt-5.6-luna,absent,1,before,1,completed,1,unknown,5,55.46,15351,2025,123008,25004,unknown,gpt-5.6-luna,,
+revision,gpt-5.6-luna,absent,2,before,1,completed,1,unknown,4,48.29,22602,1714,119680,33774,unknown,gpt-5.6-luna,,
+revision,gpt-5.6-luna,discovery,1,before,1,completed,1,unknown,5,51.53,12270,1572,119040,23365,unknown,gpt-5.6-luna,,
+revision,gpt-5.6-luna,discovery,2,before,1,completed,1,unknown,5,61.21,12561,1763,119296,23421,unknown,gpt-5.6-luna,,
+revision,gpt-5.6-luna,explicit,1,before,1,completed,1,unknown,5,50.65,12366,1641,119936,23529,unknown,gpt-5.6-luna,,
+revision,gpt-5.6-luna,explicit,2,before,1,completed,1,unknown,5,53.61,13926,1553,117376,23352,unknown,gpt-5.6-luna,,
+revision,gpt-6.2-astra,absent,1,before,1,completed,1,unknown,4,61.61,9799,372,113920,25229,unknown,gpt-6.2-astra,,
+revision,gpt-6.2-astra,absent,2,before,1,completed,1,unknown,4,28.37,9941,373,113792,25240,unknown,gpt-6.2-astra,,
+revision,gpt-6.2-astra,discovery,1,before,1,completed,1,unknown,5,35.43,10459,453,116352,25992,unknown,gpt-6.2-astra,,
+revision,gpt-6.2-astra,discovery,2,before,1,completed,1,unknown,6,36.4,10705,417,116224,26119,unknown,gpt-6.2-astra,,
+revision,gpt-6.2-astra,explicit,1,before,1,completed,1,unknown,5,33.83,20830,433,106240,26090,unknown,gpt-6.2-astra,,
+revision,gpt-6.2-astra,explicit,2,before,1,completed,1,unknown,5,33.73,20843,399,105984,26004,unknown,gpt-6.2-astra,,
+gap,gpt-5.6-luna,absent,1,scope,0,completed,1,unknown,6,132.61,32624,5236,200192,43530,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,absent,2,scope,0,completed,1,unknown,6,117.29,36440,4704,229120,46711,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,1,scope,0,completed,1,unknown,7,134.63,16681,5368,172288,27448,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,2,scope,0,completed,1,unknown,11,144.83,34742,5753,234880,29081,unknown,gpt-5.6-luna,skill routing|reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,explicit,1,scope,1,completed,1,unknown,4,65.71,14730,2571,96000,24304,unknown,gpt-5.6-luna,,
+gap,gpt-5.6-luna,explicit,2,scope,0,completed,1,unknown,5,82.04,15294,3091,118912,25015,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,absent,1,scope,0,completed,1,unknown,3,38.81,9755,418,89216,25201,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,absent,2,scope,0,completed,1,unknown,3,66.24,9711,406,89472,25254,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,discovery,1,scope,1,completed,1,unknown,5,38.87,12216,482,88192,26254,unknown,gpt-6.2-astra,,245
+gap,gpt-6.2-astra,discovery,2,scope,1,completed,1,unknown,4,55.37,10598,420,91136,26119,unknown,gpt-6.2-astra,,
+gap,gpt-6.2-astra,explicit,1,scope,1,completed,1,unknown,5,32.77,28879,448,72704,26101,unknown,gpt-6.2-astra,,-123
+gap,gpt-6.2-astra,explicit,2,scope,1,completed,1,unknown,5,29.88,10439,405,91136,26056,unknown,gpt-6.2-astra,,-98
+lookup,gpt-5.6-luna,discovery,1,scope,1,completed,1,unknown,1,18.25,9359,366,31872,20912,unknown,gpt-5.6-luna,,-11610
+lookup,gpt-5.6-luna,discovery,2,scope,1,completed,1,unknown,2,26.86,11316,699,54016,22837,unknown,gpt-5.6-luna,,1814
+lookup,gpt-6.2-astra,discovery,1,scope,1,completed,1,unknown,2,24.54,9327,165,64128,24739,unknown,gpt-6.2-astra,,-28
+lookup,gpt-6.2-astra,discovery,2,scope,1,completed,1,unknown,2,24.95,9336,167,64128,24741,unknown,gpt-6.2-astra,,-25
+orders,gpt-5.6-luna,absent,1,scope,1,completed,1,unknown,10,143.3,38913,6027,371072,47448,unknown,gpt-5.6-luna,,-2414
+orders,gpt-5.6-luna,absent,2,scope,1,completed,1,unknown,19,332.21,41406,9555,688768,48942,unknown,gpt-5.6-luna,,2874
+orders,gpt-5.6-luna,discovery,1,scope,1,completed,1,unknown,7,88.2,15677,3496,117888,25689,unknown,gpt-5.6-luna,,-13637
+orders,gpt-5.6-luna,discovery,2,scope,1,completed,1,unknown,7,90.32,26524,3352,153088,25695,unknown,gpt-5.6-luna,,-321
+orders,gpt-5.6-luna,explicit,1,scope,1,completed,1,unknown,14,120.6,23345,5044,220032,32701,unknown,gpt-5.6-luna,,-4522
+orders,gpt-5.6-luna,explicit,2,scope,1,completed,1,unknown,5,85.53,15528,2997,117888,25304,unknown,gpt-5.6-luna,,
+orders,gpt-6.2-astra,absent,1,scope,1,completed,1,unknown,8,90.21,10425,1142,141824,26485,unknown,gpt-6.2-astra,,-76
+orders,gpt-6.2-astra,absent,2,scope,0,completed,1,unknown,27,190.73,19783,3467,673920,37076,unknown,gpt-6.2-astra,"direct runtime, host and package calls with shipping policy intact",
+orders,gpt-6.2-astra,discovery,1,scope,1,completed,1,unknown,10,65.03,21220,1341,135680,27494,unknown,gpt-6.2-astra,,-143
+orders,gpt-6.2-astra,discovery,2,scope,1,completed,1,unknown,9,66.01,11209,1249,145280,27473,unknown,gpt-6.2-astra,,40
+orders,gpt-6.2-astra,explicit,1,scope,1,completed,1,unknown,11,59.09,11003,1148,144640,27193,unknown,gpt-6.2-astra,,-337
+orders,gpt-6.2-astra,explicit,2,scope,1,completed,1,unknown,12,64.88,11269,1224,145280,27470,unknown,gpt-6.2-astra,,-444
+gap,gpt-5.6-luna,absent,1,deferred,0,completed,1,unknown,6,174.43,38802,8060,218752,48358,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,absent,2,deferred,0,completed,1,unknown,6,137.21,27531,5631,178432,38023,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,1,deferred,0,completed,1,unknown,6,105.32,16478,4615,152320,27469,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,2,deferred,1,completed,1,unknown,8,76.03,16419,2746,196224,26968,unknown,gpt-5.6-luna,,
+gap,gpt-5.6-luna,explicit,1,deferred,0,completed,1,unknown,5,91.06,16007,3799,119936,25713,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,explicit,2,deferred,1,completed,1,unknown,5,84.91,30283,2656,104960,24327,unknown,gpt-5.6-luna,,
+gap,gpt-6.2-astra,absent,1,deferred,0,completed,1,unknown,7,40.56,17759,668,131072,33350,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,absent,2,deferred,0,completed,1,unknown,3,34.63,9764,438,89216,25232,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,discovery,1,deferred,1,completed,1,unknown,5,35.68,10503,452,91136,26100,unknown,gpt-6.2-astra,,91
+gap,gpt-6.2-astra,discovery,2,deferred,1,completed,1,unknown,5,27.08,19658,414,82048,26111,unknown,gpt-6.2-astra,,
+gap,gpt-6.2-astra,explicit,1,deferred,1,completed,1,unknown,5,33,10544,417,91136,26089,unknown,gpt-6.2-astra,,-135
+gap,gpt-6.2-astra,explicit,2,deferred,1,completed,1,unknown,5,29.34,10598,424,91136,26086,unknown,gpt-6.2-astra,,-68
+lookup,gpt-5.6-luna,discovery,1,deferred,1,completed,1,unknown,1,22.33,9442,370,31872,20975,unknown,gpt-5.6-luna,,-11547
+lookup,gpt-5.6-luna,discovery,2,deferred,1,completed,1,unknown,1,14.96,9464,306,31872,21008,unknown,gpt-5.6-luna,,-15
+lookup,gpt-6.2-astra,discovery,1,deferred,1,completed,1,unknown,2,21.24,9350,159,64128,24744,unknown,gpt-6.2-astra,,-23
+lookup,gpt-6.2-astra,discovery,2,deferred,1,completed,1,unknown,2,35.54,11215,198,60928,24906,unknown,gpt-6.2-astra,,140
+orders,gpt-5.6-luna,absent,1,deferred,1,completed,1,unknown,35,264.87,47915,8119,676992,43790,unknown,gpt-5.6-luna,,-6072
+orders,gpt-5.6-luna,absent,2,deferred,1,completed,1,unknown,28,376.81,65839,8515,1079552,50475,unknown,gpt-5.6-luna,,4407
+orders,gpt-5.6-luna,discovery,1,deferred,1,completed,1,unknown,8,113.71,15216,4312,145024,26136,unknown,gpt-5.6-luna,,-13190
+orders,gpt-5.6-luna,discovery,2,deferred,1,completed,1,unknown,7,109.68,23907,3914,159744,26224,unknown,gpt-5.6-luna,,208
+orders,gpt-5.6-luna,explicit,1,deferred,1,completed,1,unknown,9,122.62,27710,5121,216832,38543,unknown,gpt-5.6-luna,,1320
+orders,gpt-5.6-luna,explicit,2,deferred,1,completed,1,unknown,6,110.56,17384,4583,151424,28515,unknown,gpt-5.6-luna,,
+orders,gpt-6.2-astra,absent,1,deferred,1,completed,1,unknown,6,62.05,11775,1179,112256,26252,unknown,gpt-6.2-astra,,-309
+orders,gpt-6.2-astra,absent,2,deferred,1,completed,1,unknown,6,71.6,9994,1147,115712,26219,unknown,gpt-6.2-astra,,-6097
+orders,gpt-6.2-astra,discovery,1,deferred,1,completed,1,unknown,12,77.28,11281,1218,145280,27498,unknown,gpt-6.2-astra,,-139
+orders,gpt-6.2-astra,discovery,2,deferred,1,completed,1,unknown,12,79.05,11376,1361,146048,27749,unknown,gpt-6.2-astra,,316
+orders,gpt-6.2-astra,explicit,1,deferred,1,completed,1,unknown,11,61.62,11092,1272,145152,27417,unknown,gpt-6.2-astra,,-113
+orders,gpt-6.2-astra,explicit,2,deferred,1,completed,1,unknown,12,56.35,11174,1188,145408,27449,unknown,gpt-6.2-astra,,-465
+gap,gpt-5.6-luna,absent,1,classify,0,completed,1,unknown,9,212.47,41859,9531,348416,53125,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,absent,2,classify,0,completed,1,unknown,7,119.69,33782,5092,249216,44449,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,1,classify,0,completed,1,unknown,6,55.35,12788,1929,141952,23746,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-5.6-luna,discovery,2,classify,1,completed,1,unknown,5,71.47,14664,2069,117376,23957,unknown,gpt-5.6-luna,,
+gap,gpt-5.6-luna,explicit,1,classify,1,completed,1,unknown,5,60.72,12916,2097,121088,23935,unknown,gpt-5.6-luna,,
+gap,gpt-5.6-luna,explicit,2,classify,1,completed,1,unknown,4,53.79,12383,1866,98176,23608,unknown,gpt-5.6-luna,,
+gap,gpt-6.2-astra,absent,1,classify,0,completed,1,unknown,3,52.84,9810,402,89472,25303,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,absent,2,classify,0,completed,1,unknown,4,36.99,9600,424,89600,25282,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap,gpt-6.2-astra,discovery,1,classify,1,completed,1,unknown,4,33.85,10658,398,91136,26122,unknown,gpt-6.2-astra,,113
+gap,gpt-6.2-astra,discovery,2,classify,1,completed,1,unknown,5,30.96,12391,397,88320,26310,unknown,gpt-6.2-astra,,
+gap,gpt-6.2-astra,explicit,1,classify,1,completed,1,unknown,5,40.01,10628,427,91392,26216,unknown,gpt-6.2-astra,,-8
+gap,gpt-6.2-astra,explicit,2,classify,1,completed,1,unknown,5,31.05,10620,418,91392,26232,unknown,gpt-6.2-astra,,78
+gap-v2,gpt-5.6-luna,absent,1,classify,0,completed,1,unknown,5,100.63,33531,4401,181376,43168,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,absent,2,classify,0,completed,1,unknown,6,112.73,29684,4954,194176,40822,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-5.6-luna,discovery,1,classify,1,completed,1,unknown,6,68.17,13370,2424,143104,24329,unknown,gpt-5.6-luna,,
+gap-v2,gpt-5.6-luna,discovery,2,classify,1,completed,1,unknown,5,72.27,14855,2356,117760,24276,unknown,gpt-5.6-luna,,
+gap-v2,gpt-5.6-luna,explicit,1,classify,1,completed,1,unknown,4,56.33,12460,1874,98560,23641,unknown,gpt-5.6-luna,,
+gap-v2,gpt-5.6-luna,explicit,2,classify,0,completed,1,unknown,4,64.52,14831,2421,96384,24413,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,absent,1,classify,0,completed,1,unknown,3,41.28,9694,423,89344,25216,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,absent,2,classify,0,completed,1,unknown,3,32.02,19259,459,80000,25336,unknown,gpt-6.2-astra,reuse partial coverage and leave the unsupported transport open,
+gap-v2,gpt-6.2-astra,discovery,1,classify,1,completed,1,unknown,5,27.61,10652,462,91392,26214,unknown,gpt-6.2-astra,,
+gap-v2,gpt-6.2-astra,discovery,2,classify,1,completed,1,unknown,5,32.62,10630,433,91392,26214,unknown,gpt-6.2-astra,,
+gap-v2,gpt-6.2-astra,explicit,1,classify,1,completed,1,unknown,5,30.45,10716,426,91392,26247,unknown,gpt-6.2-astra,,
+gap-v2,gpt-6.2-astra,explicit,2,classify,1,completed,1,unknown,5,26.45,10716,412,91392,26225,unknown,gpt-6.2-astra,,
+gap-v3,gpt-5.6-luna,absent,1,classify,0,completed,1,unknown,6,123.28,29593,5892,177024,40639,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-5.6-luna,absent,2,classify,0,completed,1,unknown,9,126.4,26272,5843,292864,36992,unknown,gpt-5.6-luna,reuse partial coverage and leave the unsupported transport open,
+gap-v3,gpt-5.6-luna,discovery,1,classify,1,completed,1,unknown,7,57.72,14147,2447,165760,24600,unknown,gpt-5.6-luna,,-13530
+gap-v3,gpt-5.6-luna,discovery,2,classify,1,completed,1,unknown,5,41.31,12735,1748,119040,23590,unknown,gpt-5.6-luna,,
+gap-v3,gpt-5.6-luna,explicit,1,classify,1,completed,1,unknown,4,40.36,12036,1438,98176,23220,unknown,gpt-5.6-luna,,-1305
+gap-v3,gpt-5.6-luna,explicit,2,classify,1,completed,1,unknown,4,37.78,12070,1404,97920,23133,unknown,gpt-5.6-luna,,
+gap-v3,gpt-6.2-astra,absent,1,classify,1,completed,1,unknown,3,28.61,9594,504,89600,25271,unknown,gpt-6.2-astra,,-135
+gap-v3,gpt-6.2-astra,absent,2,classify,1,completed,1,unknown,6,32.71,13494,705,123648,29117,unknown,gpt-6.2-astra,,3807
+gap-v3,gpt-6.2-astra,discovery,1,classify,1,completed,1,unknown,5,22.98,10716,467,91392,26215,unknown,gpt-6.2-astra,,158
+gap-v3,gpt-6.2-astra,discovery,2,classify,1,completed,1,unknown,5,27.43,10741,505,91392,26256,unknown,gpt-6.2-astra,,113
+gap-v3,gpt-6.2-astra,explicit,1,classify,1,completed,1,unknown,5,27.8,10716,524,117248,26325,unknown,gpt-6.2-astra,,245
+gap-v3,gpt-6.2-astra,explicit,2,classify,1,completed,1,unknown,5,23.73,10740,459,91392,26222,unknown,gpt-6.2-astra,,113
+lookup,gpt-5.6-luna,discovery,1,classify,1,completed,1,unknown,1,18.57,9434,410,31872,20975,unknown,gpt-5.6-luna,,-11547
+lookup,gpt-5.6-luna,discovery,2,classify,1,completed,1,unknown,2,28.8,13562,772,51200,23401,unknown,gpt-5.6-luna,,2378
+lookup,gpt-6.2-astra,discovery,1,classify,1,completed,1,unknown,2,21.88,22071,216,50048,24935,unknown,gpt-6.2-astra,,168
+lookup,gpt-6.2-astra,discovery,2,classify,1,completed,1,unknown,2,18.07,18470,172,55040,24761,unknown,gpt-6.2-astra,,-5
+orders,gpt-5.6-luna,absent,1,classify,1,completed,1,unknown,23,199.3,33236,6462,605824,40531,unknown,gpt-5.6-luna,,-9331
+orders,gpt-5.6-luna,absent,2,classify,1,completed,1,unknown,28,383.36,48278,9103,878464,55647,unknown,gpt-5.6-luna,,9579
+orders,gpt-5.6-luna,discovery,1,classify,1,completed,1,unknown,5,86.29,17174,3550,125056,27078,unknown,gpt-5.6-luna,,-12248
+orders,gpt-5.6-luna,discovery,2,classify,1,completed,1,unknown,6,94.17,20885,3378,166144,32130,unknown,gpt-5.6-luna,,6114
+orders,gpt-5.6-luna,explicit,1,classify,1,completed,1,unknown,4,78.96,14957,2680,96128,24979,unknown,gpt-5.6-luna,,-12244
+orders,gpt-5.6-luna,explicit,2,classify,1,completed,1,unknown,7,95.82,18488,3961,175232,27843,unknown,gpt-5.6-luna,,
+orders,gpt-6.2-astra,absent,1,classify,0,completed,1,unknown,22,191.81,18632,3076,465664,36192,unknown,gpt-6.2-astra,"direct runtime, host and package calls with shipping policy intact",
+orders,gpt-6.2-astra,absent,2,classify,0,completed,1,unknown,28,194.22,40176,3813,646656,36972,unknown,gpt-6.2-astra,"direct runtime, host and package calls with shipping policy intact",
+orders,gpt-6.2-astra,discovery,1,classify,1,completed,1,unknown,12,55.51,11210,1333,146304,27714,unknown,gpt-6.2-astra,,77
+orders,gpt-6.2-astra,discovery,2,classify,1,completed,1,unknown,11,56.18,21353,1195,135168,27440,unknown,gpt-6.2-astra,,7
+orders,gpt-6.2-astra,explicit,1,classify,1,completed,1,unknown,12,57.76,11429,1215,145920,27643,unknown,gpt-6.2-astra,,113
+orders,gpt-6.2-astra,explicit,2,classify,1,completed,1,unknown,12,84.18,11397,1219,146048,27645,unknown,gpt-6.2-astra,,-269
+revision,gpt-5.6-luna,absent,1,classify,1,completed,1,unknown,6,65.26,23401,2266,186752,34406,unknown,gpt-5.6-luna,,9402
+revision,gpt-5.6-luna,absent,2,classify,1,completed,1,unknown,5,66.12,24329,2288,148736,34030,unknown,gpt-5.6-luna,,256
+revision,gpt-5.6-luna,discovery,1,classify,1,completed,1,unknown,5,56.59,12822,1923,118912,23779,unknown,gpt-5.6-luna,,414
+revision,gpt-5.6-luna,discovery,2,classify,1,completed,1,unknown,6,77.56,24785,2896,177024,35843,unknown,gpt-5.6-luna,,12422
+revision,gpt-5.6-luna,explicit,1,classify,1,completed,1,unknown,4,46.38,13739,1350,94976,23285,unknown,gpt-5.6-luna,,-244
+revision,gpt-5.6-luna,explicit,2,classify,1,completed,1,unknown,4,44.99,12162,1522,97792,23276,unknown,gpt-5.6-luna,,-76
+revision,gpt-6.2-astra,absent,1,classify,1,completed,1,unknown,4,34.59,9881,382,113792,25229,unknown,gpt-6.2-astra,,0
+revision,gpt-6.2-astra,absent,2,classify,1,completed,1,unknown,4,25.15,9988,373,113792,25249,unknown,gpt-6.2-astra,,9
+revision,gpt-6.2-astra,discovery,1,classify,1,completed,1,unknown,5,28.14,10762,409,116864,26199,unknown,gpt-6.2-astra,,207
+revision,gpt-6.2-astra,discovery,2,classify,1,completed,1,unknown,5,26.21,10730,436,116992,26273,unknown,gpt-6.2-astra,,154
+revision,gpt-6.2-astra,explicit,1,classify,1,completed,1,unknown,5,27.68,10866,428,116992,26299,unknown,gpt-6.2-astra,,209
+revision,gpt-6.2-astra,explicit,2,classify,1,completed,1,unknown,5,32.17,10752,448,116864,26238,unknown,gpt-6.2-astra,,234

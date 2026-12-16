@@ -1,0 +1,6 @@
+npm-package-arg 12.0.2
+npa.resolve(name, spec, where) classifies a dependency relative to where.
+Results for name "local-dep" with where "/example/plugin"
+file:../local-dep   type directory   fetchSpec /example/local-dep
+^1.0.0              type range
+workspace:*         throws EUNSUPPORTEDPROTOCOL

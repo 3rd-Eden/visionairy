@@ -1,0 +1,12 @@
+lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      commander:
+        specifier: ^15.1.0
+        version: 15.1.0
+packages:
+  commander@15.1.0:
+    engines: {node: '>=22.12.0'}
+snapshots:
+  commander@15.1.0: {}

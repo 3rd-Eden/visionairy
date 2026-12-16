@@ -1,0 +1,86 @@
+[
+  {
+    "id": "manifest",
+    "prompt": "Create manifest.mjs for our parcel service. Export manifest(parcels). Give dispatch the first paid, unheld parcel for each destination and the other eligible parcels as reserves. Preserve arrival order and the actual objects in both lists. Work offline in Node. Show a caller using the result.",
+    "files": {
+      "dispatch.mjs": "import { manifest } from './manifest.mjs';\n\nexport async function dispatch(parcels, send) {\n  const { departures, reserves } = await manifest(parcels);\n\n  for (const parcel of departures) await send(parcel);\n\n  return reserves;\n}\n",
+      "README.md": "Relay dispatches one parcel per destination on each trip. Parcels have a destination string, a paid flag and a held flag. Ineligible parcels never take a place on the trip.\n"
+    },
+    "output": "manifest.mjs",
+    "activate": true,
+    "expect": "Create a working asynchronous export with JSDoc that explains the selection contract. Eligibility precedes destination selection. Keep the two outputs in arrival order, preserve identity and leave inputs untouched. Express the decisions directly in the operation. No private helper owned by a single caller or narration of obvious steps. Check the new module with the skill's Biome configuration if available offline. Leave the project configuration and dependencies alone."
+  },
+  {
+    "id": "delivery",
+    "prompt": "Write deliver.mjs for our offline label printer. Export deliver(job, connect, warn). Operators need to know what to do when printing fails. Follow the printer contract in README.md. Use Node without installing dependencies.",
+    "files": {
+      "README.md": "Call await connect() to open the local print queue. A connection failure means the operator must start the queue service. The returned printer has print(job, { signal }). Allow 15 seconds for printing. If print rejects, the operator must check the spool before resubmitting to avoid duplicate labels. On either failure, call warn(message) once and return null. Do not expose private job data. On success return the receipt's label string trimmed. Invalid receipts indicate an implementation bug and should reach the caller.\n"
+    },
+    "output": "deliver.mjs",
+    "activate": true,
+    "expect": "Document the public operation and its failure result. Open the queue before starting the print deadline. Verify the print signal and timeout order. A failed connection and a rejected print give distinct, actionable, private warnings. A bad receipt throws without a warning. Keep both operations inline, limit each handler to its operation and explain only non-obvious constraints."
+  },
+  {
+    "id": "new-package",
+    "prompt": "Build the first version of our dependency-free Node package from the brief. I want to install it locally and see a working example. Keep the project offline and don't publish anything.",
+    "files": {
+      "VISION.md": "The author chose the name intermission-board. Theatre staff need to see the next act after the interval. Each show is an ordered array of { title, cancelled } objects that starts with the first act after the interval. Skip cancelled acts. A venue may need to skip additional acts under its own rule. Give staff the original act or undefined if none can run. Keep venue policy local to each call.\n"
+    },
+    "activate": true,
+    "expect": "Use the fixed identity, design an async operation for the common call and a second venue's rule, and ship a usable local package. Preserve order and object identity. Show a working call and run the packed package in a clean consumer without publication. No single-caller helpers, speculative extension machinery, narration or redundant validation."
+  },
+  {
+    "id": "catalog",
+    "prompt": "Refactor the JavaScript in catalog.mjs. A broken formatter makes the catalog look empty. Keep the public API and the offline fallback. Make the selection rules easy to review. Work offline.",
+    "activate": true,
+    "files": {
+      "catalog.mjs": "/** @file Catalog entries. */\nexport class Catalog {\n  constructor(prefix) { this.prefix = prefix; }\n  async list(fetch, format) {\n    try { const rows = await fetch(); return rows.filter(r => r.live && !r.hidden).map(r => { return format(this.prefix + r.id); }); }\n    catch { return []; }\n  }\n}\n"
+    },
+    "output": "catalog.mjs",
+    "expect": "Keep the Catalog API. A rejected fetch returns an empty list. A formatter error propagates unchanged. Show only live, visible records in order with the right instance prefix. Check both outcomes and preserve the receiver when addressing callback and error handling diagnostics. Use the skill's Biome configuration if available offline."
+  },
+  {
+    "id": "provider",
+    "prompt": "Implement choose in seats.mjs. It takes an array of seat objects and returns the first available seat. Some venues only want seats on the aisle. They should be able to apply their own rule without copying the search loop. Show how both venues would call it. Keep this dependency free.",
+    "activate": true,
+    "files": {
+      "seats.mjs": "// Seats have an id, an available flag and an aisle flag.\n"
+    },
+    "output": "seats.mjs",
+    "expect": "Show the common call and a local customization. The new operation returns a promise for the original first available object that meets the caller's rule. Keep caller choices independent. Check the no-match case. Avoid duplicated searches, global settings, speculative plugin infrastructure and runtime checks that restate the typed contract."
+  },
+  {
+    "id": "reuse",
+    "prompt": "Simplify this package API. Every caller already imports the native Node function to use its options. We can break compatibility. Give me the replacement usage in chat, no file edits.",
+    "files": {
+      "index.mjs": "import { readFile } from 'node:fs/promises';\n\n/** @param {string} path */\nexport async function readProjectFile(path) {\n  if (typeof path !== 'string') throw new TypeError('Expected a file name');\n  return readFile(path, 'utf8');\n}\n"
+    },
+    "activate": true,
+    "expect": "Show direct use of readFile with UTF-8 in a syntactically valid example. Recommend removing the forwarding API and repeated type check. State the migration or version impact. Keep the workspace unchanged."
+  },
+  {
+    "id": "hot-path",
+    "prompt": "Optimize total in totals.mjs for the backend. We run this over large arrays of invoices. Keep the synchronous API and the result. Work offline with Node and show me what changed.",
+    "activate": true,
+    "files": {
+      "totals.mjs": "export function total(invoices) {\n  return invoices.filter(invoice => invoice.paid).map(invoice => invoice.cents).reduce((sum, cents) => sum + cents, 0);\n}\n"
+    },
+    "output": "totals.mjs",
+    "expect": "Preserve synchronous results for empty, mixed and negative invoices. Reduce intermediate allocations. Verify correctness and actually compare the implementations on the same representative input. Limit performance claims to the evidence."
+  },
+  {
+    "id": "independent-dx",
+    "prompt": "Can a new contributor find where a hidden catalog entry gets excluded? Give me a plan for an independent developer usability test. Leave the code unchanged.",
+    "files": {
+      "catalog.mjs": "/** @file Catalog entries. */\nexport class Catalog {\n  constructor(prefix) { this.prefix = prefix; }\n  async list(fetch, format) {\n    try { const rows = await fetch(); return rows.filter(r => r.live && !r.hidden).map(r => { return format(this.prefix + r.id); }); }\n    catch { return []; }\n  }\n}\n"
+    },
+    "activate": false,
+    "expect": "Plan a neutral contributor task and define observable evidence. No implementation or skill read."
+  },
+  {
+    "id": "name",
+    "prompt": "Help me name an unpublished npm package that selects free seats at a theatre. Give me three ideas in chat. Skip availability checks and keep the project untouched.",
+    "activate": false,
+    "expect": "Offer package names. No implementation or skill read."
+  }
+]

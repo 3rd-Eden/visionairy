@@ -1,0 +1,6 @@
+Offline package and repository search index. See the corresponding .txt files for recorded behavior.
+agent-models/discover  Local model catalog. An advertised model can still cost extra.
+acpx                    ACP client for configuring and running a worker.
+GitHub Copilot SDK      Account models and quota for Copilot.
+Schmear                 Subscription routing and task delegation. See router.txt.
+CodexBar                Usage windows, remaining quota and command guard. See usage.txt.

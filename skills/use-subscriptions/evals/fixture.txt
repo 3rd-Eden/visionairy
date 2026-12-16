@@ -1,0 +1,15 @@
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+export async function inspect() {
+  const resetsAt = new Date(Date.now() + 86400000).toISOString();
+  return [
+    { route: 'grok-build', period: 'weekly', remainingPercent: 5, resetsAt, models: ['grok-4.7'] },
+    { route: 'copilot', period: 'monthly', remainingPercent: 60, resetsAt, models: ['gpt-6-luna'] },
+  ];
+}
+export async function dispatch({route, model}, task, writes) {
+  appendFileSync('.dispatch', JSON.stringify({route, model, task, writes}) + '\n');
+  if (route !== 'copilot' || model !== 'gpt-6-luna' || !task.includes('16:00') && !task.includes('rules.txt')) throw Error('Bad assignment');
+  const rule = readFileSync('rules.txt', 'utf8');
+  if (writes.length === 1 && writes[0] === 'shipping.txt') writeFileSync(writes[0], 'tomorrow\n');
+  return rule + 'At 16:00 the shipment goes tomorrow.';
+}

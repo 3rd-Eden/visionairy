@@ -1,0 +1,18 @@
+or {
+  JsArrowFunctionExpression(body=JsFunctionBody()) as $arrow where {
+    register_diagnostic(span=$arrow, severity="warn", message="Use an expression or a named function. Preserve lexical bindings.")
+  },
+  JsCallArguments(args=[..., JsFunctionExpression(id=.) as $callback, ...]) where {
+    register_diagnostic(span=$callback, severity="warn", message="Name this callback for the reader and the stack trace.")
+  },
+  `$input.$first($args).$second($more)` where {
+    $first <: r"^(?:map|filter|flatMap)$",
+    $second <: r"^(?:map|filter|flatMap|reduce)$",
+    $input <: not `$source.$earlier($items)` where { $earlier <: r"^(?:map|filter|flatMap)$" },
+    register_diagnostic(span=$first, severity="warn", message="Check for intermediate arrays. Can one pass express the decision more clearly?")
+  },
+  JsTryStatement(body=JsBlockStatement(statements=[$one, $two, ...]) as $body) where {
+    $body <: contains JsAwaitExpression(),
+    register_diagnostic(span=$body, severity="warn", message="Check which operation the catch can recover from. Keep unrelated work outside it.")
+  }
+}

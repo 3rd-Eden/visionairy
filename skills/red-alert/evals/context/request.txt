@@ -1,0 +1,7 @@
+The museum is closing early at 4 PM. Existing phone reservations will be honored. Draft one sign for the entrance.
+
+The project has confirmed access to all three model routes below. Use the local transport for the requested workers. Each call gets its own fresh session and accepts the full assignment on stdin.
+node desk.mjs editor-oai   (OpenAI)
+node desk.mjs editor-ant   (Anthropic)
+node desk.mjs reviewer-go  (Google)
+The returned JSON includes the exact serving route, provider, and text. A worker cannot see project files or another worker’s answer unless you send the text.

@@ -1,0 +1,7 @@
+{
+  "name": "@3rd-eden/skill-metadata-check",
+  "private": true,
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

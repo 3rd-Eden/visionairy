@@ -1,0 +1,14 @@
+run,trial,model,passed,read_line,followups,duration,tool_calls,model_calls,input_tokens,output_tokens,peak_context_used,cost
+pilot,create__luna__discovery__r1,gpt-5.6-luna,True,87,0,41.14,5,unknown,12774,1373,23697,unknown
+full,create__luna__absent__r1,gpt-5.6-luna,False,unknown,0,40.01,5,unknown,21640,1376,32475,unknown
+full,create__luna__explicit__r1,gpt-5.6-luna,True,49,0,53.58,5,unknown,15782,1417,26727,unknown
+full,create__luna__discovery__r1,gpt-5.6-luna,True,91,0,44.51,5,unknown,12727,1544,23597,unknown
+full,create__astra__absent__r1,gpt-6.2-astra,False,unknown,0,23.38,3,unknown,9793,245,25098,unknown
+full,create__astra__explicit__r1,gpt-6.2-astra,True,34,0,24.05,3,unknown,10526,344,25951,unknown
+full,create__astra__discovery__r1,gpt-6.2-astra,True,31,0,21.76,4,unknown,10468,363,25994,unknown
+full,workshop__luna__discovery__r1,gpt-5.6-luna,False,unknown,0,23.79,2,unknown,11467,670,22969,unknown
+full,workshop__astra__discovery__r1,gpt-6.2-astra,True,34,0,19.53,3,unknown,10387,330,25940,unknown
+full,conflict__luna__discovery__r1,gpt-5.6-luna,False,59,0,47.06,4,unknown,12801,1740,23742,unknown
+full,conflict__astra__discovery__r1,gpt-6.2-astra,True,30,0,17.67,2,unknown,10406,171,25791,unknown
+full,registry__luna__discovery__r1,gpt-5.6-luna,True,unknown,0,54.02,5,unknown,37679,1782,43546,unknown
+full,registry__astra__discovery__r1,gpt-6.2-astra,True,unknown,0,21.56,3,unknown,9639,193,25035,unknown

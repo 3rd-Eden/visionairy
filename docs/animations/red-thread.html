@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>From vision to working software</title>
+<style>*{box-sizing:border-box}body{color:#071b36;background:#ffefc5;font-family:"Helvetica Neue",Arial,sans-serif;margin:0}main{position:relative;overflow:hidden;width:1060px;height:1290px}
+div{position:absolute;text-align:center;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:-.55px;font-weight:500;line-height:1.13;font-size:23px}
+.node{background:#fffcf0;border:3px solid;border-radius:17px;box-shadow:0 4px #071b36;font-weight:800;font-size:28px;letter-spacing:-1.1px;padding:12px 19px}
+.help{background:#ffdf8a} .test{background:#ffce58;padding:15px 25px}
+.node span{display:block;font-weight:500;font-size:23px;letter-spacing:-.6px;margin-top:5px}
+.label{padding:3px 8px;background:#ffefc5}
+.back{color:#a12716;font-weight:700;background:#ffefc5;padding:4px 8px}
+.name{font-size:52px;font-weight:900;font-style:italic;letter-spacing:-2.7px}
+.file{color:#ffefc5;background:#071b36;font:700 33px Menlo;padding:7px 21px;border-radius:7px}
+.star{color:#efa513;font-family:Georgia}
+img{position:absolute;object-fit:contain}
+.file{z-index:1}
+.node{transition:none}
+</style>
+<main><svg width="1060" height="1290" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="ink" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#071b36" d="M1 1L19 10 1 19 5 10Z"/></marker><marker id="red" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#ef3419" d="M1 1L19 10 1 19 5 10Z"/></marker><marker id="white" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#ffefc5" d="M1 1L19 10 1 19 5 10Z"/></marker></defs>
+<path d="M816 266 V148" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M952 143 V249 Q950 296 900 296 H866" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M302 330 V422" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M389 329 Q389 349 409 349 H513 Q530 315 547 349 H634 Q676 349 676 383 V422" stroke="#ffefc5" stroke-width="19"/>
+<path d="M389 329 Q389 349 409 349 H513 Q530 315 547 349 H634 Q676 349 676 383 V422" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M810 330 V422" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M651 458 H547 Q530 424 513 458 H438" stroke="#ffefc5" stroke-width="19"/>
+<path d="M651 458 H547 Q530 424 513 458 H438" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M182 490 V776 Q182 838 244 838 H355 Q395 838 395 875 V890" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M825 490 Q892 515 892 568 V776 Q892 838 822 838 H705 Q665 838 665 875 V890" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M283 491 V642" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M391 647 V497" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M682 490 V642" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M797 645 V497" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M404 678 H513 Q530 644 547 678 H638" stroke="#ffefc5" stroke-width="19"/>
+<path d="M404 678 H513 Q530 644 547 678 H638" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+
+<path d="M310 944 H110 Q52 944 52 886 V518 Q52 458 115 458 H155" stroke="#ef3419" stroke-width="4" stroke-dasharray="8 10" marker-end="url(#red)"/>
+<path d="M750 944 H950 Q1008 944 1008 886 V518 Q1008 458 946 458 H865" stroke="#ef3419" stroke-width="4" stroke-dasharray="8 10" marker-end="url(#red)"/>
+<path d="M530 1002 V1059 Q530 1100 489 1100 H377" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M372 1146 H629" stroke="#071b36" stroke-width="4" marker-end="url(#ink)"/>
+<path d="M777 1191 V1222 Q777 1245 753 1245 H302 Q275 1245 275 1222 V1191" stroke="#ef3419" stroke-width="4" stroke-dasharray="8 10" marker-end="url(#red)"/>
+</svg>
+
+<img style="left:54px;top:5px" width="222" height="174" src="../images/mascot.png"><div class="star" style="left:52px;top:115px;font-size:40px">✦</div>
+<div class="star" style="left:318px;top:49px;font-size:26px">✦</div>
+<div class="star" style="left:673px;top:50px;font-size:31px">✦</div>
+<div class="star" style="left:370px;top:73px;font-size:23px">✦</div>
+<div class="name" style="left:530px;top:53px;">Visionairy</div>
+<div class="file" style="left:530px;top:115px;">VISION.md</div>
+<div class="label" style="left:302px;top:207px;">What does<br>the project do?</div>
+<div class="label" style="left:688px;top:207px;">What do<br>we own?</div>
+<div class="label" style="left:530px;top:273px;">What should a<br>developer be<br>able to do?</div>
+<div class="node" style="left:302px;top:296px;">Project Naming</div>
+<div class="node" style="left:763px;top:296px;">Project Glue</div>
+<div class="node help" style="left:872px;top:81px;">Use Subscriptions<span>Run a task with spare<br>Grok or Copilot quota</span></div>
+<div class="label" style="left:816px;top:204px;">Find every<br>caller</div>
+<div class="label" style="left:952px;top:204px;">Files and<br>lines</div>
+<div class="label" style="left:302px;top:378px;">Name and story</div>
+<div class="label" style="left:810px;top:378px;">What to own or reuse</div>
+<div class="label" style="left:453px;top:349px;">Name</div>
+<div class="node" style="left:302px;top:458px;">Project Marketing</div>
+<div class="node" style="left:752px;top:458px;">Writing Code</div>
+<div class="label" style="left:605px;top:458px;">API</div>
+<div class="node help" style="left:325px;top:678px;">Red Alert</div>
+<div class="node help" style="left:737px;top:678px;">Adversarial</div>
+<div class="label" style="left:283px;top:566px;">Two<br>drafts?</div>
+<div class="label" style="left:411px;top:566px;">Combined<br>draft</div>
+<div class="label" style="left:682px;top:566px;">Review<br>the API?</div>
+<div class="label" style="left:797px;top:566px;">Findings</div>
+<div class="label" style="left:530px;top:749px;">Red Alert uses Adversarial<br>to run two writers and a judge</div>
+<div class="label" style="left:180px;top:800px;">README example</div>
+<div class="label" style="left:892px;top:800px;">Installed code</div>
+<div class="back" style="left:150px;top:944px;">Unclear<br>example</div>
+<div class="back" style="left:904px;top:944px;">Awkward<br>API</div>
+<div class="node test" style="left:530px;top:946px;">Synthetic Developer Testing<span>What worked, what got in the way<br>and what to test again</span></div>
+<div class="label" style="left:530px;top:1048px;">Do agents keep making the same mistake?</div>
+<div class="node" style="left:275px;top:1133px;">Agent Skills<span>Revise the skill</span></div>
+<div class="node" style="left:777px;top:1133px;">Writing Agent Evals<span>Test it with fresh agents</span></div>
+<div class="label" style="left:510px;top:1146px;">Skill and<br>saved cases</div>
+<div class="back" style="left:530px;top:1245px;">Keep the failing case and try again</div>
+<div class="star" style="left:94px;top:1034px;font-size:31px">✦</div>
+<div class="star" style="left:934px;top:1043px;font-size:39px">✦</div>
+</main>
+<script src="red-thread.js"></script>

@@ -1,0 +1,128 @@
+{
+  "acp_evals_revision": "21a21faaf796d64e435d8dd140bd5f6f946fa431",
+  "suite": "museum-notice",
+  "baseline_run_id": "run-20261208212159-00823a",
+  "revised_run_id": "run-20261208212159-c997e5",
+  "pairs": [
+    {
+      "model": "gpt-5.6-luna",
+      "mode": "explicit",
+      "repeat": 1,
+      "baseline": {
+        "mode": "explicit",
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "graded": true
+      },
+      "treatment": {
+        "mode": "explicit",
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "graded": true
+      },
+      "comparable": true,
+      "peak_context_used": {
+        "baseline": 26061,
+        "treatment": 25841,
+        "delta": -220
+      },
+      "tool_calls": {
+        "baseline": 8,
+        "treatment": 9,
+        "delta": 1
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "mode": "explicit",
+      "repeat": 2,
+      "baseline": {
+        "mode": "explicit",
+        "passed": 1,
+        "failed": 1,
+        "total": 2,
+        "graded": true
+      },
+      "treatment": {
+        "mode": "explicit",
+        "passed": 1,
+        "failed": 1,
+        "total": 2,
+        "graded": true
+      },
+      "comparable": false,
+      "peak_context_used": {
+        "baseline": 26951,
+        "treatment": 31751,
+        "delta": null
+      },
+      "tool_calls": {
+        "baseline": 6,
+        "treatment": 13,
+        "delta": null
+      }
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "mode": "explicit",
+      "repeat": 1,
+      "baseline": {
+        "mode": "explicit",
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "graded": true
+      },
+      "treatment": {
+        "mode": "explicit",
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "graded": true
+      },
+      "comparable": true,
+      "peak_context_used": {
+        "baseline": 27623,
+        "treatment": 27342,
+        "delta": -281
+      },
+      "tool_calls": {
+        "baseline": 10,
+        "treatment": 8,
+        "delta": -2
+      }
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "mode": "explicit",
+      "repeat": 2,
+      "baseline": {
+        "mode": "explicit",
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "graded": true
+      },
+      "treatment": {
+        "mode": "explicit",
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "graded": true
+      },
+      "comparable": true,
+      "peak_context_used": {
+        "baseline": 27542,
+        "treatment": 27410,
+        "delta": -132
+      },
+      "tool_calls": {
+        "baseline": 9,
+        "treatment": 8,
+        "delta": -1
+      }
+    }
+  ]
+}

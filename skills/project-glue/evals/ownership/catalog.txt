@@ -1,0 +1,12 @@
+Offline snapshot for the export service
+
+The host provides a configured records client. records.get(id) loads a record.
+An approved record must go to a Quill/3 endpoint. Reject all other records.
+The installed parcel SDK exposes parcel.encode(record) for the required envelope.
+Its documented parcel.deliver(record) uses the retired Quill/2 protocol.
+The internal parcel/private sender also speaks only Quill/2.
+
+Node, the host and the SDK have no Quill/3 transport. Registry searches for
+Quill/3, its alternate name Q3 and compatible drivers returned no matches.
+The vendor accepts upstream requests for new protocols. A host team can also
+provide a managed Quill/3 service. Neither is available today.

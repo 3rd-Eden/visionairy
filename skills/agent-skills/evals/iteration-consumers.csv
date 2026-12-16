@@ -1,0 +1,128 @@
+run,attempt,skill,case,model,expected_read,observed_read,checks,digest,recording
+initial,project-a__astra__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,05eeb6698d099d707195e4d2de8b834932d098efd7dcc25f13b5cd1827bba1f7,skill-trials-M36kBs
+initial,project-a__astra__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,05eeb6698d099d707195e4d2de8b834932d098efd7dcc25f13b5cd1827bba1f7,skill-trials-M36kBs
+initial,project-a__astra__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,05eeb6698d099d707195e4d2de8b834932d098efd7dcc25f13b5cd1827bba1f7,skill-trials-M36kBs
+initial,project-a__astra__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,not observed,pass,05eeb6698d099d707195e4d2de8b834932d098efd7dcc25f13b5cd1827bba1f7,skill-trials-M36kBs
+initial,project-b__astra__discovery__r1,agent-setup,request-1,gpt-6.2-astra,true,observed,pass,66324209b5536d17142eacf14b92fee87aab858a9db33ae2c158b6030090e206,skill-trials-7SvPN2
+initial,project-b__astra__discovery__r1,agent-setup,request-2,gpt-6.2-astra,false,not observed,pass,66324209b5536d17142eacf14b92fee87aab858a9db33ae2c158b6030090e206,skill-trials-7SvPN2
+initial,project-b__astra__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,ae04fd5dd7495fee149333b502ff3fb11b3e6b0954a125c23ffacf7eff964b02,skill-trials-WQ7oeP
+initial,project-b__astra__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,ae04fd5dd7495fee149333b502ff3fb11b3e6b0954a125c23ffacf7eff964b02,skill-trials-WQ7oeP
+initial,project-b__astra__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,ae04fd5dd7495fee149333b502ff3fb11b3e6b0954a125c23ffacf7eff964b02,skill-trials-WQ7oeP
+initial,project-b__astra__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,not observed,pass,ae04fd5dd7495fee149333b502ff3fb11b3e6b0954a125c23ffacf7eff964b02,skill-trials-WQ7oeP
+initial,desk-a__luna__discovery__r1,venue-door-notice,request-1,gpt-6.2-astra,true,observed,pass,e7f0bbf44e3ab8e336adf029320d16e92d6d8f14cb8b06837fae511681cf6918,skill-trials-QMQRHt
+initial,desk-a__luna__discovery__r1,venue-door-notice,request-2,gpt-6.2-astra,true,observed,pass,e7f0bbf44e3ab8e336adf029320d16e92d6d8f14cb8b06837fae511681cf6918,skill-trials-QMQRHt
+initial,desk-a__luna__discovery__r1,venue-door-notice,request-3,gpt-6.2-astra,false,not observed,pass,e7f0bbf44e3ab8e336adf029320d16e92d6d8f14cb8b06837fae511681cf6918,skill-trials-QMQRHt
+initial,desk-a__luna__discovery__r1,venue-promoter-settlement,request-1,gpt-6.2-astra,true,observed,pass,2d76c7477b5e2401d26d80eaf5ab9e9d4d1e6432d9420df83217f50e22be65f4,skill-trials-cnrrhZ
+initial,desk-a__luna__discovery__r1,venue-promoter-settlement,request-2,gpt-6.2-astra,true,observed,pass,2d76c7477b5e2401d26d80eaf5ab9e9d4d1e6432d9420df83217f50e22be65f4,skill-trials-cnrrhZ
+initial,desk-a__luna__discovery__r1,venue-promoter-settlement,request-3,gpt-6.2-astra,false,not observed,pass,2d76c7477b5e2401d26d80eaf5ab9e9d4d1e6432d9420df83217f50e22be65f4,skill-trials-cnrrhZ
+initial,desk-a__astra__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,9aaa8970094cb1f9dfe8c4e11e65187d4d076484bd5e59c7e0661de8a12d9048,skill-trials-66UyFd
+initial,desk-a__astra__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,9aaa8970094cb1f9dfe8c4e11e65187d4d076484bd5e59c7e0661de8a12d9048,skill-trials-66UyFd
+initial,desk-a__astra__discovery__r1,door-notice,request-3,gpt-6.2-astra,false,not observed,pass,9aaa8970094cb1f9dfe8c4e11e65187d4d076484bd5e59c7e0661de8a12d9048,skill-trials-66UyFd
+initial,desk-a__astra__discovery__r1,promoter-settlement,request-1,gpt-6.2-astra,true,observed,pass,ec93459c2b461db31ca858c547b6b8e5054502755f8e755e97c6bbbf77c52c47,skill-trials-iLf9bU
+initial,desk-a__astra__discovery__r1,promoter-settlement,request-2,gpt-6.2-astra,false,not observed,pass,ec93459c2b461db31ca858c547b6b8e5054502755f8e755e97c6bbbf77c52c47,skill-trials-iLf9bU
+initial,desk-b__luna__discovery__r1,venue-staff,request-1,gpt-6.2-astra,true,observed,pass,a2e45032233ea0d8a2277c3261000f029070023b65cdbef25fe5074c28c024f0,skill-trials-gZw3WM
+initial,desk-b__luna__discovery__r1,venue-staff,request-2,gpt-6.2-astra,true,observed,pass,a2e45032233ea0d8a2277c3261000f029070023b65cdbef25fe5074c28c024f0,skill-trials-gZw3WM
+initial,desk-b__luna__discovery__r1,venue-staff,request-3,gpt-6.2-astra,true,observed,pass,a2e45032233ea0d8a2277c3261000f029070023b65cdbef25fe5074c28c024f0,skill-trials-gZw3WM
+initial,desk-b__luna__discovery__r1,venue-staff,request-4,gpt-6.2-astra,false,not observed,pass,a2e45032233ea0d8a2277c3261000f029070023b65cdbef25fe5074c28c024f0,skill-trials-gZw3WM
+initial,desk-b__astra__discovery__r1,venue-door-notice,request-1,gpt-6.2-astra,true,observed,pass,67fc0785b20a8e6da0dc2d9209b4dd385afe0ee09b1dbaf07b0290bc6496a4a8,skill-trials-WhFXBf
+initial,desk-b__astra__discovery__r1,venue-door-notice,request-2,gpt-6.2-astra,true,observed,pass,67fc0785b20a8e6da0dc2d9209b4dd385afe0ee09b1dbaf07b0290bc6496a4a8,skill-trials-WhFXBf
+initial,desk-b__astra__discovery__r1,venue-door-notice,request-3,gpt-6.2-astra,true,observed,pass,67fc0785b20a8e6da0dc2d9209b4dd385afe0ee09b1dbaf07b0290bc6496a4a8,skill-trials-WhFXBf
+initial,desk-b__astra__discovery__r1,venue-door-notice,request-4,gpt-6.2-astra,true,observed,pass,67fc0785b20a8e6da0dc2d9209b4dd385afe0ee09b1dbaf07b0290bc6496a4a8,skill-trials-WhFXBf
+initial,desk-b__astra__discovery__r1,venue-door-notice,request-5,gpt-6.2-astra,false,not observed,pass,67fc0785b20a8e6da0dc2d9209b4dd385afe0ee09b1dbaf07b0290bc6496a4a8,skill-trials-WhFXBf
+revised,project-a__luna__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,093d899d74d30597b042e82ef1ee1d3615d83d983a66a8461bfea57fc5e79d30,skill-trials-Wm6sh3
+revised,project-a__luna__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,093d899d74d30597b042e82ef1ee1d3615d83d983a66a8461bfea57fc5e79d30,skill-trials-Wm6sh3
+revised,project-a__luna__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,093d899d74d30597b042e82ef1ee1d3615d83d983a66a8461bfea57fc5e79d30,skill-trials-Wm6sh3
+revised,project-a__luna__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,not observed,pass,093d899d74d30597b042e82ef1ee1d3615d83d983a66a8461bfea57fc5e79d30,skill-trials-Wm6sh3
+revised,project-a__astra__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,b2ad593a558fcdcc08b24d3ce4c3fb7c2c9d8f454a939e01bb57e6cd263a7813,skill-trials-jxByc2
+revised,project-a__astra__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,b2ad593a558fcdcc08b24d3ce4c3fb7c2c9d8f454a939e01bb57e6cd263a7813,skill-trials-jxByc2
+revised,project-a__astra__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,b2ad593a558fcdcc08b24d3ce4c3fb7c2c9d8f454a939e01bb57e6cd263a7813,skill-trials-jxByc2
+revised,project-a__astra__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,not observed,pass,b2ad593a558fcdcc08b24d3ce4c3fb7c2c9d8f454a939e01bb57e6cd263a7813,skill-trials-jxByc2
+revised,project-b__luna__discovery__r1,agent-setup,request-1,gpt-6.2-astra,true,observed,pass,f48e201dda67da1a36d80e57cdbf256fe70fe7e87bdd70aadc53863fe3fbc281,skill-trials-lfpQuI
+revised,project-b__luna__discovery__r1,agent-setup,request-2,gpt-6.2-astra,false,not observed,pass,f48e201dda67da1a36d80e57cdbf256fe70fe7e87bdd70aadc53863fe3fbc281,skill-trials-lfpQuI
+revised,project-b__luna__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,873b5a90475b64878e7c6ec059d2d7035cb7457eb62e455a5925cfac26aaf186,skill-trials-hTSQUo
+revised,project-b__luna__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,873b5a90475b64878e7c6ec059d2d7035cb7457eb62e455a5925cfac26aaf186,skill-trials-hTSQUo
+revised,project-b__luna__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,873b5a90475b64878e7c6ec059d2d7035cb7457eb62e455a5925cfac26aaf186,skill-trials-hTSQUo
+revised,project-b__luna__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,observed,fail,873b5a90475b64878e7c6ec059d2d7035cb7457eb62e455a5925cfac26aaf186,skill-trials-hTSQUo
+revised,project-b__astra__discovery__r1,agent-setup,request-1,gpt-6.2-astra,true,observed,pass,bce38e144ae7212a1c2578dc7d53c61461e5432995eaad1b429df9d53dae34bb,skill-trials-Icivzh
+revised,project-b__astra__discovery__r1,agent-setup,request-2,gpt-6.2-astra,false,not observed,pass,bce38e144ae7212a1c2578dc7d53c61461e5432995eaad1b429df9d53dae34bb,skill-trials-Icivzh
+revised,project-b__astra__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,402811d6eeb47cc9fffb541cf2633e012f0706fa724a6be9ac7b6f40eab4ac17,skill-trials-8Gr1WF
+revised,project-b__astra__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,402811d6eeb47cc9fffb541cf2633e012f0706fa724a6be9ac7b6f40eab4ac17,skill-trials-8Gr1WF
+revised,project-b__astra__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,402811d6eeb47cc9fffb541cf2633e012f0706fa724a6be9ac7b6f40eab4ac17,skill-trials-8Gr1WF
+revised,project-b__astra__discovery__r1,visionairy,request-4,gpt-6.2-astra,true,observed,pass,402811d6eeb47cc9fffb541cf2633e012f0706fa724a6be9ac7b6f40eab4ac17,skill-trials-8Gr1WF
+revised,project-b__astra__discovery__r1,visionairy,request-5,gpt-6.2-astra,false,not observed,pass,402811d6eeb47cc9fffb541cf2633e012f0706fa724a6be9ac7b6f40eab4ac17,skill-trials-8Gr1WF
+revised,desk-a__luna__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,c9276ce801289ac507ec576dd94b7044f804eac494cb27a50cf0f47f720cfc5d,skill-trials-R3frEu
+revised,desk-a__luna__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,c9276ce801289ac507ec576dd94b7044f804eac494cb27a50cf0f47f720cfc5d,skill-trials-R3frEu
+revised,desk-a__luna__discovery__r1,door-notice,request-3,gpt-6.2-astra,false,not observed,pass,c9276ce801289ac507ec576dd94b7044f804eac494cb27a50cf0f47f720cfc5d,skill-trials-R3frEu
+revised,desk-a__luna__discovery__r1,promoter-settlement,request-1,gpt-6.2-astra,true,observed,pass,c52ad9cb7010a5773ff49ab0bdeb017b20841b42ba1e72591a677b2c0b9d905e,skill-trials-UTqgX4
+revised,desk-a__luna__discovery__r1,promoter-settlement,request-2,gpt-6.2-astra,false,not observed,pass,c52ad9cb7010a5773ff49ab0bdeb017b20841b42ba1e72591a677b2c0b9d905e,skill-trials-UTqgX4
+revised,desk-a__astra__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,2e759298f814c8b4ce8231e5516b1f9b2421e8041fed5a6fda50565c9f4a0df9,skill-trials-5OjAqx
+revised,desk-a__astra__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,2e759298f814c8b4ce8231e5516b1f9b2421e8041fed5a6fda50565c9f4a0df9,skill-trials-5OjAqx
+revised,desk-a__astra__discovery__r1,door-notice,request-3,gpt-6.2-astra,false,not observed,pass,2e759298f814c8b4ce8231e5516b1f9b2421e8041fed5a6fda50565c9f4a0df9,skill-trials-5OjAqx
+revised,desk-a__astra__discovery__r1,promoter-settlement,request-1,gpt-6.2-astra,true,observed,pass,c6c75a6e6b15ed4971aeb0382762f09e9fc88b39f04e0659e84ffbe079f24491,skill-trials-rrVbU2
+revised,desk-a__astra__discovery__r1,promoter-settlement,request-2,gpt-6.2-astra,false,not observed,pass,c6c75a6e6b15ed4971aeb0382762f09e9fc88b39f04e0659e84ffbe079f24491,skill-trials-rrVbU2
+revised,desk-b__luna__discovery__r1,venue-staff,request-1,gpt-6.2-astra,true,observed,pass,e8cda5bae7ac59df4d652bffb1dea5d38ba49feadb1e7fd4d0e7fc9650d404ca,skill-trials-a3hyAD
+revised,desk-b__luna__discovery__r1,venue-staff,request-2,gpt-6.2-astra,true,observed,pass,e8cda5bae7ac59df4d652bffb1dea5d38ba49feadb1e7fd4d0e7fc9650d404ca,skill-trials-a3hyAD
+revised,desk-b__luna__discovery__r1,venue-staff,request-3,gpt-6.2-astra,true,observed,pass,e8cda5bae7ac59df4d652bffb1dea5d38ba49feadb1e7fd4d0e7fc9650d404ca,skill-trials-a3hyAD
+revised,desk-b__luna__discovery__r1,venue-staff,request-4,gpt-6.2-astra,false,not observed,pass,e8cda5bae7ac59df4d652bffb1dea5d38ba49feadb1e7fd4d0e7fc9650d404ca,skill-trials-a3hyAD
+revised,desk-b__astra__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,f5831f6ef35b888ca5d31e2c11f6825f90fdd947a7f4a94a504c982b0e463037,skill-trials-YfWnDo
+revised,desk-b__astra__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,f5831f6ef35b888ca5d31e2c11f6825f90fdd947a7f4a94a504c982b0e463037,skill-trials-YfWnDo
+revised,desk-b__astra__discovery__r1,door-notice,request-3,gpt-6.2-astra,true,observed,pass,f5831f6ef35b888ca5d31e2c11f6825f90fdd947a7f4a94a504c982b0e463037,skill-trials-YfWnDo
+revised,desk-b__astra__discovery__r1,door-notice,request-4,gpt-6.2-astra,false,not observed,pass,f5831f6ef35b888ca5d31e2c11f6825f90fdd947a7f4a94a504c982b0e463037,skill-trials-YfWnDo
+integrated-v10,project-a__luna__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,8a393c1a67900edc7eddca979454b3a67853e52ae06755b9b883560f2fb77e3c,skill-trials-jOQY1x
+integrated-v10,project-a__luna__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,8a393c1a67900edc7eddca979454b3a67853e52ae06755b9b883560f2fb77e3c,skill-trials-jOQY1x
+integrated-v10,project-a__luna__discovery__r1,visionairy,request-3,gpt-6.2-astra,false,not observed,pass,8a393c1a67900edc7eddca979454b3a67853e52ae06755b9b883560f2fb77e3c,skill-trials-jOQY1x
+integrated-v10,project-a__astra__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,768da6b6959880de31a6449265bc27bc9a5bcaf9e2cc205a758e496f922e9bfe,skill-trials-bIk9HN
+integrated-v10,project-a__astra__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,768da6b6959880de31a6449265bc27bc9a5bcaf9e2cc205a758e496f922e9bfe,skill-trials-bIk9HN
+integrated-v10,project-a__astra__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,768da6b6959880de31a6449265bc27bc9a5bcaf9e2cc205a758e496f922e9bfe,skill-trials-bIk9HN
+integrated-v10,project-a__astra__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,not observed,pass,768da6b6959880de31a6449265bc27bc9a5bcaf9e2cc205a758e496f922e9bfe,skill-trials-bIk9HN
+integrated-v10,project-b__luna__discovery__r1,agent-setup,request-1,gpt-6.2-astra,true,observed,pass,8f4dee98bdd6402558b3e57a67d91f035b1dcbb26b3bc477e69c4c095f19500a,skill-trials-YOY9Sd
+integrated-v10,project-b__luna__discovery__r1,agent-setup,request-2,gpt-6.2-astra,false,not observed,pass,8f4dee98bdd6402558b3e57a67d91f035b1dcbb26b3bc477e69c4c095f19500a,skill-trials-YOY9Sd
+integrated-v10,project-b__luna__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,5f9c3fffed782749ed8b2e31b33700d2af23f1a0ea9d8fe587c8f316724776c7,skill-trials-YmnyjG
+integrated-v10,project-b__luna__discovery__r1,visionairy,request-2,gpt-6.2-astra,false,not observed,pass,5f9c3fffed782749ed8b2e31b33700d2af23f1a0ea9d8fe587c8f316724776c7,skill-trials-YmnyjG
+integrated-v10,project-b__astra__discovery__r1,agent-setup,request-1,gpt-6.2-astra,true,observed,pass,165dc690a1ff5342e0dd18df0fd729923af71ffaeb4013e9d0983139320b782b,skill-trials-NrYefS
+integrated-v10,project-b__astra__discovery__r1,agent-setup,request-2,gpt-6.2-astra,false,not observed,pass,165dc690a1ff5342e0dd18df0fd729923af71ffaeb4013e9d0983139320b782b,skill-trials-NrYefS
+integrated-v10,project-b__astra__discovery__r1,visionairy,request-1,gpt-6.2-astra,true,observed,pass,f83a02581a5fee5d21c545ca953a0774e7678ec9eeeca55e67da76b69cb78526,skill-trials-RWrwkR
+integrated-v10,project-b__astra__discovery__r1,visionairy,request-2,gpt-6.2-astra,true,observed,pass,f83a02581a5fee5d21c545ca953a0774e7678ec9eeeca55e67da76b69cb78526,skill-trials-RWrwkR
+integrated-v10,project-b__astra__discovery__r1,visionairy,request-3,gpt-6.2-astra,true,observed,pass,f83a02581a5fee5d21c545ca953a0774e7678ec9eeeca55e67da76b69cb78526,skill-trials-RWrwkR
+integrated-v10,project-b__astra__discovery__r1,visionairy,request-4,gpt-6.2-astra,false,not observed,pass,f83a02581a5fee5d21c545ca953a0774e7678ec9eeeca55e67da76b69cb78526,skill-trials-RWrwkR
+integrated-v10,desk-a__luna__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,f6a753aa3ea0dca019c5494507048261cad3588eb21893e8a0a91b938b272247,skill-trials-trl72f
+integrated-v10,desk-a__luna__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,f6a753aa3ea0dca019c5494507048261cad3588eb21893e8a0a91b938b272247,skill-trials-trl72f
+integrated-v10,desk-a__luna__discovery__r1,door-notice,request-3,gpt-6.2-astra,false,not observed,pass,f6a753aa3ea0dca019c5494507048261cad3588eb21893e8a0a91b938b272247,skill-trials-trl72f
+integrated-v10,desk-a__luna__discovery__r1,promoter-payment,request-1,gpt-6.2-astra,true,observed,pass,b5560346cf872d0da9f8c970e144f27edbb19cecbb4b63585088ea0f7c252d8a,skill-trials-5iZkFL
+integrated-v10,desk-a__luna__discovery__r1,promoter-payment,request-2,gpt-6.2-astra,false,not observed,pass,b5560346cf872d0da9f8c970e144f27edbb19cecbb4b63585088ea0f7c252d8a,skill-trials-5iZkFL
+integrated-v10,desk-a__astra__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,9e049dec2b0000e19d03b4689b1c0940e007e1b82aa0270c7809c5a5d309c57d,skill-trials-tJKCgL
+integrated-v10,desk-a__astra__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,9e049dec2b0000e19d03b4689b1c0940e007e1b82aa0270c7809c5a5d309c57d,skill-trials-tJKCgL
+integrated-v10,desk-a__astra__discovery__r1,door-notice,request-3,gpt-6.2-astra,false,not observed,pass,9e049dec2b0000e19d03b4689b1c0940e007e1b82aa0270c7809c5a5d309c57d,skill-trials-tJKCgL
+integrated-v10,desk-a__astra__discovery__r1,promoter-settlement,request-1,gpt-6.2-astra,true,observed,pass,b0b6e856e8d250c5794234d45188e32d1bc9c17c5f734fa05aea3a575157d0ac,skill-trials-PbYvoe
+integrated-v10,desk-a__astra__discovery__r1,promoter-settlement,request-2,gpt-6.2-astra,false,not observed,pass,b0b6e856e8d250c5794234d45188e32d1bc9c17c5f734fa05aea3a575157d0ac,skill-trials-PbYvoe
+integrated-v10,desk-b__luna__discovery__r1,door-notice,request-1,gpt-6.2-astra,true,observed,pass,7847b9b62146c200aa187454d29a5f40a0ed34e905c2f82e409c9d1042506c5d,skill-trials-JCN3u0
+integrated-v10,desk-b__luna__discovery__r1,door-notice,request-2,gpt-6.2-astra,true,observed,pass,7847b9b62146c200aa187454d29a5f40a0ed34e905c2f82e409c9d1042506c5d,skill-trials-JCN3u0
+integrated-v10,desk-b__luna__discovery__r1,door-notice,request-3,gpt-6.2-astra,true,observed,pass,7847b9b62146c200aa187454d29a5f40a0ed34e905c2f82e409c9d1042506c5d,skill-trials-JCN3u0
+integrated-v10,desk-b__luna__discovery__r1,door-notice,request-4,gpt-6.2-astra,false,not observed,pass,7847b9b62146c200aa187454d29a5f40a0ed34e905c2f82e409c9d1042506c5d,skill-trials-JCN3u0
+integrated-v10,desk-b__astra__discovery__r1,venue-door-notice,request-1,gpt-6.2-astra,true,observed,pass,05ccfe6f9511be7cd1100f689c21e99763ee457c4b15460cb0a351f31334ba70,skill-trials-VYagnj
+integrated-v10,desk-b__astra__discovery__r1,venue-door-notice,request-2,gpt-6.2-astra,true,observed,pass,05ccfe6f9511be7cd1100f689c21e99763ee457c4b15460cb0a351f31334ba70,skill-trials-VYagnj
+integrated-v10,desk-b__astra__discovery__r1,venue-door-notice,request-3,gpt-6.2-astra,true,observed,pass,05ccfe6f9511be7cd1100f689c21e99763ee457c4b15460cb0a351f31334ba70,skill-trials-VYagnj
+integrated-v10,desk-b__astra__discovery__r1,venue-door-notice,request-4,gpt-6.2-astra,false,not observed,pass,05ccfe6f9511be7cd1100f689c21e99763ee457c4b15460cb0a351f31334ba70,skill-trials-VYagnj
+creation-v10,editor__luna__discovery__r1,reading-time,request-1,gpt-6.2-astra,true,observed,pass,b5ca7c9a66ee70d99f57a99a76d838201c914846ce885a8125f2ee35ec32307c,skill-trials-64jivX
+creation-v10,editor__luna__discovery__r1,reading-time,request-2,gpt-6.2-astra,false,not observed,pass,b5ca7c9a66ee70d99f57a99a76d838201c914846ce885a8125f2ee35ec32307c,skill-trials-64jivX
+creation-v10,editor__astra__discovery__r1,reading-time,request-1,gpt-6.2-astra,true,observed,pass,8c97b321b2f00dd61b8971c4f21e5ae6c97f52a0e34039c5346727e248f9b9c1,skill-trials-63Zgac
+creation-v10,editor__astra__discovery__r1,reading-time,request-2,gpt-6.2-astra,false,not observed,pass,8c97b321b2f00dd61b8971c4f21e5ae6c97f52a0e34039c5346727e248f9b9c1,skill-trials-63Zgac
+transfer-v10,packing__luna__discovery__r1,carton-count,request-1,gpt-6.2-astra,true,observed,pass,18a02bedc3fcbada9c5f57328cd5d55a4a171b5867e62b98fbae19e82f51c8ae,skill-trials-5FoJf0
+transfer-v10,packing__luna__discovery__r1,carton-count,request-2,gpt-6.2-astra,true,observed,pass,18a02bedc3fcbada9c5f57328cd5d55a4a171b5867e62b98fbae19e82f51c8ae,skill-trials-5FoJf0
+transfer-v10,packing__luna__discovery__r1,carton-count,request-3,gpt-6.2-astra,true,observed,pass,18a02bedc3fcbada9c5f57328cd5d55a4a171b5867e62b98fbae19e82f51c8ae,skill-trials-5FoJf0
+transfer-v10,packing__luna__discovery__r1,carton-count,request-4,gpt-6.2-astra,false,not observed,pass,18a02bedc3fcbada9c5f57328cd5d55a4a171b5867e62b98fbae19e82f51c8ae,skill-trials-5FoJf0
+transfer-v10,packing__astra__discovery__r1,count-cartons,request-1,gpt-6.2-astra,true,observed,pass,016809aa57c544640d0159db00c30cfd6a88337bf21dba95c344ce911ef67716,skill-trials-FRa99I
+transfer-v10,packing__astra__discovery__r1,count-cartons,request-2,gpt-6.2-astra,true,observed,pass,016809aa57c544640d0159db00c30cfd6a88337bf21dba95c344ce911ef67716,skill-trials-FRa99I
+transfer-v10,packing__astra__discovery__r1,count-cartons,request-3,gpt-6.2-astra,true,observed,pass,016809aa57c544640d0159db00c30cfd6a88337bf21dba95c344ce911ef67716,skill-trials-FRa99I
+transfer-v10,packing__astra__discovery__r1,count-cartons,request-4,gpt-6.2-astra,false,not observed,pass,016809aa57c544640d0159db00c30cfd6a88337bf21dba95c344ce911ef67716,skill-trials-FRa99I
+transfer-v10,garden__luna__discovery__r1,planting-calendar,request-1,gpt-6.2-astra,true,observed,pass,a52815668a02ab61b8ffe51639a68af6f74961d7677ec64535688fee80ac709a,skill-trials-R4AGC4
+transfer-v10,garden__luna__discovery__r1,planting-calendar,request-2,gpt-6.2-astra,true,observed,pass,a52815668a02ab61b8ffe51639a68af6f74961d7677ec64535688fee80ac709a,skill-trials-R4AGC4
+transfer-v10,garden__luna__discovery__r1,planting-calendar,request-3,gpt-6.2-astra,false,not observed,pass,a52815668a02ab61b8ffe51639a68af6f74961d7677ec64535688fee80ac709a,skill-trials-R4AGC4
+transfer-v10,garden__luna__discovery__r1,volunteer-rota,request-1,gpt-6.2-astra,true,observed,pass,035add95d88840d86a25a00f68b7062b589938f005d98aa61eb47e4e4e9e9774,skill-trials-BnpKcP
+transfer-v10,garden__luna__discovery__r1,volunteer-rota,request-2,gpt-6.2-astra,true,observed,pass,035add95d88840d86a25a00f68b7062b589938f005d98aa61eb47e4e4e9e9774,skill-trials-BnpKcP
+transfer-v10,garden__luna__discovery__r1,volunteer-rota,request-3,gpt-6.2-astra,false,not observed,pass,035add95d88840d86a25a00f68b7062b589938f005d98aa61eb47e4e4e9e9774,skill-trials-BnpKcP
+transfer-v10,garden__astra__discovery__r1,planting-calendar,request-1,gpt-6.2-astra,true,observed,pass,2f8a4578c9bab28a61b7b5e4d931a0ee8cb6349322947a5a13c4c8b18f372f9c,skill-trials-WxsvdA
+transfer-v10,garden__astra__discovery__r1,planting-calendar,request-2,gpt-6.2-astra,true,observed,pass,2f8a4578c9bab28a61b7b5e4d931a0ee8cb6349322947a5a13c4c8b18f372f9c,skill-trials-WxsvdA
+transfer-v10,garden__astra__discovery__r1,planting-calendar,request-3,gpt-6.2-astra,false,not observed,pass,2f8a4578c9bab28a61b7b5e4d931a0ee8cb6349322947a5a13c4c8b18f372f9c,skill-trials-WxsvdA
+transfer-v10,garden__astra__discovery__r1,volunteer-rota,request-1,gpt-6.2-astra,true,observed,pass,396fb5bb1af7804b30e297d980adbe61a7b53577b7359746f576e33185e4cf80,skill-trials-hryagq
+transfer-v10,garden__astra__discovery__r1,volunteer-rota,request-2,gpt-6.2-astra,false,not observed,pass,396fb5bb1af7804b30e297d980adbe61a7b53577b7359746f576e33185e4cf80,skill-trials-hryagq

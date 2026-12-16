@@ -1,0 +1,8 @@
+Schmear 0.9.1 | MCP delegate | Grok, non-Grok driver, reset in 48 hours
+40% remaining, Fast enabled -> sent with Fast still on
+5% remaining -> sent
+4% remaining -> sent
+2% remaining -> no quota
+4.7 pinned, adapter substituted 4.6 -> prompt sent to 4.6
+Copilot agent -> configuration rejected
+Personal Cursor with no team balance -> treated as unmetered

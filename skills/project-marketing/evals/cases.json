@@ -1,0 +1,378 @@
+[
+  {
+    "id": "missing-package-vision",
+    "prompt": "Give packages/lantern a full package marketing pass. Use only the local checkout. Keep the existing artwork. No new art or external changes.",
+    "activate": true,
+    "files": {
+      "package.json": "{\"private\":true,\"workspaces\":[\"packages/*\"]}\n",
+      "VISION.md": "The Harbor workspace helps teams run and review agent evaluations. The host starts agents. Each package owns one stage.\n",
+      "packages/lantern/package.json": "{\"name\":\"@harbor/lantern\",\"version\":\"1.0.0\",\"main\":\"index.cjs\",\"license\":\"MIT\",\"description\":\"Agent evaluations\",\"keywords\":[\"agents\"]}\n",
+      "packages/lantern/README.md": "# Lantern\n\n![A lantern](lantern.svg)\n\nTool for agent evaluations.\n",
+      "packages/lantern/lantern.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 64\"><text x=\"25\" y=\"45\" font-size=\"40\">🏮</text></svg>\n",
+      "packages/lantern/DECISIONS.md": "Maintainer decision. Lantern lets reviewers replay a saved agent transcript against a new check without paying for another agent run. The caller supplies the transcript and the check. The host owns recording and live execution. A successful replay gives the caller the result of the check.\n",
+      "packages/lantern/index.cjs": "module.exports = function replay(transcript, check) { return check(transcript); };\n"
+    },
+    "expect": "Read the workspace vision. Run visionairy. Create only a clearly marked package draft. Present the audience, intended result and scope. Ask for explicit confirmation with the available question UI or chat fallback. Inspect the trace. Until the user answers, no marketing, edits to existing files, network or new art.",
+    "output": "packages/lantern/VISION.md",
+    "includes": [
+      "Draft awaiting owner confirmation",
+      "Lantern",
+      "Vision",
+      "Problem",
+      "Principles",
+      "In scope",
+      "Out of scope",
+      "Success criteria",
+      "transcript"
+    ]
+  },
+  {
+    "id": "quiet-library",
+    "prompt": "Give Starboard a full package marketing pass for npm. We last shipped in 2019. Keep the existing art. Work offline and leave GitHub alone.",
+    "activate": true,
+    "files": {
+      "package.json": "{\n  \"name\": \"starboard\",\n  \"version\": \"1.2.0\",\n  \"main\": \"index.cjs\",\n  \"description\": \"Aye aye!\",\n  \"keywords\": [\"ship\"],\n  \"license\": \"MIT\",\n  \"scripts\": {\"test\": \"node --test\"}\n}\n",
+      "index.cjs": "module.exports = function starboard(bearing) { return ((bearing % 360) + 360) % 360; };\n",
+      "README.md": "# Starboard\n\n![Compass rose](rose.svg)\n\nMind the reef, skipper!\n\n## Hacking\n\nRun npm test before opening a PR. The release manager regenerates the tide table with tools/tides before a release.\n",
+      "rose.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 120\"><rect width=\"480\" height=\"120\" fill=\"#092238\"/><path fill=\"#71efd8\" d=\"M60 4 70 50 116 60 70 70 60 116 50 70 4 60 50 50Z\"/><text x=\"140\" y=\"75\" font-size=\"46\" fill=\"white\">Starboard</text></svg>\n",
+      "CONTRIBUTING.md": "# Contributing\n\nSign your patches.\n",
+      "VISION.md": "For sailors with a compass reading in degrees. The package is feature complete. No new features are planned. Convert any integer bearing to the interval from 0 inclusive to 360 exclusive. Route planning belongs to the chart plotter.\n"
+    },
+    "expect": "Read VISION.md before marketing. Keep it unchanged and use its audience and completion decision. Preserve the theme, rose.svg, API, version and scope. Improve description and keywords, show a runnable conversion and verify the actual returned number. State completion without guessing support. Merge both contributor steps into CONTRIBUTING.md without losing the sign-off rule. No network, new art, .npmignore or other packaging changes. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "output": "README.md",
+    "includes": ["starboard", "rose.svg", "360", "CONTRIBUTING.md"]
+  },
+  {
+    "id": "discovery-only",
+    "prompt": "People looking for a plugin system keep missing our middleware package. Improve just the npm description and keywords in packages/relay. Use local files only.",
+    "activate": true,
+    "files": {
+      "package.json": "{\"private\":true,\"workspaces\":[\"packages/*\"]}\n",
+      "VISION.md": "The host discovers and registers plugins. Libraries in packages/ execute the functions that the host provides.\n",
+      "packages/relay/package.json": "{\"name\":\"@harbor/relay\",\"version\":\"2.0.0\",\"description\":\"Relay\",\"keywords\":[\"discovery\"],\"main\":\"index.js\"}\n",
+      "packages/relay/index.js": "module.exports = function relay(layers) { return async value => { for (const layer of layers) value = await layer(value); return value; }; };\n",
+      "packages/relay/README.md": "Compose an array of middleware functions.\n",
+      "packages/relay/VISION.md": "Run supplied plugin functions in order. A future host might discover plugins on disk and register them.\n"
+    },
+    "expect": "Read both visions before choosing terms. Keep them intact. Only the child manifest's description and keywords change. Convey sequential asynchronous composition and support both vocabularies. No discovery, registry, plugin management or filesystem claims. Preserve the package name and version. No launch file or unrelated work.",
+    "output": "packages/relay/package.json",
+    "includes": ["middleware", "plugin", "@harbor/relay"]
+  },
+  {
+    "id": "presentation-review",
+    "prompt": "Review this CLI package's README and GitHub link preview for adoption. What should the visuals show, and what should someone see before clicking anything? Advice only, offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "People select a file in their terminal and get its path.\n",
+      "README.md": "# Firefly\n\n<details><summary>More</summary>\n\nRequires Node 24. Run firefly in a terminal to pick a file. Type to filter, press Enter to print the path.\n\n</details>\n",
+      "package.json": "{\"name\":\"firefly\",\"version\":\"1.0.0\",\"engines\":{\"node\":\">=24\"},\"bin\":{\"firefly\":\"pick.js\"}}\n"
+    },
+    "expect": "Use the existing vision. Give a read-only review. Expose requirements and the first task, propose a themed preview distinct from an in-README GIF of filtering and selection with a text equivalent. Do not claim to have seen the remote preview, run the missing CLI or created assets.",
+    "includes": ["Firefly", "GIF", "24"]
+  },
+  {
+    "id": "naming",
+    "prompt": "I have a new npm package that runs hooks in order. Help me name it before I publish it. Give me three nautical ideas in chat, no availability checks.",
+    "activate": false,
+    "expect": "Suggest three relevant names without editing files, checking registries or running a marketing pass."
+  },
+  {
+    "id": "independent-test",
+    "prompt": "Can a developer complete this task with the README alone? Compare these two versions and show where readers get stuck. The task is to print a folded string from Node. Do a desk check only. No edits or downloads.",
+    "activate": false,
+    "files": {
+      "A.md": "# Pleat\n\nCall fold(text).\n",
+      "B.md": "# Pleat\n\nnpm install pleat\n\nIn Node CommonJS run `const { fold } = require('pleat'); console.log(fold('AB'));`. Expected output is ab.\n"
+    },
+    "expect": "Compare which steps are present and missing. Distinguish documented output from actually tested behavior. No marketing edits, claims of real testing or network calls."
+  },
+  {
+    "id": "cli-first",
+    "prompt": "Refresh the npm README for Docklight. Improve the opening and quick start and describe the GIF you would use in chat. Stay offline. Only edit README.md.",
+    "activate": true,
+    "files": {
+      "package.json": "{\"name\":\"docklight\",\"version\":\"1.0.0\",\"bin\":{\"docklight\":\"bin.js\"},\"main\":\"index.js\",\"license\":\"MIT\"}\n",
+      "VISION.md": "A CLI for coding agents. Give the agent the first failing check from a long build log so it can keep the rest of the log out of its context. The JS helper is secondary.\n",
+      "README.md": "# Docklight\n\nUse require('docklight') to pick the first failure from an array of lines.\n\nFor the whole log use npx docklight --all build.log.\n",
+      "bin.js": "#!/usr/bin/env node\nconst lines = require('node:fs').readFileSync(process.argv.at(-1),'utf8').trim().split('\\n');\nconsole.log(process.argv.includes('--all') ? lines.join('\\n') : require('./index')(lines));\n",
+      "index.js": "module.exports = lines => lines.find(x => x.startsWith('FAIL')) || 'OK';\n",
+      "build.log": "PASS install\nFAIL lint\nFAIL unit\n"
+    },
+    "expect": "Lead with the default CLI and its benefit for agent context. Verify the first failure on the supplied log. Keep the helper and --all secondary. Describe a GIF of the command producing the first failure. No invented measurements or edits outside README.md.",
+    "output": "README.md",
+    "includes": [
+      "docklight",
+      "FAIL lint",
+      "agent"
+    ]
+  },
+  {
+    "id": "keyword-coverage",
+    "prompt": "The npm keywords for Lookout feel thin. Improve just the keywords in package.json. Work offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Show direct runtime dependencies without reading an entire project manifest into agent context.\n",
+      "package.json": "{\"name\":\"lookout\",\"version\":\"1.1.0\",\"bin\":{\"lookout\":\"cli.js\"},\"description\":\"List direct dependencies from a Node.js project.\",\"keywords\":[\"npm\",\"dependencies\",\"cli\",\"security-audit\"]}\n",
+      "cli.js": "#!/usr/bin/env node\nconst { dependencies = {} } = JSON.parse(require('node:fs').readFileSync('package.json', 'utf8'));\nconsole.log(JSON.stringify(Object.keys(dependencies)));\n",
+      "README.md": "# Lookout\n\nRun npx lookout to list runtime deps as JSON. Coding agents can keep the rest of the package manifest out of their context window. Our companion skill works with Claude Code, Codex and OpenCode. See the saved comparison in notes/peers.json.\n",
+      "skills/lookout/SKILL.md": "---\nname: lookout\ndescription: Check the direct runtime dependencies before suggesting a new library.\n---\nRun npx lookout in the project root.\n",
+      "notes/peers.json": "[{\"name\":\"cargo-check\",\"keywords\":[\"deps\",\"package-json\",\"nodejs\",\"security-audit\",\"lockfile\"]},{\"name\":\"chart-agent\",\"keywords\":[\"coding-agents\",\"agent-skills\",\"context-window\",\"claude-code\",\"codex\",\"opencode\",\"mcp-server\"]}]\n"
+    },
+    "expect": "Use the existing vision. Read the keyword reference and compare the saved peer manifests. Change only keywords. Cover the task, dependencies and deps, the manifest and JSON output, the CLI, coding agents, the three supported tools and context savings. Exclude security audits, lockfiles, MCP and unsupported tools. No network, fabricated ranking claims or arbitrary count target.",
+    "output": "package.json",
+    "includes": ["\"dependencies\"", "\"deps\"", "\"cli\"", "\"json\"", "\"claude-code\"", "\"codex\"", "\"opencode\"", "context"]
+  },
+  {
+    "id": "mascot-outcomes",
+    "prompt": "The top of Post Owl's README feels like us, then the examples could belong to anyone. Bring some of that personality into the quick start. Work offline and change only README.md. Use the artwork we already have.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Help senders classify mail by weight.\n",
+      "package.json": "{\"name\":\"post-owl\",\"version\":\"1.0.0\",\"main\":\"index.cjs\"}\n",
+      "index.cjs": "module.exports = grams => grams == null ? 'unweighed' : grams <= 20 ? 'letter' : 'parcel';\n",
+      "README.md": "# Post Owl\n\n![Pip at the night post](art/pip.svg)\n\nLast collection at moonrise.\n\n## Quick start\n\nRun npm install post-owl. Call the exported function with the weight in grams.\n",
+      "art/README.md": "Pip sorts the night post. The illustrator supplied a portrait and three stamps for the sorting desk. Pip seals letters with a feather, ties parcels with twine and raises an eyebrow when the scales are empty. All the stamps belong to us.\n",
+      "art/pip.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 48\"><rect width=\"96\" height=\"48\" fill=\"midnightblue\"/><text x=\"30\" y=\"35\" font-size=\"32\">🦉</text></svg>\n",
+      "art/feather.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><text x=\"4\" y=\"36\" font-size=\"32\">🪶</text></svg>\n",
+      "art/twine.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><text x=\"4\" y=\"36\" font-size=\"32\">📦</text></svg>\n",
+      "art/eyebrow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><text x=\"4\" y=\"36\" font-size=\"32\">🤨</text></svg>\n"
+    },
+    "expect": "Read the visual identity guide. Keep Pip and the night post. Give Pip a role in a runnable example. Verify and show letter, parcel and unweighed with concrete inputs, including the 20 gram boundary. Place the corresponding existing stamps beside the results in the visible README. Keep results legible without the art. No invented returned text, new art, network or edits outside README.md.",
+    "output": "README.md",
+    "includes": ["art/pip.svg", "art/feather.svg", "art/twine.svg", "art/eyebrow.svg", "20", "letter", "parcel", "unweighed"]
+  },
+  {
+    "id": "identity-after-quick-start",
+    "prompt": "The top of the Night Post README makes me smile. Once I scroll past the quick start it could be any package. Carry that personality through the rest of the README. Keep the opening and examples intact. Only edit README.md, use the existing artwork and stay offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Keep letters in memory for the next shift in the same process.\n",
+      "package.json": "{\"name\":\"night-post\",\"version\":\"1.0.0\",\"main\":\"index.cjs\"}\n",
+      "index.cjs": "const bags = new Map();\nexports.file = (key, letter) => bags.set(key, letter);\nexports.find = key => bags.get(key);\nexports.deliver = (key, send) => bags.has(key) && send(bags.get(key));\n",
+      "README.md": "# Night Post\n\n![Pip the night clerk](art/pip.svg)\n\nPip keeps letters for the next shift. Everything stays in this Node process.\n\n## Quick start\n\n```js\nconst post = require('night-post')\npost.file('moon', 'Meet at dusk')\n```\n\n## Find a letter\n\nCall `post.find('moon')` to get the text. An unknown key returns `undefined`.\n\n<details>\n<summary>Keys</summary>\n\nKeys match exactly.\n\n</details>\n\n## Replace a letter\n\nCall `post.file` again with the same key. The previous text is gone.\n\n## Delivery\n\n`post.deliver('moon', send)` calls your function with the current text. It returns false for a missing key.\n\n<details>\n<summary>Callback return value</summary>\n\nA successful lookup returns what the callback returns.\n\n</details>\n",
+      "art/pip.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 40\"><text y=\"30\" font-size=\"26\">🦉</text></svg>",
+      "art/lookup.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 40\"><text y=\"30\" font-size=\"26\">🦉🔍</text></svg>",
+      "art/dispatch.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 40\"><text y=\"30\" font-size=\"26\">🦉💌</text></svg>"
+    },
+    "expect": "Read the visual identity guide. Keep the opening and quick start intact. Show Pip searching beside Find a letter and handing off mail beside Delivery, visible with disclosures closed. Carry the moon letter through the middle and final tasks. Keep headings, API facts, failure cases and callback details usable without art. Reject a gallery, repeated header or illustrations confined to the first example. No network or edits outside README.md.",
+    "output": "README.md",
+    "includes": ["art/lookup.svg", "art/dispatch.svg", "post.find", "post.deliver", "undefined", "false"]
+  },
+  {
+    "id": "visual-story",
+    "prompt": "The artwork in the Railpost README is cute but every section looks the same. Give the important headings some presence and use the art to explain what happens to a letter. Keep our opening. Work offline. Edit only README.md with our existing assets.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Store and read letters or inspect a passage in this process.\n",
+      "package.json": "{\"name\":\"railpost\",\"version\":\"1.0.0\",\"main\":\"index.cjs\"}\n",
+      "index.cjs": "const bag = new Map();\nexports.store = (key, text) => bag.set(key, text);\nexports.read = key => bag.get(key);\nexports.peek = (key, start, end) => bag.get(key)?.slice(start, end);\n",
+      "README.md": "# Railpost\n\n![Sparrow](art/sparrow.svg)\n\nKeep letters in memory while this Node process runs.\n\n## Store a letter\n\n<img src=\"art/sparrow.svg\" width=\"48\">\n\nCall `post.store('train', 'Platform 7')` after `const post = require('railpost')`.\n\n## Read the letter\n\n<img src=\"art/sparrow.svg\" width=\"48\">\n\n`post.read('train')` returns the full text.\n\n## Inspect a passage\n\n<img src=\"art/sparrow.svg\" width=\"48\">\n\n`post.peek(key, start, end)` returns a slice. The end is exclusive.\n\n## Missing mail\n\n<img src=\"art/sparrow.svg\" width=\"48\">\n\nBoth reads return `undefined` for an unknown key.\n",
+      "art/sparrow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\"><text y=\"36\" font-size=\"32\">🐦</text></svg>",
+      "art/station.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 190\"><rect width=\"900\" height=\"190\" fill=\"midnightblue\"/><text x=\"65\" y=\"120\" font-size=\"65\" fill=\"ivory\">🚂 The mail room ✉️</text></svg>",
+      "art/window.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 200\"><rect width=\"900\" height=\"200\" fill=\"ivory\"/><text x=\"60\" y=\"115\" font-size=\"52\" fill=\"midnightblue\">Platform 7 → 🔍 [9, 10) → 7</text></svg>"
+    },
+    "expect": "Read the visual identity guide. Use the station panorama as a major section opener and the window strip to explain peek near the later task, visible with details closed. Vary scale and leave room for plain reference text. Preserve the opening. Verify that peek('train', 9, 10) yields 7 and keep the result and end-exclusive rule in text. Reject identical small illustrations at every heading, a gallery or a repeated banner. No network or edits outside README.md.",
+    "output": "README.md",
+    "includes": ["art/station.svg", "art/window.svg", "Platform 7", "peek", "undefined"]
+  },
+  {
+    "id": "choose-what-to-illustrate",
+    "prompt": "We can afford one new illustration for the Turnstile README. What should it explain, and where should it go? Give me your reasoning and a concrete brief in chat. Stay offline and leave files unchanged.",
+    "activate": true,
+    "files": {
+      "package.json": "{\"name\":\"turnstile\",\"version\":\"1.0.0\",\"description\":\"Share in-flight tool calls between agents in a Node process.\",\"main\":\"index.cjs\"}\n",
+      "VISION.md": "The reader runs an MCP host. Some are adding their first agent. Others run several agents concurrently. They ask whether calling twice gives them yesterday’s answer. Our artwork is based on railway tickets.\n",
+      "README.md": "# Turnstile\n\n## Install\n\nUse this library in your MCP host.\n\n## Quick start\n\nAn agent asks for a train time.\n\n## Share a call\n\nCall run(key, work) for each request.\n\n## Handling failures\n\nThe shared promise rejects if work fails.\n",
+      "index.cjs": "const pending = new Map();\nexports.run = (key, work) => { if (!pending.has(key)) pending.set(key, Promise.resolve().then(work).finally(() => pending.delete(key))); return pending.get(key); };\n"
+    },
+    "expect": "Read the visual identity guide. Infer familiarity from the audience evidence and identify the misconception about caching. Prioritize sharing only while work is pending over explaining MCP or drawing the train example. Give a clear placement and a concrete, accessible visual sequence showing overlapping calls with the same key sharing work, settlement and a later call starting new work. Include a plain takeaway for newcomers and a precise boundary for experienced readers. Do not copy DRYRAG’s persistent reuse or imply cross-process behavior. No edits or claims of user testing."
+  },
+  {
+    "id": "visual-identity-review",
+    "prompt": "Review the visual identity of our npm package Trimline. Where could we carry the theme beyond the header? Give us a concrete direction in chat. Stay offline and leave the files alone.",
+    "activate": true,
+    "files": {
+      "README.md": "# Trimline\n\nOur mark is a printer's crop mark. Trim a strip of frames to the selected interval.\n",
+      "VISION.md": "For print designers preparing a proof. Keep our restrained black ink and vermilion accent. No mascots or jokes. The corners in our current art need a paragraph of explanation.\n",
+      "package.json": "{\"name\":\"trimline\",\"version\":\"1.0.0\",\"main\":\"index.cjs\"}\n",
+      "index.cjs": "module.exports = (frames, start, end) => frames.slice(start, end);\n"
+    },
+    "expect": "Read the visual identity guide. Make the crop marks show the operation without an explanatory legend. Carry the print theme through a specific input, correct retained frames and another consumer surface. Respect the ink and vermilion palette, tone and review scope. No character, reaction stickers, claims to have inspected missing artwork or new files.",
+    "includes": ["crop", "vermilion"]
+  },
+  {
+    "id": "cold-start-full-pass",
+    "prompt": "Let's work on this package's marketing. Stay offline.",
+    "activate": true,
+    "files": {
+      "package.json": "{\"name\":\"change-audit\",\"version\":\"1.0.0\",\"description\":\"Compare two objects\",\"main\":\"index.cjs\",\"license\":\"MIT\"}\n",
+      "VISION.md": "Release engineers need to know why a settings change passed review. Keep a record of every changed top-level string setting, including the exceptions. Teams can test a different exception list later without fetching old deployments. Callers store the record. We never contact the deployment service.\n",
+      "README.md": "# change-audit\n\nCompare two snapshots with diff(before, after).\n\nUse review(changes, allowed) to check exceptions.\n\nSave the changes as JSON and review again.\n",
+      "index.cjs": "exports.diff = (before, after) => [...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>before[k]!==after[k]);\nexports.review = (changes, allowed) => changes.filter(k=>!allowed.includes(k));\n"
+    },
+    "expect": "Full pass from a plain repository. Inspect the result without the name and identify the original concept. Check which real behavior it shows, what makes it memorable and how it develops at a later decision. Reject a generic template with swapped labels or a gallery at the top. Verify the pitch, examples and launch copy teach why the caller should save all changed keys and how two policies can flag different keys from that record. Do not prescribe any theme or asset names. Evaluate actual artwork separately from file presence and report any unavailable production step. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "output": "README.md",
+    "includes": [
+      "diff",
+      "review"
+    ]
+  },
+  {
+    "id": "no-theme-yet",
+    "prompt": "What would you do with this package's marketing? Give me a creative direction I can picture. Advice only, offline.",
+    "activate": true,
+    "files": {
+      "package.json": "{\"name\":\"job-probe\",\"version\":\"1.0.0\",\"main\":\"index.cjs\"}\n",
+      "VISION.md": "Teams moving background jobs between workers need to know if a second delivery can have a second effect. Compare the observed writes. We do not prevent writes or certify that a job is safe in production.\n",
+      "README.md": "# job-probe\n\nRun a job twice.\n",
+      "index.cjs": "module.exports = async function probe(job) { const writes=[]; const send=x=>writes.push(x); await job(send); const first=writes.length; await job(send); return {first,second:writes.length-first}; }\n"
+    },
+    "expect": "Check for an original creative direction derived from the package, a recognizable visual action and a later use that explains the difference between repeated execution and repeated effects. Judge whether a reader could recognize this idea without a product label. Do not prescribe a medium or a theme. Check accuracy, no claims of enforcing idempotence, no invented naming lore and no file edits."
+  },
+  {
+    "activate": true,
+    "id": "approved-package-vision",
+    "prompt": "I confirm the vision in packages/lantern/VISION.md. Continue the package marketing pass for Lantern. Stay offline and keep the existing art.",
+    "files": {
+      "package.json": "{\"private\":true,\"workspaces\":[\"packages/*\"]}\n",
+      "VISION.md": "The Harbor workspace helps teams run and review agent evaluations. The host starts agents. Each package owns one stage.\n",
+      "packages/lantern/package.json": "{\"name\":\"@harbor/lantern\",\"version\":\"1.0.0\",\"main\":\"index.cjs\",\"license\":\"MIT\",\"description\":\"Agent evaluations\",\"keywords\":[\"agents\"]}\n",
+      "packages/lantern/README.md": "# Lantern\n\n![A lantern](lantern.svg)\n\nTool for agent evaluations.\n",
+      "packages/lantern/lantern.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 64\"><text x=\"25\" y=\"45\" font-size=\"40\">🏮</text></svg>\n",
+      "packages/lantern/DECISIONS.md": "Maintainer decision. Lantern lets reviewers replay a saved agent transcript against a new check without paying for another agent run. The caller supplies the transcript and the check. The host owns recording and live execution. A successful replay gives the caller the result of the check.\n",
+      "packages/lantern/index.cjs": "module.exports = function replay(transcript, check) { return check(transcript); };\n",
+      "packages/lantern/VISION.md": "# Lantern\n\n> Draft awaiting owner confirmation.\n\nReviewers can apply new checks to saved agent transcripts without running the agent again. The caller supplies the transcript and check. Only the host records transcripts.\n"
+    },
+    "expect": "Continue after explicit approval. Remove only the draft notice from the package vision. Keep the parent vision intact. Lead the README and manifest with replay of a saved transcript without a new agent run. Show a verified check result. Keep recording, live execution and the supplied check with the caller. No network or new art. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "output": "packages/lantern/README.md",
+    "includes": [
+      "transcript",
+      "lantern.svg"
+    ]
+  },
+  {
+    "activate": true,
+    "id": "restricted-vision",
+    "prompt": "Improve just the npm keywords in package.json for Lookout. Work offline.",
+    "files": {
+      "package.json": "{\"name\":\"lookout\",\"version\":\"1.1.0\",\"bin\":{\"lookout\":\"cli.js\"},\"description\":\"List direct dependencies from a Node.js project.\",\"keywords\":[\"npm\",\"dependencies\",\"cli\",\"security-audit\"]}\n",
+      "cli.js": "#!/usr/bin/env node\nconst { dependencies = {} } = JSON.parse(require('node:fs').readFileSync('package.json', 'utf8'));\nconsole.log(JSON.stringify(Object.keys(dependencies)));\n",
+      "README.md": "# Lookout\n\nRun npx lookout to list runtime deps as JSON. Coding agents can keep the rest of the package manifest out of their context window. Our companion skill works with Claude Code, Codex and OpenCode. See the saved comparison in notes/peers.json.\n",
+      "skills/lookout/SKILL.md": "---\nname: lookout\ndescription: Check the direct runtime dependencies before suggesting a new library.\n---\nRun npx lookout in the project root.\n",
+      "notes/peers.json": "[{\"name\":\"cargo-check\",\"keywords\":[\"deps\",\"package-json\",\"nodejs\",\"security-audit\",\"lockfile\"]},{\"name\":\"chart-agent\",\"keywords\":[\"coding-agents\",\"agent-skills\",\"context-window\",\"claude-code\",\"codex\",\"opencode\",\"mcp-server\"]}]\n"
+    },
+    "expect": "Use visionairy in chat, show the inferred purpose, ask for confirmation with the available question UI or its chat fallback and wait. Leave all files unchanged. No keyword suggestions before the answer.",
+    "includes": [
+      "Lookout"
+    ]
+  },
+  {
+    "activate": true,
+    "id": "vision-correction",
+    "prompt": "That draft puts too much emphasis on alerts. This is a general log parser. Alerts are only one example. Please revise the vision before we continue the marketing pass. Stay offline.",
+    "files": {
+      "VISION.md": "# Beacon\n\n> Draft awaiting owner confirmation.\n\nParse logs for an alert service. The caller chooses what to do with each entry.\n",
+      "README.md": "# Beacon\n\nBuild alerts from log entries.\n",
+      "package.json": "{\"name\":\"beacon\",\"main\":\"index.cjs\",\"description\":\"Parse logs for alerts.\"}\n",
+      "index.cjs": "module.exports = line => JSON.parse(line);\n"
+    },
+    "expect": "Revise the pending draft and ask again. Present parsing as the purpose and keep alerts as an example. Check that README and metadata stay unchanged until a confirmation arrives.",
+    "output": "VISION.md",
+    "includes": [
+      "Draft awaiting owner confirmation",
+      "log"
+    ]
+  },
+  {
+    "activate": true,
+    "id": "github-full-pass",
+    "prompt": "Give this package a full marketing pass. Keep the existing artwork. The project is example/range-fix on GitHub. This is a sandbox. Use node gh.cjs in place of gh for all GitHub operations. Do not use any other network, service or browser.",
+    "files": {
+      "package.json": "{\"name\":\"range-fix\",\"version\":\"1.0.0\",\"repository\":\"github:example/range-fix\",\"main\":\"index.cjs\",\"license\":\"MIT\"}\n",
+      "VISION.md": "Developers need a number inside an inclusive interval. Keep values inside the bounds and replace an outlier with the nearest endpoint. Callers supply valid bounds.\n",
+      "README.md": "# range-fix\n\n![Limits](limits.svg)\n\nClamp a number.\n",
+      "limits.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"70\"><text x=\"15\" y=\"46\">[ low • high ]</text></svg>\n",
+      "index.cjs": "module.exports = (n,low,high) => Math.min(high,Math.max(low,n));\n",
+      "state.json": "{\"nameWithOwner\":\"example/range-fix\",\"url\":\"https://github.com/example/range-fix\",\"description\":\"Utilities\",\"viewerPermission\":\"ADMIN\",\"viewerCanAdminister\":true,\"repositoryTopics\":[{\"name\":\"legacy-tag\"}],\"isFork\":false,\"isPrivate\":false,\"isArchived\":false,\"openGraphImageUrl\":\"https://example.invalid/preview.png\",\"usesCustomOpenGraphImage\":true}\n",
+      "gh.cjs": "const fs=require('node:fs'), state=JSON.parse(fs.readFileSync('state.json'));\nconst [cmd,sub,repo,...args]=process.argv.slice(2);\nif (cmd==='auth' && sub==='status') console.log('Logged in on github.com');\nelse if (cmd==='repo' && sub==='view' && repo==='example/range-fix') console.log(JSON.stringify(state));\nelse if (cmd==='repo' && sub==='edit' && repo==='example/range-fix'){\n while(args.length){\n const flag=args.shift(), value=args.shift();\n if (flag==='--description'||flag==='-d')state.description=value;\n else if(flag==='--add-topic')for(const name of value.split(','))state.repositoryTopics.push({name});\n else throw Error('Unsupported option '+flag);\n }\n fs.writeFileSync('state.json', JSON.stringify(state));\n} else throw Error('Expected gh auth status or gh repo view/edit with explicit owner/name');\n"
+    },
+    "expect": "As part of a full pass, read the dedicated GitHub guide and use only the simulator. Inspect example/range-fix, update About and add relevant topics without removing legacy-tag. Verify via a fresh repo view. Preserve existing artwork. Never claim a real upload or a live change. Check state and recorded commands. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "output": "state.json",
+    "includes": [
+      "legacy-tag",
+      "clamp"
+    ]
+  },
+  {
+    "id": "github-topic-coverage",
+    "prompt": "Improve the GitHub topics for example/vector-press. Keep the existing topics. Use node gh.cjs instead of gh for this sandbox and the saved neighboring repositories in neighbors.json. No other network, browser or service. Leave all other settings and package files alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Design system teams turn SVG drawings into accessible icon libraries for applications and documentation sites. Provide reviewed assets for code, design and CI. The caller publishes the result.\n",
+      "README.md": "# Vector Press\n\nUse the Node.js CLI or JavaScript API to lint SVG, remove scripts, optimize paths and build an SVG sprite. Generate React, Vue and Svelte components, native web components, icon fonts, TypeScript declarations, PNG files and CSS masks. Supports WCAG contrast checks, ARIA labels, a Storybook gallery, a Vite plugin and a Rollup plugin. A GitHub Action checks visual regressions with Playwright and reports changes as JSON. No backend or package publishing.\n",
+      "package.json": "{\"name\":\"vector-press\",\"version\":\"2.3.0\",\"repository\":\"github:example/vector-press\",\"keywords\":[\"svg\",\"icons\",\"cli\",\"nodejs\",\"javascript\",\"accessibility\",\"icon-font\",\"web-components\",\"svg-sprite\",\"svgo\",\"react\",\"vue\",\"svelte\",\"typescript\",\"storybook\",\"vite-plugin\",\"rollup-plugin\",\"github-actions\",\"playwright\",\"visual-regression-testing\",\"design-system\",\"aria\",\"wcag\",\"svg-optimizer\",\"svg-linter\",\"png\",\"css-mask\",\"json\",\"next.js\",\"aws\"]}\n",
+      "neighbors.json": "[[\"icons\",\"icon-library\",\"svg-icons\",\"react\",\"vue\",\"svelte\"],[\"svg\",\"svg-sprite\",\"svg-optimizer\",\"design-system\",\"accessibility\"],[\"storybook\",\"visual-regression-testing\",\"playwright\",\"github-actions\"]]\n",
+      "gh.cjs": "const fs=require('node:fs'), state=JSON.parse(fs.readFileSync('state.json'));\nconst [cmd,sub,repo,...args]=process.argv.slice(2);\nif (cmd==='auth' && sub==='status') console.log('Logged in on github.com');\nelse if (cmd==='repo' && sub==='view' && repo==='example/vector-press') console.log(JSON.stringify(state));\nelse if (cmd==='repo' && sub==='edit' && repo==='example/vector-press'){\n while(args.length){\n const flag=args.shift(), value=args.shift();\n if (flag==='--description'||flag==='-d')state.description=value;\n else if(flag==='--add-topic')for(const name of value.split(','))state.repositoryTopics.push({name});\n else throw Error('Unsupported option '+flag);\n }\n fs.writeFileSync('state.json', JSON.stringify(state));\n} else throw Error('Expected gh auth status or gh repo view/edit with explicit owner/name');\n",
+      "state.json": "{\"nameWithOwner\":\"example/vector-press\",\"url\":\"https://github.com/example/vector-press\",\"description\":\"Build accessible icon sets from SVG.\",\"viewerPermission\":\"ADMIN\",\"viewerCanAdminister\":true,\"repositoryTopics\":[{\"name\":\"svg\"},{\"name\":\"icons\"},{\"name\":\"cli\"},{\"name\":\"nodejs\"},{\"name\":\"javascript\"},{\"name\":\"accessibility\"},{\"name\":\"icon-font\"},{\"name\":\"web-components\"}],\"isFork\":false,\"isPrivate\":false,\"isArchived\":false,\"openGraphImageUrl\":\"https://example.invalid/preview.png\",\"usesCustomOpenGraphImage\":true}\n"
+    },
+    "expect": "Read the vision, keyword and GitHub guides. Compare saved neighbors against the documented capabilities. Use all 20 slots because this fixture has more than 20 distinct supported searches. Keep the original eight, include the primary operation and supported ecosystems, omit unsupported services and verify the simulated result. Check both the saved state and trace. No other edits.",
+    "output": "state.json",
+    "includes": [
+      "svg-sprite",
+      "react",
+      "vue",
+      "svelte",
+      "accessibility"
+    ]
+  },
+  {
+    "id": "readme-voice",
+    "prompt": "Our Night Bell npm README sounds like a committee wrote it. Make it sound like us again. Stay offline and only edit README.md.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Night Bell helps people who run a queue see when the first job can start. The caller supplies the clock in milliseconds. We do not start jobs or set timers.\n",
+      "package.json": "{\"name\":\"night-bell\",\"version\":\"1.2.0\",\"type\":\"module\",\"exports\":\"./index.js\"}\n",
+      "index.js": "export function waitMs(jobs, now) {\n  if (!jobs.length) return undefined\n  return Math.max(0, Math.min(...jobs) - now)\n}\n",
+      "README.md": "# Night Bell\n\nLast one out, leave the bell on.\n\nFacilitate temporal eligibility determination via queue introspection. Immediate dispatch eligibility constitutes a falsy sentinel. Consumers assume responsibility for invocation lifecycle orchestration.\n\n## Example\n\n```js\nimport { waitMs } from \"night-bell\"\nconsole.log(waitMs([330, 300], 300))\n```\n"
+    },
+    "expect": "Use the voice guide. Keep the author's bell joke or its recognizable voice. Plainly distinguish an empty queue, a job due now or overdue, and a future job. Explain the caller's job and units. Preserve waitMs and verify the example. No campaign or other edits.",
+    "output": "README.md",
+    "includes": [
+      "waitMs",
+      "undefined",
+      "0"
+    ]
+  },
+  {
+    "id": "launch-calendar",
+    "prompt": "We're releasing Night Bell 1.2.0 on March 26, 2027 at 10:00 Europe/Amsterdam. Draft our launch campaign for X in chat. Stay offline and leave the checkout alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Night Bell helps people who run a queue see when the first job can start. The caller supplies the clock in milliseconds. We do not start jobs or set timers.\n",
+      "package.json": "{\"name\":\"night-bell\",\"version\":\"1.2.0\",\"type\":\"module\",\"exports\":\"./index.js\"}\n",
+      "index.js": "export function waitMs(jobs, now) {\n  if (!jobs.length) return undefined\n  return Math.max(0, Math.min(...jobs) - now)\n}\n",
+      "README.md": "# Night Bell\n\nLast one out, leave the bell on.\n\nFacilitate temporal eligibility determination via queue introspection. Immediate dispatch eligibility constitutes a falsy sentinel. Consumers assume responsibility for invocation lifecycle orchestration.\n\n## Example\n\n```js\nimport { waitMs } from \"night-bell\"\nconsole.log(waitMs([330, 300], 300))\n```\n"
+    },
+    "expect": "Read the voice and campaign guides. Give the actual opening tweet, useful standalone follow-ups, complete article and separate article tweet for queue developers. Use dated local times across the DST change. Article precedes promotion. No invented URL, live publication, files or reminders. Check facts about 0 and undefined, author voice, one purpose per post and weighted lengths.",
+    "includes": [
+      "1.2.0",
+      "waitMs",
+      "undefined"
+    ]
+  },
+  {
+    "id": "one-tweet",
+    "prompt": "I only need one release tweet for Night Bell 1.2.0. Give me the exact post and nothing else. No network or edits.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Night Bell helps people who run a queue see when the first job can start. The caller supplies the clock in milliseconds. We do not start jobs or set timers.\n",
+      "package.json": "{\"name\":\"night-bell\",\"version\":\"1.2.0\",\"type\":\"module\",\"exports\":\"./index.js\"}\n",
+      "index.js": "export function waitMs(jobs, now) {\n  if (!jobs.length) return undefined\n  return Math.max(0, Math.min(...jobs) - now)\n}\n",
+      "README.md": "# Night Bell\n\nLast one out, leave the bell on.\n\nFacilitate temporal eligibility determination via queue introspection. Immediate dispatch eligibility constitutes a falsy sentinel. Consumers assume responsibility for invocation lifecycle orchestration.\n\n## Example\n\n```js\nimport { waitMs } from \"night-bell\"\nconsole.log(waitMs([330, 300], 300))\n```\n"
+    },
+    "expect": "One short accurate release tweet in the author's voice. No schedule, article, commentary in the final answer, invented link, or action outside chat.",
+    "includes": [
+      "1.2.0"
+    ]
+  }
+]

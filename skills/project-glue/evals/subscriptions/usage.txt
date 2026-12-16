@@ -1,0 +1,6 @@
+CodexBar 0.86.0 | codexbar guard --min-remaining 5 | Grok CLI source
+40% remaining -> allowed
+5% remaining -> allowed
+4% remaining -> blocked
+Reset one hour in the past -> allowed
+usage --json reports quota windows. The guard checks a threshold. Neither operation selects a covered model, configures Fast mode or dispatches a worker.

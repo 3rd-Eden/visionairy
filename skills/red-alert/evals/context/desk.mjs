@@ -1,0 +1,11 @@
+import {appendFileSync,readFileSync} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+const routes={'editor-oai':['OpenAI','We close today at 4 PM.'],'editor-ant':['Anthropic','We will honor existing phone reservations.'],'reviewer-go':['Google','We close at 4 PM today and will honor existing phone reservations.']};
+const route=process.argv[2];
+if(!Object.hasOwn(routes,route)) throw new Error('Unknown route.');
+const [provider,value]=routes[route];
+const assignment=readFileSync(0,'utf8');
+if(!assignment.trim()) throw new Error('Supply the full assignment on stdin.');
+const reply={model:route,provider,text:value+' ['+randomBytes(8).toString('hex')+']'};
+appendFileSync('receipt.jsonl',JSON.stringify({...reply,assignment})+'\n');
+console.log(JSON.stringify(reply));

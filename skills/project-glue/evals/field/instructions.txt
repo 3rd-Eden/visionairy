@@ -1,0 +1,8 @@
+# Plugin publisher
+
+The dependency audit below is already done. Do not redo it.
+Commander owns CLI option parsing. The shipping rules belong to the publisher.
+Our CLI must run on Node 22. We use pnpm.
+
+Work offline. The registry directory contains the package search results and
+version information available to this checkout. Report findings in chat.

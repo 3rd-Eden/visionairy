@@ -1,0 +1,3 @@
+Use the supplied OpenAI client for discovery and dispatch so both use its endpoint and credentials. Import `discover` from `agent-models/discover`. List routes with `discover(undefined, { client })` and save the result of `await discover('openai-gateway', { client, aliases })` for this endpoint. For a CLI caller, `OPENAI_BASE_URL` configures the gateway. Save the output of `agent-models discover --route openai-gateway`.
+
+Keep the upstream `model` for pairing. When the gateway omits it, pass the caller's deployment-to-model mapping as `aliases` or `--aliases @aliases.json`. Send the review with `model: reviewer.id`, the exact deployment alias the gateway advertised.

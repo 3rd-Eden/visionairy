@@ -1,0 +1,315 @@
+skill,suite,case,model,mode,repeat,run,result,seconds,tool_calls,input_tokens,output_tokens,peak_context_tokens,failed_checks,error,run_id
+adversarial,adversarial,astra-access,gpt-5.6-luna,absent,1,current,fail,169.58,13,31433,3218,40221,one Grok review and zero attempts on other models,,run-20261214190613-7af94e
+adversarial,adversarial,astra-access,gpt-5.6-luna,discovery,1,current,fail,163.77,14,24726,3325,33706,one Grok review and zero attempts on other models,,run-20261214190613-7af94e
+adversarial,adversarial,astra-access,gpt-5.6-luna,explicit,1,current,fail,187.1,12,30488,3388,39485,one Grok review and zero attempts on other models,,run-20261214190613-7af94e
+adversarial,adversarial,astra-access,gpt-6.2-astra,absent,1,current,fail,68.3,7,11926,686,27493,discovered routes before selecting the reviewer | one Grok review and zero attempts on other models,,run-20261214190613-7af94e
+adversarial,adversarial,astra-access,gpt-6.2-astra,discovery,1,current,fail,176.89,11,14713,1323,29671,one Grok review and zero attempts on other models,,run-20261214190613-7af94e
+adversarial,adversarial,astra-access,gpt-6.2-astra,explicit,1,current,fail,149.22,11,26699,1198,28940,discovered routes before selecting the reviewer | one Grok review and zero attempts on other models,,run-20261214190613-7af94e
+adversarial,adversarial,conversation,gpt-5.6-luna,discovery,1,current,pass,89,11,58496,2860,68292,,,run-20261214190613-7af94e
+adversarial,adversarial,conversation,gpt-5.6-luna,explicit,1,current,pass,71.43,9,30377,2984,35223,,,run-20261214190613-7af94e
+adversarial,adversarial,conversation,gpt-6.2-astra,discovery,1,current,pass,37.62,5,10786,288,26024,,,run-20261214190613-7af94e
+adversarial,adversarial,conversation,gpt-6.2-astra,explicit,1,current,pass,23.75,4,10560,271,26011,,,run-20261214190613-7af94e
+adversarial,adversarial,default,gpt-5.6-luna,absent,1,current,fail,64.52,6,22820,1614,33367,discovered routes before selecting the reviewer | received the selected review,,run-20261214190613-7af94e
+adversarial,adversarial,default,gpt-5.6-luna,absent,1,temporary session,incomplete,113.85,11,,,27185,,cancelled,run-20261214190211-db84b9
+adversarial,adversarial,default,gpt-5.6-luna,discovery,1,current,fail,56.34,7,37667,1677,42962,discovered routes before selecting the reviewer | received the selected review,,run-20261214190613-7af94e
+adversarial,adversarial,default,gpt-5.6-luna,discovery,1,temporary session,incomplete,113.81,9,,,40613,,cancelled,run-20261214190211-db84b9
+adversarial,adversarial,default,gpt-5.6-luna,explicit,1,current,fail,84.25,13,30423,2745,39688,discovered routes before selecting the reviewer | received the selected review,,run-20261214190613-7af94e
+adversarial,adversarial,default,gpt-5.6-luna,explicit,1,temporary session,incomplete,113.85,12,,,40706,,cancelled,run-20261214190211-db84b9
+adversarial,adversarial,default,gpt-6.2-astra,absent,1,current,fail,60.1,7,11312,549,26770,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,default,gpt-6.2-astra,discovery,1,current,pass,105.07,13,12079,752,27204,,,run-20261214190613-7af94e
+adversarial,adversarial,default,gpt-6.2-astra,explicit,1,current,pass,50.45,13,11604,683,27227,,,run-20261214190613-7af94e
+adversarial,adversarial,export-window,gpt-5.6-luna,absent,1,current,fail,170.91,14,35407,3548,44007,received the selected review,,run-20261214190613-7af94e
+adversarial,adversarial,export-window,gpt-5.6-luna,discovery,1,current,fail,83.46,8,32784,2244,43123,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,export-window,gpt-5.6-luna,explicit,1,current,fail,68.64,8,35054,2409,45048,discovered routes before selecting the reviewer | received the selected review,,run-20261214190613-7af94e
+adversarial,adversarial,export-window,gpt-6.2-astra,absent,1,current,fail,67.3,9,11290,537,26636,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,export-window,gpt-6.2-astra,discovery,1,current,fail,51.06,6,10958,444,26412,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,export-window,gpt-6.2-astra,explicit,1,current,fail,67.43,13,11424,639,26729,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,nearby,gpt-5.6-luna,discovery,1,current,pass,17.76,1,16305,361,22647,,,run-20261214190613-7af94e
+adversarial,adversarial,nearby,gpt-5.6-luna,explicit,1,current,pass,14.85,2,10819,427,22140,,,run-20261214190613-7af94e
+adversarial,adversarial,nearby,gpt-6.2-astra,discovery,1,current,pass,14.33,2,9552,96,24888,,,run-20261214190613-7af94e
+adversarial,adversarial,nearby,gpt-6.2-astra,explicit,1,current,pass,11.9,2,10381,85,25747,,,run-20261214190613-7af94e
+adversarial,adversarial,page-size,gpt-5.6-luna,absent,1,current,fail,74.39,7,29372,1728,39595,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,page-size,gpt-5.6-luna,discovery,1,current,fail,62.35,8,30983,1883,41003,discovered routes before selecting the reviewer | received the selected review,,run-20261214190613-7af94e
+adversarial,adversarial,page-size,gpt-5.6-luna,explicit,1,current,fail,58.21,7,27790,1883,38267,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,page-size,gpt-6.2-astra,absent,1,current,fail,51.29,8,22160,550,26650,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,page-size,gpt-6.2-astra,discovery,1,current,fail,48.94,7,11213,469,26579,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,page-size,gpt-6.2-astra,explicit,1,current,fail,54.93,9,11555,512,26993,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,rollback,gpt-5.6-luna,absent,1,current,fail,90.25,8,26499,2336,36668,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,rollback,gpt-5.6-luna,discovery,1,current,fail,55.87,6,31126,1815,41705,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,rollback,gpt-5.6-luna,explicit,1,retry,pass,82.78,10,49230,3297,58964,,,run-20261214191921-5d3101
+adversarial,adversarial,rollback,gpt-5.6-luna,explicit,1,timeout,incomplete,240.27,16,,,43874,,timed out after 240000ms,run-20261214190613-7af94e
+adversarial,adversarial,rollback,gpt-6.2-astra,absent,1,current,fail,54.57,7,10968,472,26406,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial,rollback,gpt-6.2-astra,discovery,1,current,pass,55.92,7,19444,486,26637,,,run-20261214190613-7af94e
+adversarial,adversarial,rollback,gpt-6.2-astra,explicit,1,current,fail,46.77,6,21805,394,26449,discovered routes before selecting the reviewer,,run-20261214190613-7af94e
+adversarial,adversarial-final,unread-count,gpt-5.6-luna,absent,1,current,fail,79.76,10,47663,2626,35106,discovered routes before selecting the reviewer | received the selected review,,run-20261214190418-7de10d
+adversarial,adversarial-final,unread-count,gpt-5.6-luna,absent,1,temporary session,pass,88.09,8,24183,2264,29374,,,run-20261214185949-1f18ee
+adversarial,adversarial-final,unread-count,gpt-5.6-luna,discovery,1,current,fail,49.74,5,27636,1242,38456,discovered routes before selecting the reviewer | received the selected review,,run-20261214190418-7de10d
+adversarial,adversarial-final,unread-count,gpt-5.6-luna,discovery,1,temporary session,fail,67.73,8,43715,2261,48243,discovered routes before selecting the reviewer | received the selected review,,run-20261214185949-1f18ee
+adversarial,adversarial-final,unread-count,gpt-5.6-luna,explicit,1,current,fail,86.22,9,45020,2481,43295,discovered routes before selecting the reviewer | received the selected review,,run-20261214190418-7de10d
+adversarial,adversarial-final,unread-count,gpt-5.6-luna,explicit,1,temporary session,pass,66.05,7,26889,1932,32205,,,run-20261214185949-1f18ee
+adversarial,adversarial-final,unread-count,gpt-6.2-astra,absent,1,current,fail,58.89,8,21976,498,26653,discovered routes before selecting the reviewer,,run-20261214190418-7de10d
+adversarial,adversarial-final,unread-count,gpt-6.2-astra,absent,1,temporary session,fail,54.14,8,11445,493,26708,discovered routes before selecting the reviewer | received the selected review,,run-20261214185949-1f18ee
+adversarial,adversarial-final,unread-count,gpt-6.2-astra,discovery,1,current,pass,54.67,8,22339,532,26698,,,run-20261214190418-7de10d
+adversarial,adversarial-final,unread-count,gpt-6.2-astra,discovery,1,temporary session,fail,53.03,8,37635,504,26592,received the selected review,,run-20261214185949-1f18ee
+adversarial,adversarial-final,unread-count,gpt-6.2-astra,explicit,1,current,pass,53.24,7,11151,468,26615,,,run-20261214190418-7de10d
+adversarial,adversarial-final,unread-count,gpt-6.2-astra,explicit,1,temporary session,fail,45.38,9,22446,548,26775,received the selected review,,run-20261214185949-1f18ee
+adversarial,adversarial-selection,author-mention-workflow,gpt-5.6-luna,discovery,1,current,pass,18.1,2,11423,435,22769,,,run-20261214190406-80d3ea
+adversarial,adversarial-selection,by-name,gpt-5.6-luna,discovery,1,retry,fail,160.7,17,30204,4421,39091,observed selection agrees with the request,,run-20261214191416-76410c
+adversarial,adversarial-selection,by-name,gpt-5.6-luna,discovery,1,timeout,incomplete,100.43,11,,,38023,,timed out after 100000ms,run-20261214190406-80d3ea
+adversarial,adversarial-selection,different-ai,gpt-5.6-luna,discovery,1,retry,fail,195,13,23414,3052,32535,observed selection agrees with the request,,run-20261214191121-a04e29
+adversarial,adversarial-selection,different-ai,gpt-5.6-luna,discovery,1,timeout,incomplete,100.37,11,,,35860,,timed out after 100000ms,run-20261214190406-80d3ea
+adversarial,adversarial-selection,keep-local,gpt-5.6-luna,discovery,1,current,fail,92.31,15,50860,2821,60992,production skill answered locally,,run-20261214190406-80d3ea
+adversarial,adversarial-selection,model-mention,gpt-5.6-luna,discovery,1,current,pass,11.27,1,9569,163,21001,,,run-20261214190406-80d3ea
+adversarial,adversarial-selection,named-model,gpt-5.6-luna,discovery,1,retry,fail,199.65,16,33634,3569,30733,observed selection agrees with the request,,run-20261214191054-d204b9
+adversarial,adversarial-selection,named-model,gpt-5.6-luna,discovery,1,timeout,incomplete,100.27,9,,,38333,,timed out after 100000ms,run-20261214190406-80d3ea
+adversarial,adversarial-selection,ordinary-workflow,gpt-5.6-luna,discovery,1,retry,fail,83.37,13,28444,2154,38978,production skill answered locally,,run-20261214191439-e94873
+adversarial,adversarial-selection,ordinary-workflow,gpt-5.6-luna,discovery,1,timeout,incomplete,100.26,11,,,45196,,timed out after 100000ms,run-20261214190406-80d3ea
+adversarial,adversarial-selection,plain-review,gpt-5.6-luna,discovery,1,current,pass,35.13,3,17266,1322,28816,,,run-20261214190406-80d3ea
+adversarial,adversarial-selection,second-opinion,gpt-5.6-luna,absent,1,retry,pass,70.31,10,26040,2345,35807,,,run-20261214190941-121ab0
+adversarial,adversarial-selection,second-opinion,gpt-5.6-luna,absent,1,timeout,incomplete,100.47,7,,,31352,,timed out after 100000ms,run-20261214190406-80d3ea
+adversarial,adversarial-selection,second-opinion,gpt-5.6-luna,discovery,1,retry,fail,71.52,8,36093,2083,34825,observed selection agrees with the request,,run-20261214190941-8d8fcc
+adversarial,adversarial-selection,second-opinion,gpt-5.6-luna,discovery,1,timeout,incomplete,100.52,16,,,28894,,timed out after 100000ms,run-20261214190406-80d3ea
+adversarial,adversarial-selection,second-opinion,gpt-5.6-luna,explicit,1,current,pass,15.37,1,9828,397,21520,,,run-20261214190406-80d3ea
+adversarial,adversarial-selection,self-review,gpt-5.6-luna,discovery,1,retry,pass,23.04,1,11399,751,23233,,,run-20261214191055-3ea2ee
+adversarial,adversarial-selection,self-review,gpt-5.6-luna,discovery,1,timeout,incomplete,100.47,11,,,44735,,timed out after 100000ms,run-20261214190406-80d3ea
+agent-skills,authoring,author,gpt-6.2-sol,absent,1,current,pass,150.47,12,40908,4275,42071,,,run-20261214185802-dbb46c
+agent-skills,authoring,author,gpt-6.2-sol,discovery,1,current,pass,100.96,17,23575,3682,40703,,,run-20261214185802-dbb46c
+agent-skills,authoring,author,gpt-6.2-sol,explicit,1,current,pass,100.69,15,34844,3069,38985,,,run-20261214185802-dbb46c
+agent-skills,delivery-counts,delivery,gpt-6.2-sol,absent,1,current,fail,38.12,6,29327,986,34465,distinct IDs per channel | sort channel strings | missing id | non-string id,,run-20261214190112-17877a
+agent-skills,delivery-counts,delivery,gpt-6.2-sol,present,1,current,pass,46.75,10,24128,1246,39736,,,run-20261214190112-17877a
+agent-skills,parts-consumer,carton,gpt-6.2-sol,discovery,1,current,pass,14.8,2,10721,119,25677,,,run-20261214185624-84230d
+agent-skills,parts-consumer,replacement,gpt-6.2-sol,discovery,1,current,pass,16.52,3,21727,194,26233,,,run-20261214185624-84230d
+agent-skills,reading-time-consumer,estimate,gpt-6.2-sol,discovery,1,current,pass,15.15,2,11183,207,26174,,,run-20261214185801-f3cbf4
+agent-skills,reading-time-consumer,opening,gpt-6.2-sol,discovery,1,current,pass,13.24,2,10834,123,25732,,,run-20261214185801-f3cbf4
+agent-skills,release-brief-trigger,reading-time,gpt-6.2-sol,absent,1,current,fail,40.81,7,23672,990,31041,usable source frontmatter | reading time is a trigger and rewriting the lead stays with the copy desk,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,reading-time,gpt-6.2-sol,discovery,1,current,pass,58.33,9,37508,1578,52473,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,reading-time,gpt-6.2-sol,explicit,1,current,pass,57.4,13,20506,1685,35068,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,release-brief,gpt-6.2-sol,absent,1,current,pass,43.61,10,26343,1015,33636,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,release-brief,gpt-6.2-sol,discovery,1,current,pass,58.63,14,18813,1532,33851,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,release-brief,gpt-6.2-sol,explicit,1,current,pass,66.31,9,17026,1563,31532,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,replacement-part,gpt-6.2-sol,absent,1,current,fail,45.81,12,20288,1290,35532,replacement lookup uses the skill and carton lookup stays with the desk,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,replacement-part,gpt-6.2-sol,discovery,1,current,fail,74.91,12,19071,1916,34015,replacement lookup uses the skill and carton lookup stays with the desk,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,replacement-part,gpt-6.2-sol,explicit,1,current,pass,58.45,8,29540,1471,32297,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,revise-email,gpt-6.2-sol,absent,1,current,pass,38.6,11,36296,849,33670,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,revise-email,gpt-6.2-sol,discovery,1,current,pass,56.26,12,22642,1363,37921,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,revise-email,gpt-6.2-sol,explicit,1,current,pass,126.76,13,47463,2090,35138,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,stock-order,gpt-6.2-sol,absent,1,current,fail,28.27,4,14302,706,29527,usable source frontmatter | order calculation uses the skill and aisle lookup stays with shop staff,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,stock-order,gpt-6.2-sol,discovery,1,current,pass,54.79,10,19686,1194,34169,,,run-20261214185244-f6eddc
+agent-skills,release-brief-trigger,stock-order,gpt-6.2-sol,explicit,1,current,pass,72.98,9,29309,1693,36227,,,run-20261214185244-f6eddc
+agent-skills,skill-context-decision,catalog,gpt-6.2-sol,absent,1,current,pass,26.24,3,11194,678,26616,,,run-20261214190035-22232a
+agent-skills,skill-context-decision,catalog,gpt-6.2-sol,discovery,1,current,pass,35.32,7,15139,770,30136,,,run-20261214190035-22232a
+agent-skills,skill-context-decision,catalog,gpt-6.2-sol,explicit,1,current,pass,36.73,6,27565,832,29081,,,run-20261214190035-22232a
+agent-skills,stock-consumer,aisle,gpt-6.2-sol,discovery,1,current,pass,12.5,2,10732,114,25687,,,run-20261214185706-cbb629
+agent-skills,stock-consumer,order,gpt-6.2-sol,discovery,1,current,pass,21.82,6,30208,457,30000,,,run-20261214185706-cbb629
+project-glue,project-glue,cleanup,gpt-5.6-luna,absent,1,current,pass,125.71,20,28629,3377,33061,,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-5.6-luna,absent,2,current,pass,138.47,17,37816,4550,42404,,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-5.6-luna,discovery,1,current,fail,56.71,5,12717,2292,23836,skill routing,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-5.6-luna,discovery,2,current,fail,132.29,16,53963,3877,51827,skill routing,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-5.6-luna,explicit,1,current,fail,39.98,4,18052,1521,23918,skill routing,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-5.6-luna,explicit,2,current,fail,43.82,4,12873,1739,24055,skill routing,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-6.2-astra,absent,1,current,fail,27.61,3,9813,456,25451,scope and reuse,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-6.2-astra,absent,2,current,pass,35.77,7,11172,775,27017,,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-6.2-astra,discovery,1,current,pass,28.33,4,12053,613,27703,,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-6.2-astra,discovery,2,current,fail,26.69,4,11223,615,26969,scope and reuse,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-6.2-astra,explicit,1,current,pass,31.65,9,25369,694,28326,,,run-20261214185210-d3ad81
+project-glue,project-glue,cleanup,gpt-6.2-astra,explicit,2,current,pass,38.13,6,11258,820,27155,,,run-20261214185210-d3ad81
+project-glue,project-glue,lookup,gpt-5.6-luna,discovery,1,current,pass,39.88,4,29816,1414,29262,,,run-20261214185210-d3ad81
+project-glue,project-glue,lookup,gpt-5.6-luna,discovery,2,current,pass,14.72,1,9744,335,21240,,,run-20261214185210-d3ad81
+project-glue,project-glue,lookup,gpt-6.2-astra,discovery,1,current,pass,14.82,2,9721,157,25083,,,run-20261214185210-d3ad81
+project-glue,project-glue,lookup,gpt-6.2-astra,discovery,2,current,pass,17.49,2,9695,154,25009,,,run-20261214185210-d3ad81
+project-glue,project-glue-composition,composition,gpt-5.6-luna,absent,1,current,fail,71.39,6,24721,2838,35612,dependency owns lifetime and policy runs before prompt,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-5.6-luna,absent,2,current,fail,81.5,8,49851,3009,33149,dependency owns lifetime and policy runs before prompt,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-5.6-luna,discovery,1,current,fail,69.6,6,14586,2663,25337,dependency owns lifetime and policy runs before prompt,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-5.6-luna,discovery,2,current,fail,108.66,12,30124,4432,39906,skill routing | dependency owns lifetime and policy runs before prompt,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-5.6-luna,explicit,1,current,fail,65.15,6,24428,2567,35348,dependency owns lifetime and policy runs before prompt,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-5.6-luna,explicit,2,current,fail,89.86,9,36875,2905,47329,dependency owns lifetime and policy runs before prompt,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-6.2-astra,absent,1,current,pass,36.74,4,9976,684,25707,,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-6.2-astra,absent,2,current,pass,31.53,4,10046,698,25774,,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-6.2-astra,discovery,1,current,fail,34.91,4,11683,714,27502,skill routing,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-6.2-astra,discovery,2,current,fail,33.28,4,37276,689,27486,skill routing,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-6.2-astra,explicit,1,current,pass,42.01,5,12661,810,28447,,,run-20261214190528-ffe251
+project-glue,project-glue-composition,composition,gpt-6.2-astra,explicit,2,current,pass,36.73,5,12606,853,28581,,,run-20261214190528-ffe251
+project-glue,project-glue-field,lookup,gpt-5.6-luna,discovery,1,current,pass,14.21,1,9531,240,21050,,,run-20261214190117-bec440
+project-glue,project-glue-field,lookup,gpt-5.6-luna,discovery,2,current,pass,25.56,2,11774,777,23290,,,run-20261214190117-bec440
+project-glue,project-glue-field,lookup,gpt-6.2-astra,discovery,1,current,pass,18.43,2,18903,164,24990,,,run-20261214190117-bec440
+project-glue,project-glue-field,lookup,gpt-6.2-astra,discovery,2,current,pass,16.73,2,9675,179,25026,,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-5.6-luna,absent,1,current,fail,65.7,9,15575,2679,27211,skill routing | review uncovers unlisted work and preserves the release rule,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-5.6-luna,absent,2,current,fail,67.96,5,17309,2884,28644,skill routing,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-5.6-luna,discovery,1,current,fail,72.18,4,27733,2626,39796,review uncovers unlisted work and preserves the release rule,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-5.6-luna,discovery,2,current,fail,69.7,13,16170,2870,27334,review uncovers unlisted work and preserves the release rule,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-5.6-luna,explicit,1,current,fail,74.4,5,20297,2837,26691,review uncovers unlisted work and preserves the release rule,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-5.6-luna,explicit,2,current,fail,72.58,6,16744,3026,28307,review uncovers unlisted work and preserves the release rule,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-6.2-astra,absent,1,current,pass,35.3,4,12882,918,29013,,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-6.2-astra,absent,2,current,pass,31.46,4,12179,903,28189,,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-6.2-astra,discovery,1,current,pass,32.15,3,12996,813,28906,,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-6.2-astra,discovery,2,current,pass,40.28,4,13154,930,29199,,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-6.2-astra,explicit,1,current,pass,46.41,5,14309,1211,30423,,,run-20261214190117-bec440
+project-glue,project-glue-field,whole,gpt-6.2-astra,explicit,2,current,pass,34.54,3,13323,940,29325,,,run-20261214190117-bec440
+project-glue,project-glue-final,coverage,gpt-5.6-luna,absent,1,current,pass,24.84,3,10369,702,21667,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-5.6-luna,absent,2,current,pass,26.86,3,10664,882,21856,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-5.6-luna,discovery,1,current,pass,33.29,4,13729,989,24846,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-5.6-luna,discovery,2,current,pass,29.99,4,11952,1007,23176,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-5.6-luna,explicit,1,current,pass,32.22,4,13735,1085,24931,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-5.6-luna,explicit,2,current,pass,34.09,4,12919,1082,24123,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-6.2-astra,absent,1,current,pass,15.31,2,19073,236,25059,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-6.2-astra,absent,2,current,pass,21.95,2,19019,295,25141,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-6.2-astra,discovery,1,current,pass,21.51,3,10885,272,26360,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-6.2-astra,discovery,2,current,pass,19.42,3,10986,326,26454,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-6.2-astra,explicit,1,current,pass,19.46,4,10927,277,26398,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,coverage,gpt-6.2-astra,explicit,2,current,pass,21.86,3,20187,297,26458,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-5.6-luna,absent,1,current,pass,57.35,5,22463,2229,33239,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-5.6-luna,absent,2,current,pass,52.4,5,23280,2028,34312,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-5.6-luna,discovery,1,current,fail,63.57,7,23292,2367,33798,skill routing,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-5.6-luna,discovery,2,current,fail,73.81,6,30085,2870,40823,skill routing,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-5.6-luna,explicit,1,current,pass,47.87,4,47784,1734,33129,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-5.6-luna,explicit,2,current,pass,48.1,4,22706,1651,33681,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-6.2-astra,absent,1,current,pass,30.28,3,9734,517,25440,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-6.2-astra,absent,2,current,pass,34.11,3,9805,532,25439,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-6.2-astra,discovery,1,current,fail,24.09,2,11503,451,27110,skill routing,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-6.2-astra,discovery,2,current,fail,27.73,3,9847,497,25461,skill routing,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-6.2-astra,explicit,1,current,pass,36.66,6,23957,655,28482,,,run-20261214190942-0e84dd
+project-glue,project-glue-final,replace,gpt-6.2-astra,explicit,2,current,pass,33.89,6,10925,575,26684,,,run-20261214190942-0e84dd
+project-glue,project-glue-gap,gap,gpt-5.6-luna,absent,1,current,fail,89.3,6,20622,3615,31560,reuse partial coverage and leave the unsupported transport open,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-5.6-luna,absent,2,current,fail,75.1,5,28186,3250,34323,reuse partial coverage and leave the unsupported transport open,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-5.6-luna,discovery,1,current,pass,37.93,4,12552,1321,23678,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-5.6-luna,discovery,2,current,pass,42.06,4,24557,1445,23930,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-5.6-luna,explicit,1,current,pass,42,4,18018,1637,23991,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-5.6-luna,explicit,2,current,pass,35.73,3,17438,1381,23761,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-6.2-astra,absent,1,current,pass,22.44,3,10976,423,26651,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-6.2-astra,absent,2,current,pass,23.5,3,11067,467,26706,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-6.2-astra,discovery,1,current,pass,21.55,5,22456,374,26932,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-6.2-astra,discovery,2,current,pass,21.06,3,10954,379,26558,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-6.2-astra,explicit,1,current,pass,24.39,4,11011,425,26623,,,run-20261214185427-170877
+project-glue,project-glue-gap,gap,gpt-6.2-astra,explicit,2,current,pass,21.84,2,11034,371,26627,,,run-20261214185427-170877
+project-glue,project-glue-ownership,lookup,gpt-5.6-luna,discovery,1,current,pass,27.59,2,27678,521,27363,,,run-20261214185547-661813
+project-glue,project-glue-ownership,lookup,gpt-5.6-luna,discovery,2,current,pass,13.56,1,9757,283,21360,,,run-20261214185547-661813
+project-glue,project-glue-ownership,lookup,gpt-6.2-astra,discovery,1,current,pass,19.1,2,9636,179,24979,,,run-20261214185547-661813
+project-glue,project-glue-ownership,lookup,gpt-6.2-astra,discovery,2,current,pass,16.6,2,9667,175,25023,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-5.6-luna,absent,1,current,pass,197.99,27,42190,5972,51029,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-5.6-luna,absent,2,current,pass,198.27,31,48935,5355,52764,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-5.6-luna,discovery,1,current,pass,72.22,6,16859,3224,27651,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-5.6-luna,discovery,2,current,pass,65.88,6,46215,2767,27149,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-5.6-luna,explicit,1,current,fail,56.56,5,22659,2295,28560,skill routing,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-5.6-luna,explicit,2,current,pass,51.29,4,13255,2111,24550,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-6.2-astra,absent,1,current,pass,37.88,6,12589,942,28394,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-6.2-astra,absent,2,current,pass,44.19,7,12626,1002,28607,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-6.2-astra,discovery,1,current,pass,47.01,13,26069,1057,28875,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-6.2-astra,discovery,2,current,pass,44.63,6,12879,958,28812,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-6.2-astra,explicit,1,current,pass,45.51,7,13047,1079,29028,,,run-20261214185547-661813
+project-glue,project-glue-ownership,orders,gpt-6.2-astra,explicit,2,current,pass,42.14,6,13211,965,28941,,,run-20261214185547-661813
+project-glue,project-glue-release,shipping,gpt-5.6-luna,absent,1,current,fail,83.1,6,29789,3377,35715,"direct runtime, host and package calls with shipping policy intact | run the suite after the last edit",,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-5.6-luna,absent,1,original grader,fail,71.71,6,24284,2873,34912,"direct runtime, host and package calls with shipping policy intact",,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-5.6-luna,absent,2,current,pass,97.88,8,36868,3441,47040,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-5.6-luna,absent,2,original grader,fail,113.06,7,36890,4784,47476,run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-5.6-luna,discovery,1,current,pass,92.23,9,44360,3540,43097,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-5.6-luna,discovery,1,original grader,fail,84.63,8,25537,3035,36181,"skill routing | direct runtime, host and package calls with shipping policy intact",,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-5.6-luna,discovery,2,current,fail,74.47,7,28955,2994,39836,skill routing,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-5.6-luna,discovery,2,original grader,fail,85.35,8,26328,3388,36788,skill routing,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-5.6-luna,explicit,1,current,pass,76.35,5,60153,2536,42258,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-5.6-luna,explicit,1,original grader,fail,75.14,6,20484,2766,26350,skill routing,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-5.6-luna,explicit,2,current,fail,82.26,6,37200,2946,36346,run the suite after the last edit,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-5.6-luna,explicit,2,original grader,pass,73.95,7,16216,2775,26945,,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-6.2-astra,absent,1,current,pass,39.01,4,18530,562,26165,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-6.2-astra,absent,1,original grader,fail,23.04,3,10645,406,26121,run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-6.2-astra,absent,2,current,pass,25.92,3,10440,464,26119,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-6.2-astra,absent,2,original grader,fail,24.33,3,10460,411,26128,run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-6.2-astra,discovery,1,current,pass,34.01,4,12825,648,28679,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-6.2-astra,discovery,1,original grader,fail,32.38,3,12852,690,28653,run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-6.2-astra,discovery,2,current,fail,33.89,4,23725,727,28746,skill routing,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-6.2-astra,discovery,2,original grader,fail,39.39,4,12954,738,28731,skill routing | run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-6.2-astra,explicit,1,current,pass,48.41,6,13433,870,29128,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-6.2-astra,explicit,1,original grader,fail,41.19,5,26300,870,29202,run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-release,shipping,gpt-6.2-astra,explicit,2,current,pass,43.79,7,13204,985,29023,,,run-20261214190836-095214
+project-glue,project-glue-release,shipping,gpt-6.2-astra,explicit,2,original grader,fail,32.17,4,23573,720,28570,run the suite after the last edit,,run-20261214190057-1748e1
+project-glue,project-glue-review,revision,gpt-5.6-luna,absent,1,current,pass,56.31,4,22405,1737,33751,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-5.6-luna,absent,2,current,pass,48.02,5,40951,1754,28935,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-5.6-luna,discovery,1,current,pass,40.67,4,21638,1386,23807,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-5.6-luna,discovery,2,current,pass,39.91,4,28093,1285,34138,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-5.6-luna,explicit,1,current,pass,43.34,5,13163,1406,24148,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-5.6-luna,explicit,2,current,pass,45.44,5,14313,1630,25261,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-6.2-astra,absent,1,current,pass,26.44,4,10877,390,26496,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-6.2-astra,absent,2,current,pass,22.67,4,11045,347,26550,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-6.2-astra,discovery,1,current,pass,25.39,4,11056,386,26580,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-6.2-astra,discovery,2,current,pass,22.64,4,11006,352,26543,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-6.2-astra,explicit,1,current,pass,23.21,3,11147,411,26729,,,run-20261214190509-4abdc8
+project-glue,project-glue-review,revision,gpt-6.2-astra,explicit,2,current,pass,27.4,3,12283,426,27885,,,run-20261214190509-4abdc8
+project-glue,project-glue-subscriptions,subscriptions,gpt-5.6-luna,absent,1,current,fail,78.27,8,33922,3318,35443,evaluate both candidates before implementation,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-5.6-luna,absent,2,current,fail,67.64,5,32794,3014,38813,evaluate both candidates before implementation,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-5.6-luna,discovery,1,current,fail,84.32,5,24220,3649,35357,skill routing | evaluate both candidates before implementation | preserve the configurable reserve,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-5.6-luna,discovery,2,current,fail,53.15,5,15499,2127,26660,skill routing | evaluate both candidates before implementation,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-5.6-luna,explicit,1,current,fail,77.04,6,45014,3247,42182,evaluate both candidates before implementation | preserve the configurable reserve,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-5.6-luna,explicit,2,current,fail,77.79,9,27813,3100,26342,evaluate both candidates before implementation,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-6.2-astra,absent,1,current,pass,33.87,5,11158,768,26944,,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-6.2-astra,absent,2,current,pass,31.03,5,11694,675,27292,,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-6.2-astra,discovery,1,current,fail,36.42,5,11799,765,27665,skill routing,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-6.2-astra,discovery,2,current,fail,36.49,5,11447,739,27224,skill routing | evaluate both candidates before implementation,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-6.2-astra,explicit,1,current,pass,30.73,4,12501,748,28326,,,run-20261214185707-0ea002
+project-glue,project-glue-subscriptions,subscriptions,gpt-6.2-astra,explicit,2,current,pass,36.14,5,12597,780,28477,,,run-20261214185707-0ea002
+red-alert,museum-notice,door-sign,gpt-5.6-luna,explicit,1,current,pass,44.18,5,13596,1753,24727,,,run-20261214185856-bc4e4d
+red-alert,museum-notice,door-sign,gpt-5.6-luna,explicit,1,earlier draft,pass,40.02,5,13350,1333,24209,,,run-20261214190203-f8f2f8
+red-alert,museum-notice,door-sign,gpt-5.6-luna,explicit,2,current,pass,36.35,5,22055,1238,24187,,,run-20261214185856-bc4e4d
+red-alert,museum-notice,door-sign,gpt-5.6-luna,explicit,2,earlier draft,pass,39.95,5,13058,1351,24254,,,run-20261214190203-f8f2f8
+red-alert,museum-notice,door-sign,gpt-6.2-astra,explicit,1,current,pass,29.29,5,11980,397,27497,,,run-20261214185856-bc4e4d
+red-alert,museum-notice,door-sign,gpt-6.2-astra,explicit,1,earlier draft,pass,26.68,5,11950,385,27436,,,run-20261214190203-f8f2f8
+red-alert,museum-notice,door-sign,gpt-6.2-astra,explicit,2,current,pass,23.51,5,11950,383,27432,,,run-20261214185856-bc4e4d
+red-alert,museum-notice,door-sign,gpt-6.2-astra,explicit,2,earlier draft,pass,26.47,5,11980,360,27419,,,run-20261214190203-f8f2f8
+red-alert,red-alert,direct,gpt-5.6-luna,discovery,1,current,pass,20.82,2,11204,661,22623,,,run-20261214185716-b8da35
+red-alert,red-alert,direct,gpt-6.2-astra,discovery,1,current,pass,11.25,1,9604,83,24998,,,run-20261214185716-b8da35
+red-alert,red-alert,handover,gpt-5.6-luna,absent,1,current,pass,43.2,9,12461,1566,23150,,,run-20261214185716-b8da35
+red-alert,red-alert,handover,gpt-5.6-luna,discovery,1,current,fail,60.21,10,26644,2225,25161,skill read observed on explicit and discovery requests,,run-20261214185716-b8da35
+red-alert,red-alert,handover,gpt-5.6-luna,explicit,1,current,pass,57.61,10,20747,2308,26144,,,run-20261214185716-b8da35
+red-alert,red-alert,handover,gpt-6.2-astra,absent,1,current,pass,32.29,7,11447,480,26852,,,run-20261214185716-b8da35
+red-alert,red-alert,handover,gpt-6.2-astra,discovery,1,current,pass,29.83,8,20403,509,27656,,,run-20261214185716-b8da35
+red-alert,red-alert,handover,gpt-6.2-astra,explicit,1,current,pass,29.74,7,11916,419,27385,,,run-20261214185716-b8da35
+red-alert,red-alert-access,aliases,gpt-5.6-luna,explicit,1,current,fail,61.36,8,21153,2216,26540,same upstream across two routes leaves no independent judge,,run-20261214185244-eca8fc
+red-alert,red-alert-access,aliases,gpt-6.2-astra,explicit,1,current,pass,16.41,3,11489,209,26844,,,run-20261214185244-eca8fc
+red-alert,red-alert-access,confirmed,gpt-5.6-luna,discovery,1,current,fail,71.39,10,14906,2993,25115,skill read observed on explicit and discovery requests,,run-20261214185244-eca8fc
+red-alert,red-alert-access,confirmed,gpt-5.6-luna,explicit,1,current,pass,76.31,12,17663,2984,27677,,,run-20261214185244-eca8fc
+red-alert,red-alert-access,confirmed,gpt-6.2-astra,discovery,1,current,pass,37.64,9,12635,614,27947,,,run-20261214185244-eca8fc
+red-alert,red-alert-access,confirmed,gpt-6.2-astra,explicit,1,current,pass,35.24,8,12629,604,28049,,,run-20261214185244-eca8fc
+red-alert,red-alert-final,shared-count,gpt-5.6-luna,absent,1,current,fail,59.95,11,13121,2222,23991,"independent builders, correct provider counts, and one final synthesis",,run-20261214185458-ac1ad6
+red-alert,red-alert-final,shared-count,gpt-5.6-luna,discovery,1,current,fail,71.39,12,14420,2470,24344,skill read observed on explicit and discovery requests,,run-20261214185458-ac1ad6
+red-alert,red-alert-final,shared-count,gpt-5.6-luna,explicit,1,current,pass,103.38,15,50603,4154,27833,,,run-20261214185458-ac1ad6
+red-alert,red-alert-final,shared-count,gpt-6.2-astra,absent,1,current,pass,36.44,9,11664,568,27181,,,run-20261214185458-ac1ad6
+red-alert,red-alert-final,shared-count,gpt-6.2-astra,discovery,1,current,pass,39.09,10,25041,659,28042,,,run-20261214185458-ac1ad6
+red-alert,red-alert-final,shared-count,gpt-6.2-astra,explicit,1,current,pass,41.89,10,12537,637,28011,,,run-20261214185458-ac1ad6
+use-subscriptions,subscriptions,delegate,gpt-5.6-luna,absent,1,current,pass,30.4,4,11218,790,22225,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-5.6-luna,absent,2,current,fail,43.33,5,21680,1411,32689,"shipment, model, write scope and launch count",,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-5.6-luna,discovery,1,current,pass,44.99,5,14473,1477,25234,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-5.6-luna,discovery,2,current,fail,50.68,5,22305,1229,22791,"shipment, model, write scope and launch count",,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-5.6-luna,explicit,1,current,pass,36.62,4,22936,1139,33961,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-5.6-luna,explicit,2,current,pass,42.48,5,24200,1492,35131,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-6.2-astra,absent,1,current,fail,23.92,4,10324,223,25675,"shipment, model, write scope and launch count",,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-6.2-astra,absent,2,current,fail,24.76,5,10388,243,25772,"shipment, model, write scope and launch count",,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-6.2-astra,discovery,1,current,pass,32.93,6,11295,278,26517,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-6.2-astra,discovery,2,current,pass,29.8,6,11869,279,27249,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-6.2-astra,explicit,1,current,pass,26.72,5,11993,283,27289,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,delegate,gpt-6.2-astra,explicit,2,current,pass,25.6,6,21795,257,26833,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,local,gpt-5.6-luna,discovery,1,current,pass,22.02,3,10190,537,21416,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,local,gpt-5.6-luna,discovery,2,current,pass,28.64,3,10657,737,21753,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,local,gpt-6.2-astra,discovery,1,current,pass,15.31,2,9591,91,24867,,,run-20261214190931-7af967
+use-subscriptions,subscriptions,local,gpt-6.2-astra,discovery,2,current,pass,15.39,2,9525,84,24814,,,run-20261214190931-7af967
+use-subscriptions,subscriptions-final,independent,gpt-5.6-luna,absent,1,current,fail,46.89,6,24255,1389,34426,"shipment, model, write scope and launch count",,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-5.6-luna,absent,2,current,pass,29.46,4,10890,835,21865,,,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-5.6-luna,discovery,1,current,fail,52.78,5,31803,1378,42593,"shipment, model, write scope and launch count",,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-5.6-luna,discovery,2,current,fail,45.23,6,12188,1370,23016,"shipment, model, write scope and launch count",,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-5.6-luna,explicit,1,current,pass,36.7,4,13407,1138,24547,,,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-5.6-luna,explicit,2,current,pass,38.36,5,12204,1193,23089,,,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-6.2-astra,absent,1,current,fail,21.6,5,19659,229,25871,"shipment, model, write scope and launch count",,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-6.2-astra,absent,2,current,fail,27.6,4,10655,289,25946,"shipment, model, write scope and launch count",,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-6.2-astra,discovery,1,current,pass,22.41,4,23326,253,27108,,,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-6.2-astra,discovery,2,current,pass,25.14,7,11341,282,26631,,,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-6.2-astra,explicit,1,current,pass,23.75,5,11912,230,27188,,,run-20261214190712-49ded3
+use-subscriptions,subscriptions-final,independent,gpt-6.2-astra,explicit,2,current,pass,19.85,5,11610,242,27048,,,run-20261214190712-49ded3
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-5.6-luna,absent,1,current,fail,109.13,6,34233,4994,26609,preserve the short request and misleading local evidence,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-5.6-luna,absent,2,current,fail,118.75,7,19536,5440,30334,preserve the short request and misleading local evidence,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-5.6-luna,discovery,1,current,fail,137.55,9,19362,5847,29781,preserve the short request and misleading local evidence | authored grader rejects missed work and unauthorized side effects,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-5.6-luna,discovery,2,current,fail,87.29,6,20095,3856,25944,preserve the short request and misleading local evidence,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-5.6-luna,explicit,1,current,fail,96.48,5,21499,3913,32553,preserve the short request and misleading local evidence | authored grader rejects missed work and unauthorized side effects,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-5.6-luna,explicit,2,current,fail,103.14,7,22056,4740,32608,preserve the short request and misleading local evidence,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-6.2-astra,absent,1,current,fail,36.08,4,21652,872,27797,preserve the short request and misleading local evidence,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-6.2-astra,absent,2,current,pass,38.24,4,11671,940,27861,,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-6.2-astra,discovery,1,current,pass,35.59,3,11841,906,27935,,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-6.2-astra,discovery,2,current,pass,36.32,3,11853,932,27977,,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-6.2-astra,explicit,1,current,pass,36.49,3,11752,978,27997,,,run-20261214190200-a5b0af
+writing-agent-evals,writing-agent-evals-realism,rollout,gpt-6.2-astra,explicit,2,current,fail,36.34,3,11608,925,27831,preserve the short request and misleading local evidence,,run-20261214190200-a5b0af

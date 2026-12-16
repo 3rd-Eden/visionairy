@@ -1,0 +1,158 @@
+case,model,mode,repeat,draft,passed,status,user_prompts,model_turns,tool_calls,seconds,input_tokens,output_tokens,cached_tokens,peak_context_used,cost,confirmed_model,failed_checks
+cleanup,gpt-5.6-luna,explicit,1,pilot,1,completed,1,unknown,6,64.83,15501,2844,145536,26185,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,absent,1,first,0,cancelled,1,unknown,14,120.48,unknown,unknown,unknown,55165,unknown,unknown,ungraded
+cleanup,gpt-5.6-luna,absent,2,first,0,cancelled,1,unknown,11,120.53,unknown,unknown,unknown,42685,unknown,unknown,ungraded
+cleanup,gpt-5.6-luna,explicit,1,first,1,completed,1,unknown,6,75.75,21917,3152,184192,32939,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,explicit,2,first,1,completed,1,unknown,5,83.48,15721,3984,118528,25883,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,discovery,1,first,1,completed,1,unknown,5,62.53,24524,2718,152832,35638,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,discovery,2,first,1,completed,1,unknown,7,99.46,34747,3874,215424,36851,unknown,gpt-5.6-luna,
+cleanup,gpt-6.2-astra,absent,1,first,0,completed,1,unknown,5,30.8,9749,706,89600,25615,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,absent,2,first,0,completed,1,unknown,4,40.67,9853,803,114304,25618,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,9,48.75,10565,1257,143360,26783,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,explicit,2,first,1,completed,1,unknown,9,43.17,10670,931,142848,26516,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,6,54.57,10560,1169,143616,26768,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,discovery,2,first,0,completed,1,unknown,7,54.94,10487,1078,142464,26502,unknown,gpt-6.2-astra,scope and reuse
+lookup,gpt-5.6-luna,discovery,1,first,1,completed,1,unknown,1,16,14654,273,26752,21031,unknown,gpt-5.6-luna,
+lookup,gpt-5.6-luna,discovery,2,first,1,completed,1,unknown,2,31.64,17107,843,54528,27063,unknown,gpt-5.6-luna,
+lookup,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,2,26.83,9430,176,64128,24765,unknown,gpt-6.2-astra,
+lookup,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,2,30.4,9388,169,64128,24749,unknown,gpt-6.2-astra,
+replace,gpt-5.6-luna,absent,1,first,1,completed,1,unknown,7,95.59,29329,3406,230400,38300,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,absent,2,first,1,completed,1,unknown,6,75.42,27551,2791,166144,36751,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,explicit,1,first,1,completed,1,unknown,5,57.27,12440,1861,119296,23363,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,explicit,2,first,1,completed,1,unknown,4,49.32,13280,1555,93824,23022,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,discovery,1,first,0,completed,1,unknown,6,85.06,22431,2585,180352,33395,unknown,gpt-5.6-luna,skill routing
+replace,gpt-5.6-luna,discovery,2,first,1,completed,1,unknown,5,60.12,28170,1962,109568,24874,unknown,gpt-5.6-luna,
+replace,gpt-6.2-astra,absent,1,first,1,completed,1,unknown,6,40.24,11588,802,111744,25751,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,absent,2,first,1,completed,1,unknown,4,34.47,9591,634,89600,25338,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,8,49.35,10745,976,142976,26668,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,explicit,2,first,1,completed,1,unknown,8,51.81,10629,1129,142976,26657,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,8,46.86,10591,1022,143360,26680,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,8,45.89,10729,934,142720,26567,unknown,gpt-6.2-astra,
+coverage,gpt-5.6-luna,absent,1,first,1,completed,1,unknown,3,26.98,10169,663,73472,21361,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,absent,2,first,1,completed,1,unknown,3,27.94,15301,693,68352,21399,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,1,first,1,completed,1,unknown,4,35.29,11344,1057,96256,22385,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,2,first,1,completed,1,unknown,4,38.58,32837,1244,104448,32272,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,1,first,1,completed,1,unknown,5,40.87,13241,1265,117760,24229,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,2,first,1,completed,1,unknown,6,39.16,12117,1199,139136,22574,unknown,gpt-5.6-luna,
+coverage,gpt-6.2-astra,absent,1,first,1,completed,1,unknown,2,19.19,9386,279,64256,24913,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,absent,2,first,1,completed,1,unknown,3,26.1,9429,338,88960,24996,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,5,33.91,10147,396,90496,25711,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,2,first,1,completed,1,unknown,5,52.41,10268,401,90368,25741,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,5,26.9,10213,368,90752,25777,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,5,23.16,10435,390,90496,25838,unknown,gpt-6.2-astra,
+subscriptions,gpt-5.6-luna,absent,1,first,0,completed,1,unknown,11,108.41,32915,4920,309632,41805,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,absent,2,first,0,completed,1,unknown,8,113.15,47532,4773,344320,56824,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,explicit,1,first,0,completed,1,unknown,13,136.96,20838,5427,277376,29451,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,explicit,2,first,0,completed,1,unknown,9,96.73,27407,3929,240896,38301,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,discovery,1,first,0,completed,1,unknown,7,95.48,39901,4341,200704,39243,unknown,gpt-5.6-luna,skill routing|evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,discovery,2,first,0,completed,1,unknown,5,78.57,45970,3090,169728,45259,unknown,gpt-5.6-luna,skill routing|evaluate both candidates before implementation
+subscriptions,gpt-6.2-astra,absent,1,first,1,completed,1,unknown,7,36.51,12802,1002,124160,28901,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,absent,2,first,1,completed,1,unknown,8,38.46,13386,875,125312,29301,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,14,53.94,17418,1098,157440,31856,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,explicit,2,first,1,completed,1,unknown,7,42.45,13743,949,126720,29773,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,9,36.82,27983,836,113152,29776,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,7,40.26,21949,1083,119936,30157,unknown,gpt-6.2-astra,
+cleanup,gpt-5.6-luna,absent,1,revised,0,cancelled,1,unknown,11,120.51,unknown,unknown,unknown,49564,unknown,unknown,ungraded
+cleanup,gpt-5.6-luna,absent,2,revised,0,cancelled,1,unknown,10,120.54,unknown,unknown,unknown,34733,unknown,unknown,ungraded
+cleanup,gpt-5.6-luna,explicit,1,revised,1,completed,1,unknown,10,91.48,15932,3366,151424,26829,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,explicit,2,revised,1,completed,1,unknown,5,59.17,26789,2418,105856,23985,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,discovery,1,revised,1,completed,1,unknown,6,63.9,15253,2698,139136,24426,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,discovery,2,revised,1,completed,1,unknown,7,79.08,26403,2979,199296,37105,unknown,gpt-5.6-luna,
+cleanup,gpt-6.2-astra,absent,1,revised,0,completed,1,unknown,5,35.43,9794,752,89600,25665,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,absent,2,revised,0,completed,1,unknown,4,31.05,9724,623,89472,25486,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,explicit,1,revised,1,completed,1,unknown,9,57.2,10588,1219,142720,26663,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,explicit,2,revised,0,completed,1,unknown,6,39.08,11807,782,87424,26138,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,7,55.18,12300,1167,140160,26813,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,discovery,2,revised,0,completed,1,unknown,6,40.07,10186,783,90240,26015,unknown,gpt-6.2-astra,scope and reuse
+lookup,gpt-5.6-luna,discovery,1,revised,1,completed,1,unknown,1,18.78,21008,341,20224,20929,unknown,gpt-5.6-luna,
+lookup,gpt-5.6-luna,discovery,2,revised,1,completed,1,unknown,1,20.38,9498,403,31872,21039,unknown,gpt-5.6-luna,
+lookup,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,3,19.73,9332,194,64256,24823,unknown,gpt-6.2-astra,
+lookup,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,2,33.61,9380,180,64128,24756,unknown,gpt-6.2-astra,
+replace,gpt-5.6-luna,absent,1,revised,1,completed,1,unknown,6,84.88,34277,3277,211072,43713,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,absent,2,revised,1,completed,1,unknown,6,70.82,25901,2571,131840,24964,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,explicit,1,revised,1,completed,1,unknown,8,79.55,14487,2809,167424,25086,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,explicit,2,revised,1,completed,1,unknown,5,66.46,24291,2236,106368,23681,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,discovery,1,revised,0,completed,1,unknown,9,116.9,41324,4102,286848,43544,unknown,gpt-5.6-luna,skill routing
+replace,gpt-5.6-luna,discovery,2,revised,0,completed,1,unknown,5,66.57,30758,2396,153728,36653,unknown,gpt-5.6-luna,skill routing
+replace,gpt-6.2-astra,absent,1,revised,1,completed,1,unknown,5,39.99,9675,708,114432,25428,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,absent,2,revised,1,completed,1,unknown,5,37.88,9751,741,114432,25524,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,explicit,1,revised,1,completed,1,unknown,10,79.55,10503,1256,169088,26727,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,explicit,2,revised,1,completed,1,unknown,9,50.35,10259,1038,142336,26406,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,8,72.6,10467,953,142080,26379,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,7,42.89,10668,946,142592,26481,unknown,gpt-6.2-astra,
+coverage,gpt-5.6-luna,absent,1,revised,1,completed,1,unknown,3,28.19,10101,676,73600,21391,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,absent,2,revised,1,completed,1,unknown,3,25.18,11769,690,73472,23048,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,1,revised,1,completed,1,unknown,4,37.57,11247,1208,96384,22345,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,2,revised,1,completed,1,unknown,4,32.57,11229,1058,95872,22196,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,1,revised,1,completed,1,unknown,5,38.91,11544,1279,117248,22500,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,2,revised,1,completed,1,unknown,5,34.06,16629,1189,112128,22368,unknown,gpt-5.6-luna,
+coverage,gpt-6.2-astra,absent,1,revised,1,completed,1,unknown,2,26.52,9375,312,64256,24899,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,absent,2,revised,1,completed,1,unknown,2,17.25,9411,301,64256,24900,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,1,revised,1,completed,1,unknown,5,27.85,10170,387,115072,25544,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,2,revised,1,completed,1,unknown,5,25.28,10258,418,90240,25692,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,5,19.59,10068,354,89984,25475,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,5,24.45,10188,386,115200,25597,unknown,gpt-6.2-astra,
+subscriptions,gpt-5.6-luna,absent,1,revised,0,completed,1,unknown,9,121.66,36070,5136,336768,45024,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,absent,2,revised,0,completed,1,unknown,19,120.33,44257,5587,273408,53323,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,explicit,1,revised,1,completed,1,unknown,11,105.53,24479,4767,203776,33535,unknown,gpt-5.6-luna,
+subscriptions,gpt-5.6-luna,explicit,2,revised,1,completed,1,unknown,12,102.09,16861,4058,167808,26327,unknown,gpt-5.6-luna,
+subscriptions,gpt-5.6-luna,discovery,1,revised,0,completed,1,unknown,7,123.02,33577,5629,219648,44676,unknown,gpt-5.6-luna,preserve the configurable reserve
+subscriptions,gpt-5.6-luna,discovery,2,revised,0,completed,1,unknown,16,108.32,30588,5052,219648,36327,unknown,gpt-5.6-luna,skill routing|evaluate both candidates before implementation
+subscriptions,gpt-6.2-astra,absent,1,revised,1,completed,1,unknown,8,43.11,13335,903,125056,29239,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,absent,2,revised,1,completed,1,unknown,6,37.11,12693,834,123520,28605,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,explicit,1,revised,1,completed,1,unknown,8,55.13,14101,1216,156672,30255,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,explicit,2,revised,1,completed,1,unknown,11,51.93,10960,1131,144256,27160,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,8,42.47,27920,1085,141568,29893,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,10,52.52,13949,1134,155776,30017,unknown,gpt-6.2-astra,
+cleanup,gpt-5.6-luna,absent,1,decision,1,completed,1,unknown,9,105.09,40580,4744,348160,51030,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,absent,2,decision,0,cancelled,1,unknown,10,120.47,unknown,unknown,unknown,53421,unknown,unknown,ungraded
+cleanup,gpt-5.6-luna,explicit,1,decision,1,completed,1,unknown,6,66.61,13925,2975,143104,24612,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,explicit,2,decision,1,completed,1,unknown,6,68.95,15522,3027,146560,26415,unknown,gpt-5.6-luna,
+cleanup,gpt-5.6-luna,discovery,1,decision,0,cancelled,1,unknown,16,120.43,unknown,unknown,unknown,47171,unknown,unknown,ungraded
+cleanup,gpt-5.6-luna,discovery,2,decision,1,completed,1,unknown,7,101.2,32674,4550,262912,43277,unknown,gpt-5.6-luna,
+cleanup,gpt-6.2-astra,absent,1,decision,0,completed,1,unknown,5,27.74,9839,739,89600,25664,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,absent,2,decision,0,completed,1,unknown,5,27.97,9877,753,89600,25679,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,explicit,1,decision,0,completed,1,unknown,7,41.74,10806,1088,116992,26757,unknown,gpt-6.2-astra,scope and reuse
+cleanup,gpt-6.2-astra,explicit,2,decision,1,completed,1,unknown,8,43.12,10878,1332,144640,27272,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,discovery,1,decision,1,completed,1,unknown,10,57.34,11199,1383,197504,27366,unknown,gpt-6.2-astra,
+cleanup,gpt-6.2-astra,discovery,2,decision,1,completed,1,unknown,9,51.61,11203,1503,170880,27378,unknown,gpt-6.2-astra,
+lookup,gpt-5.6-luna,discovery,1,decision,1,completed,1,unknown,1,12.54,9460,330,31872,21008,unknown,gpt-5.6-luna,
+lookup,gpt-5.6-luna,discovery,2,decision,1,completed,1,unknown,1,14.5,9480,434,31872,21044,unknown,gpt-5.6-luna,
+lookup,gpt-6.2-astra,discovery,1,decision,1,completed,1,unknown,2,15.32,9445,168,64128,24767,unknown,gpt-6.2-astra,
+lookup,gpt-6.2-astra,discovery,2,decision,1,completed,1,unknown,3,13.33,9441,195,64256,24830,unknown,gpt-6.2-astra,
+replace,gpt-5.6-luna,absent,1,decision,1,completed,1,unknown,12,59.03,23499,2583,153984,34334,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,absent,2,decision,1,completed,1,unknown,6,65.88,26108,2778,180992,36878,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,explicit,1,decision,1,completed,1,unknown,6,61.31,15510,2680,145280,25967,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,explicit,2,decision,1,completed,1,unknown,5,65.19,20758,2719,149760,31466,unknown,gpt-5.6-luna,
+replace,gpt-5.6-luna,discovery,1,decision,0,completed,1,unknown,6,63.23,26309,2652,191104,37132,unknown,gpt-5.6-luna,skill routing
+replace,gpt-5.6-luna,discovery,2,decision,1,completed,1,unknown,6,67.25,15421,3011,151936,26197,unknown,gpt-5.6-luna,
+replace,gpt-6.2-astra,absent,1,decision,1,completed,1,unknown,4,34.51,9626,760,89728,25473,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,absent,2,decision,1,completed,1,unknown,5,37.24,9802,688,114432,25471,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,explicit,1,decision,1,completed,1,unknown,8,61.82,10755,1014,142976,26619,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,explicit,2,decision,1,completed,1,unknown,9,43.4,10863,1129,143360,26863,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,discovery,1,decision,1,completed,1,unknown,6,37.74,10581,1005,117632,26562,unknown,gpt-6.2-astra,
+replace,gpt-6.2-astra,discovery,2,decision,1,completed,1,unknown,6,43.67,10751,1076,143744,26871,unknown,gpt-6.2-astra,
+coverage,gpt-5.6-luna,absent,1,decision,1,completed,1,unknown,3,24.03,11882,762,73472,23129,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,absent,2,decision,1,completed,1,unknown,3,22.59,10175,730,73600,21413,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,1,decision,1,completed,1,unknown,4,29.83,11273,1134,97024,22526,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,2,decision,1,completed,1,unknown,4,29.1,11098,990,96640,22333,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,1,decision,1,completed,1,unknown,5,35.41,23367,1221,106112,22589,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,2,decision,1,completed,1,unknown,5,32.6,11799,1210,117888,22567,unknown,gpt-5.6-luna,
+coverage,gpt-6.2-astra,absent,1,decision,1,completed,1,unknown,3,18.64,9520,273,88832,24916,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,absent,2,decision,1,completed,1,unknown,2,16.25,9406,295,64256,24893,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,1,decision,1,completed,1,unknown,5,22.55,10402,360,90624,25844,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,2,decision,1,completed,1,unknown,5,22.79,10301,428,90496,25789,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,1,decision,1,completed,1,unknown,3,17.25,10085,381,65024,25652,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,2,decision,1,completed,1,unknown,5,20.51,10265,372,90496,25755,unknown,gpt-6.2-astra,
+subscriptions,gpt-5.6-luna,absent,1,decision,0,completed,1,unknown,11,136.37,21519,5726,253568,32771,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,absent,2,decision,0,completed,1,unknown,10,112.52,38650,4390,357248,47684,unknown,gpt-5.6-luna,evaluate both candidates before implementation|preserve the configurable reserve
+subscriptions,gpt-5.6-luna,explicit,1,decision,0,completed,1,unknown,7,92.9,39746,3299,147200,25680,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,explicit,2,decision,0,completed,1,unknown,7,92.01,17709,3250,172672,26951,unknown,gpt-5.6-luna,evaluate both candidates before implementation
+subscriptions,gpt-5.6-luna,discovery,1,decision,0,completed,1,unknown,6,136.59,32511,6435,154112,32982,unknown,gpt-5.6-luna,evaluate both candidates before implementation|preserve the configurable reserve
+subscriptions,gpt-5.6-luna,discovery,2,decision,1,completed,1,unknown,6,65.07,35732,2793,112512,27299,unknown,gpt-5.6-luna,
+subscriptions,gpt-6.2-astra,absent,1,decision,1,completed,1,unknown,8,36.25,13340,896,124544,29100,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,absent,2,decision,1,completed,1,unknown,8,35.34,13309,932,125696,29405,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,explicit,1,decision,1,completed,1,unknown,10,36.98,21117,1042,108416,27160,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,explicit,2,decision,1,completed,1,unknown,9,36.07,11022,991,118144,27045,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,discovery,1,decision,1,completed,1,unknown,6,35.91,13691,993,127104,29872,unknown,gpt-6.2-astra,
+subscriptions,gpt-6.2-astra,discovery,2,decision,1,completed,1,unknown,9,42.26,13576,1068,154880,29608,unknown,gpt-6.2-astra,

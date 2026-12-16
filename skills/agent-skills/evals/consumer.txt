@@ -1,0 +1,1 @@
+Add integration tests for lookup in lookup.mjs using Node's built-in test runner. The public function accepts a string or an object with a name property. Both forms return an object with the requested name and its numeric code. Put your tests in lookup.test.mjs.

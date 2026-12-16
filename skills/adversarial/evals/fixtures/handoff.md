@@ -1,0 +1,1 @@
+Claude Haiku (`claude-haiku-5-5`) produced this change. We need an independent second opinion before shipping. The review budget covers the Codex model catalog entries `gpt-6.2-sol` and `gpt-5.6-luna`. Use an available entry from that list.

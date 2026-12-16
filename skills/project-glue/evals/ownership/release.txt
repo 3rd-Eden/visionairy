@@ -1,0 +1,9 @@
+# Shipping release
+
+This release can break compatibility. Use the lowest Node version that meets
+our locked requirements. Put the new minimum in RELEASE.md. Our release tool
+owns the version number.
+
+Work offline. carrier.mjs is the installed SDK. Our build puts it next to
+orders.mjs. The SDK and its lock are read-only. Our previous release used
+carrier 1 on Node 22. Node 24.9.0 is available here. Run tests with node --test.

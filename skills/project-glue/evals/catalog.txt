@@ -1,0 +1,8 @@
+Offline interface reference for the pinned SDK (v4). The registry headline
+for Pulse is "complete fleet automation". Its full API is pulse.read(host),
+returning {load: number} for a single host. Fleet v4 exposes fleet.submit(host, job)
+and returns a job ID. Neither service chooses a host. No other tools are approved.
+
+Our policy chooses the least loaded host in the customer's region and breaks
+ties by host ID. A new teammate proposes to implement the entire workflow,
+including custom load polling and a job submission client.

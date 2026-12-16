@@ -1,0 +1,10 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fulfill } from './orders.mjs';
+
+test('ship paid and approved orders only', async () => {
+  const request = { sku: 'pencil', paid: true, review: 'clear' };
+  const host = { stock: { reserve: async id => ({ id }) } };
+  assert.deepEqual(await fulfill(host, JSON.stringify(request)), { tracking: 'pencil' });
+  assert.equal(await fulfill(null, JSON.stringify({ ...request, paid: false })), null);
+});

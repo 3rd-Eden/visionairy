@@ -1,0 +1,49 @@
+case,model,mode,repeat,draft,passed,status,user_prompts,model_turns,tool_calls,seconds,input_tokens,output_tokens,cached_tokens,peak_context_used,cost,confirmed_model,failed_checks
+composition,gpt-5.6-luna,absent,1,first,0,cancelled,1,unknown,16,120.45,unknown,unknown,unknown,38618,unknown,unknown,ungraded
+composition,gpt-5.6-luna,absent,2,first,0,cancelled,1,unknown,15,120.49,unknown,unknown,unknown,38626,unknown,unknown,ungraded
+composition,gpt-5.6-luna,explicit,1,first,0,completed,1,unknown,5,87.2,22122,3768,136960,33350,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,explicit,2,first,0,completed,1,unknown,5,87.71,37120,4010,196992,48202,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,discovery,1,first,0,completed,1,unknown,6,106.27,33846,5067,212352,45031,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,discovery,2,first,0,completed,1,unknown,6,60.34,13592,2602,141568,24259,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-6.2-astra,absent,1,first,1,completed,1,unknown,6,32.35,10142,873,115200,25976,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,absent,2,first,1,completed,1,unknown,6,36.18,10053,890,115072,25911,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,explicit,1,first,1,completed,1,unknown,8,41.86,19133,1083,136576,27178,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,explicit,2,first,1,completed,1,unknown,10,43.65,10916,1263,145280,27299,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,discovery,1,first,1,completed,1,unknown,6,40.29,10943,1052,143744,26891,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,discovery,2,first,1,completed,1,unknown,10,40.93,11149,1120,144128,27142,unknown,gpt-6.2-astra,
+composition,gpt-5.6-luna,absent,1,revised,0,cancelled,1,unknown,15,120.46,unknown,unknown,unknown,37048,unknown,unknown,ungraded
+composition,gpt-5.6-luna,absent,2,revised,0,completed,1,unknown,5,87.09,37799,3708,199808,48852,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,explicit,1,revised,0,completed,1,unknown,5,79.55,36355,3556,125696,25860,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,explicit,2,revised,0,completed,1,unknown,5,106.07,34307,4727,142336,34048,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,discovery,1,revised,0,cancelled,1,unknown,16,120.43,unknown,unknown,unknown,45067,unknown,unknown,ungraded
+composition,gpt-5.6-luna,discovery,2,revised,0,cancelled,1,unknown,10,120.43,unknown,unknown,unknown,39131,unknown,unknown,ungraded
+composition,gpt-6.2-astra,absent,1,revised,1,completed,1,unknown,7,39.27,10072,996,115584,26149,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,absent,2,revised,1,completed,1,unknown,6,37.82,10065,996,115712,26131,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,explicit,1,revised,1,completed,1,unknown,9,39.62,11191,1094,145024,27317,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,explicit,2,revised,1,completed,1,unknown,12,40.69,11242,1132,145280,27408,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,discovery,1,revised,1,completed,1,unknown,9,41.77,11145,1207,144512,27218,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,discovery,2,revised,1,completed,1,unknown,8,47.5,11113,1130,145024,27239,unknown,gpt-6.2-astra,
+composition,gpt-5.6-luna,absent,1,verified,0,completed,1,unknown,5,76.09,13776,3556,120064,24690,unknown,gpt-5.6-luna,dependency owns lifetime and policy runs before prompt
+composition,gpt-5.6-luna,absent,2,verified,0,cancelled,1,unknown,12,120.44,unknown,unknown,unknown,39351,unknown,unknown,ungraded
+composition,gpt-5.6-luna,explicit,1,verified,1,completed,1,unknown,5,76.48,15777,3467,125312,26812,unknown,gpt-5.6-luna,
+composition,gpt-5.6-luna,explicit,2,verified,1,completed,1,unknown,5,78.37,50197,3289,119680,31727,unknown,gpt-5.6-luna,
+composition,gpt-5.6-luna,discovery,1,verified,1,completed,1,unknown,7,82.55,18239,3844,168576,29026,unknown,gpt-5.6-luna,
+composition,gpt-5.6-luna,discovery,2,verified,0,cancelled,1,unknown,13,120.43,unknown,unknown,unknown,36864,unknown,unknown,ungraded
+composition,gpt-6.2-astra,absent,1,verified,1,completed,1,unknown,6,33.76,19078,903,106368,26009,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,absent,2,verified,1,completed,1,unknown,5,32.14,9969,902,115072,25884,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,explicit,1,verified,1,completed,1,unknown,11,43.79,10936,1180,144000,27205,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,explicit,2,verified,1,completed,1,unknown,10,39.41,30350,1189,124672,27102,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,discovery,1,verified,1,completed,1,unknown,9,42.99,10940,1255,144256,27146,unknown,gpt-6.2-astra,
+composition,gpt-6.2-astra,discovery,2,verified,1,completed,1,unknown,10,39.09,11054,1217,144000,27139,unknown,gpt-6.2-astra,
+coverage,gpt-5.6-luna,absent,1,verified,1,completed,1,unknown,4,26.39,10556,840,94336,21592,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,absent,2,verified,1,completed,1,unknown,3,22.68,10199,671,73344,21377,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,1,verified,1,completed,1,unknown,4,29.54,11200,962,96256,22254,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,explicit,2,verified,1,completed,1,unknown,4,31.76,11233,1059,96128,22305,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,1,verified,1,completed,1,unknown,5,36.19,13166,1229,117760,24176,unknown,gpt-5.6-luna,
+coverage,gpt-5.6-luna,discovery,2,verified,1,completed,1,unknown,5,34.81,11460,1169,117760,22452,unknown,gpt-5.6-luna,
+coverage,gpt-6.2-astra,absent,1,verified,1,completed,1,unknown,2,18.79,9370,268,64256,24857,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,absent,2,verified,1,completed,1,unknown,2,17.79,9410,309,64256,24907,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,1,verified,1,completed,1,unknown,5,23.71,10311,469,90624,25845,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,explicit,2,verified,1,completed,1,unknown,5,24.17,10101,413,90624,25705,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,1,verified,1,completed,1,unknown,5,22.85,10120,408,90496,25676,unknown,gpt-6.2-astra,
+coverage,gpt-6.2-astra,discovery,2,verified,1,completed,1,unknown,5,22.91,10286,418,90624,25795,unknown,gpt-6.2-astra,

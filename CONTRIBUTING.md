@@ -1,0 +1,58 @@
+# Contributing to Visionairy
+
+Each skill lives in `skills/<skill-name>/`. Start with [the project vision](VISION.md) and [the skill authoring guide](skills/agent-skills/README.md).
+
+Want to adapt these skills to your workflow or start your own collection? [Make them your own](skills/README.md).
+
+## Give feedback on a skill
+
+[Open an issue](https://github.com/3rd-Eden/visionairy/issues/new) with a small example we can try in a fresh session. Remove private code, personal data and credentials. Include the following details.
+
+- Which skill, agent and model did you try? Include the commit from `skills-lock.json` if available. For a local install, describe the revision you tested.
+- What did you ask? Which project decision mattered?
+- What did you expect the agent to do or leave alone?
+- What did it actually do? Show the first place you had to correct it.
+
+For example, “I asked for an npm search fix. Our vision leaves installation to the host. The agent returned the right match but added it to my manifest.”
+
+## Share a skill in progress
+
+Keep the same directory and skill name as the skill matures. A README can hold early design notes. When someone can try a request, add a `SKILL.md` with a unique `name`, a `description` and the instructions. Include the files the example needs. Copy the root [MIT license](LICENSE) into the skill directory so each installation includes the license notice.
+
+Mark the skill **In progress** in its guide and [the skills table](README.md#the-skills). Explain what works, what needs testing and how to give feedback. Leave [`metadata.internal`](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md#optional-fields) unset so the full install includes the skill. Remove the label when the skill is ready. Keep the links and install command intact.
+
+Before sharing, run `npx skills add . --list` from this checkout. From an empty test project, [install the full set](README.md#install-the-full-skill-set) using the absolute path to this checkout as the source. Try the example with the installed files. For a GitHub install, check that the source revision includes the skill and all its supporting files.
+
+## Write the skill guide
+
+Start with the decision you keep having to explain. Use [Project Glue](skills/project-glue/README.md) as an example.
+
+- Link to the skills table, full install and local `SKILL.md`. Give the mascot a pose that shows the job. Save the illustration and table icon under the skill’s `assets/` directory.
+- Give a request someone can try. State the prerequisites, what leaves the project and any side effects before the affected step.
+- Show an observable result. Which decision in `VISION.md` makes it right? Change one condition and show when the skill should stay out of the way.
+- Link to the skill that supplies the input and the one that uses the result. Name the decision or artifact they share.
+- Link to a reproducible check or evaluation. Identify anything you have yet to verify.
+
+Add the guide to the root table under the responsibility it serves. Each [animation](docs/animations/README.md) follows one decision. Change a story when that decision or its consequences change. A new skill can fit the project without appearing in every diagram.
+
+## Run the evaluations
+
+Use Node.js 24. Run `npm ci` in the repository root to install `acp-evals@2.0.0` from npm. Run `npm test` to check the graders and the local ACP fixture offline.
+
+Use `npm run eval --` to put the capture adapter on PATH. For Codex recordings, this command uses a temporary home and links your existing Codex sign-in file. This keeps personal skills and plugins out of the control trials. The command removes the temporary profile when it exits. Running `acp-evals` directly bypasses this isolation. The following example requires a signed-in Codex ACP adapter for the recording step. Use a new directory for each run.
+
+```sh
+suite=skills/project-glue/evals/glue.eval.mjs
+results=$(mktemp -d)
+npm run eval -- plan "$suite"
+npm run eval -- record "$suite" --out "$results/run"
+npm run eval -- replay "$suite" --recordings "$results/run"
+```
+
+See each skill's `evals/README.md` for its fixtures and model settings. The [routing tests](skills/agent-skills/evals/README.md) require the output of an authoring trial.
+
+Keep raw recordings, workspace snapshots and package archives in your local
+test directory. Share synthetic fixtures, grader code and summary results.
+Remove account data, local paths and session identifiers from shared results.
+
+See the [2.0.0 results](evals/acp-evals-2.0.0.md) and [attempt log](evals/acp-evals-2.0.0.csv).

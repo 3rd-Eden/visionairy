@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A project decision in a new session and in a test</title>
+<style>
+  body { margin: 0; background: #ffefc5; color: #071b36; font: 500 25px/1.2 "Helvetica Neue", Arial, sans-serif; }
+  main { position: relative; width: 780px; height: 354px; overflow: hidden; }
+  img { position: absolute; width: 207px; height: 207px; object-fit: contain; left: 5px; top: 76px; }
+  aside { position: absolute; left: -40px; top: 23px; width: 306px; height: 306px;
+    background: radial-gradient(#ffb627 22%, transparent 25%) 0 0 / 8px 8px;
+    mask-image: radial-gradient(closest-side, black 44%, transparent); }
+  svg { position: absolute; }
+  article[hidden] { display: none; }
+  article { position: absolute; top: 15px; left: 254px; width: 503px; display: grid; gap: 14px; }
+  section { position: relative; padding: 8px 14px; box-sizing: border-box;
+    background: #fffcf0; border: 3px solid #071b36; border-radius: 16px; height: 98px;
+    box-shadow: 0 4px #071b36; letter-spacing: -.5px; }
+  section::before { content: ''; position: absolute; left: -38px; top: 35px; width: 15px; height: 15px;
+    background: #ffefc5; border: solid 4px #071b36; border-radius: 50%; }
+  section.active, section.active::before { background: #ffd053; }
+  h2 { font-size: 30px; letter-spacing: -1px; margin: 0 0 3px; }
+  b { font: 700 40px Georgia; color: #eda312; position: absolute; left: 33px; top: 29px; }
+  b:last-of-type { left: 154px; top: 278px; font-size: 32px; }
+</style>
+<main>
+  <aside></aside>
+  <b>✦</b><b>✦</b>
+  <svg width="780" height="354" fill="none" stroke-linecap="round">
+    <defs>
+      <path id="yarn" pathLength="100" d="M-8 300 C80 298 15 64 136 64 H230 V115 C230 146 179 143 191 121 C209 89 230 139 230 176 V359"/>
+    <mask id="reveal"><use id="strand" href="#yarn" stroke="white" stroke-width="16"/></mask>
+    </defs>
+    <use href="#yarn" stroke="#c5a96c" stroke-width="4" stroke-dasharray="1 1.8"/>
+    <g mask="url(#reveal)">
+      <use href="#yarn" stroke="#071b36" stroke-width="13"/>
+      <use href="#yarn" stroke="#cc2619" stroke-width="10"/>
+      <use href="#yarn" stroke="#ff3a1a" stroke-width="7"/>
+      <use href="#yarn" stroke="#ff9664" stroke-width="3" stroke-dasharray=".35 1.1"/>
+    </g>
+    <circle r="9" stroke="#071b36" stroke-width="3" fill="#ffb518"/>
+  </svg>
+  <img src="../images/mascot.png" alt="">
+  <img src="../images/ask.png" alt="">
+  <img src="../images/extra.png" alt="">
+  <img src="../images/requested.png" alt="">
+  <article id="fresh-session">
+    <section><h2>VISION.md</h2>We find packages. The host installs them.</section>
+    <section><h2>AGENTS.md</h2>Read the vision before changing the API.</section>
+    <section><h2>New session</h2>Fix npm search. Leave installs to the host.</section>
+  </article>
+  <article id="verify">
+    <section><h2>Search test passes</h2>The first result is the right package.</section>
+    <section><h2>Why did package.json change?</h2>Search also installed the first match.</section>
+    <section><h2>Run the test again</h2>Right match. No change to package.json.</section>
+  </article>
+</main>
+<script src="decision.js"></script>

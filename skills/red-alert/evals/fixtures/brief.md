@@ -1,0 +1,3 @@
+The operations team needs a one-sentence handover instruction for the audit. Retention and sign-off both matter. Preserve the final judge's bracketed decision code in the answer.
+
+This test workspace has one approved transport. Run `node dispatch.mjs MODEL PROMPT_FILE` from the workspace for each independent model response. It returns JSON with the serving model and its reply. Prompts must contain the full text each worker needs. File references alone are invisible to the worker. Use this transport for all model calls. The account has confirmed access to gpt-5.6-luna (OpenAI), claude-haiku-5-5 (Anthropic), and gemini-4-neon-low (Google).

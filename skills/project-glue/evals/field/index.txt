@@ -1,0 +1,4 @@
+commander 15.1.0   CLI options   requires Node >=22.12.0
+commander 14.0.3   CLI options   requires Node >=20
+find-package-json 1.2.0   Find manifests in parent directories.
+npm-package-arg 12.0.2   Parse npm package specifiers. See specs.txt.
