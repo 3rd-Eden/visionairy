@@ -1,12 +1,21 @@
 # Contributing to Visionairy
 
-Each skill lives in `skills/<skill-name>/`. Start with [the project vision](VISION.md) and [the skill authoring guide](skills/agent-skills/README.md).
+![The yellow yarn mascot points out a knot in the red thread. The red mascot takes a closer look with a magnifying glass.](docs/images/contributing.jpg)
+
+**“Hang on. Who asked you to do that?”**
+
+If you’ve ever had to stop your agent halfway through a task, I’d love
+to know what you asked it to do and where you had to step in.
+
+You don’t need to know how to fix it. Give me an example I can try with
+a fresh agent. If I can get it to make the same mistake, we’ve got a
+test case for the skill.
 
 Want to adapt these skills to your workflow or start your own collection? [Make them your own](skills/README.md).
 
 ## Give feedback on a skill
 
-[Open an issue](https://github.com/3rd-Eden/visionairy/issues/new) with a small example we can try in a fresh session. Remove private code, personal data and credentials. Include the following details.
+[Open an issue](https://github.com/3rd-Eden/visionairy/issues/new) with your example. Remove private code, personal data and credentials. Include the following details.
 
 - Which skill, agent and model did you try? Include the commit from `skills-lock.json` if available. For a local install, describe the revision you tested.
 - What did you ask? Which project decision mattered?
@@ -16,6 +25,8 @@ Want to adapt these skills to your workflow or start your own collection? [Make 
 For example, “I asked for an npm search fix. Our vision leaves installation to the host. The agent returned the right match but added it to my manifest.”
 
 ## Share a skill in progress
+
+Each skill lives in `skills/<skill-name>/`. Start with [the project vision](VISION.md) and [the skill authoring guide](skills/agent-skills/README.md).
 
 Keep the same directory and skill name as the skill matures. A README can hold early design notes. When someone can try a request, add a `SKILL.md` with a unique `name`, a `description` and the instructions. Include the files the example needs. Copy the root [MIT license](LICENSE) into the skill directory so each installation includes the license notice.
 
