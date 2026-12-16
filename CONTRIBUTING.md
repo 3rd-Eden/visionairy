@@ -65,5 +65,3 @@ See each skill's `evals/README.md` for its fixtures and model settings. The [rou
 Keep raw recordings, workspace snapshots and package archives in your local
 test directory. Share synthetic fixtures, grader code and summary results.
 Remove account data, local paths and session identifiers from shared results.
-
-See the [2.0.0 results](evals/acp-evals-2.0.0.md) and [attempt log](evals/acp-evals-2.0.0.csv).

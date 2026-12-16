@@ -54,7 +54,7 @@
   "scripts": {
     "test": "node --test 'skills/*/evals/**/*.test.mjs'",
     "test:dx": "node skills/synthetic-developer-testing/evals/run.mjs",
-    "eval": "node evals/isolated.mjs"
+    "eval": "node scripts/eval.mjs"
   },
   "devDependencies": {
     "@agentclientprotocol/sdk": "1.9.0",

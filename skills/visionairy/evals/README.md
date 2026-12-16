@@ -19,7 +19,7 @@ suite=skills/visionairy/evals/vision.eval.mjs
 out=$(mktemp -d)
 node --test skills/visionairy/evals/vision.test.mjs
 npx acp-evals plan "$suite"
-node evals/isolated.mjs record "$suite" --out "$out/run" --concurrency 4
+npm run eval -- record "$suite" --out "$out/run" --concurrency 4
 npx acp-evals replay "$suite" --recordings "$out/run" --format json > "$out/report.json"
 node skills/writing-agent-evals/scripts/review.mjs sample "$out/report.json" 14 tint > "$out/review.json"
 ```
