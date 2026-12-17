@@ -4,53 +4,67 @@
 
 ![Argh and Timbers share a pirate joke. The next name can give the same clue.](assets/project-naming.png)
 
-Say “Argh!” and “Shiver me timbers!” together. You can hear why Argh and Timbers belong to the same family. The npm description still needs to say what the code does.
+**“Why did you call it that?”** I want a good answer to that question. Say “Argh!” and “Shiver me timbers!” together. You can hear why Argh and Timbers belong to the same family. Now try naming the next package.
 
-[Project Naming](SKILL.md) helps you choose a name before you publish. It can start a family, name a sibling or check a single spelling. You get a recommendation in chat. You keep the decision. The skill leaves your files and the registry unchanged.
-
-Read the decision in [Visionairy](../visionairy/README.md) first. If the project only finds duplicate files, a name that promises to delete them sets the wrong expectation.
+[Project Naming](SKILL.md) gives you a ranked top five before you publish. Each name comes with its story, how to say it and one drawback. Every suggestion must pass a live check for a public, unscoped npm name. You make the choice. The agent leaves your project files and the registry unchanged.
 
 ## Try it
 
-> My new npm package finds files with identical contents. I like wordplay. What should I call it?
+> My new public npm package finds files with identical contents. I’d like it to sound at home next to Argh and Timbers. What should I call it?
 
-Start with the task. Add a language, a feeling, a favorite story or a scope if it matters. Say “offline” to keep candidates out of public searches. See the [worked example](#worked-example) and [saved cases](evals/cases.json).
+The decision in [Visionairy](../visionairy/README.md) matters here. If your `VISION.md` says the tool only reports matches, a joke about making files walk the plank promises the wrong thing.
+
+Think of a parrot on a pirate’s shoulder. You say something once and hear it again in a different voice. Two files can have different names and still say exactly the same thing. That gives the writer a starting point. The agent checks the resulting names before you see a shortlist.
+
+## Check a batch
+
+Use Node.js 24.9 or later. A repository install with `npm ci` includes the checker. For a standalone skill, run `npm install --prefix scripts --ignore-scripts --no-package-lock --no-audit --no-fund` once from this directory. The [validator](scripts/availability.mjs) refreshes a local copy of the public package index and checks the remaining names on npm. Run one batch at a time.
+
+```sh
+node scripts/availability.mjs morse agentpackages
+```
+
+```text
+morse - unavailable
+agentpackages - unavailable
+```
+
+The first name exists. The second conflicts with `agent-packages` under npm’s [punctuation rule](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules.html). The checker silently skips scoped input. Only an exact `name - available` line from a successful run qualifies. The result describes the public registry at check time. It cannot reserve the spelling or guarantee that npm will accept a publication.
+
+## Where do the ideas come from?
+
+Sometimes a detail about the project brings a story to mind. Sometimes you say a word aloud and hear a joke in it. The agent can follow either lead. Once it has a promising idea, it puts that trick aside and tries a different approach.
+
+The agent reads each name aloud before it reads the pitch. Put the spaces back. Did we just type a catchphrase as one word? Then the writer goes back to the clue. “Shiver me timbers” gives Timbers a story. Squeezing the entire line into an install command loses the pleasure of recognizing it.
+
+An established word can have several roots. A pun can make you hear two different things. Either way, what will someone who already knows the words discover when you explain the connection? If you want people to guess the operation from an npm listing, ask for a descriptive name. That changes which quality comes first.
+
+For public research, the agent follows the clue to a source and shows which detail changed the name. It sends public candidates and spelling variants to the registry and project searches. Offline or when validation fails, it can discuss directions and withholds new names. For a spelling you’ve already picked, ask for a check of that spelling alone.
+
+### Two writers and a judge
+
+When you allow the agent to share the brief and use other providers, [Red Alert](../red-alert/README.md) gives two writers the same facts in separate sessions. This requires [Adversarial](../adversarial/README.md) and access to three providers. Calls can use your quota. Private details stay out of the brief.
+
+A [local random hash](references/options.md) gives each writer a different place to start. One might try a familiar saying while the other looks for a double meaning in another language. Either can abandon that idea. You can supply a hexadecimal seed to repeat the starting points. The names can still change.
+
+If the checks leave only one approach on an open brief, the agent tries another within your limits. The third provider sees the full drafts and ranks the five strongest verified names. You see the whole shortlist in that order. If only three qualify, you get three and a reason why. You can ask for a different number. If a provider is missing, the agent reports the gap.
 
 ```mermaid
 flowchart TD
-    A[Purpose and audience] --> B{Have a name?}
-    B -->|Yes| C[Assess that spelling]
-    B -->|No| D[Explore stories and plain terms]
-    C --> E[Check sound, spelling and conflicts]
-    D --> E
-    E --> F[Recommendation in chat]
-    F --> G[Author chooses]
-    G --> H[Public story and technical description]
+    A[Purpose and audience] --> B{One spelling to check?}
+    B -->|Yes| C[Check that spelling alone]
+    B -->|No| D[Try different approaches]
+    D --> E[Check each name, then its story]
+    E --> F{Any names pass the npm check?}
+    F -->|Yes| J[Compare stories and spelling risks]
+    F -->|No| K[Withhold names]
+    J --> G[Show the top five that qualify]
+    C --> L[Report the result]
+    G --> H[Author chooses]
+    H --> I[Public story and technical description]
 ```
 
-## Worked example
-
-**My pick is `double-take-files`.** You do a double take when you see the same thing twice. It fits the joke and has fewer obvious project conflicts in this search. The shared description is **Finds files with identical contents.** These install commands show the spelling only. Do not run them.
-
-**“Double Take Files found another copy.”** Seeing double gives the name a second meaning. Someone may type “doubletake” as one word.
-
-`npm install double-take-files`
-
-**“File Twins found another copy.”** Twins suggest a matching pair without an inside joke. A reader may assume it finds only pairs.
-
-`npm install file-twins`
-
-**“Echo Scout found another copy.”** A scout looks for repeats. A later tool could share the scouting theme. An echo suggests audio files only.
-
-`npm install echo-scout`
-
-In this example, the [npm registry](https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md) returned HTTP 404 for each name and spelling variant. The controls [primus](https://registry.npmjs.org/primus) and [@babel/core](https://registry.npmjs.org/@babel%2fcore) returned matching records. I also searched GitHub for each quoted name with `in:name`.
-
-- `double-take-files` — I checked `doubletakefiles`, `doubletake-files` on npm. I found no GitHub matches.
-- `file-twins` — I checked `filetwins`, `files-twins` on npm. I found one GitHub match. [file_twins](https://github.com/zhtut/file_twins) also works with files.
-- `echo-scout` — I checked `echoscout`, `echo-scouts` on npm. I found seven GitHub matches, including [echo-scout](https://github.com/hhaquang4/echo-scout).
-
-The first ten npm search results for each candidate contained no exact match. Check npm and GitHub again before choosing a name. Legal clearance is a separate check.
+See the [saved requests and checks](evals/README.md) for the difference between a local run and a three-provider trial.
 
 ## What makes a family?
 

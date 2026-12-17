@@ -24,4 +24,6 @@ The default is one agent per provider. You can ask for more. With two per provid
 
 The last step still belongs to us. [Project Marketing](../project-marketing/README.md) can run the chosen example against the installed build. If the two drafts relied on different defaults, does the combined version even work?
 
+For [Project Naming](../project-naming/README.md), each writer tells the story behind each name. The judge sees both drafts and ranks the five best unscoped names that passed the naming review and npm check. It rejects phrases with the spaces removed before it weighs the stories for a creative brief. If fewer than five qualify, it explains why. You see the complete shortlist and make the choice.
+
 For a review of one existing draft, ask [Adversarial](../adversarial/README.md) for a second opinion. The [consumer trials](evals/README.md) show how we check that the judge received every draft.

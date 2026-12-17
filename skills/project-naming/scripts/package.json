@@ -1,0 +1,10 @@
+{
+  "name": "@3rd-eden/project-naming-tools",
+  "private": true,
+  "dependencies": {
+    "all-package-names": "3.0.278",
+    "npm-name": "8.1.1",
+    "package-name-conflict": "1.0.3",
+    "validate-npm-package-name": "7.0.2"
+  }
+}

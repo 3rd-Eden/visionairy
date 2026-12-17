@@ -1,9 +1,13 @@
-## Check a new npm name
+# Check public npm names
 
-Use the complete install name. Confirm the target registry and any scope from the brief or project. Treat a proposed scope as hypothetical until the author confirms control.
+Run [availability.mjs](../scripts/availability.mjs) once per batch. Only send public candidates. Run one batch at a time because the package index updates its local data during a check.
 
-1. Check the current npm name guidelines and CLI rules when online. For new suggestions, use lowercase letters, digits and internal hyphens. Keep the entire name, including `@scope/`, within 214 characters. Avoid Node core names, `node_modules`, `favicon.ico`, offensive terms and implied endorsement. For unusual spellings check the current npm validator's `validForNewPackages` result if available. A legacy name is weak evidence of current acceptance.
-2. For public npm candidates, use a read-only metadata request. For example, request `GET https://registry.npmjs.org/primus` or `GET https://registry.npmjs.org/@babel%2fcore`. Encode the slash in a scoped name. Do not send private names to the public registry. Use the supplied snapshot alone for an offline review.
-3. Check the response against the requested spelling. A matching record indicates an existing name, even if the package is quiet or deprecated. A public registry 404 means no visible exact match there at that time. A private entry can be hidden. A timeout, denied request, rate limit or unexpected response leaves the answer unknown. Report the date of the evidence.
-4. Compare names in the same namespace after removing dots, hyphens and underscores. Treat a punctuation-only difference as a conflict. Search npm for the joined form, plausible spelling errors and similar sounds. Check project names on GitHub and in the same field for confusion. Record the closest material matches and explain the risk. A search result page cannot establish an exact miss.
-5. Check an author's scoped variant separately when relevant. Compare the bare form too, since someone may omit the scope. A bare match alone does not occupy a scoped name. A scope does not resolve brand confusion. Report any gaps and avoid conclusions about rights or permission to publish.
+1. The script rejects scopes and applies [npm's validator](https://github.com/npm/validate-npm-package-name) for new packages. It checks case, length, punctuation, reserved names and Node core modules.
+2. [all-package-names](https://github.com/bconnorwhite/all-package-names) refreshes its index from the npm replication feed. [package-name-conflict](https://github.com/bconnorwhite/package-name-conflict) compares unscoped names without case, dots, hyphens or underscores. Under [npm's punctuation rule](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules.html), even a 404 for `agentpackages` cannot clear it when `agent-packages` exists.
+3. [npm-name](https://github.com/sindresorhus/npm-name) checks survivors against the live public registry. Its own punctuation probes can miss separators at other positions. Both checks are required.
+
+Exit 0 gives one verdict per unscoped argument in order. The checker silently skips scoped arguments, including in a mixed batch. Match verdicts by spelling. Only `available` qualifies. An `unavailable` result can mean a rule violation or a name conflict. Do not claim a particular owner or reason without evidence.
+
+Exit 1 withholds the batch if a check fails. Read stderr and resolve the error before trying again. Exit 2 means no names were supplied. Missing tools, denied access, timeouts and unknown results never authorize a recommendation.
+
+Index lag, unpublished packages, registry policy and intervening publications can still prevent a publish. Recheck before release. Never publish to test a name. Consider confusing spellings, similar projects and misleading endorsements separately.

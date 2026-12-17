@@ -195,7 +195,7 @@ when we change the API.
 | :---: | --- |
 | [<img src="skills/visionairy/assets/mascot.png" width="56" alt=""><br>Visionairy](skills/visionairy/README.md) | **Establish the vision**<br>Who are we building this for, and where does our responsibility end? |
 | [Agent instructions](#give-your-agents-the-same-starting-point) | **Set up the agents**<br>How will a fresh agent know which decisions to check before it starts? |
-| [<img src="skills/project-naming/assets/mascot.png" width="56" alt=""><br>Project Naming](skills/project-naming/README.md) | **Define the project**<br>What would someone call this, and could they spell it after hearing it once? |
+| [<img src="skills/project-naming/assets/mascot.png" width="56" alt=""><br>Project Naming](skills/project-naming/README.md) | **Define the project**<br>Which names fit the story, are easy to spell and pass the unscoped npm check? |
 | [<img src="skills/project-glue/assets/mascot.png" width="56" alt=""><br>Project Glue](skills/project-glue/README.md) | **Define the project**<br>Which business rule justifies keeping this code? |
 | [<img src="skills/planning-agent-work/assets/mascot.png" width="56" alt=""><br>Planning Agent Work](skills/planning-agent-work/README.md) | **Plan the work**<br>What can I hand to another agent without having to explain it all again? |
 | [<img src="skills/writing-code/assets/mascot.png" width="56" alt=""><br>Writing Code](skills/writing-code/README.md) | **Build**<br>How small can the first call be? What happens when I change one requirement? |

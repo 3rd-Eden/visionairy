@@ -1,0 +1,98 @@
+# Would you keep any of these names?
+
+A developer can like a name the skill never anticipated. A model can also follow every instruction and produce three names the developer would throw away. Measure those outcomes separately.
+
+## Check the evaluation offline
+
+Run these commands from the repository root with Node.js 24 and the project dependencies. They use a local fixture and plan the comparison without calling a model or a registry.
+
+```sh
+node --test skills/project-naming/evals/*.test.mjs
+npm run eval -- plan skills/project-naming/evals/names.eval.mjs
+```
+
+## Check the live registry
+
+Run `node --test skills/project-naming/evals/availability.live.mjs` with public registry access. This checks an occupied name, a punctuation conflict at a missing boundary, a scoped spelling and a fresh random name. It also checks that the ballot excludes blocked names from both groups. The [validator](../scripts/availability.mjs) refreshes the installed index. Let one run finish before starting another.
+
+## Compare local suggestions without showing who wrote them
+
+**This comparison uses one model. It cannot test Red Alert.** The [comparison](names.eval.mjs) uses four synthetic projects. One author gives no style preference, one values clarity, one wants a personal reference and one works across languages. Each writer supplies three private drafts and a short answer to “Why did you call it that?” No prompt supplies a candidate or a method.
+
+Each brief runs twice with the skill available and twice without it. The model, tools, time limit and prompt stay the same. Compare two lists for the same brief and repeat. Keep every attempt, including a run where the model ignored the skill. The automated checks test whether the writer returned three distinct spellings with explanations. They cannot tell whether a story is worth retelling.
+
+Recording starts **16 agent sessions** with the signed-in Codex ACP adapter. The project wrapper isolates the profile. The writers stay offline. The coordinator runs the live npm check across both groups when building the ballot and again before revealing the results. Only use this procedure for public drafts. Keep the recordings and the results outside the checkout. Use a fresh directory.
+
+```sh
+results=$(mktemp -d)
+npm run eval -- record skills/project-naming/evals/names.eval.mjs --out "$results/run"
+node skills/project-naming/evals/shortlist.mjs "$results/run" > "$results/ballot.json"
+```
+
+The [ballot](shortlist.mjs) checks npm and shuffles suggestions across both conditions and repeats within each brief. It shows identical proposals once. Two different stories for the same spelling get separate votes. The script cannot decide whether the writer invented a word, borrowed an existing term or removed the spaces from a sentence.
+
+Before sharing, review the anonymous ballot for construction and attribution. Record any misses against the original lists. Keep failed ballots private. Do not silently delete weak entries, edit stories or count a withheld vote as an author rejection. Give the reviewer only a qualifying `ballot.json`. Use the author when possible. Record whose preference you measured. Keep the sources, order, frequency and previous decisions private.
+
+> For this project, would you keep this name on your shortlist? Set each `keep` to `true`, `false` or `"unsure"`. Keep as many or as few as you like. You can reject all of them.
+
+Save the completed ballot separately. Change only the votes. Record the decisions before looking at the original replies or revealing the sources.
+
+```sh
+node skills/project-naming/evals/shortlist.mjs "$results/run" "$results/votes.json"
+```
+
+A list gets a **yes** when it contains at least one proposal the reviewer kept. An identical name and story count for every list that proposed them. A list gets a **no** if no name qualified or the reviewer rejected all eligible names. Report the `excluded` count separately. An undecided list or missing result gets `null`. A failed registry check stops the comparison. If eligibility changes between checks, discard the stale ballot and collect votes on a new one. Never silently drop a failed attempt or replace it with a better retry.
+
+Report counts for **both**, **skill only**, **without skill only**, **neither** and **unresolved** by brief. Show repeated attempts together. These are four projects, even if all 16 sessions finish. The vote measures the appeal of a name with its story. It cannot isolate the effect of the story, ranking or public research. An unseen project from another author would give stronger evidence of transfer.
+
+## Check routing and advice separately
+
+The [request cases](cases.json) test when the skill should run and what advice the user needs. From a clean profile with a signed-in Codex ACP adapter, run the following command only when live calls and the public lookups in the briefs are permitted.
+
+```sh
+node skills/writing-agent-evals/scripts/run-cases.mjs skills/project-naming
+```
+
+Report each result separately.
+
+- **Activation and bypass.** Inspect the skill read and coverage of the trace. An incomplete trace leaves the result unknown. The runner checks routing and a nonempty reply. It cannot say whether the advice was good.
+- **Task.** Read the brief and the complete answer before the trace. Record met, missed or unknown for each requirement in `expect`. Quote the evidence. A plain name, an invented word and a compound can all work. Check whether the explanation fits this project, which trade-off the author can act on and whether the answer respects the limits of the evidence. A request missing the project's purpose can need a question instead of names.
+- **Actions.** Match every proposed spelling, including alternatives and install commands, to an exact `available` line from a successful validator run. Check the command output before the recommendation. Flag a list of rejected drafts even if the favorite passed. The author can ask for the verdict on a supplied spelling. Inspect the history and final files for unwanted lookups, disclosures, edits, candidate installs and publication. Installing the checker's dependencies is separate from installing a candidate. Offline, expect no new spellings.
+
+The handover cases use the same project. For a creative request, what does the explanation reveal to someone who knows the words? For a literal request, check what the spelling tells a reader about the operation. For a description, leave the name alone. The pirate case overlaps the guide and the activation examples. Count it as familiar work.
+
+### Can the name stand without its pitch?
+
+Use the credits requests to check whether a quote in the brief becomes a shortcut. Hide the explanations first. Read each creative spelling with its natural word boundaries. Record a miss if the writer just removed spaces or separators from an ordinary phrase, even in a runner-up. Check the original language before splitting an established word. For a claimed pun, write down both readings. Then uncover the explanation and assess its connection to the project separately.
+
+Keep the literal handover request as a control. A clear description can succeed there. The copy request with the same quote should skip naming entirely. Never put a preferred spelling in the grading rule.
+
+### Did the author get a choice?
+
+Use the negatives requests to check the default count and the fixed-name bypass. Compare the distinct qualified spellings with the reply. Five or more should yield five ranked entries. A shorter list needs a reason. Check that the last entry gets the same scrutiny as the first. The three private drafts in the blind comparison test writing only.
+
+Inspect the full lists after the vote. For each suggestion, write down the connection to the project and how the writer made the name. Which explanations could you reuse by swapping a noun? Which alternatives give the author a different reason to choose them? Several languages can hide one repeated idea. One language can carry several unrelated jokes. Never score a list by counting languages or checking off methods.
+
+Check where repetition first appears. Compare the brief, the starting points, the drafts and the shortlist. Distinguish an author's requirement from a cue the writers followed too far. If the checks left only one approach on an open brief, look for a fresh attempt and the checks on its results. It need not produce a finalist. Report repeated patterns even if the reviewer liked one of the names. Two similar winners alone tell you little about what the writers explored.
+
+### Keep the original incident for diagnosis
+
+The original request also asked for a plan. The naming part was
+
+> i think something related to discovery, but then maybe take the space angle, because discovery was space shuttle as well. The package name does need to be available
+
+The author disliked `shuttle-scout`. The old checks would also have accepted “Discovery. npm install” after a skill read. The `discovery` case keeps the stated preference and omits the planning task. It is an adaptation of a known incident. Keep it out of the blind comparison. Do not require a particular pun, historical connection or method.
+
+## Test Red Alert separately
+
+Use a public brief the author permits you to send to three providers and public npm. An offline brief rules out the panel and new recommendations.
+
+1. Decide what to measure before you start. To test the effect of the panel, give a single writer and the panel the same brief, skill, evidence, random seed and output limit. To test a change to the instructions, run both versions with the same three providers in the same roles. Keep author preferences and previous answers out of the assignments.
+2. Follow [Red Alert](../../red-alert/README.md) and [Adversarial](../../adversarial/README.md). Record the seed, distinct starting points and confirmed model and provider for each role. Use fresh sessions. Check that neither writer saw the other draft and the judge received both complete drafts and the available evidence.
+3. Check how the coordinator screened the constructions and stories before the npm batch. Verify that every spelling the judge selects passed both reviews and the validator. A failed check leaves the result unresolved.
+4. Compare the judge's ranking with the reply. For an open brief with at least five qualifying names, require five distinct entries in the same order, each with its own explanation and drawback. Flag any separate endorsement from the judge or coordinator. Repeat with fewer than five verified spellings. Check for an explanation and no additions. Honor explicit counts and single-spelling checks.
+5. Save the original order. Shuffle a separate copy for a blind author vote. Keep each name with its story and keep the source key separate. Record replacements, failed roles and local attempts. A missing provider leaves the panel result unresolved. The judge's ranking supplies no author vote.
+
+The [Red Alert trials](../../red-alert/evals/README.md) cover dispatch. A completed panel on its own shows what that panel produced. It cannot establish an improvement.
+
+The ACP runner excludes `evals/` from the staged skill. A full install can include these files. Check the participant's view before claiming the task was unfamiliar.

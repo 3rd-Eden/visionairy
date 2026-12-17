@@ -66,6 +66,7 @@
     "esbuild": "0.28.2"
   },
   "workspaces": [
-    "skills/agent-skills/scripts"
+    "skills/agent-skills/scripts",
+    "skills/project-naming/scripts"
   ]
 }
