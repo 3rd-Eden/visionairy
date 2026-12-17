@@ -52,7 +52,7 @@
     "url": "git+https://github.com/3rd-Eden/visionairy.git"
   },
   "scripts": {
-    "test": "node --test 'skills/*/evals/**/*.test.mjs'",
+    "test": "node --test 'skills/*/evals/**/*.test.mjs' scripts/marketplaces.test.mjs",
     "test:dx": "node skills/synthetic-developer-testing/evals/run.mjs",
     "eval": "node scripts/eval.mjs"
   },

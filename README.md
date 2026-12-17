@@ -86,6 +86,72 @@ Run the same command again to pick up new skills. Some skills need
 [provider access](skills/use-subscriptions/README.md#setup) before you
 can run them.
 
+### Install as a plugin
+
+If you use Codex, Claude Code or Grok Build across projects, you can install
+the full set as a plugin in each host. The commands below add the marketplace
+and install Visionairy for your user account. Review the skills first. They
+run with your agent’s permissions.
+
+**Codex**
+
+```sh
+codex plugin marketplace add \
+  3rd-Eden/visionairy
+codex plugin add \
+  visionairy@visionairy-plugins
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add \
+  3rd-Eden/visionairy
+claude plugin install \
+  visionairy@visionairy-plugins
+```
+
+**Grok Build**
+
+Grok’s `--trust` flag skips the confirmation prompt. Use it after you review
+the source.
+
+```sh
+grok plugin marketplace add \
+  3rd-Eden/visionairy
+grok plugin install visionairy --trust
+```
+
+If several marketplaces offer `visionairy`, use the qualified name that
+Grok prints. Start a new session to see the installed skills. The host may
+show a `visionairy` prefix beside each skill name.
+
+Once the skills appear, [try the vision prompt](#give-your-agents-the-same-starting-point).
+Your agent should ask you to resolve gaps in the project’s scope before it
+writes `VISION.md`.
+
+### Install with APM
+
+To give your team the same revision of the skills in a project, use
+[Microsoft Agent Package Manager](https://microsoft.github.io/apm/). Install
+the [APM CLI](https://microsoft.github.io/apm/getting-started/installation/),
+then run this from your project directory to install for Codex.
+
+```sh
+apm install 3rd-Eden/visionairy \
+  --target codex
+```
+
+Use `--target claude` or `--target grok-build` for those hosts. APM writes
+its manifest and lockfile in your project. Commit them to share the same
+revision with your team. APM can install Claude’s copy as a native plugin.
+Trust the project in Claude and start the session at the project root to
+load that plugin. For worktrees or noninteractive Claude sessions, set
+`skills: ["*"]` on the dependency in `apm.yml` to deploy the skills to
+`.claude/skills/`.
+See [APM’s target guide](https://microsoft.github.io/apm/consumer/choose-harnesses/)
+for the files each target uses.
+
 ### Try a skill in progress
 
 I want to hear where a skill falls short while we’re still writing it.

@@ -65,3 +65,14 @@ See each skill's `evals/README.md` for its fixtures and model settings. The [rou
 Keep raw recordings, workspace snapshots and package archives in your local
 test directory. Share synthetic fixtures, grader code and summary results.
 Remove account data, local paths and session identifiers from shared results.
+
+## Check installation manifests
+
+Run `npm test` after changing the plugin manifests. The marketplace tests
+check the shared skill paths and keep the plugin and APM versions aligned
+with `package.json`.
+
+Grok’s marketplace requires a non-root local source. It points to `skills/`,
+where `skills/.grok-plugin/plugin.json` tells Grok to discover skills in that
+directory. Codex and Claude use the repository root as the plugin source.
+Keep the skill files in `skills/` for all three hosts and the skills installer.

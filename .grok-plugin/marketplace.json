@@ -1,0 +1,17 @@
+{
+  "name": "visionairy-plugins",
+  "description": "Visionairy agent skills.",
+  "owner": {
+    "name": "3rd-Eden"
+  },
+  "plugins": [
+    {
+      "name": "visionairy",
+      "source": {
+        "type": "local",
+        "path": "./skills"
+      },
+      "description": "Agent skills that apply your project vision and engineering standards."
+    }
+  ]
+}
