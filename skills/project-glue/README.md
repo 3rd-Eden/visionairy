@@ -28,6 +28,8 @@ The project owns its business rules even when their implementation is deferred. 
 
 When a dependency solves part of a problem, use that part. Research what remains. If no provider covers a general capability, investigate an upstream contribution, a host service or a change to the design. Keep the gap open. A failed search never authorizes a local implementation of a general capability.
 
+Ask [Writing Tests](../writing-tests/README.md) to protect the rule we kept. Let the author edit a draft, try the same change as another user and read the draft back. Which edit survived?
+
 ## Audit a package
 
 Ask [project-glue](SKILL.md) for a whole-project review to get findings without changes. Ask it to start cleanup when you want implementation. A request to broaden a review or verify a claim does not authorize edits. Report incidental compatibility and security findings separately. Do not change versions, overrides or runtime requirements to fix them.

@@ -47,4 +47,4 @@ Run the formatter, [the Biome check](references/readability.md#run-the-check) an
 
 For npm, run `npm pack` and install the tarball in an empty project. Check what the editor suggests, what the types say comes back and what actually happens on the second call. Ask [Synthetic Developer Testing](../synthetic-developer-testing/README.md) to watch someone try it with just the README and the installed build.
 
-I want another agent to be able to replace the implementation using the public documentation and integration tests.
+I want another agent to be able to replace the implementation using the public documentation and integration tests. Ask [Writing Tests](../writing-tests/README.md) to check what the caller gets back. For the preview, would the suite catch a change in rounding at an odd width? Would it still accept a different image library?

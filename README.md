@@ -198,6 +198,7 @@ when we change the API.
 | [<img src="skills/project-naming/assets/mascot.png" width="56" alt=""><br>Project Naming](skills/project-naming/README.md) | **Define the project**<br>What would someone call this, and could they spell it after hearing it once? |
 | [<img src="skills/project-glue/assets/mascot.png" width="56" alt=""><br>Project Glue](skills/project-glue/README.md) | **Define the project**<br>Which business rule justifies keeping this code? |
 | [<img src="skills/writing-code/assets/mascot.png" width="56" alt=""><br>Writing Code](skills/writing-code/README.md) | **Build**<br>How small can the first call be? What happens when I change one requirement? |
+| [<img src="skills/writing-tests/assets/mascot.png" width="56" alt=""><br>Writing Tests](skills/writing-tests/README.md) | **Verify**<br>Which bug could we still ship with all our tests passing? |
 | [<img src="skills/adversarial/assets/mascot.png" width="56" alt=""><br>Adversarial](skills/adversarial/README.md) | **Verify**<br>Where does another model think this change will break? |
 | [<img src="skills/synthetic-developer-testing/assets/mascot.png" width="56" alt=""><br>Synthetic Developer Testing](skills/synthetic-developer-testing/README.md) | **Verify**<br>What did a developer have to work around, even when the example passed? |
 | [<img src="skills/project-marketing/assets/mascot.png" width="56" alt=""><br>Project Marketing](skills/project-marketing/README.md) | **Explain**<br>Can someone find this project and try the thing we promised? |
