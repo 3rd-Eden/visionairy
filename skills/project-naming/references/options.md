@@ -1,5 +1,7 @@
 # Give each writer a different start
 
+Only start this exercise for public unscoped names that the coordinator can check on npm. For a required scope or an offline request from the author, explain the limit and stop without suggesting a spelling.
+
 Use the author's hexadecimal seed if supplied. Otherwise get a fresh hash from the local runtime. For example, with Node.js 22 or later, run this once.
 
 ```sh

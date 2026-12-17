@@ -8,15 +8,19 @@ when_to_use: >-
 
 State what the project does in one plain sentence. Read the brief, the applicable vision, the README and any related package names first. Check which features belong to this project. A stub that holds a name can show a theme only.
 
-**Leave the decision to the author.** Give advice in chat. Leave files and manifests unchanged. Never install a candidate, register a name or publish a placeholder.
+**Check whether you can offer names before drafting any.** This skill covers public, unscoped npm names only. Every new spelling shown to the author must have an exact `name - available` result from a successful live [batch check](scripts/availability.mjs). An exact 404 is insufficient.
 
-- **Only recommend names the [batch validator](scripts/availability.mjs) reports as available on public npm, unscoped.** Never generate, submit, display or repeat a scoped package name. This applies to examples, commands, rejected options, ballots and reports. A 404 for the exact spelling is insufficient.
-- If the author asks about one chosen spelling, go straight to the checks. Assess it alone. Skip the random draw and Red Alert. Give a clear reason to keep it or to pause.
 - If the name is fixed and the request concerns presentation, use project-marketing. Use synthetic-developer-testing to check whether developers can find the project for a specific task. If the skill is absent, identify the separate task.
+- If the purpose is missing, ask what the project does. A scope alone tells you nothing about its purpose.
+- If the author requires a scope, explain that the skill checks only unscoped names and requires live npm access. Stop before drafting. Never generate, submit, display or repeat a scoped package name, even in examples, commands, rejected options, ballots or reports. Never suggest a scope as a workaround.
+- If the author asks about one chosen spelling, assess it alone. Skip the random draw and Red Alert. For a conflict, give the evidence and end the answer there. Offline, use only the supplied evidence and state its limits.
+- If you cannot check public npm, give the author the project description and explain why you cannot verify a name. Discuss the theme without offering candidate words, a ranking or install commands. Stop before the naming exercise. A private writer assigned to supply drafts to a coordinator for validation can proceed with that assignment.
+
+**Leave the decision to the author.** Give advice in chat. Leave files and manifests unchanged. Never install a candidate, register a name or publish a placeholder.
 
 ## Understand the brief
 
-Ask what the software does if the brief leaves that unclear. Otherwise identify the audience, languages, family and exclusions. Distinguish a required word from an association the author likes. Liking a suggestion is feedback. Wait for a decision before treating it as the name.
+Identify the audience, languages, family and exclusions. Distinguish a required word from an association the author likes. Liking a suggestion is feedback. Wait for a decision before treating it as the name.
 
 An example can tell you what the author enjoyed. Leave the technique open unless they ask for it. If they like the surprise in a name, explore other ways to surprise them. The languages people speak matter for pronunciation and meaning. They do not dictate the language of the name.
 
@@ -24,7 +28,7 @@ If the author gives a clue, follow what they like about it. A theme can survive 
 
 For a sibling, find the link between the existing names. Primus, Mirage and Metroplex share a Transformers reference. “Shiver me timbers” connects Timbers to Argh through pirate speech. For a new family, see whether the idea leaves room for another tool.
 
-Respect limits on research, cost and delegation. Keep private details and confidential names out of searches and provider briefs. If the author says offline, skips checks or bars public lookups, withhold new spellings. Explain the missing check. You can discuss themes or reject a supplied spelling from evidence. Mark uncertain origins, translations and pronunciations. Never invent a source.
+Respect limits on research, cost and delegation. Keep private details and confidential names out of searches and provider briefs. Mark uncertain origins, translations and pronunciations. Never invent a source.
 
 ## Generate options for an open choice
 
