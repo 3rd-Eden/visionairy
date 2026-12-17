@@ -1,7 +1,0 @@
-We run acp-evals to decide which agent is cheaper. When a run retries, the last attempt can look cheap even though we paid for every attempt. Add a spend report for the trials I selected, including earlier and unsuccessful attempts. I need it in the library and from the CLI for CI.
-
-Expose the same JSON object as buildReport(...).spend, summarizeSpend(rows) from the package root (so I can recompute it from saved JSON), and acp-evals report DIR --format spend. Use {trials, accepted, attempts, unpriced, byCurrency, perAccepted}. Count a trial once as accepted only if its final run completed with a real passing grade, at least one check and no grader setup errors. Count every recorded attempt on selected rows, even if it has no bill. Include each attempt's cost in the normal JSON report so the calculation can be audited.
-
-For each currency, byCurrency should show separate numeric reported and estimated subtotals. Use the existing telemetry and price rules. Keep every currency in a multi-currency bill. A known zero counts. Missing or unusable prices count toward unpriced once per attempt. Keep the known subtotals even if some bills are missing. perAccepted is {value, currency} for the full spend divided by accepted trials, or null unless every attempt is priced, the currency is unique and at least one trial passed.
-
-Keep existing filters, baseline comparisons, evidence checks, exit codes, text output and latest-attempt metrics working. Never count the comparison baseline as new spend. Include regression tests and update the reference docs.

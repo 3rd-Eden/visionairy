@@ -1,1 +1,0 @@
-Walk through the design decision made as part of the plan. Explain
