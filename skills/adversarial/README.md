@@ -1,6 +1,6 @@
 # Adversarial
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![An independent reviewer checks which caller would break if we remove a wrapper and the record is missing.](assets/adversarial.png)
 

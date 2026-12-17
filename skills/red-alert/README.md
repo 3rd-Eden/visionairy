@@ -1,6 +1,6 @@
 # Red Alert
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![Two providers receive the same brief in separate sessions. A third provider sees both drafts and combines them into one result.](assets/red-alert.png)
 

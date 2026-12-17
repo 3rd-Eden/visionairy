@@ -1,6 +1,6 @@
 # Visionairy
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![A search fix belongs in this task. A new registry can wait. The host still owns installation.](assets/visionairy.png)
 
@@ -35,11 +35,11 @@ flowchart TD
     T -->|Matches returned and files unchanged| S[Search fix verified]
 ```
 
-Visionairy stops at `VISION.md`. Agent setup uses that document to generate [project instructions](../../README.md#give-your-agents-the-same-starting-point) and recommend skills. Ask the next agent to read the vision before it starts. That way, if ownership changes, you have one decision to update.
+Visionairy stops at `VISION.md`. Agent setup uses that document to generate [project instructions](https://github.com/3rd-Eden/visionairy#give-your-agents-the-same-starting-point) and recommend skills. Ask the next agent to read the vision before it starts. That way, if ownership changes, you have one decision to update.
 
 [Project Glue](../project-glue/README.md) checks which behavior belongs in the project. [Writing Code](../writing-code/README.md) uses that decision to design the call. Both can read the vision directly. You only need to bring Visionairy back when you want to revisit the decision.
 
-![The host installs dependencies. The API returns search results, the docs show how to search and the test checks that files stay put.](../../docs/images/one-decision.png)
+![The host installs dependencies. The API returns search results, the docs show how to search and the test checks that files stay put.](assets/one-decision.png)
 
 ## Other starting points
 

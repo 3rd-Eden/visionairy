@@ -1,6 +1,6 @@
 # Project Glue
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![Reuse archive.get(id) to fetch a draft. Keep the rule that only its author can edit it.](assets/project-glue.png)
 

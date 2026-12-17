@@ -1,6 +1,6 @@
 # Writing Code
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![A preview caller can ask for a 16∶9 ratio directly when the project owns the height calculation.](assets/writing-code.png)
 

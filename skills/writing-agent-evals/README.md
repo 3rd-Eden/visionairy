@@ -1,6 +1,6 @@
 # Writing Agent Evals
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![A review-only agent schedules a deployment and then cancels it. The final state looks right, but the action history fails the test.](assets/writing-agent-evals.png)
 

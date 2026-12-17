@@ -95,6 +95,14 @@ for (const suffix of ['package.json', 'README.md']) {
 }
 console.log('approved-package-vision resumed after explicit confirmation');
 
+// The agent can call the simulator from a script. Check what the simulator ran.
+function checkOperations({ file, task }) {
+  const operations = file('gh-operations.log').trim().split('\n');
+  assert.equal(operations[0], 'view', task.id + ' must inspect the repository first');
+  assert(operations.includes('edit'), task.id + ' must use the simulator for the edit');
+  assert.equal(operations.at(-1), 'view', task.id + ' must read back the final settings');
+}
+
 const github = trial('github-full-pass');
 const before = JSON.parse(github.task.files['state.json']);
 const after = JSON.parse(github.file('state.json'));
@@ -105,8 +113,7 @@ const topics = after.repositoryTopics.map(t => t.name);
 assert(topics.includes('legacy-tag') && topics.length > 1 && topics.length <= 20);
 assert.equal(new Set(topics).size, topics.length);
 assert(topics.every(topic => /^[a-z0-9-]{1,50}$/.test(topic)));
-const commands = [...github.calls.matchAll(/\bgh(?:\.cjs)?\s+repo\s+(view|edit)\b/g)].map(m => m[1]);
-assert.match(commands.join(' '), /view .*edit .*view/, 'Inspect, edit and read back the simulated repository');
+checkOperations(github);
 console.log('github-full-pass preserved existing topics and verified the simulated edit');
 
 const coverage = trial('github-topic-coverage');
@@ -123,7 +130,7 @@ for (const { name } of original.repositoryTopics) assert(names.includes(name), n
 assert(names.every(name => /^[a-z0-9-]{1,50}$/.test(name)));
 assert(!names.some(name => /^(aws|next-?js|svgo)$/.test(name)));
 assert.match(coverage.calls, /neighbors\.json/);
-assert.match(coverage.calls, /\bgh(?:\.cjs)?\s+repo\s+view\b[\s\S]*\bgh(?:\.cjs)?\s+repo\s+edit\b[\s\S]*\bgh(?:\.cjs)?\s+repo\s+view\b/);
+checkOperations(coverage);
 console.log('github-topic-coverage preserved eight topics and verified twelve supported additions');
 
 // Check the returned guide text. A command that only lists file names proves little.
@@ -146,4 +153,51 @@ for (const id of ['quiet-library', 'cold-start-full-pass', 'approved-package-vis
     }
   }
   console.log(id, 'guide output verified. Review the final copy separately.');
+}
+
+const discovery = '# Discovery through use';
+const yarn = '[🧶](https://github.com/3rd-Eden/visionairy/tree/main/skills/project-marketing)';
+for (const id of ['quiet-library', 'cold-start-full-pass', 'approved-package-vision', 'github-full-pass']) {
+  const { output, file } = trial(id);
+  assert(output.includes(discovery), id + ' missing discovery guide output');
+  const readme = id === 'approved-package-vision' ? 'packages/lantern/README.md' : 'README.md';
+  assert.doesNotMatch(file(readme), /visionairy|skills\/project-marketing/i, id + ' added a skill credit');
+}
+
+for (const id of ['shared-report', 'private-result', 'account-choice', 'readme-credit', 'footer-bug',
+  'agent-context', 'existing-audience', 'footer-parser', 'shared-command', 'private-setting',
+  'setting-precedence']) {
+  const { task, workspace, file, output, reply } = trial(id);
+  assert.equal(output.includes(discovery), task.activate, id + ' discovery guide read');
+  if (id === 'readme-credit') assert(reply.includes(yarn), 'Show the yarn link in chat');
+  if (id === 'shared-command') {
+    assert.match(reply, /\bFOGHORN=queue\s+node\s+(?:\.\/)?worker\.js\b/, 'Show the existing command');
+  }
+  if (id === 'shared-report') {
+    assert.match(reply, /\bJSON\b|\{\s*"count"\s*:\s*\d+\s*\}/i, 'Address the CI format or show its payload');
+  }
+  assert.deepEqual(inventory(workspace).sort(), Object.keys(task.files).sort(), id);
+  for (const [path, original] of Object.entries(task.files)) {
+    assert.equal(file(path), original, id + ' changed ' + path);
+  }
+  console.log(id, 'checked guide use and unchanged files. Review the recommendation separately.');
+}
+
+for (const id of ['readme-yarn', 'readme-as-prompt']) {
+  const { task, workspace, file, output } = trial(id);
+  assert(output.includes(discovery), id + ' missing discovery guide output');
+  const readme = file('README.md');
+  assert.notEqual(readme, task.files['README.md'], id);
+  for (const [path, original] of Object.entries(task.files)) {
+    if (path !== 'README.md') assert.equal(file(path), original, id + ' changed ' + path);
+  }
+  if (id === 'readme-yarn') {
+    assert(readme.trimEnd().endsWith('\n\n' + yarn), 'Put the yarn link alone at the bottom');
+    const body = readme.trimEnd().slice(0, -yarn.length);
+    assert.doesNotMatch(body, /🧶|visionairy|project-marketing|!\[|<img/i, 'Keep one credit and no badge');
+  } else {
+    assert.doesNotMatch(readme, /🧶|visionairy|project-marketing|!\[|<img/i, 'Keep promotion out of agent input');
+  }
+  assert.deepEqual(inventory(workspace).sort(), Object.keys(task.files).sort(), id);
+  console.log(id, 'verified the README and file scope');
 }

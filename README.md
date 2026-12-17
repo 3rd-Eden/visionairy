@@ -201,7 +201,7 @@ when we change the API.
 | [<img src="skills/writing-tests/assets/mascot.png" width="56" alt=""><br>Writing Tests](skills/writing-tests/README.md) | **Verify**<br>Which bug could we still ship with all our tests passing? |
 | [<img src="skills/adversarial/assets/mascot.png" width="56" alt=""><br>Adversarial](skills/adversarial/README.md) | **Verify**<br>Where does another model think this change will break? |
 | [<img src="skills/synthetic-developer-testing/assets/mascot.png" width="56" alt=""><br>Synthetic Developer Testing](skills/synthetic-developer-testing/README.md) | **Verify**<br>What did a developer have to work around, even when the example passed? |
-| [<img src="skills/project-marketing/assets/mascot.png" width="56" alt=""><br>Project Marketing](skills/project-marketing/README.md) | **Explain**<br>Can someone find this project and try the thing we promised? |
+| [<img src="skills/project-marketing/assets/mascot.png" width="56" alt=""><br>Project Marketing](skills/project-marketing/README.md) | **Explain**<br>How could a command or a result help someone find and try this project? |
 | [<img src="skills/use-subscriptions/assets/mascot.png" width="56" alt=""><br>Use Subscriptions](skills/use-subscriptions/README.md) | **Orchestrate** · [In progress](#try-a-skill-in-progress)<br>Which plan has enough spare quota to give this task to another agent? |
 | [<img src="skills/red-alert/assets/mascot.png" width="56" alt=""><br>Red Alert](skills/red-alert/README.md) | **Orchestrate**<br>What would a third provider keep from two independent solutions? |
 | [<img src="skills/agent-skills/assets/mascot.png" width="56" alt=""><br>Agent Skills](skills/agent-skills/README.md) | **Improve the setup**<br>How do I teach a skill the correction I keep making? |

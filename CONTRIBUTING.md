@@ -38,7 +38,7 @@ Before sharing, run `npx skills add . --list` from this checkout. From an empty 
 
 Start with the decision you keep having to explain. Use [Project Glue](skills/project-glue/README.md) as an example.
 
-- Link to the skills table, full install and local `SKILL.md`. Give the mascot a pose that shows the job. Save the illustration and table icon under the skill’s `assets/` directory.
+- Use the public links for [all skills](https://github.com/3rd-Eden/visionairy#the-skills) and [the full install](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set). The installer does not copy the repository README. Keep `SKILL.md` and artwork links local. Give the mascot a pose that shows the job. Save the illustration and table icon under the skill’s `assets/` directory.
 - Give a request someone can try. State the prerequisites, what leaves the project and any side effects before the affected step.
 - Show an observable result. Which decision in `VISION.md` makes it right? Change one condition and show when the skill should stay out of the way.
 - Link to the skill that supplies the input and the one that uses the result. Name the decision or artifact they share.

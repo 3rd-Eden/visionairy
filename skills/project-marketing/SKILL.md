@@ -1,9 +1,9 @@
 ---
 name: project-marketing
-description: Use for public marketing of an already named software project, including corrections to a pending vision before a marketing pass resumes. Covers npm descriptions and keywords, README writing, voice and tone, visual identity, GitHub About, topics and link previews, release tweets, articles and launch campaigns. Never load for naming, comparing README versions, desk checks, developer task testing or API design.
+description: Use for public marketing of a named software project and corrections to a pending marketing vision. Covers discovery through normal use, optional attribution, npm descriptions and keywords, README writing, voice and tone, visual identity, GitHub About, topics and link previews, tweets, articles and launch campaigns. Skip naming, README comparisons, desk checks, developer task testing, debugging and API design.
 when_to_use: >-
-  Skip this skill for “Help me name this new package” (project-naming), “Can a developer complete this task with the README alone?” (synthetic-developer-testing) or “Simplify the public API” (writing-code).
-  Invoke for “Improve just the npm description and keywords”, “Bring some of that personality into the quick start”, “Carry the theme past the first example”, “Review our visual identity”, “Draft our launch campaign” or “Give this library a full marketing pass.”
+  Skip this skill for “Help me name this package” (project-naming), “Can a developer complete this task with the README alone?” (synthetic-developer-testing) or “Why does the footer print twice?” (writing-code).
+  Invoke for “Could this package market itself through its reports?”, “Improve just the npm description and keywords”, “Bring some personality into the quick start”, “Carry the theme past the first example”, “Review our visual identity”, “Draft our launch campaign” or “Give this library a full marketing pass.”
 ---
 
 **Start every marketing task with the target project’s `VISION.md`. A generated vision requires explicit owner confirmation before any marketing.** This includes reviews, keyword edits, GitHub changes and visual work.
@@ -26,6 +26,10 @@ Check public exports, CLI help, tests and shipped examples for actual behavior. 
 - For a full pass, update the local description, keywords and consumer README, preserve contributor information, prepare visuals and apply the GitHub settings after verification. Finish with a timed launch campaign in chat. Report packaging issues separately. Leave publish rules, ignore files, dependencies and versions unchanged.
 - After the vision step, limit a focused request to the requested material. For a single tweet or article, deliver just that copy. For a review, give findings and concrete alternatives in chat. Leave files unchanged.
 - Choosing a name belongs to project-naming. Use synthetic-developer-testing for independent checks of whether developers can complete a technical task, including desk checks. Keep brand appeal and sharing separate from developer tests. Send API friction to writing-code. Do not redesign the project to improve the example.
+
+**For a full pass, a general marketing review, README generation or a request about discovery through use or attribution, read [discovery through use](references/discovery-through-use.md).** Check what people already pass in and share, including commands and settings that carry the project name. Trace every consumer of the inputs and outputs, including agents and automation. Keep promotion out of their inputs. Identify existing ways a new reader could discover the project before proposing a change. Skip stale results, extra sharing chores and pitches to existing users. No suggestion is a valid result.
+
+Keep ideas in chat before any campaign. When writing a public README, follow the [README credit instructions](references/discovery-through-use.md#when-writing-a-public-readme). If the owner wants the credit and the consumer checks pass, put only the linked ball of yarn on the last line. Leave unrelated focused requests alone. Send rendering bugs to writing-code.
 
 **Read [voice and tone](references/voice.md) before every full pass and before writing or reviewing public prose.** Use it for the README, metadata, captions, posts and articles. Find a line that sounds like the author. Identify what the reader already knows and which decision needs an explanation. Check meaning against behavior, then edit for a natural voice. Use the same care in the last example as in the opening.
 

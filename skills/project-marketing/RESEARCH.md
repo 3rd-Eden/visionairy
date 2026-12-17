@@ -16,7 +16,8 @@ The original brief starts with a maintenance cost. A package that nobody adopts 
 4. Preserve personality. Primus and its Transformers family, Argh and Timbers show how references can reward recognition. Flying Dutchman illustrates a naming theme only. Its current contents reserve the name. Someone who misses the joke must still be able to use the package.
 5. Include distinctive artwork and visible evidence of the result. Prefer an animated GIF for motion. Use a screenshot when the result is clear in one frame. Treat the image shown before someone clicks a shared repository link as its own design task. The author singled out Gum's purple and pink packaging, continuous background, large lettering and short purpose line.
 6. Write like the maintainer explaining a real decision. Check that the reader can predict the result. Preserve the author's humor where it helps.
-7. Finish a full pass with a timed campaign **in chat**. Give the author an opening tweet, follow-ups, a complete article and a tweet for the article. Leave posting to the author.
+7. Check what people pass in and what they receive. Look for an existing path to a new reader that leaves agent inputs and automation intact.
+8. Finish a full pass with a timed campaign **in chat**. Give the author an opening tweet, follow-ups, a complete article and a tweet for the article. Leave posting to the author.
 
 ## Separate responsibilities
 
@@ -39,6 +40,7 @@ The [saved cases](evals/cases.json) cover a themed, complete micro package with 
 | [Voice and tone](#write-like-the-person-who-built-it) | Keep the author's voice and explain the choice. | Can a reader predict what changes with a different input? |
 | [Launch campaign](#give-people-something-worth-sharing) | Give each post a separate job. | What could someone try after seeing just this post? |
 | [Discovery](#help-someone-find-it-without-knowing-the-name) | Check different words and search surfaces. | Does a task query find a suitable package without its name? |
+| [Discovery through use](#when-the-result-reaches-someone-else) | Follow the result to the next reader. | Does the reader have a reason to follow the link? |
 | [Experimental design](#how-to-test-these-decisions) | Test tasks independently and ask humans about reactions. | Which result would change the recommendation? |
 
 This review continued in the original workshop context. It used published studies, platform documentation, public examples and the author's screenshot. The four direct checks cover registry search, text extraction, a published example and wording in five READMEs. No human or simulated participant compared drafts for this review.
@@ -261,6 +263,37 @@ These observations from local checkouts suggest changes to test with readers.
 We checked the first distinction with `agent-models` 0.4.0 locally. With an empty candidate list, `tier('haiku', [])` returned `undefined`. Specifying 4.5 returned the `low` band. Specifying 5.5 returned `default`. Both versions returned an empty `models` array. The reader needs to know whether to specify a version, check for missing prices or supply more candidates.
 
 For an independent check, give different readers the same task with the old or revised text. Ask what will happen before they run the command. Change one input and ask again. Record predictions, incorrect actions and requests for help. Then ask which line they remember and whether it sounds like the maintainer. Keep that judgment separate from developer task success. [Readability formulas](https://www.ahrq.gov/talkingquality/resources/writing/tip6.html) miss much of what makes a passage understandable. A shorter sentence can still hide the actor.
+
+### What the command tells you
+
+In an isolated review of Diagnostics, the agent checked who reads the logs. It missed the name already present in an input. A maintainer can send a teammate a reproduction command that starts with `DIAGNOSTICS=queue`. The teammate can learn which library controls the trace without adding a word to the log.
+
+The [development examples](https://github.com/3rd-Eden/diagnostics/blob/94164af010e7fc8b72c509636378bef20f6b3dac/README.md#processenv) use `DEBUG`. The [Node adapter](https://github.com/3rd-Eden/diagnostics/blob/94164af010e7fc8b72c509636378bef20f6b3dac/adapters/process.env.js#L9-L11) reads `DEBUG || DIAGNOSTICS`. We ran a logger named `queue` with each variable set separately. Both printed `queue: retry`. With `DEBUG=web` and `DIAGNOSTICS=queue` together, the logger stayed silent. The [browser adapter](https://github.com/3rd-Eden/diagnostics/blob/94164af010e7fc8b72c509636378bef20f6b3dac/adapters/hash.js#L9-L11) also accepts `#diagnostics=queue`. This verifies the options. How often people exchange them remains unknown.
+
+### When the result reaches someone else
+
+The person who picks a tool and the person who first sees its work can be different people. The [discovery guide](references/discovery-through-use.md) checks who else uses that work before considering a link.
+
+**What we missed in Visionairy.** A contributor can read `VISION.md` on GitHub. An agent loads it on every task. A byline would consume context each time. The same problem applies to a review passed to another agent. The [README extraction check](#direct-check-2-what-a-package-search-agent-can-read) also shows why the rendered page alone cannot establish what an agent receives.
+
+The owner ruled out distributing evaluation results. A snapshot ages as the project changes. Asking authors to maintain extra documentation for us adds work. A prompt for someone who has already adopted the tool serves a different purpose. For an optional README credit, the owner chose a single linked ball of yarn at the bottom of the page. It needs no image file and stays out of agent inputs.
+
+There was a simpler fix in our own guides. In a clean project install, all 11 guides pointed to `../../README.md` for the skills table and installation instructions. All 22 links resolved to a missing `.agents/README.md`. The guides now point to the public sections and keep their own instructions local.
+
+| What the reader wants | Examples in use | What to check |
+| --- | --- | --- |
+| Who made this? | [cosplaying](https://github.com/3rd-Eden/cosplaying#set-the-attribution-text) links to the package by default. Teams can change the byline and point it to their policy. [Renovate](https://docs.renovatebot.com/configuration-options/#prfooter) lets maintainers set the last line of a generated pull request. [Sphinx](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_show_sphinx) has a switch for the generator credit. | Does the owner want the credit? Can they remove it without losing a required disclosure? |
+| Why did this happen? | [ESLint rules](https://eslint.org/docs/latest/extend/custom-rules) can supply a documentation URL that an editor shows at a violation. | Does the link explain this rule? Can the host already show it? |
+| Can I reproduce it? | A [Prettier bug report](https://github.com/prettier/prettier/issues/20048) links to the playground. [StackBlitz](https://developer.stackblitz.com/guides/integration/open-from-github) lets readers open a project's example. | Can the reader try a public example without exposing the sender's data? |
+| Is this still passing? | [GitHub Actions](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) lets maintainers copy a workflow badge into a README. | Which branch does it describe? Can the recipient see it? Does it load an external resource? |
+
+**Who gets to decide?** In [T3 Code at revision 74f98bd](https://github.com/pingdotgg/t3code/blob/74f98bd35a8b4eac9961862a3c080efd90c4110a/apps/web/src/components/GitHubStarPrompt.tsx), the prompt checks for an existing star and offers a choice. The button calls the action. Dismissal is recorded. This path gives no evidence that connecting GitHub adds a star. On a shared machine, even the connected account can belong to someone else. A plain link lets the reader choose on GitHub.
+
+[GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) restrict advertising in other people's accounts and inauthentic activity. [Google's link spam examples](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) include links distributed in site templates and footers to manipulate rankings. Keep optional credit relevant and visible. A small font cannot fix an unwanted promotion. The [CLI guidelines](https://clig.dev/#output) explain why a line added to standard output can also reach the next program in a pipe.
+
+**Check the destination.** We sent `<small>Made with [Example](https://example.org/).</small>` to [GitHub's Markdown endpoint](https://docs.github.com/en/rest/markdown/markdown#render-a-markdown-document) in `gfm` mode. It kept the link and removed the tags. An HTML anchor inside `<small>` gave the same result. Markdown emphasis survived. Check other renderers separately.
+
+**What would count as success?** In [Aral and Walker's randomized trial](https://aisel.aisnet.org/icis2010_submissions/44/), personal messages led to more adoptions per message. Broadcasts reached more people and led to more adoptions overall. That Facebook study cannot predict adoption from a README credit. Try the handoff with and without the proposed link. Ask recipients to explain a result or reproduce it. Ask senders whether they would keep the link. Treat actual reuse as separate evidence.
 
 ### Give people something worth sharing
 

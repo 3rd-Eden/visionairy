@@ -1,12 +1,12 @@
 # Use Subscriptions
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![A weekly plan with 35% left and one day to go has more to spare than one with 70% left and six days to go.](assets/use-subscriptions.png)
 
 I’ve already paid for the subscription. How much work can I give another agent before the allowance resets?
 
-**In progress.** [Try the skill](../../README.md#try-a-skill-in-progress) and check the quota report against your provider’s usage screen. If the numbers disagree, [tell us](../../CONTRIBUTING.md#give-feedback-on-a-skill) which allowance and reset time you saw. Leave account details out.
+**In progress.** [Try the skill](https://github.com/3rd-Eden/visionairy#try-a-skill-in-progress) and check the quota report against your provider’s usage screen. If the numbers disagree, [tell us](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#give-feedback-on-a-skill) which allowance and reset time you saw. Leave account details out.
 
 [Use Subscriptions](SKILL.md) compares remaining quota with time until reset, chooses a covered model and sends it one assignment. Several workers can run at once if their edits stay in separate files. The agent that assigned the work checks the result.
 

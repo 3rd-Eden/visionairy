@@ -1,6 +1,6 @@
 # Project Marketing
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![Timbers expands c to cwd and keeps both keys in the result.](assets/project-marketing.png)
 
@@ -32,28 +32,38 @@ Look at the short key. It’s still there. A reader who expects a rename would m
 
 The [worked example](RESEARCH.md#direct-check-3-the-first-example-in-timbers) explains why the published quick start failed and how we tested this one.
 
+## How can someone discover a tool through use?
+
+> Could someone discover our package while debugging an application that uses it?
+
+A teammate sends you a command to reproduce a bug. The command starts with `DIAGNOSTICS=queue`. Now you have a name to look up, even if you never chose the logging library.
+
+[Diagnostics already supports that name](RESEARCH.md#what-the-command-tells-you). Its examples use `DEBUG`. In a development shell with `DEBUG` unset, either spelling can enable the same logger. The log stays exactly the same.
+
+> People forward our release reports. Could someone discover the package that way?
+
+A reviewer sees “Three changes need a second signature.” Their next question is probably “Which changes count?” A link beside the count in the HTML report can explain the rule and introduce the tool. The JSON that CI reads stays exactly the same.
+
+Now suppose the same HTML becomes the next agent’s prompt. Every run would put an extra link in its context. Leave the report alone. The same applies to a public `VISION.md` and a review that another agent picks up.
+
+A full pass includes this [check for discovery through use](references/discovery-through-use.md). The agent looks for someone who could discover the project during normal use. A welcome screen reaches people who already have it. Evaluation scores go stale. If nothing fits, the agent moves on.
+
+See [how cosplaying and other tools handle attribution](RESEARCH.md#when-the-result-reaches-someone-else) and [how we test the recommendation](evals/README.md#discovery-through-use).
+
 ## What you get
 
 ```mermaid
-flowchart LR
-    V{Project VISION.md?} -->|Established| R[Read the vision]
-    V -->|No| S[Run Visionairy first]
-    V -->|Pending| Q{Owner confirms?}
-    S --> Q
-    Q -->|Revise| S
-    Q -->|Yes| R
-    R --> A[Audience, outcome and scope]
-    A --> C[One verified use case]
-    B[Public API and examples] --> C
-    C --> D[Description and keywords]
-    C --> E[README and visuals]
-    H[Theme and voice] --> E
-    E --> F[Contributor instructions in CONTRIBUTING.md]
-    D --> P[Verify the project promise]
-    E --> P
-    P --> J[Apply permitted GitHub settings]
-    J --> G[Five tweets and an article in chat]
-    H --> G
+flowchart TD
+    V{Vision confirmed?} -->|No| S[Ask the owner<br/>about the draft]
+    S --> V
+    V -->|Yes| C[Verify a<br/>use case]
+    C --> D[Write the README and metadata<br/>Prepare visuals and contributor notes]
+    D --> P{Can a new reader benefit<br/>without changing<br/>another input?}
+    P -->|Yes| A[Show the idea in chat]
+    P -->|No| J[Verify the work]
+    A --> J
+    J --> K[Apply permitted GitHub settings]
+    K --> G[Five tweets and an article in chat]
 ```
 
 **Confirm a new vision before marketing starts.** If the project has no `VISION.md`, Visionairy drafts it at the project root. The agent shows the proposed audience, purpose, scope and assumptions in a confirmation popup. In a text-only host, it asks in chat. It waits for your answer and asks again after revisions. An existing approved vision needs no new confirmation. Reviews and file restrictions keep new drafts in chat when the agent cannot edit `VISION.md`.
@@ -83,3 +93,5 @@ The [research notes](RESEARCH.md#research-findings) cover discovery, package sta
 ## Where this fits
 
 [Visionairy](../visionairy/README.md) defines the purpose. [Project Naming](../project-naming/README.md) chooses the name. [Synthetic developer testing](../synthetic-developer-testing/README.md) checks whether developers can complete a technical task. Project Marketing keeps the public API intact. It can flag adoption problems for [Writing Code](../writing-code/README.md).
+
+[🧶](https://github.com/3rd-Eden/visionairy/tree/main/skills/project-marketing)

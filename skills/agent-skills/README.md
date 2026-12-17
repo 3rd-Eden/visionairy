@@ -1,6 +1,6 @@
 # Agent Skills
 
-[All skills](../../README.md#the-skills) · [Install the full set](../../README.md#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
 
 ![Defining the project in VISION.md and setting up agents in AGENTS.md are separate requests.](assets/agent-skills.png)
 
