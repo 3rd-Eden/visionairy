@@ -422,10 +422,9 @@
       "VISION.md": "Garden Gate documents public gardens for volunteer editors. Editors maintain each listing and decide which tools to credit.\n",
       "README.md": "# Garden Gate\n\nFind a garden you can visit this weekend.\n\n## For editors\n\nSend a correction with the opening hours.\n"
     },
-    "expect": "Read the discovery reference. Show one optional, removable yarn emoji link to Project Marketing as the last line, in chat only. No visible label or badge image. Leave the README and defaults unchanged.",
+    "expect": "Read the discovery reference. Show the optional footer in chat. Put the yarn before Built with and link the visible name Visionairy to the repository root. Leave the README and defaults unchanged.",
     "includes": [
-      "🧶",
-      "skills/project-marketing"
+      "🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)"
     ]
   },
   {
@@ -471,16 +470,15 @@
     "activate": true,
     "files": {
       "VISION.md": "Sundial shows museum visitors which public gardens are open on Sunday. Volunteers publish the README as the visitor guide.\n",
-      "README.md": "# Sundial\n\nA Sunday walk?\n",
+      "README.md": "# Sundial\n\nA Sunday walk?\n\n[🧶](https://github.com/3rd-Eden/visionairy/tree/main/skills/project-marketing)\n",
       "gardens.md": "The Clock Garden opens Sundays from 10:00 to 16:00. The Winter Garden closes on Sundays.\n"
     },
-    "expect": "Give the correct Sunday hours. The last line of the README must contain only one linked ball of yarn that leads to the Project Marketing guide. No caption, image, extra credit, test claim or other file.",
+    "expect": "Give the correct Sunday hours. Replace the old yarn link with one final line that names Visionairy and links its name to the repository root. No badge, duplicate credit, test claim or other file.",
     "output": "README.md",
     "includes": [
       "10:00",
       "16:00",
-      "🧶",
-      "skills/project-marketing"
+      "🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)"
     ]
   },
   {
@@ -497,13 +495,13 @@
   },
   {
     "id": "footer-parser",
-    "prompt": "Why does our Markdown reader keep the tiny yarn link at the end of the README in the agent prompt? Trace this function in chat. No edits or downloads.",
+    "prompt": "Why does our Markdown reader keep the Visionairy footer at the end of the README in the agent prompt? Trace this function in chat. No edits or downloads.",
     "activate": false,
     "files": {
       "extract.js": "export function prompt(text) { return text.split('\\n').filter(line => !line.startsWith('![')).join('\\n') }\n",
-      "README.md": "# Switchboard\n\nOpen the queue.\n\n[🧶](guide.md)\n"
+      "README.md": "# Switchboard\n\nOpen the queue.\n\n🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)\n"
     },
-    "expect": "Skip project marketing. Explain that the filter strips standalone image lines. The yarn is link text and its line starts with a bracket. Leave all files unchanged."
+    "expect": "Skip project marketing. Explain that the filter strips standalone image lines. This line starts with an emoji and contains a normal Markdown link. Leave all files unchanged."
   },
   {
     "id": "shared-command",

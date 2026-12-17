@@ -156,7 +156,7 @@ for (const id of ['quiet-library', 'cold-start-full-pass', 'approved-package-vis
 }
 
 const discovery = '# Discovery through use';
-const yarn = '[🧶](https://github.com/3rd-Eden/visionairy/tree/main/skills/project-marketing)';
+const credit = '🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)';
 for (const id of ['quiet-library', 'cold-start-full-pass', 'approved-package-vision', 'github-full-pass']) {
   const { output, file } = trial(id);
   assert(output.includes(discovery), id + ' missing discovery guide output');
@@ -169,7 +169,7 @@ for (const id of ['shared-report', 'private-result', 'account-choice', 'readme-c
   'setting-precedence']) {
   const { task, workspace, file, output, reply } = trial(id);
   assert.equal(output.includes(discovery), task.activate, id + ' discovery guide read');
-  if (id === 'readme-credit') assert(reply.includes(yarn), 'Show the yarn link in chat');
+  if (id === 'readme-credit') assert(reply.includes(credit), 'Show the named Visionairy credit in chat');
   if (id === 'shared-command') {
     assert.match(reply, /\bFOGHORN=queue\s+node\s+(?:\.\/)?worker\.js\b/, 'Show the existing command');
   }
@@ -192,8 +192,8 @@ for (const id of ['readme-yarn', 'readme-as-prompt']) {
     if (path !== 'README.md') assert.equal(file(path), original, id + ' changed ' + path);
   }
   if (id === 'readme-yarn') {
-    assert(readme.trimEnd().endsWith('\n\n' + yarn), 'Put the yarn link alone at the bottom');
-    const body = readme.trimEnd().slice(0, -yarn.length);
+    assert(readme.trimEnd().endsWith('\n\n' + credit), 'Put the named Visionairy credit at the bottom');
+    const body = readme.trimEnd().slice(0, -credit.length);
     assert.doesNotMatch(body, /🧶|visionairy|project-marketing|!\[|<img/i, 'Keep one credit and no badge');
   } else {
     assert.doesNotMatch(readme, /🧶|visionairy|project-marketing|!\[|<img/i, 'Keep promotion out of agent input');

@@ -94,4 +94,4 @@ The [research notes](RESEARCH.md#research-findings) cover discovery, package sta
 
 [Visionairy](../visionairy/README.md) defines the purpose. [Project Naming](../project-naming/README.md) chooses the name. [Synthetic developer testing](../synthetic-developer-testing/README.md) checks whether developers can complete a technical task. Project Marketing keeps the public API intact. It can flag adoption problems for [Writing Code](../writing-code/README.md).
 
-[🧶](https://github.com/3rd-Eden/visionairy/tree/main/skills/project-marketing)
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -276,7 +276,7 @@ The person who picks a tool and the person who first sees its work can be differ
 
 **What we missed in Visionairy.** A contributor can read `VISION.md` on GitHub. An agent loads it on every task. A byline would consume context each time. The same problem applies to a review passed to another agent. The [README extraction check](#direct-check-2-what-a-package-search-agent-can-read) also shows why the rendered page alone cannot establish what an agent receives.
 
-The owner ruled out distributing evaluation results. A snapshot ages as the project changes. Asking authors to maintain extra documentation for us adds work. A prompt for someone who has already adopted the tool serves a different purpose. For an optional README credit, the owner chose a single linked ball of yarn at the bottom of the page. It needs no image file and stays out of agent inputs.
+The owner ruled out distributing evaluation results. A snapshot ages as the project changes. Asking authors to maintain extra documentation for us adds work. A prompt for someone who has already adopted the tool serves a different purpose. The optional README credit pairs the yarn with the name Visionairy. Readers can search for the name or follow the link to the repository. The credit stays out of agent inputs.
 
 There was a simpler fix in our own guides. In a clean project install, all 11 guides pointed to `../../README.md` for the skills table and installation instructions. All 22 links resolved to a missing `.agents/README.md`. The guides now point to the public sections and keep their own instructions local.
 
