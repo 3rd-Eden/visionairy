@@ -27,12 +27,14 @@ Check three things in `plan/recognizers/` before you hand it over.
 At the end of the reply you get a command like this one. **Running it starts a separate job** that can use other models, change files and incur charges. Check the plan, permitted providers and spending limits first.
 
 ```text
-/goal Use $executing-agent-work with plan/recognizers/GOAL.md at revision 1. Implement the Button and Link recognizers. Finish when independent checks of the integrated build confirm five distinct sources per component and reject the agreed lookalikes. Report gaps and total cost.
+/goal Use $executing-agent-work with plan/recognizers/GOAL.md at revision 1. Implement the Button and Link recognizers. Delegate each implementation assignment to a fresh subagent without chat history. Select the cheapest eligible model and a supported reasoning effort for each first attempt. Finish when independent checks of the integrated build confirm five distinct sources per component and reject the agreed lookalikes. Report gaps and total cost.
 ```
 
 Paste the generated line into [Codex](https://learn.chatgpt.com/docs/developer-commands?surface=app). On a host without that command, paste the plain objective the skill supplies. The planning step leaves your active goal alone.
 
-The line names [Executing Agent Work](../executing-agent-work/README.md). It resumes the recorded revision, coordinates workers and calls [Verifying Agent Work](../verifying-agent-work/README.md) when the build is ready. Install all three on the host that will run the plan. You only need to start one goal.
+Start the goal in a fresh chat to keep the planning conversation out of the coordinator's context. [Executing Agent Work](../executing-agent-work/README.md) gives each implementation worker its own packet and accepted inputs. The Link worker can use a finished test runner without paying to read the conversation that produced it. Once the build is ready, the coordinator calls [Verifying Agent Work](../verifying-agent-work/README.md). Install all three on the execution host.
+
+If you explicitly request local implementation or a review with no build, [the goal instructions](references/goal.md#start-with-three-lines) preserve that limit. “Plan only” keeps this chat from starting work. It leaves the later execution decision with you.
 
 ## Who writes the tests?
 

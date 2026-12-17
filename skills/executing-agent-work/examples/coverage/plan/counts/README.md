@@ -1,6 +1,6 @@
 # Print the source count
 
-Revision 1. This plan is approved for the local example. Work offline. Use the current session to implement the remaining change. No worker delegation, downloads or installs. An independent verifier may inspect this example in a fresh session on the same host if authorized. No other providers.
+Revision 1. This plan is approved for the local example. Work offline. Use only native workers on the current account. No other providers, downloads or installs. Check eligible editors and their price order on this host. Delegate the CLI to the cheapest eligible editor in a fresh context. Reserve a separate session for independent verification.
 
 ## Agreement
 
@@ -17,5 +17,5 @@ The library assignment owns `count.mjs` and `count.test.mjs`. Recheck it with `n
 Read [the goal](GOAL.md). This starts work on the example.
 
 ```text
-/goal Use $executing-agent-work with plan/counts/GOAL.md at revision 1. Finish the source counter. Finish when independent checks confirm the library, command and shipped tests meet R1 through R3. Report gaps and total cost.
+/goal Use $executing-agent-work with plan/counts/GOAL.md at revision 1. Finish the source counter. Delegate each implementation assignment to a fresh subagent without chat history. Select the cheapest eligible model and a supported reasoning effort for each first attempt. Finish when independent checks confirm the library, command and shipped tests meet R1 through R3. Report gaps and total cost.
 ```

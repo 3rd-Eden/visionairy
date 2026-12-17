@@ -6,16 +6,17 @@ Use the project's existing record or `PROGRESS.md` beside the plan README. The c
 
 Keep a compact index of the current revision, accepted outputs, active workers, next eligible work, blocked IDs and checks still owed. Link to evidence. Keep one dated receipt per assignment attempt. For long jobs, group older receipts by batch and read only the entries needed for the current decision.
 
-- Before launch, record the assignment, attempt ID, tier, expected result, owned files, accepted inputs, checkout and any active worker handle. Check for an existing attempt before claiming the work.
+- Before launch, check for an existing attempt. Record the assignment, attempt ID, expected result, owned files, accepted inputs and checkout. Record the cheapest eligible choice, reasons for skipping cheaper options and the requested effort. Mark the work ready until the host confirms the launch.
+- On launch, record the returned handle, fresh context setting and route. Distinguish the requested model from the model confirmed by the host. Mark missing measurements unknown. For an explicit local run, cite the user's instruction. For a blocked launch, record the concrete reason.
 - After each return or interruption, inspect the files and record the actual route, deployment, effort, cost, changed paths, command, expected and observed result, status, blocker and next action. Identify setup faults separately from failed submissions. Preserve a partial patch. Do not start a duplicate while an earlier attempt could still write.
 - On resume, match the revision and evidence to the current tree. Check accepted prerequisites before using them. Reconcile active workers and missing receipts. A changed requirement needs a new plan decision. Recheck affected work and keep unrelated results.
 - Track planning once, coordination, every worker attempt including failures and repairs, integration and verification. Use unique receipts. Do not add a parent total to child charges it includes. Report actual charges by currency, estimates with their basis, subscription usage and unknowns separately. If anything is unpriced, give the known subtotal and say the total is unknown. A missing meter is no evidence of zero cost.
 
 A compact entry can be enough.
 
-> Revision 1 · CLI · attempt 1 · local editor · effort unknown
+> Revision 1 · CLI · attempt 1 · fresh worker `cli-1` · native editor · lowest eligible tier · medium effort
 >
-> Added `show.mjs`. `node show.mjs Link a b b` printed `Link 2` as required. Combined checks passed. Usage unreported. Next, verify this build. Keep library acceptance and the original planning charge.
+> Requested and confirmed `editor-a`. The cheaper reader cannot write. Added `show.mjs`. `node show.mjs Link a b b` printed `Link 2` as required. Combined checks passed. Usage unreported. Next, verify this build. Keep library acceptance and the original planning charge.
 
 ## Verification handoff
 

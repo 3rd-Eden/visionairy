@@ -1,25 +1,28 @@
 ---
 name: executing-agent-work
-description: Start or resume an approved implementation plan. Coordinate assignments, integrate the build, recover failed work, track spend and invoke verifying-agent-work for acceptance. Use for a saved plan, its GOAL.md or a request to carry out a schedule. Skip plan creation, a single worker packet, unrelated edits and verification alone.
+description: Start or resume an approved plan. Delegate implementation to fresh subagents on the cheapest eligible models. Integrate the build, recover failed work, track spend and invoke verifying-agent-work. Use for a saved plan, its GOAL.md or a request to carry out a schedule. Skip planning, a single worker packet, unrelated edits and verification alone.
 when_to_use: >-
   Invoke for “Implement the approved plan”, “Resume these assignments from the progress log” or “Finish the build from plan/reports/GOAL.md”.
   Skip this skill for “Plan the feature” (use planning-agent-work), “Write this function” (use writing-code) or “Check the finished release against the plan” (use verifying-agent-work).
 compatibility: Uses the host's available workers and project tools. Optional price lookup uses agent-models 0.4.0.
 ---
 
-Read the user's request, applicable project instructions, `VISION.md` if present and the named plan. **Take responsibility for the integrated result.** If you received only a worker packet, do that assignment and return its evidence. Never start another coordinator or set another goal.
+Read the request, project instructions and `VISION.md` if present. If you received a worker packet, do only that assignment, return its evidence and never delegate it again.
+
+**As coordinator, launch a fresh subagent for each implementation assignment.** Select the cheapest eligible model and a supported reasoning effort for each first attempt. Apply this to ordinary requests to run a plan and to `/goal`. Keep scheduling, acceptance, integration and cost tracking here. Implement personally only when the user explicitly requests or authorizes that mode. Never start another coordinator or set another goal.
 
 ## Recover the job
 
-1. Locate the checkout, `GOAL.md` if supplied, plan README, revision, handoffs, limits and completion conditions. Follow the user's current scope. An existing approved plan can work without a goal file. A draft, research task or request to prepare a goal gives no permission to build.
+1. Start with the named plan's README, `GOAL.md` if supplied and current progress. Identify the checkout, revision, limits and completion conditions. Open only the packets and evidence needed for the next decision. Skip installed examples and evals. Follow the user's current scope. A draft, research task or request to prepare a goal gives no permission to build.
 2. Read [the progress record procedure](references/progress.md). Compare the requested revision with the plan, goal, packets, progress and current files. Resolve a mismatch before acting on affected work. Preserve user edits. Check for running workers and partial changes before starting replacements. Do not silently adopt new requirements.
 3. Reconstruct accepted, active, ready and blocked assignments. Recheck the evidence that releases each dependency against the current files. Preserve valid work. Reopen stale results and invalidate dependent evidence. Keep independent work moving. Stop for the owner on a conflict with project intent or an unresolved choice that changes the outcome.
 
 ## Run the ready work
 
-- Follow [worker selection](references/dispatch.md) before dispatch, on resume and before escalation. Use the cheapest eligible first attempt for each assignment. Respect the user's choice of provider, permissions, capacity and budget. If the user requests local implementation or delegation is unavailable, work sequentially yourself where authorized. Record the actual route.
-- Start only assignments whose prerequisites hold. Run independent work concurrently where allowed. Isolate or sequence writes to shared files, generated outputs and other contested resources. Give integration one owner. Reserve budget and capacity for required checks.
-- Expand a shared packet with its specific row, decision IDs and accepted inputs. Give each fresh worker just the relevant instructions, paths, constraints, interface, expected behavior, local checks and return format. Keep the planning conversation and independent probes out. Prohibit delegation. For repeated work, check the pilot results before expanding the next batch.
+- Follow [worker selection](references/dispatch.md) before dispatch, on resume and before escalation. Refresh the actual worker options. A planner's inability to launch agents or its recommendation to use the current session does not decide execution access. Respect current user limits, project policy, host rules and budget.
+- **Dispatch even when only one assignment is ready.** A dependency controls when a worker starts. After the prerequisite passes, launch a new worker for the next packet. Run independent work concurrently within capacity. Isolate or sequence shared writes. Reserve capacity and budget for required checks.
+- Use a new context without inherited turns. On Codex use `spawn_agent` with `fork_turns: "none"` and explicitly select the eligible `model` and `reasoning_effort` where supported. Pass only the packet, project instructions and required accepted inputs. Exclude planning discussion, unrelated assignments, earlier transcripts and private verification inputs. For repeated work, expand only the assigned row. Check pilots before expanding the batch.
+- Confirm each launch from the host response. Save the worker handle and selected route. If no eligible fresh worker can start, record the specific constraint, blocked IDs and next step. Continue independent work. Never substitute a coordinator edit, an inherited conversation or an unapproved provider.
 - Inspect every submission and its changes. Reproduce the relevant check. Record the actual result, costs and next eligible work before releasing dependents. A worker's statement alone cannot release work. Save progress after each attempt and before a pause.
 
 ## Handle failures

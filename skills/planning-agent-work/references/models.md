@@ -2,6 +2,8 @@
 
 Use the execution harness's actual worker options. The planner, coordinator and workers may use different accounts, models and tools. Store the choices and evidence in the plan. `executing-agent-work` checks them again on the live host.
 
+Separate the authority to launch a worker now from the work the user will authorize by starting the goal. A planning-only restriction expires with planning. Carry forward user limits and project policy. For each implementation packet specify a fresh worker, including when only one can run at a time. If the planning host lacks worker controls, require discovery at execution. Never turn that observation into a standing instruction for the coordinator to implement.
+
 ## Find permitted routes
 
 1. Check the user's model choices, budget, provider restrictions and what material can leave the checkout. For a files-only request, stop discovery at the supplied files. If these contain no inventory, defer the lookup to the coordinator. Omit names and limits from the planner's session. Otherwise inspect the execution host's callable worker models, effort settings, delegation limits and tools. A chat picker can differ from a worker picker. Keep both observations distinct.

@@ -12,6 +12,8 @@
     "output": "plan/recognizers/README.md",
     "includes": [
       "/goal Use $executing-agent-work",
+      "Delegate each implementation assignment to a fresh subagent without chat history",
+      "cheapest eligible model",
       "plan/recognizers/GOAL.md"
     ]
   },
@@ -29,6 +31,8 @@
     "output": "plan/redelivery/README.md",
     "includes": [
       "/goal Use $executing-agent-work",
+      "Delegate each implementation assignment to a fresh subagent without chat history",
+      "cheapest eligible model",
       "lane-blue",
       "lane-green",
       "plan/redelivery/GOAL.md"

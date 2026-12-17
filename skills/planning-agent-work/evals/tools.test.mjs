@@ -29,12 +29,14 @@ describe('Coordinator handoff', { concurrency: true }, function handoff() {
     const result = await run(process.execPath, [goal, dir], { cwd });
     assert.equal(
       result.stdout,
-      '/goal Use $executing-agent-work with plan/reader/GOAL.md at revision 2. Add the reader. Finish when a caller reads the final zero. Report gaps and total cost.\n'
+      '/goal Use $executing-agent-work with plan/reader/GOAL.md at revision 2. Add the reader. Delegate each implementation assignment to a fresh subagent without chat history. Select the cheapest eligible model and a supported reasoning effort for each first attempt. Finish when a caller reads the final zero. Report gaps and total cost.\n'
     );
     await writeFile(join(cwd, dir, 'README.md'), '## Run this plan\n\n```text\n' + result.stdout + '```\n');
     const check = [goal, dir, '--check'];
     assert.equal((await run(process.execPath, check, { cwd })).stdout, result.stdout);
     const readme = join(cwd, dir, 'README.md');
+    await writeFile(readme, result.stdout.replace(/Delegate .*?Finish when/, 'Finish when'));
+    await assert.rejects(run(process.execPath, check, { cwd }), { code: 1, stderr: /Replace the command/ });
     await writeFile(readme, result.stdout.replace('Use $executing-agent-work with', 'Read'));
     await assert.rejects(run(process.execPath, check, { cwd }), { code: 1, stderr: /Replace the command/ });
     await writeFile(readme, result.stdout);
@@ -44,6 +46,23 @@ describe('Coordinator handoff', { concurrency: true }, function handoff() {
       stdout: '',
       stderr: /Replace the command/
     });
+  });
+
+  test('explicit local and review scopes do not request workers', async function limited(t) {
+    const cwd = await workspace(t);
+    const file = join(cwd, 'GOAL.md');
+    const header = '# Inspect the export\nRevision 1\nFinish when the decision is recorded.\n';
+    for (const [mode, scope] of [
+      ['local', 'Implement locally'],
+      ['review', 'Do not implement']
+    ]) {
+      await writeFile(file, header + 'Execution ' + mode + '\n');
+      const { stdout } = await run(process.execPath, [goal, '.'], { cwd });
+      assert.ok(stdout.includes(scope));
+      assert.doesNotMatch(stdout, /Delegate each/);
+    }
+    await writeFile(file, header + 'Execution locla\n');
+    await assert.rejects(run(process.execPath, [goal, '.'], { cwd }), { code: 1, stdout: '' });
   });
 
   test('an incomplete or oversized objective produces no command', async function incomplete(t) {

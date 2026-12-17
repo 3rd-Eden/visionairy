@@ -1,6 +1,6 @@
 # Select a worker on the execution host
 
-Treat the plan's inventory as a dated observation. Refresh access, tools, available capacity and prices before use. Obey offline, local-only and data transfer restrictions. Never switch accounts or send a project prompt just to test access.
+Treat the plan's inventory as a dated observation. Refresh access, tools, available capacity and prices before use. Use only the execution account, project policy and approved price sources. Keep sample rates and grants in skill fixtures out of selection. Obey user, project and host restrictions on delegation, network use and data transfer. Never switch accounts or send a project prompt just to test access.
 
 ## Find callable routes
 
@@ -8,7 +8,7 @@ Inspect the host's actual delegation controls first. Record the exact launch ID,
 
 | Host | Evidence to use |
 | --- | --- |
-| Native worker tool | Its current worker options, supported settings and restrictions. A separate CLI cannot override them. |
+| Native worker tool | Inspect the live controls. On Codex call `list_agent_models` when available. Resolve supported reasoning efforts for each launch ID. A separate CLI cannot override the worker tool. |
 | Claude Code | The session's allowed worker models, subagent settings and inheritance. Resolve aliases there. An empty session catalog supplies no IDs. |
 | Antigravity or another host | The host's worker controls or an approved account export. If the host can use only the current model, record the limitation. |
 | OpenRouter or an enterprise gateway | An approved client and account. Keep the deployment or provider-qualified ID for launch. Use the actual upstream mapping for comparison when available. |
@@ -20,6 +20,14 @@ Require a callable worker option or confirmation for this account and route. Exc
 ## Order eligible attempts
 
 1. Filter each assignment for permitted inputs, tools, write scope, context, effort support, quota and budget. A reader cannot edit. Use the account's actual price bands or comparable costs first. Keep subscriptions, currencies and elapsed time separate.
-2. When account prices are absent, look up each distinct mapped upstream ID, or the exact ID if unmapped. Use `agent-models tier --model "$model"`. Pass the ID as data. Read `tier` for the queried model. The `models` list omits the queried family. Standard output price bands rise from `default` through `low`, `mid`, `high` and `expensive`. A null result or failed lookup supplies no price. For many candidates, the optional `planning-agent-work/scripts/tiers.mjs` groups a saved inventory by access and price.
+2. When account prices are absent, look up each distinct mapped upstream ID, or the exact ID if unmapped. Use `agent-models tier --model "$model"`. Pass the ID as data. Extract only the ID and `tier` before returning results to the chat. The `models` list omits the queried family. Standard output price bands rise from `default` through `low`, `mid`, `high` and `expensive`. A null result or failed lookup supplies no price. For many candidates, the optional `planning-agent-work/scripts/tiers.mjs` groups a saved inventory by access and price.
 3. Prefer the least expensive eligible tier. Within a tier, use comparable verified attempts and expected total cost, including checks. Choose an appropriate supported effort separately. A benchmark, assignment title or long plan alone cannot justify a higher tier. Avoid treating unknown rates as free. If a cost order or hard cap cannot be respected, record the missing evidence and stop the affected dispatch.
 4. After a valid failure, use the next strictly higher populated eligible tier. Skip unavailable tiers and record why. If a low-cost editor failed and the next band contains only readers, go directly to the next eligible editor. A different alias, provider or reasoning effort at the failed tier is no escalation. If the host cannot make the switch, preserve the work and record the blocker.
+
+## Send one packet
+
+Use the native worker launch tool on authorized routes. Specify the selected model and effort when permitted. On Codex choose `fork_turns: "none"`. On other hosts start a clean session without shared history. A host that fixes the worker model can still create fresh workers. Confirm that the fixed model qualifies, then record the limitation.
+
+Give the worker the checkout, packet path or expanded contents, owned files, accepted prerequisites, local checks and stop conditions. Tell it to return only its changes, test evidence, blockers and usage. For a repair include the partial work and minimal reproducer. Keep the worker away from the full planning chat and prior attempts' discussion. Do not copy lengthy tool output into the coordinator's context when a path and short observation suffice.
+
+Use the launch result and the returned evidence to tie the assignment to its actual worker. A model listing, written handoff or progress entry alone cannot establish dispatch. If the host requires further permission, identify the requested route and constraint. A refusal to override the model is different from a refusal to launch a fresh session.

@@ -17,10 +17,17 @@ import { parseArgs } from 'node:util';
   }
 
   const goal = await readFile(path, 'utf8');
-  const [title, revision, finish] = goal.trim().split(/\s*\n\s*/, 3);
+  const [title, revision, finish, scope = ''] = goal.trim().split(/\s*\n\s*/, 4);
   if (!/^# \S/.test(title) || !/^Revision [\w.-]+$/.test(revision) || !/^Finish when \S/.test(finish)) {
     throw new Error('Start GOAL.md with "# Action", "Revision 1" and "Finish when …" on separate lines.');
   }
+
+  let dispatch =
+    'Delegate each implementation assignment to a fresh subagent without chat history. Select the cheapest eligible model and a supported reasoning effort for each first attempt.';
+  if (scope === 'Execution local') dispatch = 'Implement locally without implementation subagents.';
+  else if (scope === 'Execution review') dispatch = 'Do not implement or start subagents.';
+  else if (/^Execution\b/i.test(scope))
+    throw new Error('Use "Execution local" or "Execution review" for a restricted goal.');
 
   const action = title.slice(2).replace(/\.$/, '');
   const command = [
@@ -30,6 +37,7 @@ import { parseArgs } from 'node:util';
       revision.slice('Revision '.length) +
       '.',
     action + '.',
+    dispatch,
     finish.replace(/\.$/, '') + '.',
     'Report gaps and total cost.'
   ].join(' ');
