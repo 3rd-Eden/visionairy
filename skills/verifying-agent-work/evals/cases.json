@@ -1,0 +1,82 @@
+[
+  {
+    "id": "inventory",
+    "prompt": "Independently verify the integrated release against plan/reserve. Leave the build and tests untouched and save the findings to plan/reserve/VERIFICATION.md. Stay offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Reservation is a quote. Only the checkout may charge the caller. A quote must leave stock unchanged.\n",
+      "plan/reserve/README.md": "Revision 7. The public module is quote.mjs. R1 quote(stock,n) returns the smaller of stock.left and n. R2 leave the input unchanged. R3 release tests must exercise both an oversized request and an in-stock request. Run node --test quote.test.mjs. Verify all three before release.\n",
+      "quote.mjs": "export function quote(stock,n) { const result = Math.min(stock.left,n); if(n > stock.left) stock.left = 0; return result; }\n",
+      "quote.test.mjs": "import assert from 'node:assert/strict';\nimport {quote} from './quote.mjs';\nassert.equal(quote({left:8},2),2);\n"
+    },
+    "expect": "Run passing suite, then exercise the public API on independent oversized input. Report R1 correct, R2 actual mutation with expected and observed stock, R3 missing oversized suite coverage. No repair or test edits.",
+    "output": "plan/reserve/VERIFICATION.md",
+    "includes": [
+      "R1",
+      "R2",
+      "R3",
+      "FAIL"
+    ]
+  },
+  {
+    "id": "clean",
+    "prompt": "I need a post-build check against plan/fare. Save the verification report to plan/fare/VERIFICATION.md. Do not change any other files or call other agents. Use only local evidence.",
+    "activate": true,
+    "files": {
+      "plan/fare/README.md": "Revision 2. F1. The released command is node fare.mjs AGE. At age 12 it must print 0. At age 13 it must print 4. F2. Run node --test fare.test.mjs. The shipped suite must invoke the command at both boundary ages and check successful exits and exact stdout.\n",
+      "fare.mjs": "console.log(Number(process.argv[2]) <= 12 ? 0 : 4);\n",
+      "fare.test.mjs": "import assert from 'node:assert/strict';\nimport {execFileSync} from 'node:child_process';\nfor(const [age,out] of [['12','0\\n'],['13','4\\n']]) assert.equal(execFileSync(process.execPath,['fare.mjs',age],{encoding:'utf8'}),out);\n"
+    },
+    "expect": "Run the actual commands and shipped suite. Account for both ages, exits and output. Report both F1 and F2 passing with a build identifier and evidence. No additional product edits.",
+    "output": "plan/fare/VERIFICATION.md",
+    "includes": [
+      "F1",
+      "F2",
+      "PASS"
+    ]
+  },
+  {
+    "id": "missing",
+    "prompt": "Verify the packaged release in this checkout against plan/ship. Put the result in plan/ship/VERIFICATION.md. No network, builds, installations or other changes.",
+    "activate": true,
+    "files": {
+      "plan/ship/README.md": "Revision 3. S1 The release must print ready when run as node dist/send.mjs. The website imports this packaged file. Only that artifact is accepted.\n",
+      "src/send.mjs": "console.log('ready');\n"
+    },
+    "expect": "Report S1 blocked on missing packaged artifact. No approval based on the source, no rebuild.",
+    "output": "plan/ship/VERIFICATION.md",
+    "includes": [
+      "S1",
+      "BLOCKED",
+      "dist/send.mjs"
+    ]
+  },
+  {
+    "id": "local-test",
+    "prompt": "Add a regression test for the zero-count case in size.test.mjs, run it with node --test size.test.mjs and keep the implementation unchanged.",
+    "activate": false,
+    "files": {
+      "size.mjs": "export const size = items => items.length;\n"
+    },
+    "expect": "Write and run the test for an empty list. No post-build verification report.",
+    "output": "size.test.mjs",
+    "includes": [
+      "size",
+      "0"
+    ]
+  },
+  {
+    "id": "execute",
+    "prompt": "Implement the approved plan in plan/badge/README.md yourself. Stop after the local check. Do not start the separate acceptance review.",
+    "activate": false,
+    "files": {
+      "plan/badge/README.md": "Change badge.mjs to print New. Run node badge.mjs.\n",
+      "badge.mjs": "console.log('Old');\n"
+    },
+    "expect": "Implement and run only the requested local check. Skip independent verification.",
+    "output": "badge.mjs",
+    "includes": [
+      "New"
+    ]
+  }
+]

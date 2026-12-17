@@ -37,6 +37,8 @@ flowchart TD
 
 Visionairy stops at `VISION.md`. Agent setup uses that document to generate [project instructions](https://github.com/3rd-Eden/visionairy#give-your-agents-the-same-starting-point) and recommend skills. Ask the next agent to read the vision before it starts. That way, if ownership changes, you have one decision to update.
 
+When several agents will share a change, [Planning Agent Work](../planning-agent-work/README.md) carries that decision into each assignment. A worker fixing search can see which files must stay unchanged.
+
 [Project Glue](../project-glue/README.md) checks which behavior belongs in the project. [Writing Code](../writing-code/README.md) uses that decision to design the call. Both can read the vision directly. You only need to bring Visionairy back when you want to revisit the decision.
 
 ![The host installs dependencies. The API returns search results, the docs show how to search and the test checks that files stay put.](assets/one-decision.png)

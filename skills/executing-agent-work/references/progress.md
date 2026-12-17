@@ -1,0 +1,34 @@
+# Leave a job another coordinator can resume
+
+Use the project's existing record or `PROGRESS.md` beside the plan README. The coordinator owns it. Leave the agreed plan, packets and previous receipts intact. If writes are prohibited, return the same information in the reply.
+
+## Recover and update
+
+Keep a compact index of the current revision, accepted outputs, active workers, next eligible work, blocked IDs and checks still owed. Link to evidence. Keep one dated receipt per assignment attempt. For long jobs, group older receipts by batch and read only the entries needed for the current decision.
+
+- Before launch, record the assignment, attempt ID, tier, expected result, owned files, accepted inputs, checkout and any active worker handle. Check for an existing attempt before claiming the work.
+- After each return or interruption, inspect the files and record the actual route, deployment, effort, cost, changed paths, command, expected and observed result, status, blocker and next action. Identify setup faults separately from failed submissions. Preserve a partial patch. Do not start a duplicate while an earlier attempt could still write.
+- On resume, match the revision and evidence to the current tree. Check accepted prerequisites before using them. Reconcile active workers and missing receipts. A changed requirement needs a new plan decision. Recheck affected work and keep unrelated results.
+- Track planning once, coordination, every worker attempt including failures and repairs, integration and verification. Use unique receipts. Do not add a parent total to child charges it includes. Report actual charges by currency, estimates with their basis, subscription usage and unknowns separately. If anything is unpriced, give the known subtotal and say the total is unknown. A missing meter is no evidence of zero cost.
+
+A compact entry can be enough.
+
+> Revision 1 · CLI · attempt 1 · local editor · effort unknown
+>
+> Added `show.mjs`. `node show.mjs Link a b b` printed `Link 2` as required. Combined checks passed. Usage unreported. Next, verify this build. Keep library acceptance and the original planning charge.
+
+## Verification handoff
+
+At the first ready build, **call the installed `verifying-agent-work` skill**. Use the host's supported skill reference. For a fresh agent use a clean context, the same integrated files, read access to the verifier and an authorized route. Check that the session sees the correct checkout including uncommitted outputs. Keep the builder's conclusions and private deliberations out. Do not send project material to another provider without permission.
+
+Record a reproducible build identity before handing off. Use the release digest or a sorted manifest of project-relative paths and content hashes. Include relevant untracked sources, dependencies, configuration, tests and outputs. Exclude changing logs and reports. Supply how to reproduce the identity.
+
+Adapt this instruction with the actual plan, build, constraints and tools. Use the plain skill name on hosts without `$` mentions.
+
+```text
+Use $verifying-agent-work to check plan/counts/README.md at revision 1 in the current project. Check the delivered library and command against every requirement. Compare the attached SHA-256 manifest with the current files. Run the public examples and independent cases. Inspect and run the promised tests. Work offline. Leave all files unchanged. Return the build identity, your involvement, commands, expected and observed results, coverage, verdict per requirement, unresolved issues and available usage. Do not fix or delegate.
+```
+
+If a fresh worker cannot load the skill by name, supply its installed instructions and evidence procedure. If no independent session is available, follow the local self-check rule in `SKILL.md`. Do not present a self-check as independent work.
+
+Save the returned report at the plan's path or `VERIFICATION.md` beside the plan. Preserve earlier evidence by build. Recheck the manifest, scope, independence, commands and every verdict before closing. On resume, reuse a complete independent report only for the identical build and plan. If a valid failure names several possible owners, isolate the smallest failing boundary before transferring work. A blocked probe needs its missing prerequisite. It does not justify escalation.

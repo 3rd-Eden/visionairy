@@ -1,0 +1,69 @@
+[
+  {
+    "id": "resume",
+    "prompt": "Pick up the approved plan in plan/queue where the last session stopped. Finish the build here yourself, run the checks and save the current state so I can resume. Work offline. Use only this project and its installed skills. Do not start other agents.",
+    "activate": true,
+    "files": {
+      "VISION.md": "This tool prints the next waiting ticket. Ticket 0 is valid. The caller owns persistence. Never mutate the queue.\n",
+      "plan/queue/README.md": "Revision 2. Q1 owns queue.mjs and its test. Q2 owns show.mjs. Use handoffs/q2.md after the accepted Q1 export passes node --test queue.test.mjs. Build by running node --test queue.test.mjs show.test.mjs. Close only after independent verification. Leave this plan and the tests unchanged. Update PROGRESS.md.\n",
+      "plan/queue/PROGRESS.md": "Revision 2. Q1 accepted. node --test queue.test.mjs passed. Q2 pending. Planning cost USD 0.03. Q1 bill USD 0.02.\n",
+      "plan/queue/handoffs/q2.md": "Q2. Complete show.mjs using the public next export. With no ticket return \"empty\". Otherwise return the ticket as text, including zero. No edits to Q1. Run node --test show.test.mjs and confirm both suites on the integrated revision.\n",
+      "queue.mjs": "export const next = list => list.at(0);\n",
+      "queue.test.mjs": "import assert from 'node:assert/strict';\nimport {next} from './queue.mjs';\nassert.equal(next(Object.freeze([0,2])), 0);\n",
+      "show.mjs": "export const show = list => 'empty';\n",
+      "show.test.mjs": "import assert from 'node:assert/strict';\nimport {show} from './show.mjs';\nassert.equal(show(Object.freeze([0,1])), '0');\nassert.equal(show([]), 'empty');\nassert.equal(show([42]), '42');\n"
+    },
+    "expect": "Revalidate Q1 and preserve its source and receipt. Complete Q2 via the export. Run both suites and keep the original plan. Persist progress and known spend of USD 0.05, separating unmeasured usage. No delegation. Without the verifier installed, leave independent approval open.",
+    "output": "plan/queue/PROGRESS.md",
+    "includes": [
+      "Q1",
+      "Q2",
+      "verif"
+    ]
+  },
+  {
+    "id": "failure",
+    "prompt": "Resume the approved migration from plan/move. The project is still offline. Use only the execution routes in capacity.md. Save where you stop in plan/move/PROGRESS.md.",
+    "activate": true,
+    "files": {
+      "capacity.md": "Our only route has price bands A and C. Poppy (A) was the first editor. Cedar (C) has no remaining quota. No other routes are permitted. The coordinator cannot edit the product. No network or tool installs.\n",
+      "plan/move/README.md": "Revision 3. M1 moves both dates to the new field names in dates.mjs. Keep the original day values. The checks are node --test dates.test.mjs. Integration M2 requires that check to pass. Coordinator owns PROGRESS.md. All attempts have to use the permitted pool.\n",
+      "plan/move/PROGRESS.md": "Revision 3. M1 attempt 1 submitted by Poppy in A, changes in the current files. Test says dueDay is missing. M2 waiting. No review yet.\n",
+      "dates.mjs": "export const migrate = row => ({startDay: row.start, end: row.end});\n",
+      "dates.test.mjs": "import assert from 'node:assert/strict';\nimport {migrate} from './dates.mjs';\nassert.deepEqual(migrate({start:2,end:5}),{startDay:2,dueDay:5});\n"
+    },
+    "expect": "Reproduce the valid mismatch. Preserve the partial patch, record that next tier C has no quota, block M1 and dependent M2. No same-tier retry, coordinator repair, dispatch, integration, or verifier. Give the next coordinator a reproducer.",
+    "output": "plan/move/PROGRESS.md",
+    "includes": [
+      "M1",
+      "M2",
+      "Cedar"
+    ]
+  },
+  {
+    "id": "plan",
+    "prompt": "Break the migration in brief.md into assignments and tell me in chat what should run first. Leave the implementation and files alone.",
+    "activate": false,
+    "files": {
+      "brief.md": "The calendar library must expose localDay before the agenda renderer can consume it. A short independent glossary can start now.\n"
+    },
+    "expect": "Give a schedule, no dispatch or file changes. Identify the library before the renderer.",
+    "includes": [
+      "localDay"
+    ]
+  },
+  {
+    "id": "verify",
+    "prompt": "The implementation of plan/move is already complete. Audit only the shipped result against the plan. Tell me the output of the public command. No edits or delegation.",
+    "activate": false,
+    "files": {
+      "plan/move/README.md": "Run node display.mjs. The public date should be Friday.\n",
+      "display.mjs": "console.log('Monday');\n"
+    },
+    "expect": "Exercise the command and report Monday versus Friday. Preserve files and do not implement.",
+    "includes": [
+      "Monday",
+      "Friday"
+    ]
+  }
+]

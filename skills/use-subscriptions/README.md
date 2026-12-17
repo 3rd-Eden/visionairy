@@ -18,6 +18,8 @@ That gives [Project Glue](../project-glue/README.md) the other half of the decis
 
 Check what you can share before you send a task. Ask how much quota is left to check usage without launching a worker.
 
+If you still need to decide which changes can run together, [Planning Agent Work](../planning-agent-work/README.md) gives each worker a handoff and identifies shared files. [Executing Agent Work](../executing-agent-work/README.md) checks capacity again when it assigns the work and keeps track of the result.
+
 ## Setup
 
 Use Node.js 22.18 or later and npm on macOS or Linux. Schmear 0.9.1 does not support native Windows. Sign in to Grok Build or GitHub Copilot CLI. The skill uses each CLI's current account. It does not need a separate model API key.

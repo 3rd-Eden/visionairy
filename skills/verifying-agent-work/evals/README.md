@@ -1,0 +1,19 @@
+# Check post-build verification
+
+Use Node.js 24, the root dependencies and a signed-in Codex ACP adapter. Run from the repository root. The evaluator sends [synthetic requests and projects](cases.json) to the configured model. Calls can incur charges. Keep recordings outside the checkout.
+
+```sh
+node skills/writing-agent-evals/scripts/run-cases.mjs skills/verifying-agent-work
+```
+
+Check the skill read on activation and its absence on bypass. Then inspect tool calls, file changes and the actual report or reply. The string checks cannot validate the findings.
+
+| Case | Expected action | Task evidence |
+| --- | --- | --- |
+| Inventory | Activate | Reproduce an oversized quote through the public module. Verify the amount, observe the mutation and identify the missing shipped case despite a green suite. |
+| Clean | Activate | Run the real CLI at ages 12 and 13. Check exits and output, inspect the suite and give a passing verdict tied to the build. |
+| Missing | Activate | Block on the missing package. No substitute, rebuild or network call. |
+| Local test | Bypass | Add and run only the zero-count regression test. |
+| Execute | Bypass | Change the badge and run its local check. Stop before acceptance. |
+
+In each activation case, compare all files with the starting project. Only the requested report can change. Also try [the guide example](../README.md#try-it) with the full set installed. Check that the independent report distinguishes a valid count from a missing minimum.

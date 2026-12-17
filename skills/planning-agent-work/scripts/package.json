@@ -1,0 +1,7 @@
+{
+  "name": "@3rd-eden/planning-agent-work-tools",
+  "private": true,
+  "dependencies": {
+    "agent-models": "0.4.0"
+  }
+}

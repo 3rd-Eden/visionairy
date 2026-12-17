@@ -63,3 +63,5 @@ Give another developer the documentation and tests. Could they replace the imple
 [Project Glue](../project-glue/README.md) helps decide which part we own. [Writing Code](../writing-code/README.md) designs and implements the call. Writing Tests protects the promise we made. If you want to know whether a new developer would discover `end(0)` on their own, give [Synthetic Developer Testing](../synthetic-developer-testing/README.md) the job without showing them the answer.
 
 [Writing Agent Evals](../writing-agent-evals/README.md) checks the agent that wrote the test. [Run the evaluations](evals/README.md) to see whether its test catches a broken release and accepts a different implementation.
+
+For a finished build, [Verifying Agent Work](../verifying-agent-work/README.md) checks the public behavior and whether the shipped tests cover the cases in the plan.

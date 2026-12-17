@@ -24,6 +24,8 @@ await preview(source, { width, ratio: '16:9' });
 
 These are [API sketches](references/interfaces.md). Check `VISION.md` before moving the calculation. Who decides how to round? Can we crop the image? When the caller already knows the height, keep that call useful too.
 
+If another agent will build the caller, use [Planning Agent Work](../planning-agent-work/README.md) to give both workers the same rounding rule and expected dimensions. [Executing Agent Work](../executing-agent-work/README.md) combines the changes and asks [Verifying Agent Work](../verifying-agent-work/README.md) to try the caller with the real library.
+
 ```js
 await preview(source, { width, height });
 ```
