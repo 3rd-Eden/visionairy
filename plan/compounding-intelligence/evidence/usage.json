@@ -1,0 +1,261 @@
+{
+  "through": "2026-12-17T15:55:09Z",
+  "usdPerMillion": [
+    "uncached input",
+    "cached input",
+    "output"
+  ],
+  "rates": {
+    "gpt-6-luna": [
+      0.1,
+      0.01,
+      0.5
+    ],
+    "gpt-6.2-sol": [
+      2,
+      0.1,
+      10
+    ],
+    "gpt-6.3-astra": [
+      8,
+      0.4,
+      40
+    ]
+  },
+  "entries": [
+    {
+      "id": "workerHandoff",
+      "model": "gpt-6.3-astra",
+      "responses": 1,
+      "input": 183795,
+      "cached": 183555,
+      "output": 1372,
+      "usd": 0.130222
+    },
+    {
+      "id": "checkHandoff",
+      "model": "gpt-6.3-astra",
+      "responses": 1,
+      "input": 185191,
+      "cached": 183792,
+      "output": 378,
+      "usd": 0.0998288
+    },
+    {
+      "id": "trialProtocol",
+      "model": "gpt-6.3-astra",
+      "responses": 1,
+      "input": 190880,
+      "cached": 189877,
+      "output": 1497,
+      "usd": 0.1438548
+    },
+    {
+      "id": "trialControls",
+      "model": "gpt-6.3-astra",
+      "responses": 1,
+      "input": 193012,
+      "cached": 192398,
+      "output": 722,
+      "usd": 0.1107512
+    },
+    {
+      "id": "trialNotes",
+      "model": "gpt-6.3-astra",
+      "responses": 1,
+      "input": 193943,
+      "cached": 193009,
+      "output": 446,
+      "usd": 0.1025156
+    },
+    {
+      "id": "coordinationThroughGrading",
+      "model": "gpt-6.3-astra",
+      "responses": 70,
+      "input": 4110480,
+      "cached": 4036414,
+      "output": 20731,
+      "usd": 3.0363336
+    },
+    {
+      "id": "failedIsolationProbe",
+      "model": "gpt-6-luna",
+      "responses": 2,
+      "input": 19788,
+      "cached": 17700,
+      "output": 242,
+      "usd": 0.0005068,
+      "seconds": 9.034
+    },
+    {
+      "id": "passedIsolationProbe",
+      "model": "gpt-6-luna",
+      "responses": 2,
+      "input": 20279,
+      "cached": 17941,
+      "output": 239,
+      "usd": 0.00053271,
+      "seconds": 9.411
+    },
+    {
+      "id": "independentChecks",
+      "model": "gpt-6.3-astra",
+      "responses": 4,
+      "input": 46609,
+      "cached": 41031,
+      "output": 3293,
+      "usd": 0.1927564,
+      "seconds": 75.192
+    },
+    {
+      "id": "A1",
+      "model": "gpt-6-luna",
+      "responses": 5,
+      "input": 52994,
+      "cached": 49674,
+      "output": 919,
+      "usd": 0.00128824,
+      "seconds": 24.004
+    },
+    {
+      "id": "B1",
+      "model": "gpt-6-luna",
+      "responses": 3,
+      "input": 31676,
+      "cached": 28711,
+      "output": 560,
+      "usd": 0.00086361,
+      "seconds": 14.734
+    },
+    {
+      "id": "C1",
+      "model": "gpt-6-luna",
+      "responses": 3,
+      "input": 32550,
+      "cached": 29076,
+      "output": 839,
+      "usd": 0.00105766,
+      "seconds": 21.188
+    },
+    {
+      "id": "D1",
+      "model": "gpt-6.3-astra",
+      "responses": 4,
+      "input": 42985,
+      "cached": 39698,
+      "output": 845,
+      "usd": 0.0759752,
+      "seconds": 26.177
+    },
+    {
+      "id": "B2",
+      "model": "gpt-6-luna",
+      "responses": 3,
+      "input": 31974,
+      "cached": 28707,
+      "output": 896,
+      "usd": 0.00106177,
+      "seconds": 24.693
+    },
+    {
+      "id": "C2",
+      "model": "gpt-6-luna",
+      "responses": 3,
+      "input": 32487,
+      "cached": 29093,
+      "output": 816,
+      "usd": 0.00103833,
+      "seconds": 21.302
+    },
+    {
+      "id": "D2",
+      "model": "gpt-6.3-astra",
+      "responses": 3,
+      "input": 32101,
+      "cached": 28958,
+      "output": 830,
+      "usd": 0.0699272,
+      "seconds": 24.867
+    },
+    {
+      "id": "A2",
+      "model": "gpt-6-luna",
+      "responses": 3,
+      "input": 31488,
+      "cached": 28570,
+      "output": 594,
+      "usd": 0.0008745,
+      "seconds": 15.814
+    },
+    {
+      "id": "C3",
+      "model": "gpt-6-luna",
+      "responses": 5,
+      "input": 54492,
+      "cached": 50860,
+      "output": 837,
+      "usd": 0.0012903,
+      "seconds": 24.164
+    },
+    {
+      "id": "D3",
+      "model": "gpt-6.3-astra",
+      "responses": 4,
+      "input": 42876,
+      "cached": 39686,
+      "output": 853,
+      "usd": 0.0755144,
+      "seconds": 27.653
+    },
+    {
+      "id": "A3",
+      "model": "gpt-6-luna",
+      "responses": 3,
+      "input": 31615,
+      "cached": 28544,
+      "output": 785,
+      "usd": 0.00098504,
+      "seconds": 18.751
+    },
+    {
+      "id": "B3",
+      "model": "gpt-6-luna",
+      "responses": 4,
+      "input": 42858,
+      "cached": 39489,
+      "output": 968,
+      "usd": 0.00121579,
+      "seconds": 22.741
+    }
+  ],
+  "escalations": [],
+  "excludedPriorWork": [
+    {
+      "id": "otherFirstTurnWork",
+      "model": "gpt-6.3-astra",
+      "responses": 95,
+      "input": 13499964,
+      "cached": 13271973,
+      "output": 36806,
+      "usd": 8.6049572
+    },
+    {
+      "id": "earlierResearch1",
+      "model": "gpt-6-luna",
+      "responses": 10,
+      "input": 290388,
+      "cached": 261189,
+      "output": 1590,
+      "usd": 0.00632679
+    },
+    {
+      "id": "earlierResearch2",
+      "model": "gpt-6.2-sol",
+      "responses": 8,
+      "input": 230871,
+      "cached": 208148,
+      "output": 1541,
+      "usd": 0.0816708
+    }
+  ]
+}

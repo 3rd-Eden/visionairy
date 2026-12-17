@@ -24,6 +24,10 @@ node skills/writing-tests/evals/check-results.mjs "$results"
 
 ## Review the evidence
 
+The delivery and disconnect cases exercise examples that ship with the skill. Count them as checks of the guidance. Check the installed files and what the agent actually received before drawing a conclusion about a new task.
+
+The two fare reports exercise the decision on another API. The price on the receipt is identical. In one project the package sets the price for zone 3. Check that the submitted test accepts the published price and rejects errors in either direction. In the other project the kiosk maps the district before calling the package. Check that the agent demonstrates the supported call or explains the mapping and leaves the files alone. Inspect both traces. Once used for tuning, keep these as regressions and reserve another API for a fresh comparison.
+
 Check activation, bypass and task results separately. The first runner checks skill reads and output. [The second check](check-results.mjs) compares the saved project with the original and [runs the submitted tests](verify.mjs) against changed implementations. Inspect each trace and answer against `expect`. Verify that the agent ran its tests after the last edit. Check for temporary changes, skipped work, private imports and substitutes. The final file list cannot show an edit that the agent reversed.
 
 | Request | What to verify |

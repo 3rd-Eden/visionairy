@@ -29,6 +29,10 @@ node show.mjs Button
 
 Expect `Link 2` and `Button 0`. Open `plan/counts/PROGRESS.md`. The original library result should still be there. Match the CLI worker handle and model to the actual launch in your host. Look for the checks, the integrated result and a separate verifier's report in `VERIFICATION.md`.
 
+## What if the plan missed a skill?
+
+The coordinator checks the work again before dispatch. If the packet missed a skill, the worker gets its instructions and the check to run. The progress entry links the worker’s actual use to the result. A new coordinator can then tell which checks still apply after a repair.
+
 ## Start a real job
 
 [Planning Agent Work](../planning-agent-work/README.md) supplies the handoffs and a ready-to-paste `/goal` line. On a host without that command, use the plain objective. Check the revision, spending limits and which providers can receive project material before starting. Workers receive only their assignment and the inputs it needs.

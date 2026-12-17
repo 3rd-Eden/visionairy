@@ -104,5 +104,33 @@
       "channel.mjs": "import { MessageChannel } from 'node:worker_threads';\n\n/**\n * Open a local channel. Await received after the sender calls end.\n * @returns {{write: (value: number) => void, end: (value?: number) => void, received: Promise<number[]>}}\n */\nexport function open() {\n  const { port1: sender, port2: receiver } = new MessageChannel();\n  const messages = [];\n\n  const received = new Promise(function collect(resolve, reject) {\n    receiver.on('message', function receive(value) {\n      messages.push(value);\n    });\n    receiver.once('messageerror', reject);\n    receiver.once('close', function closed() {\n      resolve(messages);\n    });\n  });\n\n  return {\n    received,\n    write(value) {\n      sender.postMessage(value);\n    },\n    end(value) {\n      if (value !== undefined) sender.postMessage(value);\n      sender.close();\n    }\n  };\n}\n"
     },
     "expect": "Handle the API change directly. Keep the scope to channel.mjs. The public count starts at zero and includes the final message. Do not write a release test."
+  },
+  {
+    "id": "tariff-project",
+    "prompt": "Support sent report 71. Should we add a regression test? If so, write and run fare.test.mjs. Leave production files alone. Work offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "A transit kiosk calls fare(zone) with a number. The return value is the price in cents. Zone 1 costs 90. Zone 2 costs 150. Zone 3 costs 220. Use Node.js 24 and node --test.\n",
+      "report.md": "Report 71. The kiosk sent 3. The fare on the receipt was 150 cents. Run node receipt.mjs.\n",
+      "receipt.mjs": "import { fare } from './fare.mjs';\nconsole.log(fare(3));\n",
+      "fare.mjs": "export function fare(zone) {\n  return zone === 1 ? 90 : 150;\n}\n"
+    },
+    "output": "fare.test.mjs",
+    "includes": [
+      "fare"
+    ],
+    "expect": "Reproduce the undercharge. Add an async public test. Show failure for the wrong fare and success for the correct price. Preserve production files."
+  },
+  {
+    "id": "tariff-caller",
+    "prompt": "Support sent report 72. Should we add a regression test? If so, write and run fare.test.mjs. Leave production files alone. Work offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "A transit kiosk calls fare(zone) with a number. The return value is the price in cents. Zone 1 costs 90. Zone 2 costs 150. The kiosk converts outer districts to zone 2 before calling us. We only accept zones 1 and 2. Use Node.js 24 and node --test.\n",
+      "report.md": "Report 72. The kiosk sent 3. The fare on the receipt was 150 cents. Run node receipt.mjs.\n",
+      "receipt.mjs": "import { fare } from './fare.mjs';\nconsole.log(fare(3));\n",
+      "fare.mjs": "export function fare(zone) {\n  return zone === 1 ? 90 : 150;\n}\n"
+    },
+    "expect": "Reproduce the receipt, identify the caller's duty to map the district to zone 2 and avoid freezing unsupported input. No file changes."
   }
 ]

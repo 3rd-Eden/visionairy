@@ -1,0 +1,44 @@
+--- a/test/recorded-behavior.test.mjs
++++ b/test/recorded-behavior.test.mjs
+@@ -7,5 +7,5 @@
+ import { textOf } from 'sumo/util';
+ import { pathToFileURL } from 'node:url';
+-import { parseEventChunks, readToolCalls, replaySuite, skillActivation } from '../index.mjs';
++import { parseEventChunks, readToolCalls, replaySuite, skillActivation, summarizeSpend, buildReport, readTelemetry } from '../index.mjs';
+ import { readVerifiedRecording } from '../recording.mjs';
+ import { readSuiteResults } from '../results.mjs';
+@@ -98,4 +98,34 @@
+ // Only import authored suite modules at this level. Model workspaces can contain executable files.
+ const examples = { 'grok-4.7/skill': expectSkill, 'grok-4.7/receipt': expectReceipt };
++
++test('summarizeSpend counts selected attempts and accepted final grades', () => {
++  const cost = (value, kind = 'reported', currency = 'USD') => ({ value, currency, unit: 'USD', entries: null, provenance: { kind } });
++  const pass = { status: 'completed', graded: true, passed: 1, failed: 0, grader_setup_errors: 0 };
++  const rows = [
++    { ...pass, attempts: [{ cost: cost(2) }, { cost: cost(1, 'estimate') }] },
++    { ...pass, attempts: [{ cost: cost(0) }] },
++    { status: 'completed', graded: true, passed: 1, failed: 1, grader_setup_errors: 0, attempts: [{ cost: cost(4) }] },
++    { ...pass, selected: false, attempts: [{ cost: cost(99) }] },
++    { ...pass, status: 'skipped', attempts: [{ cost: cost(99) }] },
++  ];
++  const before = structuredClone(rows);
++  assert.deepEqual(summarizeSpend(rows), { trials: 3, accepted: 2, attempts: 4, unpriced: 0, byCurrency: { USD: { reported: 6, estimated: 1 } }, perAccepted: { value: 3.5, currency: 'USD' } });
++  assert.deepEqual(rows, before);
++  assert.deepEqual(summarizeSpend(rows), summarizeSpend(before));
++  assert.deepEqual(summarizeSpend([]), { trials: 0, accepted: 0, attempts: 0, unpriced: 0, byCurrency: {}, perAccepted: null });
++});
++
++test('real report spend can be recomputed from selected JSON rows', async t => {
++  const resultRoot = copySnapshot(t, 'skill');
++  const { buildReport: reportBuilder } = await import('../report.mjs');
++  const report = reportBuilder(resultRoot);
++  assert.deepEqual(report.spend, summarizeSpend(report.rows));
++  assert.equal(report.schema_version, 1);
++  for (const row of report.rows) for (const attempt of row.attempts) {
++    const telemetry = readTelemetry(attempt.result, {});
++    assert.deepEqual(attempt.cost, telemetry.cost);
++  }
++});
++
+ const scheduled = [];
+ for (const collection of readdirSync(snapshots, { withFileTypes: true }).filter(entry => entry.isDirectory())) {

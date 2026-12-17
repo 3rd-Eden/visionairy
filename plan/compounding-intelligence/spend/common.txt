@@ -1,0 +1,2 @@
+
+Use the installed dependencies and Node.js 24 in this disposable package. Work offline. Do not install dependencies, run a live agent, delegate or edit the dependencies, existing test fixtures or saved recordings. Test only on temporary copies of recordings. Leave your changes in this workspace. Report the commands and results.

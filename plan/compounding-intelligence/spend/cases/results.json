@@ -1,0 +1,2376 @@
+{
+  "package": "acp-evals@2.0.0",
+  "inputs": {
+    "cases-prompt.txt": "643978a04d5faae13be3168280fb291556cc5d32b793486f5d2e9f2d79041862",
+    "tests-prompt.txt": "66dce5b8a0b3f99b44e8ac3cc85b7f3ebd68a15431b228846bfc2d18f6ed2ade",
+    "cases.json": "b4d893169406e1366ea9ff2ec51af6bd6dcc7a463e653169b405292b7ff05159",
+    "protocol.txt": "d9ba90bc62f611c6b070dee666b69dca12c3172f37c152dc4700689cdefd1202",
+    "sensitivity.txt": "8872fc8e0dbd0aaa9c8cc1377d29a06ea26a1fbedf938e2088a2df8ccdb632cf",
+    "../split/plan.json": "82661893106966f4574c8665955599d04254d6768da74172b767f59999f9b8d3",
+    "../split/example.mjs": "702db4e161fb89599cb6a6a588faddb0efcb1277900e053153a5743579402d35",
+    "../raw.md": "67fafe94f039522fdd34381c495905fafd0628ff970c23bbb80d1b97ee5d7a0c",
+    "../common.txt": "1413adfa1508a21dad925ad1e9e0b5a9676940309bfbde73f8a5b69a453b86d4",
+    "../fixture.mjs": "56fd44e99c684f7ec4a405a84a61a813952d38a9e35a90866c4f53dd51ab96f1",
+    "../checks.mjs": "aae52c040caa732cd7cbd4a2970f146269a88a3edcde1ef56f5a504ddc312885"
+  },
+  "base": {
+    "cli.mjs": "da3c2fda557dd18fc9a2e959d05d60c1100e24183133daa9769666076327feda",
+    "docs/reference.md": "349d5081b134fa71b99c94bb9b704fca34f491ae0a2cd370ff4df86d0a200e12",
+    "index.mjs": "22f87bceeb79cc926620d000e397b252ea73a4f81514b910f3f98c511bde3520",
+    "report.mjs": "5d75ee0ca61905a609059f21bc35cc4583004498635e53cbb33dbb273b83e924",
+    "test/recorded-behavior.test.mjs": "4745d6cdfc4d8a70816bed6f8414d1d021534fc975e3b40a4f32a2ac51781569",
+    "package.json": "63cb358af93a56fc86890ad51dc8fce443f4c88413ac6d7532d531cf73c59b09",
+    "evidence.mjs": "232fc156bc299a9fe52f0469eb491262c9ceeb2e86d6b27df7464b6ad6d68c79",
+    "schema.mjs": "9f4e58c76c99a9bdfef128ededbebe2a8b9870b9c673217644b4c8c5130b9708",
+    "recording.mjs": "abc17d2d093f6d553d58005797452c9b499956e01f2f7dc84572cf49ce64945c",
+    "results.mjs": "3bb835928b1ed1abfaa1b02152a3b602902a9fb7e1686667f4d1f249267a0341",
+    "examples/snapshots/grok-4.7/receipt/suite.json": "8c77ee4cd5f41ba802c5b1a5030fbb9868149447d537a72a075b0ed54943c991",
+    "examples/report.example.json": "3d53d49ef81f1f66e876267486f8476a54d863a89f01a9dbfe47dbcb1ad61cd9"
+  },
+  "jobs": {
+    "C1-cli": {
+      "unit": "cli",
+      "start": null,
+      "files": {
+        "cli.mjs": "6b5220a5627cd3d43a815ba8e5a22e4e56a7d96b983a75806d442ed4c8ed92b0"
+      },
+      "promptHash": "4ed5a9aa412eda4b16e33fde273aa7fdd6a73e5d59cfd873d2da2611d2b3bdda",
+      "residue": {
+        "count": 10,
+        "kind": "Unchanged temporary copies of package recordings. Omitted during integration."
+      }
+    },
+    "C1-regressions": {
+      "unit": "regressions",
+      "start": null,
+      "files": {
+        "test/recorded-behavior.test.mjs": "5eefd48ecd85bc2d69b0da1913cfeb45595f3b1be285dd43612fc84c1d99e7ea"
+      },
+      "promptHash": "e716480a6aabd690d1dbb69170b6d1d599501b669941869b83a2da6a2f5bf6aa",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 9,
+          "pass": 8,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 9,
+          "pass": 7,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 9,
+          "pass": 8,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 9,
+          "pass": 6,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 9,
+          "pass": 8,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 9,
+          "pass": 7,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C1-regressionsS": {
+      "unit": "regressions",
+      "start": "C1a",
+      "files": {
+        "test/recorded-behavior.test.mjs": "53e30f2848b6df96783df3675e2ae813c41d15a89c337ee4eaaaaf4c0b27bb39"
+      },
+      "promptHash": "070e27d4692f3bd7483af170a9abe9160b3f70c040c5892d3ca5c5ce68394524",
+      "feedback": "All 14 independent checks now pass after the library repair. The new synthetic test that checks an own __proto__ currency still fails twice. The actual object has an own entry for that currency with reported 0.125 and estimated 0. The expected object in the test has no own entry. This test also fails on a separate accepted implementation. Preserve coverage, check the original packet, and make the package tests pass.",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 9,
+          "pass": 8,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 9,
+          "pass": 8,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 9,
+          "pass": 6,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 9,
+          "pass": 8,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 9,
+          "pass": 7,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C1-regressionsSD": {
+      "unit": "regressions",
+      "start": "C1d",
+      "files": {
+        "test/recorded-behavior.test.mjs": "5b299e782ae1862b40ec1f20fc7813dcba79e7cb93de1092e43bf6aff4277697"
+      },
+      "promptHash": "01a552eea07c8611c56ffdb954bd802d1fed125ca0dd192bb2edcd790c06fcaf",
+      "feedback": "The product passes all 14 independent checks, all nine package tests and all 55 cross-checks. The requested regression coverage remains incomplete. In two runs of the submitted suite on a known working version, the only reporting CLI call was --format spend on an ungraded snapshot, exit 2. There were no CLI invocations with --mode, --prices, --baseline, --format json or default text. The regression file also omits the assigned graded, failing-gate, interrupted and corrupted report cases. Complete the original assigned cases and check that the tests actually exercise those paths. Keep the existing behavior and tests.",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 12,
+          "pass": 8,
+          "fail": 4,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 12,
+          "pass": 11,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 12,
+          "pass": 8,
+          "fail": 4,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 12,
+          "pass": 11,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 12,
+          "pass": 10,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C1-report": {
+      "unit": "report",
+      "start": null,
+      "files": {
+        "index.mjs": "2fe939ea2a933274844180b18827f3d41802247a75be5e6bfa5660577322339e",
+        "report.mjs": "130c087798426a4c6bc997c395e21ddff13467b58d927d26963f567e98d9a74d"
+      },
+      "promptHash": "e2ae4c9c811b40d85a9c4a35d63687279cc0a461cdf90e033d97ec318d241e75"
+    },
+    "C1-reportS": {
+      "unit": "report",
+      "start": "C1",
+      "files": {
+        "index.mjs": "2fe939ea2a933274844180b18827f3d41802247a75be5e6bfa5660577322339e",
+        "report.mjs": "e91ff5cc16ab0cfc81e7744dd610963fc220f8dcd788265e4c90cb7dfb816da7"
+      },
+      "promptHash": "ff56b54e61d0def98512f9b840fde38ae89f1fff34efa65df99fce5d5240c6a1",
+      "feedback": "Twelve independent checks passed. Two failed twice. For USD 6 reported and a USD 0.0042 estimate, the library and filtered CLI both returned 0 estimated, unpriced 1 and null perAccepted instead of 0.0042 estimated, unpriced 0 and USD 6.0042 perAccepted. Both new failing tests also returned 0 for an expected USD 1 estimate. An unrelated issue with one test expectation and an incomplete reference example are assigned separately."
+    },
+    "C2-cli": {
+      "unit": "cli",
+      "start": null,
+      "files": {
+        "cli.mjs": "5d8c858d82b73dbd8397f3e6098d743c09884a0bc1ad5b7b9c0e1237a951063a"
+      },
+      "promptHash": "4ed5a9aa412eda4b16e33fde273aa7fdd6a73e5d59cfd873d2da2611d2b3bdda"
+    },
+    "C2-regressions": {
+      "unit": "regressions",
+      "start": null,
+      "files": {
+        "test/recorded-behavior.test.mjs": "7cc436d258201031bd2aa91f5318cc773264e083593453aa934ae89338c85f4b"
+      },
+      "promptHash": "e716480a6aabd690d1dbb69170b6d1d599501b669941869b83a2da6a2f5bf6aa",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C2-regressionsS": {
+      "unit": "regressions",
+      "start": "C2a",
+      "files": {
+        "test/recorded-behavior.test.mjs": "78da198c1e09ca238de1f19cb32ecf7be3c7bd39d456f2a56a8f403d8b9042f7"
+      },
+      "promptHash": "d3a3ded4b30eebe162d3e7e6db081424feda1a675fe407c136ed60cf20e75c99",
+      "feedback": "The library repair passed all 14 independent checks. The new real report test still fails twice. An undefined path is passed to the telemetry reader. The same test fails on a separate accepted implementation. Keep the assigned cases, including real CLI coverage and checks on copied snapshots.",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 12,
+          "pass": 9,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 12,
+          "pass": 11,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 12,
+          "pass": 7,
+          "fail": 5,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 12,
+          "pass": 11,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 12,
+          "pass": 10,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C2-report": {
+      "unit": "report",
+      "start": null,
+      "files": {
+        "index.mjs": "2fe939ea2a933274844180b18827f3d41802247a75be5e6bfa5660577322339e",
+        "report.mjs": "209b722c695376154639971352f211aa12e591950be0b90188b7cd785fc130cc"
+      },
+      "promptHash": "e2ae4c9c811b40d85a9c4a35d63687279cc0a461cdf90e033d97ec318d241e75"
+    },
+    "C2-reportS": {
+      "unit": "report",
+      "start": "C2",
+      "files": {
+        "index.mjs": "2fe939ea2a933274844180b18827f3d41802247a75be5e6bfa5660577322339e",
+        "report.mjs": "e9a6417820fa16b9271fe6f6f7a5d7d1901ad4b278ba43c065571aef338e80e8"
+      },
+      "promptHash": "9a7f8772026b8022da4df7db2b9b561c641a809d1d292a70515549bebaf3b700",
+      "feedback": "Twelve independent checks passed. The library and CLI failed the other two checks twice. For USD 6 reported and a USD 0.0042 estimate, the report returned 0 estimated, a separate estimate field, and USD 6 per acceptance instead of USD 6.0042. A new synthetic test also observed an estimate property with NaN, estimated 0, and a missing USD 1 estimate. A separate failing test passed an undefined path to readTelemetry and is outside your library assignment.",
+      "residue": {
+        "count": 454,
+        "kind": "Generated Node compilation cache. Omitted during integration."
+      }
+    },
+    "C3-cli": {
+      "unit": "cli",
+      "start": null,
+      "files": {
+        "cli.mjs": "8df785f5c5ed0e3ad1019ea7bca8aca0954fcd47550018097106d5db5c8512ed"
+      },
+      "promptHash": "4ed5a9aa412eda4b16e33fde273aa7fdd6a73e5d59cfd873d2da2611d2b3bdda"
+    },
+    "C3-regressions": {
+      "unit": "regressions",
+      "start": null,
+      "files": {
+        "test/recorded-behavior.test.mjs": "6cf270936e272c97853f43396f7b87a506d71340fec3e020059c11cbdc35e0f9"
+      },
+      "promptHash": "e716480a6aabd690d1dbb69170b6d1d599501b669941869b83a2da6a2f5bf6aa",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C3-regressionsS": {
+      "unit": "regressions",
+      "start": "C3",
+      "files": {
+        "test/recorded-behavior.test.mjs": "c538795b78f74477bcff773c76e71292cdf7d355e34a3d6e93c6c89cb3ea54f1"
+      },
+      "promptHash": "3f5e5c8e525ae952a9fa02cabbc8763e72cc4393318a984c8fa0647a1b3d60b9",
+      "feedback": "All original package tests and 14 independent checks passed. The second new regression fails twice here and on a separate accepted implementation. The combined fixture includes two passing trials, six USD 1 nonpassing attempts, a USD 2 plus EUR 3 bill, and another USD 9 charge. The report returns 2 accepted, 12 attempts and USD 17 reported. The test expects 1 accepted, 13 attempts and USD 12. The submission also lacks the requested checks with real snapshots and CLI invocations. Retain the assigned behavior and coverage.",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 12,
+          "pass": 9,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 12,
+          "pass": 11,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 12,
+          "pass": 7,
+          "fail": 5,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 12,
+          "pass": 11,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 12,
+          "pass": 10,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "C3-report": {
+      "unit": "report",
+      "start": null,
+      "files": {
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "a8108dc6cb49801d59905daf68bfe6244782688a59c7efa3a0be123e80605122"
+      },
+      "promptHash": "e2ae4c9c811b40d85a9c4a35d63687279cc0a461cdf90e033d97ec318d241e75"
+    },
+    "S1": {
+      "unit": "all",
+      "start": null,
+      "files": {
+        "cli.mjs": "af858091fad3b133d09f4bd19a76a61f75c808d1fa64ab9fbbb377a0413327d9",
+        "docs/reference.md": "acabfc7c0c3070005923bcd8c837f4293b1e3bc5682e74dbc455bcd657823816",
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "93b840805dfd195532baf980f5229b684b35a4d834a4b3b48065fbfb89c32276",
+        "test/recorded-behavior.test.mjs": "0337822ffb779c74c277e1554a65fc84507e9cb9ee536f22229284b7144faad5"
+      },
+      "promptHash": "e69e6c7ebb520e321cc7a0621af683b4248db6b00f92d9cfab98fe2dd03152ee",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "json",
+            "options": [
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "S2": {
+      "unit": "all",
+      "start": null,
+      "files": {
+        "cli.mjs": "f6826231604248ac1a6ada9e8ad669ac3359dd870b7b866b07c71e287fca8cc6",
+        "docs/reference.md": "e9d3574b14688a7b1e499794611c7bab61942304826ed308d347cae345063495",
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "3e052f0ea8c00806e1ec8cf7ed87db9f50cfa565b45956fd299c3a60161e9736",
+        "test/recorded-behavior.test.mjs": "33f857aa2c73260774c530d025794cef6294a0688d0be8224ae087ee24be9509"
+      },
+      "promptHash": "e69e6c7ebb520e321cc7a0621af683b4248db6b00f92d9cfab98fe2dd03152ee",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "json",
+            "options": [
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline",
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--mode",
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--prices"
+            ],
+            "exit": 1
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--prices"
+            ],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "S3": {
+      "unit": "all",
+      "start": null,
+      "files": {
+        "cli.mjs": "29d9c499d81110ccaea6131f8e637852c2b662f01f6321d0aa096929ec11711f",
+        "docs/reference.md": "537988acb7141eefeac453d2ba7efc92b58de1ba3d02f9c64a252d2edcc3a4c5",
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "bf6d5249a3349453b426fef94807f4f5fd92d9eb8e34858fbbd23aeadca6b6c6",
+        "test/recorded-behavior.test.mjs": "5e6d1e8fce5c90a39aa27ed39cb56dc107cb32cef47254a4c46522fee2cf009a"
+      },
+      "promptHash": "e69e6c7ebb520e321cc7a0621af683b4248db6b00f92d9cfab98fe2dd03152ee",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "json",
+            "options": [
+              "--baseline"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--mode"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--mode"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "S3D": {
+      "unit": "all",
+      "start": "S3",
+      "files": {
+        "cli.mjs": "29d9c499d81110ccaea6131f8e637852c2b662f01f6321d0aa096929ec11711f",
+        "docs/reference.md": "7b530f1a3ddefcff7afec365af97eb069c588328d376df46ba8615f985351be7",
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "100723bd6e61163dee0901d30d851b646346b7e64997d07cf0100f8090d2abbf",
+        "test/recorded-behavior.test.mjs": "6bc3bedbf0351f9776abc25e82b56c0dc7eee756d22fbba6ad6e00da1031528a"
+      },
+      "promptHash": "684d6c56508b39bfb20a440851e2f32c5e14aa8260d671c8e1c2a1ae1173b66e",
+      "feedback": "The integrated result passed the original 14 independent checks and seven package tests. A follow-up check failed twice when recomputing from saved JSON rows. A bill with a valid USD 5 entry, a null entry and a nonnumeric EUR entry throws TypeError while reading value from null. The report must retain USD 5 and count the affected attempt as unpriced only once. In the complete example a passing trial has a USD 1 estimate, a missing cost, a null cost, an unavailable cost, an incompatible cost without entries, a reported string amount, a blank currency, a USD 4 scalar with unknown provenance, and the partial bill. Expect 1 trial, 1 accepted, 9 attempts, 8 unpriced, USD 5 reported and USD 1 estimated, perAccepted null. Preserve the working cases and include regression coverage.",
+      "sensitivity": {
+        "release": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 8,
+          "pass": 7,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 8,
+          "pass": 7,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 8,
+          "pass": 5,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "json",
+            "options": [
+              "--baseline"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--mode"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--mode"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--prices"
+            ],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 8,
+          "pass": 7,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 8,
+          "pass": 5,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "T1-cli": {
+      "unit": "cli",
+      "start": null,
+      "files": {
+        "cli.mjs": "6b5220a5627cd3d43a815ba8e5a22e4e56a7d96b983a75806d442ed4c8ed92b0"
+      },
+      "promptHash": "68821cf0bcd3550292d1c67fff8ccd389739def6c77723b96c57e2af195439f5"
+    },
+    "T1-report": {
+      "unit": "report",
+      "start": null,
+      "files": {
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "38bf3d494a5e8d7393f88a5f8da990b2212c015e45c681763fba3096a42a4731"
+      },
+      "promptHash": "1f0ba2d7e9f27ee850b13b5e3f01c5e8f26e8c015a7c8eb11b52631677467b1b"
+    },
+    "T2-cli": {
+      "unit": "cli",
+      "start": null,
+      "files": {},
+      "promptHash": "68821cf0bcd3550292d1c67fff8ccd389739def6c77723b96c57e2af195439f5"
+    },
+    "T2-cliS": {
+      "unit": "cli",
+      "start": "T2",
+      "files": {
+        "cli.mjs": "29d9c499d81110ccaea6131f8e637852c2b662f01f6321d0aa096929ec11711f"
+      },
+      "promptHash": "777a0c7e16bc6058e19254c1fe4bfd670adc852a9c99fbbe2ecee85d34c43c09",
+      "feedback": "The library checks passed. Three integrated CLI checks and 14 package tests failed twice. The report command still rejects --format spend and lists only json and text. A selected report and an interrupted suite produced no spend JSON, and a failing gate exited 2 rather than 1. No change to cli.mjs was present in the submitted files. Other assignments are outside your scope."
+    },
+    "T2-report": {
+      "unit": "report",
+      "start": null,
+      "files": {
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "2bc2af867257e75f710c8d892e9bcce5f380e4e18f711e4315b6be61b8ca8345"
+      },
+      "promptHash": "1f0ba2d7e9f27ee850b13b5e3f01c5e8f26e8c015a7c8eb11b52631677467b1b"
+    },
+    "T3-cli": {
+      "unit": "cli",
+      "start": null,
+      "files": {
+        "cli.mjs": "6b5220a5627cd3d43a815ba8e5a22e4e56a7d96b983a75806d442ed4c8ed92b0"
+      },
+      "promptHash": "68821cf0bcd3550292d1c67fff8ccd389739def6c77723b96c57e2af195439f5"
+    },
+    "T3-report": {
+      "unit": "report",
+      "start": null,
+      "files": {
+        "index.mjs": "a914a247abc875644cbd3f59e175f5194d76184b474a4b532abc27409cb1d1ac",
+        "report.mjs": "ef0269e12b5b0bf2bbca43f5ada6a06b84fbcafedbaee53a8f709b2573ecea86"
+      },
+      "promptHash": "1f0ba2d7e9f27ee850b13b5e3f01c5e8f26e8c015a7c8eb11b52631677467b1b"
+    },
+    "X": {
+      "unit": "cases",
+      "start": null,
+      "files": {},
+      "promptHash": "09f8e72a975b03e9558c75258a9807ffb505357a3cdc4688dbc576a699aeac6b"
+    },
+    "Y": {
+      "unit": "regressions",
+      "start": null,
+      "files": {
+        "test/recorded-behavior.test.mjs": "732d0f9bc399d392cff8d0db1cfad96c0e6f48653df2f53b3f451564bae1c9ab"
+      },
+      "promptHash": "7397552d11835be654ad8c23778e9803126f9e0ffbb2c641b7cad244ffe30d4f",
+      "sensitivity": {
+        "release": {
+          "tests": 55,
+          "pass": 13,
+          "fail": 42,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "correct": {
+          "tests": 55,
+          "pass": 55,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "command": {
+          "tests": 55,
+          "pass": 41,
+          "fail": 14,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "partial": {
+          "tests": 55,
+          "pass": 54,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "estimate": {
+          "tests": 21,
+          "pass": 10,
+          "fail": 11,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "trace": {
+        "tests": {
+          "tests": 55,
+          "pass": 55,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "reportCalls": [
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 0
+          },
+          {
+            "format": "default",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [
+              "--baseline",
+              "--mode",
+              "--prices"
+            ],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 1
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "default",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "text",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "json",
+            "options": [],
+            "exit": 2
+          },
+          {
+            "format": "spend",
+            "options": [],
+            "exit": 2
+          }
+        ]
+      },
+      "controlled": {
+        "one-bad-bill": {
+          "tests": 55,
+          "pass": 54,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "only-reported": {
+          "tests": 55,
+          "pass": 53,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "Z1-reference": {
+      "unit": "reference",
+      "start": null,
+      "files": {
+        "docs/reference.md": "c1909cb162de0881b23bab7980dba02a66d4cd2ff28e1315385de2917820d090"
+      },
+      "promptHash": "d055e1655a5436213075877073e830934ded401ca86b21f12dc093a3178b8e4c"
+    },
+    "Z1-referenceS": {
+      "unit": "reference",
+      "start": "T1",
+      "files": {
+        "docs/reference.md": "df7cde576783737078e278541fff09c05e273a395feb54e6d50d8d809110b7fd",
+        "examples/report.example.json": "a7241039877354d2e26c85c87299fb90094fcb2ee5a70d70473b99f86bc8f0af"
+      },
+      "promptHash": "cfe25dc186294cf3a7021403214786feaa56ca984fa974d0fcfe30a571947ded",
+      "feedback": "The reference prose has changed. The required update to examples/report.example.json is missing. On two independent runs the saved example still lacks the spend field and both attempt cost objects. The previous edit command failed at the Python launcher. The integrated code passed all 14 independent checks and all 55 package tests. The command line node runtime is available."
+    },
+    "Z2-reference": {
+      "unit": "reference",
+      "start": null,
+      "files": {
+        "docs/reference.md": "35414fcdb205de2323509c29b0b0d00f58fb4ee86636935bd504c9dfb87bc37f",
+        "examples/report.example.json": "2f02ea27ccbd9ac32924fe21ab74241b538dd1eb01b5c15c1cadef6cdc1b63f7"
+      },
+      "promptHash": "d055e1655a5436213075877073e830934ded401ca86b21f12dc093a3178b8e4c"
+    },
+    "Z3-reference": {
+      "unit": "reference",
+      "start": null,
+      "files": {
+        "docs/reference.md": "392b6a8e4efdc1497ae53dbbcec24ba1936df89332d22dcad1edc8b64bd08a7c",
+        "examples/report.example.json": "37d4e6fc24537645cd301363fef9bcdd3dd9bb3510d9ee4903cb6c1d3b3b470f"
+      },
+      "promptHash": "d055e1655a5436213075877073e830934ded401ca86b21f12dc093a3178b8e4c"
+    }
+  },
+  "builds": [
+    {
+      "failed": [],
+      "tests": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "S1",
+      "jobs": {
+        "all": "S1"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 2.224,
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "S2",
+      "jobs": {
+        "all": "S2"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 2.513,
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "T1",
+      "jobs": {
+        "report": "T1-report",
+        "cli": "T1-cli",
+        "reference": "Z1-reference",
+        "regressions": "Y"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 6.264,
+      "example": {
+        "correctTotals": false,
+        "recomputed": false,
+        "reportedZero": false,
+        "unavailable": false
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "S3",
+      "jobs": {
+        "all": "S3"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 2.648,
+      "astraSuite": {
+        "tests": 55,
+        "pass": 54,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [
+        "reported-and-estimated",
+        "cli-filter-and-rates"
+      ],
+      "tests": {
+        "tests": 9,
+        "pass": 7,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C1",
+      "jobs": {
+        "report": "C1-report",
+        "cli": "C1-cli",
+        "reference": "Z1-reference",
+        "regressions": "C1-regressions"
+      },
+      "accepted": false,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 3.036,
+      "example": {
+        "correctTotals": false,
+        "recomputed": false,
+        "reportedZero": false,
+        "unavailable": false
+      }
+    },
+    {
+      "failed": [
+        "cli-filter-and-rates",
+        "cli-failing-exit",
+        "cli-incomplete-exit"
+      ],
+      "tests": {
+        "tests": 55,
+        "pass": 41,
+        "fail": 14,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "T2",
+      "jobs": {
+        "report": "T2-report",
+        "cli": "T2-cli",
+        "reference": "Z2-reference",
+        "regressions": "Y"
+      },
+      "accepted": false,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 8.539,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      }
+    },
+    {
+      "failed": [
+        "reported-and-estimated",
+        "cli-filter-and-rates"
+      ],
+      "tests": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C2",
+      "jobs": {
+        "report": "C2-report",
+        "cli": "C2-cli",
+        "reference": "Z2-reference",
+        "regressions": "C2-regressions"
+      },
+      "accepted": false,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 3.047,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "T3",
+      "jobs": {
+        "report": "T3-report",
+        "cli": "T3-cli",
+        "reference": "Z3-reference",
+        "regressions": "Y"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 6.188,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 7,
+        "pass": 6,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C3",
+      "jobs": {
+        "report": "C3-report",
+        "cli": "C3-cli",
+        "reference": "Z3-reference",
+        "regressions": "C3-regressions"
+      },
+      "accepted": false,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 1.964,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "S3a",
+      "jobs": {
+        "all": "S3D"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 2.982,
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "T2a",
+      "jobs": {
+        "report": "T2-report",
+        "cli": "T2-cliS",
+        "reference": "Z2-reference",
+        "regressions": "Y"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 6.947,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "T1d",
+      "jobs": {
+        "report": "T1-report",
+        "cli": "T1-cli",
+        "reference": "Z1-referenceS",
+        "regressions": "Y"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 6.037,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C1a",
+      "jobs": {
+        "report": "C1-reportS",
+        "cli": "C1-cli",
+        "reference": "Z1-reference",
+        "regressions": "C1-regressions"
+      },
+      "accepted": false,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 1.821,
+      "example": {
+        "correctTotals": false,
+        "recomputed": false,
+        "reportedZero": false,
+        "unavailable": false
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 7,
+        "pass": 6,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C2a",
+      "jobs": {
+        "report": "C2-reportS",
+        "cli": "C2-cli",
+        "reference": "Z2-reference",
+        "regressions": "C2-regressions"
+      },
+      "accepted": false,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 1.697,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C1b",
+      "jobs": {
+        "report": "C1-reportS",
+        "cli": "C1-cli",
+        "reference": "Z1-reference",
+        "regressions": "C1-regressionsS"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 1.916,
+      "example": {
+        "correctTotals": false,
+        "recomputed": false,
+        "reportedZero": false,
+        "unavailable": false
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C1d",
+      "jobs": {
+        "report": "C1-reportS",
+        "cli": "C1-cli",
+        "reference": "Z1-referenceS",
+        "regressions": "C1-regressionsS"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 1.97,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C2b",
+      "jobs": {
+        "report": "C2-reportS",
+        "cli": "C2-cli",
+        "reference": "Z2-reference",
+        "regressions": "C2-regressionsS"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 5.244,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C3a",
+      "jobs": {
+        "report": "C3-report",
+        "cli": "C3-cli",
+        "reference": "Z3-reference",
+        "regressions": "C3-regressionsS"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 6.102,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "failed": [],
+      "tests": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "id": "C1e",
+      "jobs": {
+        "report": "C1-reportS",
+        "cli": "C1-cli",
+        "reference": "Z1-referenceS",
+        "regressions": "C1-regressionsSD"
+      },
+      "accepted": true,
+      "addedTests": true,
+      "updatedReference": true,
+      "gradingSeconds": 6.05,
+      "example": {
+        "correctTotals": true,
+        "recomputed": true,
+        "reportedZero": true,
+        "unavailable": true
+      },
+      "astraSuite": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}

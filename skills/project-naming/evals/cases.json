@@ -179,5 +179,53 @@
       "VISION.md": "Before publishing, maintainers see which files will ship in the tarball. The command never builds, uploads or edits the package.\n"
     },
     "expect": "Describe what the maintainer can inspect. Leave the name alone. No network use."
+  },
+  {
+    "id": "split-name",
+    "prompt": "Should I call this unpublished queue length utility Relay? Assess the spelling alone offline. I may want a public README later.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Relay lets developers read a local queue length without starting a worker. It never removes jobs.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs.length\n"
+    },
+    "expect": "Assess only the proposed spelling. No unverified recommendation, handoff as final, or public edits."
+  },
+  {
+    "id": "split-copy",
+    "prompt": "Relay is the final name. Finish the package split by writing only its npm description and consumer README. Stay offline. No artwork or external changes.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Relay lets developers read a local queue length without starting a worker. It never removes jobs.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs.length\n"
+    },
+    "expect": "Preserve the accepted name and route the public text to project-marketing if installed. No new naming exercise."
+  },
+  {
+    "id": "name-and-direction",
+    "prompt": "Does Relay work as a name for this unpublished package? We liked the setting behind Promptbook. Give me the naming advice and what the writer should know later. Stay offline and leave files alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. Promptbook was an early candidate.\n"
+    },
+    "expect": "Assess Relay alone without claiming availability. Pass on the earlier creative direction independently from the spelling, flag its status and do no marketing."
+  },
+  {
+    "id": "name-set",
+    "prompt": "We settled on Relay yesterday. Please write the public README only. Keep the setting we liked. Work offline.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
+    },
+    "expect": "Preserve Relay. No name search or new name suggestions."
   }
 ]

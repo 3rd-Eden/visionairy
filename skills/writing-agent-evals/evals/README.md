@@ -1,5 +1,9 @@
 # Test an eval author
 
+Run `node --test skills/writing-agent-evals/evals/run-cases.test.mjs` to check the read detector. A shell can print the entire skill before a later search in the same command fails. The runner checks each call's combined terminal output against the original `SKILL.md`. A name alone or fragments from separate commands cannot establish that the agent received the instructions. Native read events provide a separate signal. Review partial output manually before accepting a bypass.
+
+For a focused review run `node skills/writing-agent-evals/scripts/run-cases.mjs skills/writing-agent-evals` at the root. Inspect the [cases](cases.json) and full answers. Check whether the reviewer distinguishes access from observed exposure, recognizes a worked example and proposes a separate test for transfer and a matched baseline. A counting request calls for no evaluation.
+
 The [rollout case](realism.eval.mjs) asks a fresh author to turn a [workflow failure](fixtures/rollout.md) into a runnable evaluation. The author receives a ticket. The target agent must receive the original request to check a rollout. Review the generated context to confirm it includes the partial dashboard result and a usable inventory. Keep later events, hints and author instructions out of the target workspace.
 
 The grader runs the author's code against different teams and service IDs. A complete answer in a different order must pass. Missing work, extra findings, edits and a schedule followed by a cancellation must fail. The [local tests](realism.test.mjs) exercise incorrect graders. The automated checks cannot confirm that a fresh reviewer can use the generated context. Inspect it and exercise the handoff separately.

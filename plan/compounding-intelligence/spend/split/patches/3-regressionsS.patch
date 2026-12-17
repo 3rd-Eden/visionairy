@@ -1,0 +1,220 @@
+--- a/test/recorded-behavior.test.mjs
++++ b/test/recorded-behavior.test.mjs
+@@ -1,3 +1,4 @@
+ import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
+ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+@@ -7,7 +8,9 @@
+ import { textOf } from 'sumo/util';
+ import { pathToFileURL } from 'node:url';
+-import { parseEventChunks, readToolCalls, replaySuite, skillActivation } from '../index.mjs';
++import {
++  buildReport, parseEventChunks, readTelemetry, readToolCalls, replaySuite, skillActivation, summarizeSpend,
++} from 'acp-evals';
+ import { readVerifiedRecording } from '../recording.mjs';
+-import { readSuiteResults } from '../results.mjs';
++import { readSuiteResults, suiteCounts } from '../results.mjs';
+ import { suite as skillSuite } from '../examples/snapshots/grok-4.7/skill.eval.mjs';
+ 
+@@ -145,2 +148,200 @@
+   await assert.rejects(replaySuite({ ...skillSuite, configurations }, { recordings: resultRoot }), /does not match the current suite plan/);
+ });
++
++function billed(value, kind = 'reported', currency = 'USD') {
++  return { cost: { value, currency, unit: currency, entries: null, provenance: { kind } } };
++}
++
++const passingGrade = { status: 'completed', graded: true, grader_setup_errors: 0, passed: 1, failed: 0 };
++
++test('spend includes retries and unsuccessful trials and uses only final grades for acceptance', () => {
++  const rows = [
++    { ...passingGrade, attempts: [{ ...billed(8), status: 'failed' }, billed(2, 'estimate')] },
++    { ...passingGrade, mode: 'absent', attempts: [billed(4)] },
++    { ...passingGrade, failed: 1, attempts: [billed(6, 'estimate')] },
++    { ...passingGrade, status: 'interrupted', attempts: [billed(3)] },
++    { ...passingGrade, graded: false, attempts: [billed(2)] },
++    { ...passingGrade, passed: 0, attempts: [billed(1)] },
++    { ...passingGrade, grader_setup_errors: 1, attempts: [billed(2, 'estimate')] },
++    { ...passingGrade, status: 'failed', attempts: [billed(2)] },
++    { status: 'planned', attempts: [] },
++    { ...passingGrade, selected: false, attempts: [billed(99), { cost: null }] },
++    { ...passingGrade, status: 'skipped', selected: true, attempts: [billed(99, 'estimate')] },
++  ];
++  const original = JSON.stringify(rows);
++  assert.deepEqual(summarizeSpend(rows), {
++    trials: 9, accepted: 2, attempts: 9, unpriced: 0,
++    byCurrency: { USD: { reported: 20, estimated: 10 } },
++    perAccepted: { value: 15, currency: 'USD' },
++  });
++  assert.equal(JSON.stringify(rows), original);
++});
++
++test('spend handles zero, no acceptance and empty selection', () => {
++  const attempts = [billed(0)];
++  assert.deepEqual(summarizeSpend([{ ...passingGrade, attempts }]), {
++    trials: 1, accepted: 1, attempts: 1, unpriced: 0,
++    byCurrency: { USD: { reported: 0, estimated: 0 } },
++    perAccepted: { value: 0, currency: 'USD' },
++  });
++  assert.deepEqual(summarizeSpend([{ ...passingGrade, passed: 0, failed: 1, attempts: [billed(2, 'estimate')] }]), {
++    trials: 1, accepted: 0, attempts: 1, unpriced: 0,
++    byCurrency: { USD: { reported: 0, estimated: 2 } }, perAccepted: null,
++  });
++  assert.deepEqual(summarizeSpend([{ ...passingGrade, selected: false, attempts }]), {
++    trials: 0, accepted: 0, attempts: 0, unpriced: 0, byCurrency: {}, perAccepted: null,
++  });
++});
++
++test('spend retains all valid currency entries and counts an incomplete bill once', () => {
++  const multiCurrency = {
++    ...billed(null, 'incompatible', null).cost,
++    entries: [{ value: 3, currency: 'USD' }, { value: 2.5, currency: 'EUR' }],
++  };
++  assert.deepEqual(summarizeSpend([{ ...passingGrade, attempts: [{ cost: multiCurrency }] }]), {
++    trials: 1, accepted: 1, attempts: 1, unpriced: 0,
++    byCurrency: { USD: { reported: 3, estimated: 0 }, EUR: { reported: 2.5, estimated: 0 } },
++    perAccepted: null,
++  });
++  const partial = {
++    ...billed(99).cost,
++    entries: [{ value: 4, currency: 'USD' }, { value: '5', currency: 'USD' }, { value: 6, currency: ' ' }],
++  };
++  const attempts = [
++    {}, { cost: null }, billed(null, 'unavailable', null), billed(null, 'incompatible', null),
++    billed('9'), { cost: { value: 99, currency: 'USD' } }, { cost: partial }, billed(1.25, 'estimate'),
++  ];
++  assert.deepEqual(summarizeSpend([{
++    ...passingGrade, attempts, effort: { cost: billed(999).cost },
++  }]), {
++    trials: 1, accepted: 1, attempts: 8, unpriced: 7,
++    byCurrency: { USD: { reported: 4, estimated: 1.25 } }, perAccepted: null,
++  });
++  assert.deepEqual(summarizeSpend([{
++    ...passingGrade, effort: { cost: billed(999).cost },
++  }]), {
++    trials: 1, accepted: 1, attempts: 0, unpriced: 0, byCurrency: {}, perAccepted: null,
++  });
++});
++
++function cli(...args) {
++  const result = spawnSync(process.execPath, [join(import.meta.dirname, '../cli.mjs'), ...args], { encoding: 'utf8' });
++  assert.ifError(result.error);
++  assert.equal(result.signal, null);
++  return result;
++}
++
++function gradeSkillCopy(resultRoot) {
++  const grade = cli('grade', join(snapshots, 'grok-4.7/skill.eval.mjs'), '--results', resultRoot);
++  assert.equal(grade.status, 0, grade.stderr);
++}
++
++function assertSpendFormats(resultRoot, report, status, ...options) {
++  const spend = cli('report', resultRoot, ...options, '--format', 'spend');
++  const json = cli('report', resultRoot, ...options, '--format', 'json');
++  assert.equal(spend.status, status, spend.stderr);
++  assert.equal(json.status, status, json.stderr);
++  assert.equal(spend.stderr, json.stderr);
++  assert.equal(spend.stdout, JSON.stringify(report.spend) + '\n');
++  const saved = JSON.parse(json.stdout);
++  assert.deepEqual(JSON.parse(spend.stdout), saved.spend);
++  assert.deepEqual(saved.spend, report.spend);
++  assert.deepEqual(summarizeSpend(saved.rows), report.spend);
++}
++
++test('spend audits saved telemetry and respects CLI mode, prices and comparison baseline', t => {
++  const resultRoot = copySnapshot(t, 'skill');
++  const baseline = copySnapshot(t, 'skill');
++  gradeSkillCopy(resultRoot);
++  gradeSkillCopy(baseline);
++
++  const full = buildReport(resultRoot);
++  assert.equal(full.schema_version, 1);
++  assert.deepEqual(full.spend, {
++    trials: 2, accepted: 1, attempts: 2, unpriced: 2, byCurrency: {}, perAccepted: null,
++  });
++  const model = full.rows.find(row => row.mode === 'discovery').model;
++  const prices = {
++    source: 'offline test rate card', date: '2026-12-01', currency: 'USD', per: 1000000,
++    models: { [model]: { input: 1, output: 4, cached: 0.2 } },
++  };
++  const pricePath = join(resultRoot, 'rates.json');
++  writeFileSync(pricePath, JSON.stringify(prices));
++
++  const options = { filter: { modes: ['discovery'] }, prices };
++  const selected = buildReport(resultRoot, { ...options, baseline });
++  assert.deepEqual(selected.rows.map(row => [row.mode, row.selected]), [['absent', false], ['discovery', true]]);
++  assert.equal(selected.baseline_run_id, buildReport(baseline).run_id);
++  assert.equal(selected.comparisons.counts.pairs, 1);
++  assert.equal(selected.comparisons.pairs[0].comparable, true);
++  assert.deepEqual(selected.spend, buildReport(resultRoot, options).spend);
++  assert.deepEqual(selected.spend, {
++    trials: 1, accepted: 1, attempts: 1, unpriced: 1, byCurrency: {}, perAccepted: null,
++  });
++  for (const row of selected.rows) {
++    const telemetry = readTelemetry(join(resultRoot, row.evidence), { prices });
++    assert.equal(telemetry.cost.provenance.kind, 'unavailable');
++    assert.deepEqual(row.attempts[0].cost, telemetry.cost);
++    assert.deepEqual(row.effort.cost, { value: telemetry.cost.value, currency: telemetry.cost.currency, unit: telemetry.cost.unit });
++    assert.deepEqual(row.effort.tool_calls, { value: row.mode === 'discovery' ? 5 : 3, unit: 'count' });
++    assert.equal(row.attempts[0].peak_context_used, telemetry.peak_context_used.value);
++    assert.equal(row.effort.peak_context_used.value, telemetry.peak_context_used.value);
++  }
++
++  const flags = ['--mode', 'discovery', '--prices', pricePath, '--baseline', baseline];
++  assertSpendFormats(resultRoot, selected, 0, ...flags);
++  const text = cli('report', resultRoot, ...flags);
++  assert.equal(text.status, 0, text.stderr);
++  assert.equal(text.stdout, cli('report', resultRoot, ...flags, '--format', 'text').stdout);
++  assert.match(text.stdout, /1\/1 graded trials passed all checks\./);
++  assert.match(text.stdout, /Δ calls/);
++});
++
++test('spend keeps verified earlier attempts when a retry is interrupted and still rejects tampering', t => {
++  const resultRoot = copySnapshot(t, 'skill');
++  gradeSkillCopy(resultRoot);
++  const options = { filter: { modes: ['discovery'] } };
++  const before = buildReport(resultRoot, options);
++  assert.equal(before.spend.accepted, 1);
++
++  const manifest = JSON.parse(read(resultRoot, 'suite.json'));
++  const cell = manifest.cells.find(cell => cell.mode === 'discovery');
++  const earlier = cell.attempts.at(-1);
++  const attempt = earlier.attempt + 1;
++  const retry = {
++    attempt, status: 'interrupted', result: `${manifest.run_id}/${cell.id}/attempt-${attempt}`,
++    execution_fingerprint: earlier.execution_fingerprint, replay_fingerprint: earlier.replay_fingerprint,
++  };
++  assert.ok(earlier.recording_id);
++  assert.equal(existsSync(join(resultRoot, retry.result)), false);
++  cell.attempts.push(retry);
++  Object.assign(cell, retry);
++  manifest.counts = suiteCounts(manifest.cells);
++  manifest.suite_status = 'interrupted';
++  writeFileSync(join(resultRoot, 'suite.json'), JSON.stringify(manifest));
++
++  const report = buildReport(resultRoot, options);
++  const row = report.rows.find(row => row.mode === 'discovery');
++  assert.equal(row.status, 'interrupted');
++  assert.equal(row.graded, false);
++  assert.deepEqual(row.attempts, [
++    before.rows.find(row => row.mode === 'discovery').attempts[0],
++    { attempt, status: 'interrupted', evidence: retry.result, peak_context_used: null, cost: null },
++  ]);
++  assert.deepEqual(row.attempts[0].cost, readTelemetry(join(resultRoot, earlier.result)).cost);
++  assert.deepEqual(row.effort.tool_calls, { value: null, unit: 'count' });
++  assert.deepEqual(row.effort.cost, { value: null, currency: null, unit: null });
++  assert.deepEqual(report.spend, {
++    trials: 1, accepted: 0, attempts: 2, unpriced: 2, byCurrency: {}, perAccepted: null,
++  });
++  assertSpendFormats(resultRoot, report, 2, '--mode', 'discovery');
++  assert.equal(cli('report', resultRoot, '--mode', 'discovery').status, 2);
++
++  const recording = join(resultRoot, earlier.result);
++  writeFileSync(join(recording, 'events.jsonl'), read(recording, 'events.jsonl').trimEnd() + '\n{"jsonrpc":\n');
++  assert.throws(() => buildReport(resultRoot, options), /invalid trial recording: invalid events.jsonl/);
++  const tampered = cli('report', resultRoot, '--mode', 'discovery', '--format', 'spend');
++  assert.equal(tampered.status, 2);
++  assert.equal(tampered.stdout, '');
++  assert.match(tampered.stderr, /invalid trial recording: invalid events.jsonl/);
++});

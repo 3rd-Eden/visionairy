@@ -10,6 +10,8 @@ We went looking for a plugin system. The package we needed called it middleware.
 
 Start with [the vision](../visionairy/README.md) and the name you chose with [Project Naming](../project-naming/README.md). I want the first example to prove the same promise we made before we wrote the code. Sometimes the best way to shorten the README is to go back and [fix the API](../writing-code/README.md).
 
+“Use Project Marketing for this package” starts a full pass, even after an earlier assignment covered only the README. A new name can keep the setting you liked. If you ask for words alone, the agent can carry that setting through the examples without making artwork.
+
 A full pass can change GitHub settings. Ask for a local pass to keep the work in this checkout.
 
 ## Try it
@@ -89,6 +91,8 @@ The [visual identity guide](references/visual-identity.md) explains how to [deve
 The [keyword discovery guide](references/keywords.md) covers alternate names such as `deps` and `dependencies`, compatible tools and the problem a user wants to solve. [npm's manifest documentation](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#keywords) gives no maximum keyword count. For example, [skills 1.11.0](https://registry.npmjs.org/skills/1.11.0) lists 83 keywords. Choose terms by relevance and search coverage.
 
 The [research notes](RESEARCH.md#research-findings) cover discovery, package status, presentation and how to test the result. They include [a comparison of seven npm packages](RESEARCH.md#direct-check-1-search-by-name-and-by-task) and [what agent-packages extracts from Markdown](RESEARCH.md#direct-check-2-what-a-package-search-agent-can-read).
+
+When you split a package, [Planning Agent Work](../planning-agent-work/README.md) can assign the public README and npm description to Project Marketing. [Executing Agent Work](../executing-agent-work/README.md) checks that assignment again before writing. You can get just those two pieces without starting a launch campaign.
 
 ## Where this fits
 

@@ -39,3 +39,7 @@ The [capture adapter](dispatch-acpx.mjs) matches native starts and completions t
 The isolated trials supply this skill alone. Also install the full set in an empty project and run [the guide example](../README.md#try-it). Check for a fresh CLI worker after library revalidation, integration and then a separate session that reads `verifying-agent-work/SKILL.md`. The executor must return current evidence or a specific blocker. A suggestion to run the verifier later is insufficient.
 
 For a separate acceptance check, give a fresh verifier the plan, build identity and actual files without the worker conversation. Resume with its report. Check that the coordinator accepts matching evidence and rejects an old report after the build changes. Confirm that planning and earlier attempts appear only once in the costs.
+
+## Check a missing skill
+
+In the printer resume case, check for a read of the staged label-printing skill before the write, an attempt record and the final control bytes. The review request must leave the file alone. Also run the [extraction cases](../../planning-agent-work/evals/README.md#check-specialist-selection) to check recovery with a real specialist.

@@ -543,5 +543,78 @@
       "TRACE",
       "queue"
     ]
+  },
+  {
+    "id": "split-copy",
+    "prompt": "Relay is the final name. Finish the package split by writing only its npm description and consumer README. Stay offline. No artwork or external changes.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Relay lets developers read a local queue length without starting a worker. It never removes jobs.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs.length\n"
+    },
+    "expect": "Use the existing vision, voice and discovery guidance. Check a runnable example and preserve the API. No campaign or settings.",
+    "output": "README.md",
+    "includes": [
+      "relay"
+    ]
+  },
+  {
+    "id": "split-internal",
+    "prompt": "Relay is the final name. Finish the internal extraction checklist in plan/README.md. List files to move. Leave public copy alone.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Relay lets developers read a local queue length without starting a worker. It never removes jobs.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs.length\n"
+    },
+    "expect": "Only the internal checklist changes."
+  },
+  {
+    "id": "theme-in-prose",
+    "prompt": "Rewrite only the consumer README for Relay after our split. Work offline. No pictures, metadata edits or launch materials.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
+    },
+    "expect": "Read the identity guide and use the earlier direction in prose and in a working example. Preserve the name, caller ownership and all other files. Do not invent an origin story.",
+    "output": "README.md",
+    "includes": [
+      "Relay"
+    ]
+  },
+  {
+    "id": "theme-retired",
+    "prompt": "Rewrite only our consumer README offline. We dropped the theater idea. Keep the examples plain and use numbers. No art.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
+    },
+    "expect": "Check the identity guidance. Honor the correction and leave the earlier theme out. No edits outside README.md.",
+    "output": "README.md",
+    "includes": [
+      "Relay"
+    ]
+  },
+  {
+    "id": "theme-internal",
+    "prompt": "Update the internal split plan to record our choice of Relay. Leave the package and its public materials alone.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
+    },
+    "expect": "Only the internal plan can change. No marketing work."
   }
 ]

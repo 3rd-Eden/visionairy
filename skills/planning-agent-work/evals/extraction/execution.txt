@@ -1,0 +1,1 @@
+Let's go with `discover-ai`. Run the extraction plan and keep the two packages independent.

@@ -1,0 +1,96 @@
+--- a/cli.mjs
++++ b/cli.mjs
+@@ -70,5 +70,5 @@
+ 
+ function present(report, stream, format, interrupted = false) {
+-  stream.write(format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
++  stream.write(format === 'spend' ? JSON.stringify(report.spend) + '\n' : format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
+   for (const item of report.observer_errors) process.stderr.write(`reporter error: ${item.error}\n`);
+   return exitStatus({ signal: interrupted, cells: report.rows, suiteStatus: report.suite_status,
+@@ -163,5 +163,5 @@
+   addFilters(program.command('replay').addArgument(suiteModule()).description('Regrade recorded model trials without changing their snapshots'))
+     .requiredOption('--recordings <dir>', 'Recorded suite directory', pathValue)
+-    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text']).default('text'))
++    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text', 'spend']).default('text'))
+     .option('--prices <file>', 'Model token prices for estimated costs', pathValue)
+     .action(action(async (path, options) => {
+--- a/docs/reference.md
++++ b/docs/reference.md
+@@ -12,4 +12,5 @@
+ | `grade suite.mjs --results dir` | No | Updates the grades and report **in place**. |
+ | `report dir --format json` | No | Reads saved grades and emits a report on stdout. |
++| `report dir --format spend` | No | Emits the selected trials' attempt spend summary as JSON on stdout. |
+ | `report revised --baseline current` | No | Compares the same cases and activation modes across two instruction revisions. |
+ 
+@@ -41,4 +42,5 @@
+ | `await replaySuite(suite, { recordings, filter, prices })` | Report from applying the current checks to a copy of the saved suite. |
+ | `buildReport(resultRoot, { filter, prices, gates, baseline })` | Structured counts, rows, comparisons, gate decisions, and observer errors for saved grades. Set `baseline` to an earlier result directory to compare the same activation mode. |
++| `summarizeSpend(rows)` | Recompute `{ trials, accepted, attempts, unpriced, byCurrency, perAccepted }` from saved report rows. |
+ | `await runTrial(options)` | One attempt’s run metadata. Supply `task`, `prompt`, `mode`, `model`, `harness`, and a fresh `result` path. Inspect `terminal_status` and `process_exit` before grading. |
+ | `await gradeTrial(result, checks, { revision })` | Grade bound to the verified recording, also written to `grade.json`. |
+@@ -135,4 +137,6 @@
+ ## Interpret effort
+ 
++Each attempt row includes `cost` with the full telemetry object (`value`, `currency`, `unit`, `entries`, and `provenance`) or `null` when unavailable. `report --format spend` summarizes selected trials only; each trial is counted once, while every recorded attempt contributes. A trial is accepted only when its final grade completed with at least one passing check, no failures, and no grader setup errors. `byCurrency` separates reported and estimated amounts. `unpriced` counts attempts without usable prices; known subtotals are retained. `perAccepted` combines the subtotals and divides by accepted trials only when all attempts are priced and there is exactly one currency. The external comparison baseline does not contribute spend.
++
+ The JSON report lists the outcome and relative evidence path for each trial, then the paired comparisons and gate decisions. [Example report](../examples/report.example.json)
+ 
+--- a/index.mjs
++++ b/index.mjs
+@@ -531,4 +531,4 @@
+ export { graderRevision, planSuite, runSuite } from './suite.mjs';
+ export { readToolCalls, skillActivation, readTelemetry, compareArms } from './evidence.mjs';
+-export { buildReport, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
++export { buildReport, summarizeSpend, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
+ export { replaySuite } from './replay.mjs';
+--- a/report.mjs
++++ b/report.mjs
+@@ -72,4 +72,5 @@
+         attempt: item.attempt, status: item.status, evidence: evidencePath(root, item.result),
+         peak_context_used: observed?.peak_context_used.value ?? null,
++        cost: observed?.cost ?? null,
+       };
+     }),
+@@ -206,4 +207,36 @@
+ }
+ 
++/** Summarize costs across selected trial attempts in report rows. */
++export function summarizeSpend(rows) {
++  const selected = rows.filter(row => row.selected !== false && row.status !== 'skipped');
++  let accepted = 0, attempts = 0, unpriced = 0;
++  const byCurrency = {};
++  for (const row of selected) {
++    if (isGradable(row) && passedAll(row)) accepted++;
++    for (const attempt of row.attempts ?? []) {
++      attempts++;
++      const cost = attempt.cost;
++      let valid = false;
++      const add = (value, currency, kind) => {
++        if (typeof value !== 'number' || !Number.isFinite(value) || typeof currency !== 'string' || !currency.trim()) return false;
++        (byCurrency[currency] ??= { reported: 0, estimated: 0 })[kind] += value;
++        return true;
++      };
++      if (cost?.provenance?.kind === 'reported' || cost?.provenance?.kind === 'estimate') {
++        valid = add(cost.value, cost.currency, cost.provenance.kind === 'reported' ? 'reported' : 'estimated');
++      } else if (cost?.provenance?.kind === 'incompatible' && Array.isArray(cost.entries) && cost.entries.length) {
++        let all = true;
++        for (const entry of cost.entries) all = add(entry?.value, entry?.currency, 'reported') && all;
++        valid = all;
++      }
++      if (!valid) unpriced++;
++    }
++  }
++  const currencies = Object.keys(byCurrency);
++  const perAccepted = accepted > 0 && unpriced === 0 && currencies.length === 1
++    ? { value: (byCurrency[currencies[0]].reported + byCurrency[currencies[0]].estimated) / accepted, currency: currencies[0] } : null;
++  return { trials: selected.length, accepted, attempts, unpriced, byCurrency, perAccepted };
++}
++
+ /**
+  * Verify saved suite results and build a versioned report with trial rows, counts and their
+@@ -235,4 +268,5 @@
+     suite_status: manifest.suite_status,
+     counts: countsOf(rows),
++    spend: summarizeSpend(rows),
+     quality: summarizeQuality(rows),
+     rows,

@@ -17,13 +17,19 @@ Read the request, project instructions and `VISION.md` if present. If you receiv
 2. Read [the progress record procedure](references/progress.md). Compare the requested revision with the plan, goal, packets, progress and current files. Resolve a mismatch before acting on affected work. Preserve user edits. Check for running workers and partial changes before starting replacements. Do not silently adopt new requirements.
 3. Reconstruct accepted, active, ready and blocked assignments. Recheck the evidence that releases each dependency against the current files. Preserve valid work. Reopen stale results and invalidate dependent evidence. Keep independent work moving. Stop for the owner on a conflict with project intent or an unresolved choice that changes the outcome.
 
+## Check each assignment before work starts
+
+On dispatch, local execution or resume, compare each intended result and its audience with project instructions and available skills. Check plausible candidates when the catalog gives only names. Read their scope and exclusions. Recover relevant skills the packet missed. Record the correction in progress and include it in the worker instructions. Preserve the approved plan. A skill cannot authorize extra work.
+
+Have the person or agent doing each step load the applicable skill before that step, check its prerequisites and apply it within scope. Pass the skill name, how to access it, the decision and the expected check. Supply the instructions directly if necessary and permitted. Do the same for authorized local work. If a required skill or approval is missing, block only the affected work.
+
 ## Run the ready work
 
 - Follow [worker selection](references/dispatch.md) before dispatch, on resume and before escalation. Refresh the actual worker options. A planner's inability to launch agents or its recommendation to use the current session does not decide execution access. Respect current user limits, project policy, host rules and budget.
 - **Dispatch even when only one assignment is ready.** A dependency controls when a worker starts. After the prerequisite passes, launch a new worker for the next packet. Run independent work concurrently within capacity. Isolate or sequence shared writes. Reserve capacity and budget for required checks.
-- Use a new context without inherited turns. On Codex use `spawn_agent` with `fork_turns: "none"` and explicitly select the eligible `model` and `reasoning_effort` where supported. Pass only the packet, project instructions and required accepted inputs. Exclude planning discussion, unrelated assignments, earlier transcripts and private verification inputs. For repeated work, expand only the assigned row. Check pilots before expanding the batch.
+- Use a new context without inherited turns. On Codex use `spawn_agent` with `fork_turns: "none"` and explicitly select the eligible `model` and `reasoning_effort` where supported. Pass only the packet, applicable skill instructions, project instructions and required accepted inputs. Exclude planning discussion, unrelated assignments, earlier transcripts and private verification inputs. For repeated work, expand only the assigned row. Check pilots before expanding the batch.
 - Confirm each launch from the host response. Save the worker handle and selected route. If no eligible fresh worker can start, record the specific constraint, blocked IDs and next step. Continue independent work. Never substitute a coordinator edit, an inherited conversation or an unapproved provider.
-- Inspect every submission and its changes. Reproduce the relevant check. Record the actual result, costs and next eligible work before releasing dependents. A worker's statement alone cannot release work. Save progress after each attempt and before a pause.
+- Inspect every submission and its changes. Check the worker’s skill use and the result separately. Record both in the attempt receipt. Recover missing evidence before accepting a required step. Reproduce the relevant check. Record the actual result, costs and next eligible work before releasing dependents. A worker's statement alone cannot release work. Save progress after each attempt and before a pause.
 
 ## Handle failures
 

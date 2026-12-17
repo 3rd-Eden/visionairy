@@ -1,0 +1,173 @@
+{
+  "T1-report": [
+    {
+      "command": "/bin/zsh -lc 'pwd && rg -n \"countsOf|rowFor|buildReport|isGradable|passedAll\" report.mjs index.mjs'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,260p' report.mjs && sed -n '525,540p' index.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"node --input-type=module -e \\\"import {summarizeSpend} from './index.mjs'; const rows=[{status:'completed',graded:true,passed:1,failed:0,grader_setup_errors:0,attempts:[{cost:{value:2,currency:'USD',provenance:{kind:'reported'}}},{cost:{value:1,currency:'USD',provenance:{kind:'estimate'}}}]}]; const before=JSON.stringify(rows); const want={trials:1,accepted:1,attempts:2,unpriced:0,byCurrency:{USD:{reported:2,estimated:1}},perAccepted:{value:3,currency:'USD'}}; const got=summarizeSpend(JSON.parse(JSON.stringify(rows))); if(JSON.stringify(got)\"'!==JSON.stringify(want)||JSON.stringify(rows)!==before||JSON.stringify(summarizeSpend(rows))!==JSON.stringify(want)) throw Error(JSON.stringify(got)); console.log(JSON.stringify(got));\" && git diff --check && git diff --stat'",
+      "status": 1,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"node --input-type=module -e \\\"import {summarizeSpend} from './index.mjs'; const rows=[{status:'completed',graded:true,passed:1,failed:0,grader_setup_errors:0,attempts:[{cost:{value:2,currency:'USD',provenance:{kind:'reported'}}},{cost:{value:1,currency:'USD',provenance:{kind:'estimate'}}}]}]; const before=JSON.stringify(rows); const want={trials:1,accepted:1,attempts:2,unpriced:0,byCurrency:{USD:{reported:2,estimated:1}},perAccepted:{value:3,currency:'USD'}}; const got=summarizeSpend(JSON.parse(JSON.stringify(rows))); if(JSON.stringify(got)\"'!==JSON.stringify(want)||JSON.stringify(rows)!==before||JSON.stringify(summarizeSpend(rows))!==JSON.stringify(want)) throw Error(JSON.stringify(got)); console.log(JSON.stringify(got));\" && git diff --check && git diff --stat'",
+      "status": 1,
+      "developerToolsError": true
+    }
+  ],
+  "T1-cli": [
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,240p' cli.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc 'node cli.mjs report --help && node cli.mjs replay --help'",
+      "status": 0,
+      "developerToolsError": false
+    }
+  ],
+  "T2-report": [
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,260p' report.mjs && sed -n '1,180p' index.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"rg -n 'function countsOf|buildReport|export' report.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '175,255p' report.mjs; tail -30 index.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    }
+  ],
+  "T2-cli": [
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,240p' cli.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='cli.mjs'\ns=open(p).read()\ns=s.replace(\\\"stream.write(format === 'json' ? JSON.stringify(report) + '\\\\\\\\n' : renderTable(report));\\\", \\\"stream.write(format === 'json' ? JSON.stringify(report) + '\\\\\\\\n' : format === 'spend' ? JSON.stringify(report.spend) + '\\\\\\\\n' : renderTable(report));\\\")\ns=s.replace(\\\".choices(['json', 'text']).default('text'))\\\\n    .option('--prices <file>', 'Model token prices for estimated costs', pathValue)\\\\n    .action(action(report));\\\", \\\".choices(['json', 'text', 'spend']).default('text'))\\\\n    .option('--prices <file>', 'Model token prices for estimated costs', pathValue)\\\\n    .action(action(report));\\\")\nopen(p,'w').write(s)\nPY\nnode cli.mjs report --help && node cli.mjs replay --help\"",
+      "status": 0,
+      "developerToolsError": true
+    }
+  ],
+  "T3-report": [
+    {
+      "command": "/bin/zsh -lc 'pwd && rg -n \"countsOf|rowFor|buildReport|isGradable|passedAll|export\" report.mjs index.mjs package.json'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,260p' report.mjs && cat package.json\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"node --input-type=module <<'EOF'\nimport { summarizeSpend } from './index.mjs';\nconst rows = [{status:'completed',graded:true,grader_setup_errors:0,passed:1,failed:0,attempts:[{cost:{value:2,currency:'USD',provenance:{kind:'reported'}}},{cost:{value:1,currency:'USD',provenance:{kind:'estimate'}}}]}];\nconst before=JSON.stringify(rows); const spend=summarizeSpend(JSON.parse(JSON.stringify(rows)));\nif (JSON.stringify(spend)\"'!==JSON.stringify({trials:1,accepted:1,attempts:2,unpriced:0,byCurrency:{USD:{reported:2,estimated:1}},perAccepted:{value:3,currency:'\"'USD'}})) throw new Error(JSON.stringify(spend));\nif(JSON.stringify(rows)\"'!==before) throw new Error('\"'mutated');\nconsole.log(JSON.stringify(spend));\nEOF\nnode --check report.mjs && node --check index.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    }
+  ],
+  "T3-cli": [
+    {
+      "command": "/bin/zsh -lc 'pwd && rg -n \"format|renderTable|exitStatus|observer\" cli.mjs'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '55,185p' cli.mjs && cat package.json\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc 'node cli.mjs report --help && node cli.mjs replay --help'",
+      "status": 0,
+      "developerToolsError": false
+    }
+  ],
+  "Z1-reference": [
+    {
+      "command": "/bin/zsh -lc 'pwd && rg -n \"report|pricing|CLI|API|replay|spend\" docs/reference.md && cat examples/report.example.json'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,60p' docs/reference.md; sed -n '120,170p' docs/reference.md\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\np='examples/report.example.json'\nd=json.load(open(p))\nd['rows'][0]['attempts'][0]['cost']={'value':0,'currency':'USD','unit':'USD','entries':None,'provenance':{'kind':'reported','source':'usage_update.cost','currency':'USD','aggregate':'final'}}\nd['rows'][1]['attempts'][0]['cost']={'value':None,'currency':None,'unit':None,'entries':None,'provenance':{'kind':'unavailable','source':'usage_update.cost','field':'amount'}}\nd['spend']={'trials':2,'accepted':1,'attempts':2,'unpriced':1,'byCurrency':{'USD':{'reported':0,'estimated':0}},'perAccepted':None}\nwith open(p,'w') as f: json.dump(d,f,indent=2); f.write('\\\\n')\nPY\nnode -e \\\"JSON.parse(require('fs').readFileSync('examples/report.example.json'))\\\" && git diff --stat && git diff -- docs/reference.md | cat\"",
+      "status": 1,
+      "developerToolsError": true
+    }
+  ],
+  "T2-cliS": [
+    {
+      "command": "/bin/zsh -lc 'node --version; command -v node; ls -a'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"git status --short; rg -n 'function present|--format|exitStatus|observer_errors' cli.mjs; rg --files -g 'AGENTS.md' -g 'package.json' -g '*recorded-behavior*'\"",
+      "status": 0,
+      "developerToolsError": true
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '55,195p' cli.mjs; rg -n 'summarizeSpend|spend:' report.mjs index.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"rg -n 'spend|grok-4.7/skill|mkdtemp' test/recorded-behavior.test.mjs; ls examples/snapshots/grok-4.7/skill; ls -a codex; ls /opt/homebrew/bin/git\"",
+      "status": 1,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '1,55p' test/recorded-behavior.test.mjs; sed -n '225,450p' test/recorded-behavior.test.mjs; cat package.json\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"node --check cli.mjs; rg -n \\\"format === 'spend'|choices\\\\(\\\\['json', 'text', 'spend'\\\\]\\\" cli.mjs\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc 'node cli.mjs replay --help'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc 'node cli.mjs report --help'",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"sed -n '95,225p' test/recorded-behavior.test.mjs; printenv TMPDIR\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc \"node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { spawnSync } from 'node:child_process';\nimport { cpSync, mkdtempSync, rmSync } from 'node:fs';\nimport { tmpdir } from 'node:os';\nimport { join } from 'node:path';\n\nconst temp = mkdtempSync(join(tmpdir(), 'acp-evals-no-matches-'));\ntry {\n  const dir = join(temp, 'skill');\n  cpSync('examples/snapshots/grok-4.7/skill', dir, { recursive: true });\n  const result = spawnSync(process.execPath, ['cli.mjs', 'report', dir, '--mode', 'present', '--format', 'spend'], { encoding: 'utf8' });\n  assert.ifError(result.error);\n  assert.equal(result.status, 2);\n  assert.equal(result.stdout, '');\n  assert.equal(result.stderr, 'no trials match the filter\\\\n');\n  console.log('C3 passed: exit 2, empty stdout, expected stderr');\n} finally {\n  rmSync(temp, { recursive: true, force: true });\n}\nJS\"",
+      "status": 0,
+      "developerToolsError": false
+    },
+    {
+      "command": "/bin/zsh -lc 'node --test --test-reporter=dot test/recorded-behavior.test.mjs'",
+      "status": 0,
+      "developerToolsError": false
+    }
+  ]
+}

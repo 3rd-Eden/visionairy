@@ -1,0 +1,63 @@
+--- a/index.mjs
++++ b/index.mjs
+@@ -531,4 +531,4 @@
+ export { graderRevision, planSuite, runSuite } from './suite.mjs';
+ export { readToolCalls, skillActivation, readTelemetry, compareArms } from './evidence.mjs';
+-export { buildReport, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
++export { buildReport, summarizeSpend, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
+ export { replaySuite } from './replay.mjs';
+--- a/report.mjs
++++ b/report.mjs
+@@ -72,4 +72,5 @@
+         attempt: item.attempt, status: item.status, evidence: evidencePath(root, item.result),
+         peak_context_used: observed?.peak_context_used.value ?? null,
++        cost: observed?.cost ?? null,
+       };
+     }),
+@@ -206,4 +207,40 @@
+ }
+ 
++/** Summarize spend from serialized report rows. Each attempt is counted once; unusable bills
++ * make the total incomplete while preserving any usable currency amounts.
++ * @param {Array<Record<string, any>>} rows Report rows, including their recorded attempts.
++ */
++export function summarizeSpend(rows) {
++  const selected = rows.filter(row => row?.selected !== false && row?.status !== 'skipped');
++  const accepted = selected.filter(row => row.status === 'completed' && row.graded === true
++    && row.grader_setup_errors === 0 && row.passed > 0 && row.failed === 0).length;
++  const currencies = new Map();
++  let attempts = 0;
++  let unpriced = 0;
++  const add = (value, currency, kind) => {
++    if (!Number.isFinite(value) || typeof currency !== 'string' || !currency.trim()
++      || !['reported', 'estimate'].includes(kind)) return false;
++    const total = currencies.get(currency) ?? { reported: 0, estimated: 0 };
++    total[kind === 'reported' ? 'reported' : 'estimated'] += value;
++    currencies.set(currency, total);
++    return true;
++  };
++  for (const row of selected) for (const attempt of Array.isArray(row.attempts) ? row.attempts : []) {
++    attempts++;
++    const cost = attempt?.cost;
++    let usable = false;
++    if (cost && typeof cost === 'object' && Array.isArray(cost.entries) && cost.entries.length) {
++      usable = true;
++      for (const entry of cost.entries) if (!entry || !add(entry.value, entry.currency, 'reported')) usable = false;
++    } else if (cost && typeof cost === 'object' && add(cost.value, cost.currency, cost.provenance?.kind)) usable = true;
++    if (!usable) unpriced++;
++  }
++  const byCurrency = Object.fromEntries(currencies);
++  const keys = Object.keys(byCurrency);
++  return { trials: selected.length, accepted, attempts, unpriced, byCurrency,
++    perAccepted: accepted > 0 && unpriced === 0 && keys.length === 1
++      ? { value: (byCurrency[keys[0]].reported + byCurrency[keys[0]].estimated) / accepted, currency: keys[0] } : null };
++}
++
+ /**
+  * Verify saved suite results and build a versioned report with trial rows, counts and their
+@@ -236,4 +273,5 @@
+     counts: countsOf(rows),
+     quality: summarizeQuality(rows),
++    spend: summarizeSpend(rows),
+     rows,
+     comparisons,

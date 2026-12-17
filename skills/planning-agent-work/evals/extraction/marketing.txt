@@ -1,0 +1,1 @@
+[$project-marketing](.agents/skills/project-marketing/SKILL.md) should be used for the package

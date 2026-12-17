@@ -14,6 +14,12 @@ Start with the decision an agent must make. Put the trigger where the agent can 
 
 The first request should produce a readiness report. The second should leave this skill alone. [Writing Agent Evals](../writing-agent-evals/README.md) checks both routes. A successful bypass gives no permission to publish.
 
+## Would it work on the next request?
+
+Save the original mistake so you can reproduce it. Before you write the guide, reserve another task that needs the same decision. If the guide shows an agent how to check a package release, try the rule on a different workflow where the evidence for readiness changes. Keep the answer outside the installed skill.
+
+[Research Isolation](../research-isolation/README.md) helps check what the next agent can see. [Writing Agent Evals](../writing-agent-evals/README.md) checks the result. A correct answer to the worked example still matters. Report it separately from success on a new request.
+
 ## Choose the scope
 
 When adding a capability, ask whether someone would request it on its own. For example, an author can check a skill's metadata while editing it. A reviewer can investigate an incorrect grade without editing any skill. Those requests need different instructions.

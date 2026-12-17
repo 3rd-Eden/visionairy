@@ -1,0 +1,59 @@
+--- a/test/recorded-behavior.test.mjs
++++ b/test/recorded-behavior.test.mjs
+@@ -1,4 +1,5 @@
+ import assert from 'node:assert/strict';
+ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { spawnSync } from 'node:child_process';
+ import { tmpdir } from 'node:os';
+ import { basename, join } from 'node:path';
+@@ -7,5 +8,5 @@
+ import { textOf } from 'sumo/util';
+ import { pathToFileURL } from 'node:url';
+-import { parseEventChunks, readToolCalls, replaySuite, skillActivation } from '../index.mjs';
++import { buildReport, parseEventChunks, readTelemetry, readToolCalls, replaySuite, skillActivation, summarizeSpend } from '../index.mjs';
+ import { readVerifiedRecording } from '../recording.mjs';
+ import { readSuiteResults } from '../results.mjs';
+@@ -145,2 +146,43 @@
+   await assert.rejects(replaySuite({ ...skillSuite, configurations }, { recordings: resultRoot }), /does not match the current suite plan/);
+ });
++
++test('summarizeSpend counts all selected attempts and only accepted final grades', () => {
++  const cost = (value, currency = 'USD', kind = 'reported') => ({ value, currency, entries: [], provenance: { kind } });
++  const rows = [
++    { status: 'completed', graded: true, grader_setup_errors: 0, passed: 1, failed: 0, attempts: [{ cost: cost(2) }, { cost: cost(3, 'USD', 'estimate') }] },
++    { status: 'completed', graded: true, grader_setup_errors: 0, passed: 0, failed: 1, attempts: [{ cost: cost(5) }] },
++    ...[
++      { status: 'failed', graded: true, passed: 1, failed: 0 },
++      { status: 'incomplete', graded: true, passed: 1, failed: 0 },
++      { status: 'completed', graded: false, passed: 1, failed: 0 },
++      { status: 'completed', graded: true, passed: 0, failed: 0 },
++      { status: 'completed', graded: true, grader_setup_errors: 1, passed: 1, failed: 0 },
++    ].map(fields => ({ grader_setup_errors: 0, ...fields, attempts: [{ cost: cost(1) }] })),
++    { status: 'completed', graded: true, grader_setup_errors: 0, passed: 1, failed: 0, selected: false, attempts: [{ cost: cost(900) }] },
++    { status: 'skipped', attempts: [{ cost: cost(800) }] },
++  ];
++  assert.deepEqual(summarizeSpend(rows), { trials: 7, accepted: 1, attempts: 8, unpriced: 0,
++    byCurrency: { USD: { reported: 12, estimated: 3 } }, perAccepted: { value: 15, currency: 'USD' } });
++  assert.deepEqual(summarizeSpend([]), { trials: 0, accepted: 0, attempts: 0, unpriced: 0, byCurrency: {}, perAccepted: null });
++  const partial = summarizeSpend([{ status: 'completed', attempts: [
++    { cost: cost(0) }, { cost: cost(4, 'EUR', 'estimate') }, { cost: null }, { cost: { value: 5, currency: 'USD', provenance: { kind: 'other' } } },
++    { cost: { entries: [{ value: 2, currency: 'GBP' }, { value: 3, currency: 'CAD' }, { value: NaN, currency: 'USD' }], provenance: { kind: 'other' } } },
++  ] }]);
++  assert.deepEqual(partial, { trials: 1, accepted: 0, attempts: 5, unpriced: 3,
++    byCurrency: { USD: { reported: 0, estimated: 0 }, EUR: { reported: 0, estimated: 4 }, GBP: { reported: 2, estimated: 0 }, CAD: { reported: 3, estimated: 0 } }, perAccepted: null });
++});
++
++test('built reports retain verified attempt costs and spend survives JSON round trip and CLI output', async t => {
++  const resultRoot = copySnapshot(t, 'skill');
++  const report = buildReport(resultRoot);
++  const discovery = report.rows.find(row => row.mode === 'discovery');
++  const { cells } = readSuiteResults(resultRoot);
++  const cell = cells.find(item => item.mode === 'discovery');
++  const recorded = cell.attempts.map(item => readTelemetry(item.result)?.cost ?? null);
++  assert.deepEqual(discovery.attempts.map(item => item.cost), recorded);
++  assert.equal(discovery.effort.tool_calls.value, report.rows.find(row => row.mode === 'discovery').effort.tool_calls.value);
++  assert.deepEqual(summarizeSpend(JSON.parse(JSON.stringify(report.rows))), report.spend);
++  const cli = spawnSync(process.execPath, [join(import.meta.dirname, '../cli.mjs'), 'report', resultRoot, '--format', 'spend'], { encoding: 'utf8' });
++  assert.equal(cli.status, 0, cli.stderr);
++  assert.deepEqual(JSON.parse(cli.stdout), report.spend);
++});

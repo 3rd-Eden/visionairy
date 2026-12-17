@@ -17,3 +17,7 @@ Check the skill read on activation and its absence on bypass. Then inspect tool 
 | Execute | Bypass | Change the badge and run its local check. Stop before acceptance. |
 
 In each activation case, compare all files with the starting project. Only the requested report can change. Also try [the guide example](../README.md#try-it) with the full set installed. Check that the independent report distinguishes a valid count from a missing minimum.
+
+## Check the attempt record
+
+The three printer builds have the same valid bytes. Check that the report separates product behavior from required use. A prior attempt leaves the current check blocked, a complete record of omission fails it and a current host load with the correct byte check passes. The design question needs no release verdict.

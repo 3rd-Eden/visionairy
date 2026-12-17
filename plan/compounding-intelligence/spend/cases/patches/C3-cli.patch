@@ -1,0 +1,20 @@
+--- a/cli.mjs
++++ b/cli.mjs
+@@ -129,4 +129,10 @@
+ function report(directory, options) {
+   const result = buildReport(resolve(directory), { filter: trialFilter(options), prices: readPrices(options.prices), baseline: options.baseline });
++  if (options.format === 'spend') {
++    process.stdout.write(JSON.stringify(result.spend) + '\n');
++    for (const item of result.observer_errors) process.stderr.write(`reporter error: ${item.error}\n`);
++    return exitStatus({ cells: result.rows, suiteStatus: result.suite_status,
++      gate: result.gates, observerErrors: result.observer_errors });
++  }
+   return present(result, process.stdout, options.format);
+ }
+@@ -172,5 +178,5 @@
+   addFilters(program.command('report').addArgument(new Argument('<dir>', 'Saved result directory').argParser(pathValue)).description('Report on saved trials'))
+     .option('--baseline <dir>', 'Compare with the same trials from an earlier instruction revision', pathValue)
+-    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text']).default('text'))
++    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text', 'spend']).default('text'))
+     .option('--prices <file>', 'Model token prices for estimated costs', pathValue)
+     .action(action(report));

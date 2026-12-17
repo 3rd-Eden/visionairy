@@ -1,0 +1,294 @@
+--- a/test/recorded-behavior.test.mjs
++++ b/test/recorded-behavior.test.mjs
+@@ -1,3 +1,4 @@
+ import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
+ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+@@ -7,9 +8,11 @@
+ import { textOf } from 'sumo/util';
+ import { pathToFileURL } from 'node:url';
+-import { parseEventChunks, readToolCalls, replaySuite, skillActivation } from '../index.mjs';
++import * as api from '../index.mjs';
+ import { readVerifiedRecording } from '../recording.mjs';
+ import { readSuiteResults } from '../results.mjs';
+ import { suite as skillSuite } from '../examples/snapshots/grok-4.7/skill.eval.mjs';
+ 
++// Keep the rest of the suite runnable while the root export is missing.
++const { buildReport, parseEventChunks, readTelemetry, readToolCalls, renderTable, replaySuite, skillActivation, summarizeSpend } = api;
+ const snapshots = join(import.meta.dirname, '../examples/snapshots');
+ const skill = '.agents/skills/summarize/SKILL.md';
+@@ -145,2 +148,273 @@
+   await assert.rejects(replaySuite({ ...skillSuite, configurations }, { recordings: resultRoot }), /does not match the current suite plan/);
+ });
++
++function bill(value, kind = 'reported', currency = 'USD', entries = null) {
++  return { value, currency, unit: currency, entries, provenance: { kind } };
++}
++
++function passing(...costs) {
++  return {
++    status: 'completed', graded: true, passed: 1, failed: 0, grader_setup_errors: 0,
++    attempts: costs.map(cost => ({ status: 'completed', cost })),
++  };
++}
++
++function distractions() {
++  return [{ ...passing(bill(99)), selected: false }, { ...passing(bill(99)), status: 'skipped' }];
++}
++
++function checkSummary(rows, expected) {
++  const original = structuredClone(rows);
++  for (let i = 0; i < 2; i++) {
++    assert.deepEqual(summarizeSpend(rows), expected);
++    assert.deepEqual(rows, original);
++  }
++}
++
++test('S1 summarizeSpend includes failed retries and unsuccessful selected trials', () => {
++  const retry = passing(bill(2), bill(1, 'estimate'));
++  retry.attempts[0].status = 'failed';
++  checkSummary([retry], {
++    trials: 1, accepted: 1, attempts: 2, unpriced: 0,
++    byCurrency: { USD: { reported: 2, estimated: 1 } }, perAccepted: { value: 3, currency: 'USD' },
++  });
++  checkSummary([retry, { ...passing(bill(0)), mode: 'absent' }, { ...passing(bill(4)), failed: 1 }, ...distractions()], {
++    trials: 3, accepted: 2, attempts: 4, unpriced: 0,
++    byCurrency: { USD: { reported: 6, estimated: 1 } }, perAccepted: { value: 3.5, currency: 'USD' },
++  });
++});
++
++test('S2 summarizeSpend requires a completed, graded pass with checks and no setup errors', () => {
++  const rows = [
++    { failed: 1 }, { status: 'failed' }, { status: 'interrupted' },
++    { graded: false }, { passed: 0 }, { grader_setup_errors: 1 },
++  ].map(change => ({ ...passing(bill(1)), ...change }));
++  rows.push({ status: 'planned', attempts: [] });
++  checkSummary(rows, {
++    trials: 7, accepted: 0, attempts: 6, unpriced: 0,
++    byCurrency: { USD: { reported: 6, estimated: 0 } }, perAccepted: null,
++  });
++});
++
++test('S2 summarizeSpend distinguishes empty selection from known zero', () => {
++  checkSummary(distractions(), {
++    trials: 0, accepted: 0, attempts: 0, unpriced: 0, byCurrency: {}, perAccepted: null,
++  });
++  checkSummary([passing(bill(0))], {
++    trials: 1, accepted: 1, attempts: 1, unpriced: 0,
++    byCurrency: { USD: { reported: 0, estimated: 0 } }, perAccepted: { value: 0, currency: 'USD' },
++  });
++});
++
++test('S3 summarizeSpend uses every currency entry once in place of the scalar', () => {
++  checkSummary([passing(
++    bill(null, 'incompatible', null, [{ value: 2, currency: 'USD' }, { value: 3, currency: 'EUR' }]),
++    bill(9, 'reported', 'USD', [{ value: 1, currency: 'USD' }, { value: 0, currency: 'EUR' }]),
++  )], {
++    trials: 1, accepted: 1, attempts: 2, unpriced: 0,
++    byCurrency: { USD: { reported: 3, estimated: 0 }, EUR: { reported: 3, estimated: 0 } }, perAccepted: null,
++  });
++});
++
++test('S3 summarizeSpend preserves __proto__ as an own currency key', () => {
++  checkSummary([passing(bill(0.125, 'reported', '__proto__'))], {
++    trials: 1, accepted: 1, attempts: 1, unpriced: 0,
++    byCurrency: { ['__proto__']: { reported: 0.125, estimated: 0 } },
++    perAccepted: { value: 0.125, currency: '__proto__' },
++  });
++});
++
++test('S4 summarizeSpend retains partial bills, counts gaps once and ignores latest effort', () => {
++  const row = passing(
++    bill(1, 'estimate'), null, null, bill(null, 'unavailable', null), bill(null, 'incompatible', null),
++    bill('2'), bill(3, 'reported', ' '), bill(4, 'unknown'),
++    bill(null, 'incompatible', null, [{ value: 5, currency: 'USD' }, null, { value: '6', currency: 'EUR' }]),
++  );
++  delete row.attempts[1].cost;
++  row.effort = { cost: { value: 99, currency: 'USD', unit: 'USD' } };
++  checkSummary([row], {
++    trials: 1, accepted: 1, attempts: 9, unpriced: 8,
++    byCurrency: { USD: { reported: 5, estimated: 1 } }, perAccepted: null,
++  });
++});
++
++const rawSpend = { trials: 2, accepted: 0, attempts: 2, unpriced: 2, byCurrency: {}, perAccepted: null };
++const gradedSpend = { ...rawSpend, accepted: 1 };
++const unavailable = {
++  value: null, currency: null, unit: null, entries: null,
++  provenance: { kind: 'unavailable', source: 'usage_update.cost', field: 'amount' },
++};
++
++function cli(...args) {
++  const result = spawnSync(process.execPath, [join(import.meta.dirname, '../cli.mjs'), ...args], { encoding: 'utf8' });
++  assert.ifError(result.error);
++  return result;
++}
++
++function gradedCopy(t) {
++  const root = copySnapshot(t, 'skill');
++  const grade = cli('grade', join(snapshots, 'grok-4.7/skill.eval.mjs'), '--results', root);
++  assert.equal(grade.status, 0, grade.stderr);
++  return root;
++}
++
++function editSuite(root, edit) {
++  const suite = JSON.parse(read(root, 'suite.json'));
++  edit(suite);
++  writeFileSync(join(root, 'suite.json'), JSON.stringify(suite));
++}
++
++function interruptedCopy(t) {
++  const root = gradedCopy(t);
++  editSuite(root, suite => {
++    suite.gates = {};
++    const cell = suite.cells.find(item => item.mode === 'discovery');
++    const current = { attempt: 2, status: 'interrupted', result: cell.result.replace(/attempt-1$/, 'attempt-2') };
++    const { execution_fingerprint, replay_fingerprint } = cell.attempts[0];
++    cell.attempts.push({ ...current, execution_fingerprint, replay_fingerprint });
++    Object.assign(cell, current);
++    suite.suite_status = 'interrupted';
++    Object.assign(suite.counts, { completed: 1, interrupted: 1 });
++  });
++  return root;
++}
++
++function checkEvidence(root, rows, prices) {
++  for (const row of rows) {
++    assert.equal(row.attempts.length, 1);
++    const [attempt] = row.attempts;
++    const { cost } = readTelemetry(join(root, attempt.evidence), { prices });
++    assert.deepEqual(cost, unavailable);
++    assert.deepEqual(attempt.cost, cost);
++  }
++}
++
++async function checkFormats(t, root, report, expected, status, args = [], stderr = '') {
++  function output(...format) {
++    const result = cli('report', root, ...args, ...format);
++    assert.equal(result.status, status, result.stderr);
++    assert.equal(result.stderr, stderr);
++    return result.stdout;
++  }
++
++  await t.test('default and explicit text preserve table and status', () => {
++    assert.equal(output(), renderTable(report));
++    assert.equal(output('--format', 'text'), renderTable(report));
++  });
++  await t.test('buildReport spend', () => {
++    assert.equal(report.schema_version, 1);
++    assert.deepEqual(report.spend, expected);
++  });
++  const full = JSON.parse(output('--format', 'json'));
++  await t.test('JSON report preserves rows and spend', () => {
++    assert.equal(full.schema_version, 1);
++    assert.deepEqual(full.rows, report.rows);
++    assert.deepEqual(full.spend, expected);
++  });
++  await t.test('root recomputation from parsed rows', () => checkSummary(full.rows, expected));
++  await t.test('CLI spend only, with matching status and diagnostics', () => {
++    const stdout = output('--format', 'spend');
++    const spend = JSON.parse(stdout);
++    assert.equal(stdout, JSON.stringify(spend) + '\n');
++    assert.deepEqual(spend, expected);
++    assert.deepEqual(spend, full.spend);
++    assert.deepEqual(spend, report.spend);
++  });
++}
++
++test('B1 raw skill recordings have no bound grades', async t => {
++  const root = copySnapshot(t, 'skill');
++  const report = buildReport(root);
++  assert.deepEqual(report.rows.map(row => row.graded), [false, false]);
++  await checkFormats(t, root, report, rawSpend, 2);
++});
++
++test('B2 offline grading accepts discovery only despite passing gates', async t => {
++  const root = gradedCopy(t);
++  const report = buildReport(root);
++  verifyReport(report, [['absent', 4, 1], ['discovery', 5, 0]]);
++  assert.deepEqual(report.rows.map(row => row.effort.tool_calls.value), [3, 5]);
++  for (const row of report.rows) {
++    assert.equal(row.attempts[0].peak_context_used, null);
++    assert.equal(row.effort.peak_context_used.value, null);
++    assert.deepEqual(row.effort.cost, { value: null, currency: null, unit: null });
++  }
++  await t.test('attempt costs match verified telemetry', () => checkEvidence(root, report.rows));
++  await t.test('saved report.json includes auditable spend', () => {
++    const saved = JSON.parse(read(root, 'report.json'));
++    assert.equal(saved.schema_version, 1);
++    assert.deepEqual(saved.rows, report.rows);
++    assert.deepEqual(saved.spend, gradedSpend);
++    checkSummary(saved.rows, gradedSpend);
++  });
++  await checkFormats(t, root, report, gradedSpend, 0);
++});
++
++test('B3 mode and prices retain both costs but exclude control and baseline from spend', async t => {
++  const root = copySnapshot(t, 'skill');
++  const baseline = copySnapshot(t, 'skill');
++  const { model } = readSuiteResults(root).cells[0];
++  const prices = {
++    source: 'example contract', date: '2026-12-01', currency: 'EUR', per: 1000000,
++    models: { [model]: { input: 1, output: 4, cached: 0.2 } },
++  };
++  const path = join(root, '../prices.json');
++  writeFileSync(path, JSON.stringify(prices));
++  const report = buildReport(root, { filter: { modes: ['discovery'] }, baseline, prices });
++  assert.equal(report.comparisons.pairs.length, 1);
++  assert.deepEqual(report.rows.map(row => [row.mode, row.selected]), [['absent', false], ['discovery', true]]);
++  for (const { effort } of report.rows) {
++    assert.equal(effort.input_tokens.value, null);
++    assert.equal(effort.output_tokens.value, null);
++  }
++  await t.test('unavailable telemetry even with prices', () => checkEvidence(root, report.rows, prices));
++  await checkFormats(t, root, report, { ...rawSpend, trials: 1, attempts: 1, unpriced: 1 }, 2,
++    ['--mode', 'discovery', '--baseline', baseline, '--prices', path]);
++});
++
++test('B4 removing gate exemptions changes exit status only', async t => {
++  const root = gradedCopy(t);
++  editSuite(root, suite => { suite.gates = {}; });
++  const report = buildReport(root);
++  assert.equal(report.gates.met, false);
++  await checkFormats(t, root, report, gradedSpend, 1);
++});
++
++test('B4 interrupted retry keeps prior cost but clears latest effort and grade', async t => {
++  const root = interruptedCopy(t);
++  const report = buildReport(root);
++  const discovery = report.rows.find(row => row.mode === 'discovery');
++  assert.equal(discovery.status, 'interrupted');
++  assert.equal(discovery.graded, false);
++  assert.equal(discovery.effort.tool_calls.value, null);
++  assert.equal(discovery.effort.cost.value, null);
++  await t.test('verified attempt followed by absent telemetry', () => {
++    assert.deepEqual(discovery.attempts.map(item => item.cost), [unavailable, null]);
++  });
++  await checkFormats(t, root, report, { ...rawSpend, attempts: 3, unpriced: 3 }, 2);
++});
++
++test('B5 interrupted retry still verifies the earlier recording', async t => {
++  const root = interruptedCopy(t);
++  const { attempts } = readSuiteResults(root).cells.find(cell => cell.mode === 'discovery');
++  const first = attempts[0].result;
++  writeFileSync(join(first, 'events.jsonl'), read(first, 'events.jsonl').trimEnd() + '\n{\n');
++  const message = 'invalid trial recording: invalid events.jsonl at line 98';
++  await t.test('buildReport rejects corrupted evidence', () => {
++    assert.throws(() => buildReport(root), { message });
++  });
++  for (const format of ['json', 'spend']) {
++    await t.test('CLI rejects corrupted evidence in ' + format, () => {
++      const result = cli('report', root, '--format', format);
++      assert.equal(result.status, 2);
++      assert.equal(result.stdout, '');
++      assert.equal(result.stderr, message + '\n');
++    });
++  }
++});
++
++test('C2 observer errors preserve graded spend and go to stderr', async t => {
++  const root = gradedCopy(t);
++  editSuite(root, suite => { suite.observer_errors = [{ error: 'boom' }]; });
++  await checkFormats(t, root, buildReport(root), gradedSpend, 2, [], 'reporter error: boom\n');
++});

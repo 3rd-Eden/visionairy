@@ -42,6 +42,14 @@ export function verify(task, test) {
   const variants = [['shipped behavior', source]];
 
   switch (task.id) {
+    case 'tariff-project':
+      variants[0] = ['published prices', 'export function fare(zone) { return [0, 90, 150, 220][zone]; }'];
+      variants.push(
+        ['original undercharge', source, assertion],
+        ['wrong increase', variants[0][1].replace('220', '230'), assertion]
+      );
+      break;
+
     case 'delivery':
       variants.push(
         ['renamed storage', source.replaceAll('messages', 'inbox')],

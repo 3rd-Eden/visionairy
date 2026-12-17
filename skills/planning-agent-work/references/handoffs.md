@@ -30,9 +30,9 @@ Write this as a direct instruction to one fresh worker. Omit empty sections. Inc
 
 1. **Result.** Give the assignment ID, requirement IDs, revision, user outcome and exclusions. Ask the worker to do its own assignment and return a result to the coordinator.
 2. **Starting point.** Name the checkout, accepted inputs, dependencies, working directory, allowed tools and project instructions. Name the exact outputs and write boundaries. List shared files the worker must leave alone.
-3. **Decisions.** Include relevant API signatures, data shapes, defaults, side effects, errors and compatibility rules. Explain the decision that would otherwise be easy to reverse. Give source locations, useful findings and one nearby pattern. Include only relevant skills and accessible references.
+3. **Decisions.** Include relevant API signatures, data shapes, defaults, side effects, errors and compatibility rules. Explain the decision that would otherwise be easy to reverse. Preserve the owner's applicable preferences even if the worker gets a different solution or name. Give source locations, useful findings and one nearby pattern. Name each applicable skill and the part of the task it governs. Tell the worker to load its instructions before that step. Supply the prerequisite and the check. If a choice is pending, say what releases that step.
 4. **Evidence.** Give the expected behavior and a plausible mistake. Name the local command or observation, required setup and expected result. Identify any check that needs the integrated build. State which cases the worker must write, run and account for. Keep hidden verification inputs out.
-5. **Return.** Request changed paths, actual checks, observed results, skipped cases, remaining risks and available usage. Specify when to stop for a decision, missing input or conflict. Return partial work and the exact blocker. The coordinator handles escalation.
+5. **Return.** Ask for a reference to the skill load in this attempt and the resulting decision or check. Request changed paths, actual checks, observed results, skipped cases, remaining risks and available usage. Specify when to stop for a decision, missing input or conflict. Return partial work and the exact blocker. The coordinator handles escalation.
 
 ## Worked example
 

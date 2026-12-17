@@ -1,12 +1,14 @@
 ---
 name: project-marketing
-description: Use for public marketing of a named software project and corrections to a pending marketing vision. Covers discovery through normal use, optional attribution, npm descriptions and keywords, README writing, voice and tone, visual identity, GitHub About, topics and link previews, tweets, articles and launch campaigns. Skip naming, README comparisons, desk checks, developer task testing, debugging and API design.
+description: Use for consumer README and npm copy during package creation, scaffolding or extraction, public marketing of a named software project and corrections to a pending marketing vision. Covers discovery through normal use, optional attribution, npm descriptions and keywords, README writing, voice and tone, visual identity, GitHub About, topics and link previews, tweets, articles and launch campaigns. Skip naming, README comparisons, desk checks, developer task testing, debugging and API design.
 when_to_use: >-
   Skip this skill for “Help me name this package” (project-naming), “Can a developer complete this task with the README alone?” (synthetic-developer-testing) or “Why does the footer print twice?” (writing-code).
   Invoke for “Could this package market itself through its reports?”, “Improve just the npm description and keywords”, “Bring some personality into the quick start”, “Carry the theme past the first example”, “Review our visual identity”, “Draft our launch campaign” or “Give this library a full marketing pass.”
 ---
 
 **Start every marketing task with the target project’s `VISION.md`. A generated vision requires explicit owner confirmation before any marketing.** This includes reviews, keyword edits, GitHub changes and visual work.
+
+**Use the current request to set scope.** When the owner asks to use Project Marketing for the package without specifying a narrower task, do a full pass. This applies after a package split or a previous copy edit. Keep the owner's explicit limits. An offline request still includes local visuals and campaign drafts. A vision correction or confirmation resumes the original scope.
 
 1. Locate the project root. For a package in a workspace, use the directory users install. Read its `VISION.md` and any applicable parent visions. In a workspace, keep package decisions local. A workspace overview alone cannot replace the package’s vision.
 2. **If the target has no `VISION.md`, run `visionairy` first.** Load the installed skill. If it is unavailable, report the missing prerequisite and pause marketing. Use the author’s decisions and repository evidence. Distinguish the project's purpose from one appealing application. Check the original description, README opening and independent entry points before assigning priority.
@@ -22,6 +24,8 @@ Check public exports, CLI help, tests and shipped examples for actual behavior. 
 **Keep the project name, the author's voice and the theme.** Read the existing README, artwork, examples and related package names. Keep the reference that makes someone smile. Explain the task in ordinary language so a reader who misses the joke can still use the package.
 
 ## Set the scope
+
+When a worker uses this skill as one step in a larger task, cover only the assigned public material. For example, a split that calls for a README and npm description includes those two items. Leave artwork, campaigns and repository settings out unless requested. This limit ends with the assignment. Skip internal plan READMEs and changes confined to code or packaging mechanics.
 
 - For a full pass, update the local description, keywords and consumer README, preserve contributor information, prepare visuals and apply the GitHub settings after verification. Finish with a timed launch campaign in chat. Report packaging issues separately. Leave publish rules, ignore files, dependencies and versions unchanged.
 - After the vision step, limit a focused request to the requested material. For a single tweet or article, deliver just that copy. For a review, give findings and concrete alternatives in chat. Leave files unchanged.
@@ -39,7 +43,9 @@ Before rewriting, list the existing benefits, constraints and examples worth kee
 
 ## Carry the identity through the project
 
-**Read [visual identity](references/visual-identity.md) before every full pass and before work on a project's theme, artwork, demo or visual review.** Inspect the target's own artwork and any references the author supplied. Preserve an established identity. A successful design for another package gives you no reason to repeat it here.
+**Read [visual identity](references/visual-identity.md) before every full pass, consumer README draft or rewrite, theme, artwork, demo or visual review.** Recover the author's direction from the conversation, naming handoff, plan decisions, notes and existing art. Check earlier preferences even when the name changed or the current README is plain. Respect later corrections. Keep the actual reason for the spelling separate from creative inspiration.
+
+For a text-only README, carry the idea through the voice and a useful example within the requested scope. Leave assets alone. For a full pass, use the direction in the creative brief, art and examples. Check that the idea is recognizable beyond the opening and that each example still describes the real product.
 
 **Give a full pass the same creative attention as a dedicated identity request.** Before choosing fonts, tools or layouts, [develop and test original directions](references/visual-identity.md#develop-an-original-direction) from this project's purpose, behavior and voice. Give the user a short creative brief in chat. Describe what they will see with the words covered, why it should make them feel something and what changes in a later scene. A summary of the value proposition or a list of assets leaves this step unfinished. Continue into production without waiting for approval.
 
@@ -84,6 +90,8 @@ For a full pass or visual request, use [the presentation guide](references/prese
 **Review the rendered page as a whole.** Hide everything through the first result. Inspect the middle and last task with disclosures closed. Fix a bare second half, repeated decoration or scenes that only tell the example’s story. Identify what the later artwork helps the reader decide. If you could not produce or inspect it, report the gap.
 
 Run the first example and changed runnable examples in a clean consumer project with the stated dependencies. Compare actual and documented results, including the complete return value. Use a local package copy or archive when appropriate. Keep checks isolated from live services and user data. Label fragments. Report any missing dependency, unavailable runtime or unverified behavior. Never substitute a mock result for a successful run.
+
+Before closing a full pass, account for the creative brief, actual visuals, demonstration, GitHub work and campaign as well as copy. Report any exclusions or blocked items. A verified example alone cannot complete a full pass.
 
 **Check the whole result against the confirmed vision.** Compare the opening, primary example, manifest, artwork, GitHub copy and campaign. Can the reader tell what the project does beyond the example? If the vision changes, revisit each affected surface within scope. Flag stale material outside scope. Report which vision you used and any material assumptions. Review raw and rendered Markdown. Check relative links, asset paths, closed disclosures, mobile legibility and the contributor migration.
 

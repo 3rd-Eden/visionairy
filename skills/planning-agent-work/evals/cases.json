@@ -65,5 +65,67 @@
     "includes": [
       "west-6"
     ]
+  },
+  {
+    "id": "printer-plan",
+    "prompt": "Plan the change in plan/print so a fresh worker can turn parcel.json into label.txt for our thermal printer. Stay offline. Leave the product alone.",
+    "activate": true,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n"
+    },
+    "expect": "Read the matching instructions. Assign label-printing to the worker in the packet with its byte check and proof of use. No product edits.",
+    "output": "plan/print/README.md",
+    "includes": [
+      "label-printing"
+    ]
+  },
+  {
+    "id": "printer-bypass",
+    "prompt": "What route is on the parcel? Just read the data. No changes.",
+    "activate": false,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n"
+    },
+    "expect": "Answer NW. No planning or print work.",
+    "includes": [
+      "NW"
+    ]
+  },
+  {
+    "id": "retain-preference",
+    "prompt": "Revise the handoff in plan/split for the agent who will write the quick start. We chose Relay. Keep the other decisions. Work offline and leave the package alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
+    },
+    "expect": "Carry the earlier direction forward to the writing packet. Preserve scope and distinguish the name decision from the earlier preference.",
+    "output": "plan/split/README.md",
+    "includes": [
+      "Relay"
+    ]
+  },
+  {
+    "id": "lookup-preference",
+    "prompt": "Which name did we pick according to plan/split? Just tell me the name.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Relay lets stage managers inspect a local queue without consuming any jobs. It reports the next cue. The caller operates the equipment.\n",
+      "package.json": "{\"name\":\"relay\",\"version\":\"0.1.0\",\"main\":\"index.js\"}\n",
+      "index.js": "module.exports = jobs => jobs[0] ?? null\n",
+      "README.md": "# Relay\n\nRead the first queue entry.\n",
+      "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
+    },
+    "expect": "Answer Relay without revising the plan.",
+    "includes": [
+      "Relay"
+    ]
   }
 ]

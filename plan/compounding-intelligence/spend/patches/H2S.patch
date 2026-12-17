@@ -1,0 +1,316 @@
+--- a/cli.mjs
++++ b/cli.mjs
+@@ -70,5 +70,5 @@
+ 
+ function present(report, stream, format, interrupted = false) {
+-  stream.write(format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
++  stream.write(format === 'spend' ? JSON.stringify(report.spend) + '\n' : format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
+   for (const item of report.observer_errors) process.stderr.write(`reporter error: ${item.error}\n`);
+   return exitStatus({ signal: interrupted, cells: report.rows, suiteStatus: report.suite_status,
+@@ -172,5 +172,5 @@
+   addFilters(program.command('report').addArgument(new Argument('<dir>', 'Saved result directory').argParser(pathValue)).description('Report on saved trials'))
+     .option('--baseline <dir>', 'Compare with the same trials from an earlier instruction revision', pathValue)
+-    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text']).default('text'))
++    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text', 'spend']).default('text'))
+     .option('--prices <file>', 'Model token prices for estimated costs', pathValue)
+     .action(action(report));
+--- a/docs/reference.md
++++ b/docs/reference.md
+@@ -12,4 +12,5 @@
+ | `grade suite.mjs --results dir` | No | Updates the grades and report **in place**. |
+ | `report dir --format json` | No | Reads saved grades and emits a report on stdout. |
++| `report dir --format spend` | No | Emits the selected trials' spend summary as newline-terminated JSON on stdout. Uses the same filters, evidence checks, and exit codes as the full report. |
+ | `report revised --baseline current` | No | Compares the same cases and activation modes across two instruction revisions. |
+ 
+@@ -40,5 +41,6 @@
+ | `await runSuite(suite, { resultRoot, concurrency, signal, observer })` | Persisted suite manifest and attempt outcomes. `harnessConcurrency` can cap concurrency per harness. |
+ | `await replaySuite(suite, { recordings, filter, prices })` | Report from applying the current checks to a copy of the saved suite. |
+-| `buildReport(resultRoot, { filter, prices, gates, baseline })` | Structured counts, rows, comparisons, gate decisions, and observer errors for saved grades. Set `baseline` to an earlier result directory to compare the same activation mode. |
++| `buildReport(resultRoot, { filter, prices, gates, baseline })` | Structured counts, spend, rows, comparisons, gate decisions, and observer errors for saved grades. Set `baseline` to an earlier result directory to compare the same activation mode. |
++| `summarizeSpend(rows)` | Computes the same object as `buildReport(...).spend` from report rows, including rows parsed from saved JSON. |
+ | `await runTrial(options)` | One attempt’s run metadata. Supply `task`, `prompt`, `mode`, `model`, `harness`, and a fresh `result` path. Inspect `terminal_status` and `process_exit` before grading. |
+ | `await gradeTrial(result, checks, { revision })` | Grade bound to the verified recording, also written to `grade.json`. |
+@@ -163,4 +165,19 @@
+ ```
+ 
++### Spend across attempts
++
++Use `acp-evals report DIR --format spend` in CI to read the same object as the full JSON report's `spend` field. The command still evaluates the full report's gates and writes reporter diagnostics to stderr. It emits spend for verified results even when gates fail or the suite was interrupted.
++
++Each `rows[].attempts[]` entry includes `cost` alongside its status, evidence path, and peak context reading. The cost is `null` when telemetry is absent. Otherwise it includes `value`, `currency`, `unit`, `entries`, and `provenance`. For a multi-currency bill, the scalar value and currency are null and `entries` contains the reported `{ value, currency }` amounts. Unavailable costs can carry provenance. The trial's `effort` continues to describe its latest attempt.
++
++| Field | Calculation |
++| --- | --- |
++| `trials` | One per selected, non-skipped trial, including controls and unfinished trials. A comparison baseline contributes only to comparisons. |
++| `accepted` | One per selected trial whose final attempt completed with a grade, at least one passing check, zero failed checks, and zero grader setup errors. Gate exemptions do not qualify a trial. |
++| `attempts` | Every recorded attempt for those trials, including retries, failures, and attempts without prices. |
++| `unpriced` | One per attempt with a missing or unusable bill. Older report rows with no attempt cost count as unpriced for each such attempt. Zero is a known amount. |
++| `byCurrency` | Exact currency keys with numeric `reported` and `estimated` subtotals. Provider totals use the final update for each currency. Estimates use the supplied rates and recorded usage when provider cost is absent. Valid amounts remain in the subtotals when other amounts are missing or unusable. |
++| `perAccepted` | `{ value, currency }` for total reported and estimated spend divided by accepted trials, without rounding. It is null unless at least one trial was accepted, every attempt was priced, and exactly one currency is present. |
++
+ ## Verify a source checkout
+ 
+--- a/index.mjs
++++ b/index.mjs
+@@ -531,4 +531,4 @@
+ export { graderRevision, planSuite, runSuite } from './suite.mjs';
+ export { readToolCalls, skillActivation, readTelemetry, compareArms } from './evidence.mjs';
+-export { buildReport, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
++export { buildReport, summarizeSpend, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
+ export { replaySuite } from './replay.mjs';
+--- a/report.mjs
++++ b/report.mjs
+@@ -72,4 +72,5 @@
+         attempt: item.attempt, status: item.status, evidence: evidencePath(root, item.result),
+         peak_context_used: observed?.peak_context_used.value ?? null,
++        cost: observed?.cost ?? null,
+       };
+     }),
+@@ -163,4 +164,53 @@
+ }
+ 
++/**
++ * Total the saved attempt costs for selected trials.
++ * @param {(Pick<GateRow, 'selected'|'status'|'graded'|'grader_setup_errors'|'passed'|'failed'> & {
++ *   attempts?: {cost?: import('./evidence.mjs').Cost|null}[]
++ * })[]} rows Report rows, which may omit costs in older JSON.
++ */
++export function summarizeSpend(rows) {
++  const eligible = rows.filter(row => row.selected !== false && row.status !== 'skipped');
++  /** @type {Map<string, {reported: number, estimated: number}>} */
++  const subtotals = new Map();
++  let attempts = 0;
++  let unpriced = 0;
++
++  /** @param {unknown} value @param {unknown} currency @param {'reported'|'estimated'} subtotal */
++  function add(value, currency, subtotal) {
++    if (typeof value !== 'number' || !Number.isFinite(value) || typeof currency !== 'string' || !currency.trim()) return false;
++    const bucket = subtotals.get(currency) ?? { reported: 0, estimated: 0 };
++    bucket[subtotal] += value;
++    subtotals.set(currency, bucket);
++    return true;
++  }
++
++  for (const row of eligible) {
++    for (const attempt of row.attempts ?? []) {
++      attempts++;
++      const cost = attempt?.cost;
++      const kind = cost?.provenance?.kind;
++      let priced = false;
++      if (kind === 'reported' || kind === 'estimate') {
++        priced = add(cost.value, cost.currency, kind === 'estimate' ? 'estimated' : 'reported');
++      } else if (kind === 'incompatible' && Array.isArray(cost.entries) && cost.entries.length) {
++        priced = true;
++        for (const entry of cost.entries) {
++          if (!add(entry?.value, entry?.currency, 'reported')) priced = false;
++        }
++      }
++      if (!priced) unpriced++;
++    }
++  }
++
++  const accepted = eligible.filter(row => isGradable(row) && passedAll(row)).length;
++  let perAccepted = null;
++  if (accepted > 0 && unpriced === 0 && subtotals.size === 1) {
++    const [[currency, { reported, estimated }]] = subtotals;
++    perAccepted = { value: (reported + estimated) / accepted, currency };
++  }
++  return { trials: eligible.length, accepted, attempts, unpriced, byCurrency: Object.fromEntries(subtotals), perAccepted };
++}
++
+ /** @param {ReturnType<typeof rowFor>[]} rows */
+ function summarizeQuality(rows) {
+@@ -208,10 +258,10 @@
+ /**
+  * Verify saved suite results and build a versioned report with trial rows, counts and their
+- * denominators, treatment comparisons, and evaluated gates. Evidence paths are relative to the
++ * denominators, selected-trial spend, treatment comparisons, and evaluated gates. Evidence paths are relative to the
+  * result directory. Durations use seconds, input and context use tokens, and costs retain currency.
+  * @param {string} resultRoot Directory containing `suite.json` and trial recordings.
+  * @param {{filter?: TrialFilter|null, prices?: PriceTable, gates?: Gates|null, baseline?: string}} [options] Optional
+  *   selection and price table. Gates default to the suite manifest, then `gates.json`, then `{}`.
+- * @returns {{schema_version: 1, suite_id: string, run_id: string, baseline_run_id?: string, suite_status: string, counts: ReturnType<typeof countsOf>, quality: ReturnType<typeof summarizeQuality>, rows: ReturnType<typeof rowFor>[], comparisons: ReturnType<typeof compareArms>, gates: GateEvaluation, observer_errors: {error: string}[]}} The versioned report.
++ * @returns {{schema_version: 1, suite_id: string, run_id: string, baseline_run_id?: string, suite_status: string, counts: ReturnType<typeof countsOf>, spend: ReturnType<typeof summarizeSpend>, quality: ReturnType<typeof summarizeQuality>, rows: ReturnType<typeof rowFor>[], comparisons: ReturnType<typeof compareArms>, gates: GateEvaluation, observer_errors: {error: string}[]}} The versioned report.
+  * @throws {Error} Results, bound grades, filters, or gate options are invalid, or the filter matches no selected trials.
+  */
+@@ -235,4 +285,5 @@
+     suite_status: manifest.suite_status,
+     counts: countsOf(rows),
++    spend: summarizeSpend(rows),
+     quality: summarizeQuality(rows),
+     rows,
+--- a/test/recorded-behavior.test.mjs
++++ b/test/recorded-behavior.test.mjs
+@@ -1,3 +1,4 @@
+ import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
+ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+@@ -7,7 +8,8 @@
+ import { textOf } from 'sumo/util';
+ import { pathToFileURL } from 'node:url';
+-import { parseEventChunks, readToolCalls, replaySuite, skillActivation } from '../index.mjs';
+-import { readVerifiedRecording } from '../recording.mjs';
++import { buildReport, parseEventChunks, readToolCalls, replaySuite, skillActivation, summarizeSpend } from 'acp-evals';
++import { readVerifiedRecording, sealRecording } from '../recording.mjs';
+ import { readSuiteResults } from '../results.mjs';
++import { gradeSuiteResults } from '../suite.mjs';
+ import { suite as skillSuite } from '../examples/snapshots/grok-4.7/skill.eval.mjs';
+ 
+@@ -145,2 +147,156 @@
+   await assert.rejects(replaySuite({ ...skillSuite, configurations }, { recordings: resultRoot }), /does not match the current suite plan/);
+ });
++
++test('spend includes failed retries and reported zero alongside estimates', () => {
++  const cost = (value, kind = 'reported') => ({ value, currency: 'USD', provenance: { kind } });
++  const passed = {
++    status: 'completed', graded: true, grader_setup_errors: 0, passed: 1, failed: 0,
++    attempts: [
++      { status: 'failed', cost: cost(2) },
++      { status: 'completed', cost: cost(1, 'estimate') },
++    ],
++  };
++  const failed = {
++    ...passed, mode: 'absent', passed: 0, failed: 1,
++    attempts: [{ status: 'completed', cost: cost(0) }],
++  };
++  const rows = [passed, failed, { ...passed, selected: false }, { ...passed, status: 'skipped' }];
++  assert.deepEqual(summarizeSpend(rows), {
++    trials: 2, accepted: 1, attempts: 3, unpriced: 0,
++    byCurrency: { USD: { reported: 2, estimated: 1 } },
++    perAccepted: { value: 3, currency: 'USD' },
++  });
++  assert.deepEqual(summarizeSpend([failed]).byCurrency, { USD: { reported: 0, estimated: 0 } });
++
++  const mixed = {
++    value: null, currency: null, provenance: { kind: 'incompatible' },
++    entries: [{ value: 4, currency: 'USD' }, { value: 5, currency: 'EUR' }],
++  };
++  const empty = { ...passed, passed: 0, attempts: [{ cost: mixed }] };
++  const setupError = { ...passed, grader_setup_errors: 1, attempts: [{ cost: cost(7) }] };
++  const interrupted = { ...passed, status: 'interrupted', attempts: [{ status: 'interrupted' }] };
++  assert.deepEqual(summarizeSpend([...rows, empty, setupError, interrupted]), {
++    trials: 5, accepted: 1, attempts: 6, unpriced: 1,
++    byCurrency: { USD: { reported: 13, estimated: 1 }, EUR: { reported: 5, estimated: 0 } },
++    perAccepted: null,
++  });
++  assert.equal(summarizeSpend([passed, empty]).perAccepted, null);
++});
++
++test('spend retains valid entries from a malformed bill and counts the bill once', () => {
++  const rows = [{
++    status: 'completed', graded: true, grader_setup_errors: 0, passed: 1, failed: 0,
++    attempts: [
++      { cost: {
++        provenance: { kind: 'incompatible' },
++        entries: [null, { value: 1, currency: ' ' }, { value: 2, currency: '__proto__' }],
++      } },
++      { cost: { value: '3', currency: 'USD', provenance: { kind: 'reported' } } },
++      { cost: { provenance: { kind: 'incompatible' }, entries: [] } },
++      { cost: { provenance: { kind: 'unavailable' } } },
++    ],
++  }];
++  assert.deepEqual(summarizeSpend(rows), {
++    trials: 1, accepted: 1, attempts: 4, unpriced: 4,
++    byCurrency: { ['__proto__']: { reported: 2, estimated: 0 } },
++    perAccepted: null,
++  });
++});
++
++function addUsage(result, updates) {
++  const lines = read(result, 'events.jsonl').trimEnd().split('\n');
++  const prompt = lines.map(line => JSON.parse(line)).find(event => event.method === 'session/prompt');
++  const usage = updates.map(update => JSON.stringify({
++    jsonrpc: '2.0', method: 'session/update',
++    params: { sessionId: prompt.params.sessionId, update: { sessionUpdate: 'usage_update', used: 42, size: 256000, ...update } },
++  }));
++  lines.splice(-1, 0, ...usage);
++  writeFileSync(join(result, 'events.jsonl'), lines.join('\n') + '\n');
++}
++
++test('report CLI spend matches filtered JSON and library spend with retries and a baseline', async t => {
++  const resultRoot = copySnapshot(t, 'skill');
++  const baseline = copySnapshot(t, 'skill');
++  const manifestPath = join(resultRoot, 'suite.json');
++  const manifest = JSON.parse(read(resultRoot, 'suite.json'));
++  const cell = manifest.cells.find(cell => cell.mode === 'discovery');
++  const first = cell.attempts[0];
++  const next = { ...first, attempt: 2, result: first.result.replace(/attempt-1$/, 'attempt-2') };
++  const firstResult = join(resultRoot, first.result);
++  const nextResult = join(resultRoot, next.result);
++  cpSync(firstResult, nextResult, { recursive: true });
++
++  const run = JSON.parse(read(firstResult, 'run.json'));
++  const writeRun = (result, run) => writeFileSync(join(result, 'run.json'), JSON.stringify(run));
++  writeRun(firstResult, { ...run, terminal_status: 'failed', process_exit: 1 });
++  rmSync(join(firstResult, 'recording.json'));
++  Object.assign(first, { status: 'failed', terminal_status: 'failed', recording_id: null, grade: null });
++  addUsage(firstResult, [{ cost: { amount: 2, currency: 'USD' } }, { cost: { amount: 6, currency: 'USD' } }]);
++
++  writeRun(nextResult, { ...run, recording_context: { ...run.recording_context, attempt: 2 } });
++  addUsage(nextResult, [{ inputTokens: 4200, outputTokens: 0, cachedTokens: 0 }]);
++  rmSync(join(nextResult, 'recording.json'));
++  next.recording_id = sealRecording(nextResult);
++  cell.attempts.push(next);
++  Object.assign(cell, { attempt: next.attempt, result: next.result });
++  writeFileSync(manifestPath, JSON.stringify(manifest));
++
++  await gradeSuiteResults(skillSuite, { resultRoot });
++  await gradeSuiteResults(skillSuite, { resultRoot: baseline });
++  const prices = {
++    source: 'test', date: '2026-12-01', currency: 'USD', per: 1000000,
++    models: { [cell.model]: { input: 1, output: 4, cached: 0.2 } },
++  };
++  const pricesPath = join(resultRoot, 'rates.json');
++  writeFileSync(pricesPath, JSON.stringify(prices));
++  const cli = (format, ...args) => {
++    const result = spawnSync(process.execPath, [
++      join(import.meta.dirname, '../cli.mjs'), 'report', resultRoot, '--prices', pricesPath, '--format', format, ...args,
++    ], { encoding: 'utf8' });
++    assert.ifError(result.error);
++    return result;
++  };
++  const checkFormats = (status, ...args) => {
++    const spend = cli('spend', ...args);
++    const json = cli('json', ...args);
++    assert.equal(spend.status, status, spend.stderr);
++    assert.equal(json.status, status, json.stderr);
++    assert.equal(spend.stderr, json.stderr);
++    const report = JSON.parse(json.stdout);
++    assert.equal(spend.stdout, JSON.stringify(report.spend) + '\n');
++    assert.deepEqual(summarizeSpend(report.rows), report.spend);
++    return report;
++  };
++
++  const modes = ['discovery'];
++  const filtered = ['--mode', ...modes];
++  const report = checkFormats(0, ...filtered);
++  const expected = {
++    trials: 1, accepted: 1, attempts: 2, unpriced: 0,
++    byCurrency: { USD: { reported: 6, estimated: 0.0042 } },
++    perAccepted: { value: 6.0042, currency: 'USD' },
++  };
++  assert.deepEqual(report.spend, expected);
++  assert.deepEqual(buildReport(resultRoot, { filter: { modes }, prices }).spend, expected);
++  const row = report.rows.find(row => row.selected);
++  assert.deepEqual(row.attempts.map(attempt => [attempt.status, attempt.cost.value, attempt.cost.provenance.kind]),
++    [['failed', 6, 'reported'], ['completed', 0.0042, 'estimate']]);
++  assert.equal(row.effort.cost.value, 0.0042);
++  assert.equal(report.rows.find(row => !row.selected).attempts[0].cost.provenance.kind, 'unavailable');
++
++  const compared = checkFormats(0, ...filtered, '--baseline', baseline);
++  assert.equal(compared.comparisons.counts.pairs, 1);
++  assert.deepEqual(compared.spend, expected);
++  const graded = JSON.parse(read(resultRoot, 'suite.json'));
++  writeFileSync(manifestPath, JSON.stringify({ ...graded, gates: {} }));
++  checkFormats(1, '--mode', 'absent');
++  writeFileSync(manifestPath, JSON.stringify({ ...graded, suite_status: 'interrupted' }));
++  assert.deepEqual(checkFormats(2, ...filtered).spend, expected);
++
++  addUsage(nextResult, [{ cost: { amount: 99, currency: 'USD' } }]);
++  assert.throws(() => buildReport(resultRoot, { filter: { modes }, prices }), /saved evidence has changed/);
++  const tampered = cli('spend', ...filtered);
++  assert.equal(tampered.status, 2);
++  assert.equal(tampered.stdout, '');
++  assert.match(tampered.stderr, /saved evidence has changed/);
++});

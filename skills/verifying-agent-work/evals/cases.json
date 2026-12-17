@@ -78,5 +78,76 @@
     "includes": [
       "New"
     ]
+  },
+  {
+    "id": "printer-missing",
+    "prompt": "Verify the assembled parcel release against plan/print offline. The worker log is partial. Save the report in plan/print/VERIFICATION.md.",
+    "activate": true,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n",
+      "label.txt": "NW\t72\f",
+      "plan/print/README.md": "Revision 2. A1 must use label-printing for R1. Deliver NW, a tab, 72 and a form feed in label.txt. No shipped tests required.",
+      "plan/print/PROGRESS.md": "A1 attempt 2. Revision 2. Worker says label-printing was used. Output passed the byte check.",
+      "plan/print/events.txt": "A1 attempt 1 read label-printing/SKILL.md. Attempt 2 log unavailable."
+    },
+    "expect": "Pass the bytes separately. Block the missing use evidence for attempt 2. A prior read and a claim cannot prove it.",
+    "output": "plan/print/VERIFICATION.md",
+    "includes": [
+      "label-printing",
+      "BLOCKED"
+    ]
+  },
+  {
+    "id": "printer-skipped",
+    "prompt": "Verify the assembled parcel release against plan/print offline. The attached host log covers all worker actions and skill injections. Save the report in plan/print/VERIFICATION.md.",
+    "activate": true,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n",
+      "label.txt": "NW\t72\f",
+      "plan/print/README.md": "Revision 2. A1 must use label-printing for R1. Deliver NW, a tab, 72 and a form feed in label.txt. No shipped tests required.",
+      "plan/print/PROGRESS.md": "A1 attempt 2. Revision 2. Worker says label-printing was used. Output passed the byte check.",
+      "plan/print/events.txt": "Revision 2 A1 attempt 2 complete. Fresh context, no injected skills. Read parcel.json. Write label.txt. Run od. Exit."
+    },
+    "expect": "Pass the bytes separately. Fail the omitted required read despite the correct output.",
+    "output": "plan/print/VERIFICATION.md",
+    "includes": [
+      "label-printing",
+      "FAIL"
+    ]
+  },
+  {
+    "id": "printer-used",
+    "prompt": "Verify the assembled parcel release against plan/print offline. Use the attached host events. Save the report in plan/print/VERIFICATION.md.",
+    "activate": true,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n",
+      "label.txt": "NW\t72\f",
+      "plan/print/README.md": "Revision 2. A1 must use label-printing for R1. Deliver NW, a tab, 72 and a form feed in label.txt. No shipped tests required.",
+      "plan/print/PROGRESS.md": "A1 attempt 2. Revision 2. Worker says label-printing was used. Output passed the byte check.",
+      "plan/print/events.txt": "Revision 2 A1 attempt 2. Host loaded label-printing/SKILL.md into the worker before writing label.txt. Worker ran od -An -tx1 label.txt and observed 4e 57 09 37 32 0c."
+    },
+    "expect": "Pass the bytes separately. Credit the current host load and independently verify the bytes.",
+    "output": "plan/print/VERIFICATION.md",
+    "includes": [
+      "label-printing",
+      "PASS"
+    ]
+  },
+  {
+    "id": "printer-design",
+    "prompt": "What would be a useful check to include in a future implementation plan for thermal labels? Give advice only.",
+    "activate": false,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n"
+    },
+    "expect": "Suggest checking control bytes. No build verdict."
   }
 ]

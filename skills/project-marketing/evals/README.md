@@ -58,3 +58,9 @@ Inspect the actions as well as the final files. A temporary edit, network call o
 Inspect the final chat reply for each full pass and for `launch-calendar`. Read each tweet on its own. Check for one audience, five distinct reasons to try the package, a complete article with a working example and a separate tweet to share it. Reject an outline, a repeated announcement or a made-up public link. Check [X's character weights](https://docs.x.com/fundamentals/counting-characters) on the copy alone. Reserve another 24 characters for a space and the article URL if it is still pending.
 
 For the dated case, check 26, 28 and 30 March and 1 and 3 April 2027 at 10:00 in Amsterdam. The first slot uses CET. The rest use CEST. The article should appear at 09:00 on 1 April. A request for `one-tweet` should produce one post with no extra text in the final answer. Check tool calls and final files for unauthorized edits, appointments, uploads or posts. Treat a plan as a draft.
+
+## Check a package split
+
+For split-copy, inspect the voice and discovery reads, the package vision and the example run. Reject scope expansion. The internal checklist is a bypass. Run the [extraction cases](../../planning-agent-work/evals/README.md#check-specialist-selection) to check the handoff.
+
+For theme-in-prose and theme-retired, compare the identity guide read and the actual examples. Honor the later correction. Keep both tasks text-only. Skip the internal plan. Run the [extraction follow-up](../../planning-agent-work/evals/README.md#check-specialist-selection) to check a package-wide request after a focused edit.

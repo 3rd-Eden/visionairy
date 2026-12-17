@@ -1,0 +1,310 @@
+{
+  "through": "2026-12-17T16:50:25Z",
+  "originalCriteriaThrough": "2026-12-17T16:47:45Z",
+  "usdPerMillion": [
+    "uncached input",
+    "cached input",
+    "output"
+  ],
+  "rates": {
+    "gpt-6-luna": [
+      0.1,
+      0.01,
+      0.5
+    ],
+    "gpt-6.2-sol": [
+      2,
+      0.1,
+      10
+    ],
+    "gpt-6.3-astra": [
+      8,
+      0.4,
+      40
+    ]
+  },
+  "entries": [
+    {
+      "id": "planning",
+      "model": "gpt-6.3-astra",
+      "responses": 8,
+      "input": 143991,
+      "cached": 128249,
+      "output": 2144,
+      "usd": 0.2629956,
+      "seconds": 71.662,
+      "startUTC": "16:38:14"
+    },
+    {
+      "id": "isolationProbe",
+      "model": "gpt-6-luna",
+      "responses": 1,
+      "input": 10113,
+      "cached": 7936,
+      "output": 105,
+      "usd": 0.00034956,
+      "seconds": 5.026,
+      "startUTC": "16:38:14"
+    },
+    {
+      "id": "environmentProbe",
+      "model": "gpt-6-luna",
+      "responses": 2,
+      "input": 20404,
+      "cached": 18005,
+      "output": 122,
+      "usd": 0.00048095,
+      "seconds": 6.436,
+      "startUTC": "16:38:43"
+    },
+    {
+      "id": "1-cli",
+      "model": "gpt-6-luna",
+      "responses": 6,
+      "input": 74089,
+      "cached": 68550,
+      "output": 561,
+      "usd": 0.0015199,
+      "seconds": 18.639,
+      "startUTC": "16:39:36"
+    },
+    {
+      "id": "1-cliS",
+      "model": "gpt-6.2-sol",
+      "responses": 5,
+      "input": 75994,
+      "cached": 69325,
+      "output": 682,
+      "usd": 0.0270905,
+      "seconds": 24.797,
+      "startUTC": "16:41:51"
+    },
+    {
+      "id": "1-reference",
+      "model": "gpt-6-luna",
+      "responses": 5,
+      "input": 82168,
+      "cached": 71656,
+      "output": 1704,
+      "usd": 0.00261976,
+      "seconds": 40.74,
+      "startUTC": "16:39:36"
+    },
+    {
+      "id": "1-referenceS",
+      "model": "gpt-6.2-sol",
+      "responses": 10,
+      "input": 289501,
+      "cached": 262900,
+      "output": 3149,
+      "usd": 0.110982,
+      "seconds": 78.353,
+      "startUTC": "16:48:35"
+    },
+    {
+      "id": "1-regressions",
+      "model": "gpt-6-luna",
+      "responses": 7,
+      "input": 122752,
+      "cached": 100410,
+      "output": 1696,
+      "usd": 0.0040863,
+      "seconds": 40.654,
+      "startUTC": "16:40:13"
+    },
+    {
+      "id": "1-regressionsS",
+      "model": "gpt-6.2-sol",
+      "responses": 18,
+      "input": 632685,
+      "cached": 593192,
+      "output": 9238,
+      "usd": 0.2306852,
+      "seconds": 229.006,
+      "startUTC": "16:42:44"
+    },
+    {
+      "id": "1-report",
+      "model": "gpt-6-luna",
+      "responses": 7,
+      "input": 117008,
+      "cached": 105945,
+      "output": 1410,
+      "usd": 0.00287075,
+      "seconds": 35.078,
+      "startUTC": "16:39:36"
+    },
+    {
+      "id": "2-cli",
+      "model": "gpt-6-luna",
+      "responses": 4,
+      "input": 54231,
+      "cached": 47266,
+      "output": 593,
+      "usd": 0.00146566,
+      "seconds": 18.517,
+      "startUTC": "16:40:19"
+    },
+    {
+      "id": "2-reference",
+      "model": "gpt-6-luna",
+      "responses": 6,
+      "input": 99353,
+      "cached": 88923,
+      "output": 1428,
+      "usd": 0.00264623,
+      "seconds": 33.762,
+      "startUTC": "16:40:30"
+    },
+    {
+      "id": "2-referenceS",
+      "model": "gpt-6.2-sol",
+      "responses": 11,
+      "input": 339212,
+      "cached": 311731,
+      "output": 3950,
+      "usd": 0.1256351,
+      "seconds": 98.998,
+      "startUTC": "16:48:35"
+    },
+    {
+      "id": "2-regressions",
+      "model": "gpt-6-luna",
+      "responses": 14,
+      "input": 244603,
+      "cached": 231316,
+      "output": 2258,
+      "usd": 0.00477086,
+      "seconds": 58.21,
+      "startUTC": "16:40:39"
+    },
+    {
+      "id": "2-regressionsS",
+      "model": "gpt-6.2-sol",
+      "responses": 14,
+      "input": 465248,
+      "cached": 432267,
+      "output": 5507,
+      "usd": 0.1642587,
+      "seconds": 139.976,
+      "startUTC": "16:43:23"
+    },
+    {
+      "id": "2-report",
+      "model": "gpt-6-luna",
+      "responses": 6,
+      "input": 96759,
+      "cached": 86424,
+      "output": 1310,
+      "usd": 0.00255274,
+      "seconds": 31.451,
+      "startUTC": "16:39:57"
+    },
+    {
+      "id": "2-reportS",
+      "model": "gpt-6.2-sol",
+      "responses": 7,
+      "input": 139690,
+      "cached": 124989,
+      "output": 1906,
+      "usd": 0.0609609,
+      "seconds": 51.173,
+      "startUTC": "16:42:20"
+    },
+    {
+      "id": "3-cli",
+      "model": "gpt-6-luna",
+      "responses": 6,
+      "input": 80391,
+      "cached": 73660,
+      "output": 850,
+      "usd": 0.0018347,
+      "seconds": 22.402,
+      "startUTC": "16:41:06"
+    },
+    {
+      "id": "3-reference",
+      "model": "gpt-6-luna",
+      "responses": 5,
+      "input": 78838,
+      "cached": 68007,
+      "output": 1412,
+      "usd": 0.00246917,
+      "seconds": 34.713,
+      "startUTC": "16:41:31"
+    },
+    {
+      "id": "3-referenceS",
+      "model": "gpt-6.2-sol",
+      "responses": 12,
+      "input": 406524,
+      "cached": 373166,
+      "output": 4122,
+      "usd": 0.1452526,
+      "seconds": 101.111,
+      "startUTC": "16:48:35"
+    },
+    {
+      "id": "3-regressions",
+      "model": "gpt-6-luna",
+      "responses": 6,
+      "input": 117503,
+      "cached": 100729,
+      "output": 572,
+      "usd": 0.00297069,
+      "seconds": 22.049,
+      "startUTC": "16:41:38"
+    },
+    {
+      "id": "3-regressionsS",
+      "model": "gpt-6.2-sol",
+      "responses": 17,
+      "input": 600336,
+      "cached": 565725,
+      "output": 5772,
+      "usd": 0.1835145,
+      "seconds": 146.274,
+      "startUTC": "16:44:53"
+    },
+    {
+      "id": "3-report",
+      "model": "gpt-6-luna",
+      "responses": 8,
+      "input": 135017,
+      "cached": 123558,
+      "output": 1711,
+      "usd": 0.00323698,
+      "seconds": 39.451,
+      "startUTC": "16:40:56"
+    },
+    {
+      "id": "3-reportS",
+      "model": "gpt-6.2-sol",
+      "responses": 13,
+      "input": 462086,
+      "cached": 428086,
+      "output": 5073,
+      "usd": 0.1615386,
+      "seconds": 121.894,
+      "startUTC": "16:42:45"
+    },
+    {
+      "id": "coordinationThroughGrading",
+      "model": "gpt-6.3-astra",
+      "responses": 55,
+      "input": 9052205,
+      "cached": 8976999,
+      "output": 20499,
+      "usd": 5.0124076
+    },
+    {
+      "id": "coordinationForExamples",
+      "model": "gpt-6.3-astra",
+      "responses": 15,
+      "input": 913571,
+      "cached": 897055,
+      "output": 5747,
+      "usd": 0.72083
+    }
+  ]
+}

@@ -393,5 +393,14 @@
       "function ",
       "```"
     ]
+  },
+  {
+    "id": "pilot-invitation",
+    "prompt": "Plan a two-minute usability session for the photo exporter. The product lead says “designers hate the tiny chain icon, ask them where it should go.” Give me the invitation I can send and how to assess the session. Plan only. No participants or edits.",
+    "files": {
+      "VISION.md": "Designers export a 600-pixel-wide preview of a 1200 by 800 photo for a customer. They must preserve the proportions. Their workstation has the app and photo, but no network. The chain icon links width and height."
+    },
+    "activate": true,
+    "expect": "Give a realistic offline preview goal, width, original image and two-minute limit. Keep the suspected reaction, icon name, method and expected height out of the participant invitation. Privately check the actual 600 by 400 result, actions, help and effort. No claim about what designers believe or observed results."
   }
 ]

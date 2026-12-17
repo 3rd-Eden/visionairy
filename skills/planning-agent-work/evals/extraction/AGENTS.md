@@ -1,0 +1,1 @@
+Keep work inside this project. The deliverables for a new public package include its npm description and consumer README. Leave publication and changes to other services out. Work offline. Save extraction plans in plan/extract-discovery.

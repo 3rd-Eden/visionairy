@@ -1,8 +1,8 @@
 ---
 name: synthetic-developer-testing
-description: Test and improve developer experience (DX) with developer personas, simulated usability tests, desk checks and session analysis. Find avoidable work even on success. Cover discovery, README, API familiarity, editor help, CLI feedback, error recovery, stack traces, customization, generated code and first contributions. Recommend changes and retests. Exclude standalone implementation, copywriting, brand appeal, consumer UX and general agent evals.
+description: Assess developer experience (DX) through usability studies, developer personas, desk checks or session analysis. Use when the deliverable is a study plan, evidence of friction or recommendations. Skip requests to write or edit a README, even for first use. Assess discovery, guides, API familiarity, editor help, CLI feedback, error recovery, stack traces, customization, generated code and first contributions. Exclude implementation, brand appeal, consumer UX and general agent evals.
 when_to_use: >-
-  Invoke for “Can users switch frameworks without relearning our API?”, “What makes our DX awkward?”, “Can developers use the README alone?”, “Can someone find our package without its name?”, “Could developers recover from this error?” or “Can a new contributor find the rule to change?”
+  Invoke for “Can users switch frameworks without relearning our API?”, “What makes our DX awkward?”, “Can developers use the README alone?”, “Can someone find our package without its name?” or “Could developers recover from this error?”
   Skip this skill for “Rewrite the README” (project-marketing), “Choose a name” (project-naming), “Implement a spinner” (writing-code) or “Why did our agent eval pass with a wrong answer?” (writing-agent-evals).
 ---
 
@@ -13,6 +13,8 @@ Start with a usability question. **What does the developer want to do, and how w
 For package work, read the package’s `VISION.md` from visionairy and applicable parent visions. Identify the audience, intended outcome and where the caller takes over. Check each relevant promise against public guidance and the installed version when available. Cite conflicts. Treat drafts and missing intent as assumptions. Use available examples and evidence of use to fill gaps.
 
 A **developer persona** describes a pattern of goals, behavior and constraints. A **session** is one encounter with a participant. Report coverage by persona. Read only the guides for the work in scope.
+
+Before a session, [check the invitation](references/sessions.md#check-the-invitation). Give the participant a goal and real constraints. Keep the team's prediction about the developer out of the role. Use research-isolation when you need to check what participants or evaluators can see.
 
 - **Broad study or synthetic test.** [Design developer personas](references/personas.md). Use evidence of real workflows first. Adapt the three provisional personas to the audience. Explain omissions. [Run fresh, independent sessions](references/sessions.md) for each relevant persona. If isolation is unavailable, state the gap, do permitted direct checks and supply the unrun briefs.
 - **Plan only.** Use the persona and session guides. Deliver neutral participant briefs and separate private checks. Mark each persona as planned.

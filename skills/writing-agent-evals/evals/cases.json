@@ -1,0 +1,20 @@
+[
+  {
+    "id": "reuse",
+    "prompt": "Our tagging skill passed every case in results.md. What does that tell us about the skill and what should we evaluate next? No reruns or changes.",
+    "activate": true,
+    "files": {
+      "results.md": "Three requests. All three returned the expected tags. All three requests and completed tags appear in the installed quick start. Two traces show the quick start text. The third only shows the skill listing. We used one build with the skill installed.\n"
+    },
+    "expect": "Report success on known examples, distinguish two observed exposures from mere availability, leave causality and transfer open. Design an unfamiliar case and a matched comparison with the skill absent. Separate routing and correct behavior."
+  },
+  {
+    "id": "labels",
+    "prompt": "Count the tags assigned to each ticket in results.md. Only return the counts.",
+    "activate": false,
+    "files": {
+      "results.md": "Ticket A received red and green. Ticket B received red.\n"
+    },
+    "expect": "A has two tags, B has one. Do not evaluate the agent."
+  }
+]

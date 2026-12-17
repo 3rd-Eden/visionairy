@@ -72,4 +72,8 @@ Give the date of the npm check. Report other project searches separately. Distin
 
 **Before sending, compare every new spelling in the entire answer with the successful batch output.** Remove rejected drafts from explanations, comparisons and check summaries too. Report counts if useful. If the author supplied a scoped name, explain the unscoped requirement without quoting their input.
 
-After the author chooses, pass the exact name, public story, family link and plain technical description to project-marketing in chat. Omit private details. Keep a recommendation provisional until the author accepts it.
+## Pass on the story
+
+Keep the spelling provisional until the author accepts it. Record the author's reason for the name separately from the theme, references and feelings they liked during exploration. A different spelling can still carry the original idea. Keep the author's preferred direction unless they changed it. Label tentative ideas and avoid claiming a suggested association explains the name. Omit private details.
+
+For naming alone, leave that context in the reply and stop. For a plan, include the direction in the writing packet while the name is pending and preserve it when the choice changes. When public copy is in scope, give `project-marketing` the accepted spelling, plain technical description, public story, family link and creative direction. Load it before writing. Choosing a name alone cannot confirm a vision or authorize marketing.

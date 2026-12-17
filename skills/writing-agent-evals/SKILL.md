@@ -16,6 +16,8 @@ Use the exact input types available to CI. Do not require details the event log 
 
 ## Test a new skill
 
+**Could the agent pass by copying the guide?** [Check the participant's view](references/evaluation.md#what-does-a-pass-establish) before a trial. Keep the original prompt for a replay. For a test of independent judgment, reserve a different task and hide the answer, including hints in the request. Use research-isolation for a separate check of the brief and environment.
+
 For each new skill, save `evals/cases.json` inside its directory. Write the cases before testing. Use natural requests without naming the skill. Include independent tests of the intended result and a close bypass. For example, a date formatter could use this file.
 
 ```json
@@ -39,4 +41,4 @@ Review the output, actions and final files against `expect`. Report the saved pa
 - To build a case or compare drafts, follow the [evaluation procedure](references/evaluation.md). Give the fresh agent the original user task. Keep the incident, answer and scoring rules with the grader. Preserve the starting files, permissions and misleading evidence.
 - To check a generated skill, give it to a fresh agent. Inspect its actions and the outcome. A proposed command cannot prove execution.
 
-Report what passed, what failed and what you could not verify. Keep incomplete attempts visible. Use matched passing trials for performance comparisons. For routine skill edits and local checks, use `agent-skills`.
+Report activation, bypass and task success separately. Check compliance, transfer to new work and improvement over a baseline only when the evidence permits each claim. Keep incomplete attempts visible. Use matched passing trials for resource comparisons. For routine skill edits and local checks, use `agent-skills`.

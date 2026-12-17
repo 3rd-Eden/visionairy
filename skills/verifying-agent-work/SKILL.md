@@ -14,6 +14,14 @@ Read the user's request, project instructions, `VISION.md` if present and the ag
 2. Identify the actual build, including local changes. Match any supplied identifier to what you can inspect. Use a release digest or a reproducible manifest of relevant source, configuration, tests and built files. A commit alone cannot identify uncommitted changes. Exclude the report and progress log. If the requested artifact is missing or stale, identify what is needed. A source checkout cannot stand in for a required package.
 3. List every requirement ID and promised check. Include exclusions, side effects, compatibility, coverage and conditions that join assignments. Derive a concrete expectation for each **before** reading the implementation. Mark any element outside the requested review. Say whether you took part in the build. A builder's self-check cannot supply independent acceptance.
 
+## Check which skills the workers used
+
+Compare the actual deliverables and their audiences with the request, project rules, packets and available skill scopes. Check for omissions even when a packet lists no skills. Identify which uses the agreement or project requires. Report missed opportunities separately. Keep the original acceptance criteria.
+
+For each applicable skill, match the build to the assignment, revision, worker and attempt. Look for a host event that supplied the instructions or a successful read before the relevant action. Check the resulting decision or test independently. A catalog entry, a mention, a worker claim, your own read or a correct result alone cannot prove activation. A load alone cannot prove compliance.
+
+Report activation evidence and application separately from product and test results. For required use, mark a confirmed omission or violation `FAIL`. Mark incomplete, inaccessible or stale evidence `BLOCKED`. Absence from a partial log cannot prove omission. Give the missing observation and affected assignment. Continue the product checks. An optional suggestion cannot block acceptance.
+
 ## Try the result as a caller
 
 - Follow [the evidence procedure](references/evidence.md). Exercise the assembled result through its public interface. Reproduce the agreed cases and choose an independent input that would expose a plausible wrong result. Check both sides of important boundaries. Test interactions, including state before and after the call.

@@ -167,6 +167,8 @@ The [example checks](evals/examples.mjs) parse JavaScript without executing the 
 
 ## Related work
 
+“The customer has five minutes before a demo” changes the task. “The customer finds the menu confusing” gives away a finding. [Check the invitation](references/sessions.md#check-the-invitation) before sending it. [Research Isolation](../research-isolation/README.md) helps check what each participant can see. Keep any prediction in the study notes and check it against what the developer actually did.
+
 Give [Writing Tests](../writing-tests/README.md) a promise the release must keep. For example, check that the installed types agree with the value a call returns. Give this study the developer's task to find out whether they can use that value without writing their own declarations.
 
 Use [Project Marketing](../project-marketing/README.md) to improve the presentation, [Project Naming](../project-naming/README.md) to choose a name and [Writing Code](../writing-code/README.md) for API changes. For general evaluation design or grader checks use [Writing Agent Evals](../writing-agent-evals/README.md) and the [project evaluation workflow](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#run-the-evaluations).

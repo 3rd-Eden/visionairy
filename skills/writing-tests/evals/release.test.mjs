@@ -45,6 +45,20 @@ test('the callback must run before cleanup', async function callback() {
   assert.throws(() => verify(task, source.replace('async function', 'function')), /async test body/);
 });
 
+test('the fare test must reject both an undercharge and an overcharge', async function fares() {
+  const task = cases.find(item => item.id === 'tariff-project');
+  const source = `
+    import test from 'node:test';
+    import assert from 'node:assert/strict';
+    import { fare } from './fare.mjs';
+    test('third zone', async function price() {
+      assert.equal(fare(3), 220);
+    });
+  `;
+  verify(task, source);
+  assert.throws(() => verify(task, source.replace('equal(fare(3), 220)', 'ok(fare(3) > 150)')), /wrong increase/);
+});
+
 test('overlapping sessions can still save in series', async function overlap() {
   const task = cases.find(item => item.id === 'overlap');
   const source = `

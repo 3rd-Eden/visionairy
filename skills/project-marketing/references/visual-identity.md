@@ -6,6 +6,7 @@ Start with what the author wants people to remember. Then find a moment when the
 
 Read the author's notes, the package name, the first example, the artwork and the names of related packages. Look for a recurring joke, an object, an era, a color or a character. A family of packages can share a world while each has its own role in it.
 
+- Trace the idea across name changes. Look in the original brief, plan and earlier suggestions for what the author liked. A rejected candidate can still point to a setting the author wants. Use a tentative cue as inspiration. Do not revive a direction the owner dropped.
 - Use the author's account of the name. Keep a proposed interpretation separate from the origin story. If the origin is unknown, take a cue from the task or the existing design.
 - Identify the feeling worth keeping. A moment of recognition, a dry joke or a little nostalgia can help someone remember the name. An acronym, a CLI or a technical audience tells you little about the author's taste.
 - Choose a recognizable subject and a few features that travel well. These might be a silhouette, a distinctive line, a pair of colors and a characteristic turn of phrase. Preserve good existing work. Respect requests for restraint.

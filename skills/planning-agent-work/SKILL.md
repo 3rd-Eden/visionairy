@@ -16,6 +16,14 @@ Read the request, applicable project instructions, `VISION.md` if present, and a
 3. Discuss consequential choices that the evidence leaves open. Give the owner the alternatives, tradeoff and your recommendation. Record settled decisions once, with reasons and affected work. Label assumptions. If research must come first, schedule it with the question and the evidence it must return. Block only work that needs the answer.
 4. Give each independent requirement a stable ID. State the starting condition, action, observable result and relevant exclusion. When research affects a decision, retain the decisive fact, version, source and uncertainty. Put longer findings in `RESEARCH.md`. Give each worker the facts it needs.
 
+## Match skills to the work
+
+For each assignment, list what the worker will produce and who will use it. Include smaller results inside a larger change. Check the project rules and available skills for each decision. If the catalog shows only names, open plausible candidates and check their scope and exclusions. A filename alone cannot tell you who the reader is.
+
+Carry forward the owner's reasons and preferences that affect later work. When one choice changes, check which earlier decisions it actually replaces. Save the remaining guidance with its source and status in the plan and the relevant worker packet. Distinguish a suggestion from a requirement. Leave private context out.
+
+Apply the skills needed for planning now. For later work, record each applicable skill beside the assignment in the schedule and packet. State when to load it, what input or approval it needs, which decision it governs and what observation will show the result. Ask for evidence of the worker's actual use. Distinguish required steps from recommendations. Flag unavailable prerequisites for the affected work. Leave unrelated skills out. Keep the approved scope even when a skill offers more.
+
 ## Decide who writes the tests
 
 Apply this matrix to **each rule**, even within one assignment. First reuse any check that already catches the likely mistake. Identify its command, expected result and prerequisites.

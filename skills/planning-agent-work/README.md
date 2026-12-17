@@ -36,6 +36,10 @@ Start the goal in a fresh chat to keep the planning conversation out of the coor
 
 If you explicitly request local implementation or a review with no build, [the goal instructions](references/goal.md#start-with-three-lines) preserve that limit. “Plan only” keeps this chat from starting work. It leaves the later execution decision with you.
 
+## Which skills will the worker need?
+
+A package split can include a consumer README and a migration test. The plan identifies the skills for each task, the inputs the worker needs and the result to check. For example, the worker can use [Project Marketing](../project-marketing/README.md) for the public copy once the owner accepts the name and vision. The packet carries forward the owner's preferences, including what they liked about an earlier idea. A new name can keep the original theme. The plan itself can have a README without needing a marketing review.
+
 ## Who writes the tests?
 
 Add another 48 components. Do you want your most expensive model to collect 240 more examples?

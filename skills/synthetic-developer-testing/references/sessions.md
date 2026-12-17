@@ -9,6 +9,12 @@ Use the [developer personas](personas.md) selected for the study. A participant 
 
 Save the baseline and a private key that maps random trial IDs to versions. Change only the material under test. Match the task, runtime, model and settings, tools, permissions and time limit. Pin one implementation for documentation tests. For API or CLI comparisons, pin each build and use equivalent starting projects and inputs. Fix the number of sessions before launch. One per version gives a pilot. For a comparison, plan equal independent repeats within budget and alternate or randomize version order. Never stop at the first favorable result. Record retries within the task.
 
+## Check the invitation
+
+Read only the words the participant will receive. Could someone succeed by repeating a suggested action or opinion? Preserve a real constraint such as a tool the developer already uses. Remove a predicted reaction, a named control the developer must discover or a hint about the preferred version. Keep the intended result clear. A person who succeeds easily must be able to say so.
+
+Give the draft to a fresh reader for a consequential comparison. Ask what job they think they must do and what would count as success. Compare that interpretation with the developer's actual goal before dispatch. Keep the reader out of the study. For an incident replay, preserve the original wording and report any coaching it contained.
+
 ## Isolate and observe
 
 - Use a fresh session with no inherited conversation or memory. A new directory alone is insufficient. Give each participant one version in a disposable project. Use neutral filenames. Omit marketing discussions, competing drafts, study files, personal instructions, previous answers and secrets. Keep the source checkout out of consumer trials. For contributor tasks, provide a disposable public checkout with the usual project instructions, tools and relevant history.

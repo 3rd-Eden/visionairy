@@ -1,5 +1,7 @@
 # Reproduce the authoring eval
 
+For a focused check run `node skills/writing-agent-evals/scripts/run-cases.mjs skills/agent-skills` at the root. Review the [cases](cases.json) against the full replies. The author should keep an unfamiliar decision separate from the incident and teaching example. The person asking for a decision on one thread needs no skill package. These two planning and routing checks supplement the authoring trials below.
+
 Run `npm ci` at the repository root with Node.js 22.13 or later. The lockfile installs acp-evals 2.0.0 from npm. Recording requires an authenticated harness. The writing-tests fixture freezes the project preferences used for this comparison.
 
 Grade existing outputs first. Save a model run for changes to instructions, discovery, or behavior. Start iteration with the cheaper model. Reuse a baseline only while the prompt, grader and other trial conditions match. Check the higher-cost model before accepting the revision.

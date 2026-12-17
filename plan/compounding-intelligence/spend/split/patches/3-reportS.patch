@@ -1,0 +1,86 @@
+--- a/index.mjs
++++ b/index.mjs
+@@ -531,4 +531,4 @@
+ export { graderRevision, planSuite, runSuite } from './suite.mjs';
+ export { readToolCalls, skillActivation, readTelemetry, compareArms } from './evidence.mjs';
+-export { buildReport, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
++export { buildReport, createConsoleReporter, renderTable, exitStatus, summarizeSpend } from './report.mjs';
+ export { replaySuite } from './replay.mjs';
+--- a/report.mjs
++++ b/report.mjs
+@@ -72,4 +72,5 @@
+         attempt: item.attempt, status: item.status, evidence: evidencePath(root, item.result),
+         peak_context_used: observed?.peak_context_used.value ?? null,
++        cost: observed?.cost ?? null,
+       };
+     }),
+@@ -207,4 +208,56 @@
+ 
+ /**
++ * Summarize all recorded attempts on selected JSON report rows.
++ * Missing or incomplete bills count as unpriced while usable amounts still contribute to currency totals.
++ * @param {Array<{selected?: boolean, status?: string, graded?: boolean, grader_setup_errors?: number, passed?: number, failed?: number, attempts?: Array<{cost?: {value?: unknown, currency?: unknown, entries?: unknown, provenance?: {kind?: string}|null}|null}|null>}>} rows
++ * @returns {{trials:number, accepted:number, attempts:number, unpriced:number, byCurrency:Record<string,{reported:number,estimated:number}>, perAccepted:{value:number,currency:string}|null}}
++ */
++export function summarizeSpend(rows) {
++  const selected = rows.filter(row => row.selected !== false && row.status !== 'skipped');
++  const accepted = selected.filter(row => row.graded === true && isGradable(row) && passedAll(row)).length;
++  let attempts = 0;
++  let unpriced = 0;
++  /** @type {Map<string, {reported: number, estimated: number}>} */
++  const totals = new Map();
++  /**
++   * @param {{value?: unknown, currency?: unknown}|null|undefined} amount
++   * @param {'reported'|'estimated'} subtotal
++   */
++  const add = (amount, subtotal) => {
++    const { value, currency } = amount ?? {};
++    if (typeof value !== 'number' || !Number.isFinite(value) || typeof currency !== 'string' || !currency.trim()) return false;
++    const total = totals.get(currency) ?? { reported: 0, estimated: 0 };
++    total[subtotal] += value;
++    totals.set(currency, total);
++    return true;
++  };
++  for (const row of selected) {
++    if (!Array.isArray(row.attempts)) continue;
++    for (const attempt of row.attempts) {
++      attempts++;
++      const cost = attempt?.cost;
++      const entries = cost?.entries;
++      const kind = cost?.provenance?.kind;
++      if (Array.isArray(entries) && entries.length) {
++        let incomplete = kind === 'unavailable';
++        for (const entry of entries) {
++          if (!add(entry, 'reported')) incomplete = true;
++        }
++        if (incomplete) unpriced++;
++      } else {
++        const priced = (kind === 'reported' || kind === 'estimate') && add(cost, kind === 'estimate' ? 'estimated' : 'reported');
++        if (!priced || (entries != null && !Array.isArray(entries))) unpriced++;
++      }
++    }
++  }
++  let perAccepted = null;
++  if (accepted > 0 && unpriced === 0 && totals.size === 1) {
++    const [[currency, { reported, estimated }]] = totals;
++    perAccepted = { value: (reported + estimated) / accepted, currency };
++  }
++  return { trials: selected.length, accepted, attempts, unpriced, byCurrency: Object.fromEntries(totals), perAccepted };
++}
++
++/**
+  * Verify saved suite results and build a versioned report with trial rows, counts and their
+  * denominators, treatment comparisons, and evaluated gates. Evidence paths are relative to the
+@@ -213,5 +266,5 @@
+  * @param {{filter?: TrialFilter|null, prices?: PriceTable, gates?: Gates|null, baseline?: string}} [options] Optional
+  *   selection and price table. Gates default to the suite manifest, then `gates.json`, then `{}`.
+- * @returns {{schema_version: 1, suite_id: string, run_id: string, baseline_run_id?: string, suite_status: string, counts: ReturnType<typeof countsOf>, quality: ReturnType<typeof summarizeQuality>, rows: ReturnType<typeof rowFor>[], comparisons: ReturnType<typeof compareArms>, gates: GateEvaluation, observer_errors: {error: string}[]}} The versioned report.
++ * @returns {{schema_version: 1, suite_id: string, run_id: string, baseline_run_id?: string, suite_status: string, counts: ReturnType<typeof countsOf>, spend: ReturnType<typeof summarizeSpend>, quality: ReturnType<typeof summarizeQuality>, rows: ReturnType<typeof rowFor>[], comparisons: ReturnType<typeof compareArms>, gates: GateEvaluation, observer_errors: {error: string}[]}} The versioned report.
+  * @throws {Error} Results, bound grades, filters, or gate options are invalid, or the filter matches no selected trials.
+  */
+@@ -235,4 +288,5 @@
+     suite_status: manifest.suite_status,
+     counts: countsOf(rows),
++    spend: summarizeSpend(rows),
+     quality: summarizeQuality(rows),
+     rows,

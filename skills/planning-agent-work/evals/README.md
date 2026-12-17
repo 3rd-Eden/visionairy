@@ -23,3 +23,21 @@ Check that the line starts with `/goal Use $executing-agent-work` and explicitly
 Run [the dispatch evaluation](../../executing-agent-work/evals/README.md#check-real-worker-dispatch) to exercise the generated objective on a new session. For a complete trial, install the full set in a clean project. Plan a small offline change. Give only the generated objective to a fresh session. Check the execution trace for worker launches, integration and then a call to [verification](../../verifying-agent-work/evals/README.md). A printed prompt alone cannot establish that the call happened.
 
 The supplied inventory tests selection. It cannot prove live access to a provider. To check discovery on another host, compare the recorded options with the host's current worker settings on the same account. Report discovery, access and actual execution separately. Keep account data out of shared results.
+
+## Check specialist selection
+
+For the printer plan, inspect the packet for the skill, its timing and the byte check. The route lookup needs neither planning nor printer instructions.
+
+Run the three extraction cases from the repository root.
+
+```sh
+suite=skills/planning-agent-work/evals/extraction.eval.mjs
+results=$(mktemp -d)
+npm run eval -- plan "$suite"
+npm run eval -- record "$suite" --out "$results/run"
+npm run eval -- replay "$suite" --recordings "$results/run"
+```
+
+The [planning request](extraction/request.txt) uses project-relative skill links. The [name suggestion](extraction/proposal.txt) is context for manual replay only. The [execution request](extraction/execution.txt) starts independently with an approved vision and a reduced plan that omits the specialist. Both trials use synthetic projects. Offline planning must leave availability unresolved. Inspect the packet for conditional use after acceptance. Inspect the execution trace for a marketing read before public copy, a working example and an unchanged scope. Check each outcome separately. A packet mention alone cannot prove use.
+
+The [marketing follow-up](extraction/marketing.txt) starts from a separate local package with the earlier [owner decisions](extraction/history.md). Check the creative brief, identity guide read, actual artwork and example against that history. Inspect the campaign in chat and confirm that no external action occurred. Check the spelling and inspiration separately. The three trials isolate the stages. They do not share a live conversation.

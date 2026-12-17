@@ -1,0 +1,49 @@
+--- a/docs/reference.md
++++ b/docs/reference.md
+@@ -12,4 +12,5 @@
+ | `grade suite.mjs --results dir` | No | Updates the grades and report **in place**. |
+ | `report dir --format json` | No | Reads saved grades and emits a report on stdout. |
++| `report dir --format spend` | No | Emits only the selected-trial spend summary as JSON on stdout, for CI. |
+ | `report revised --baseline current` | No | Compares the same cases and activation modes across two instruction revisions. |
+ 
+@@ -41,4 +42,5 @@
+ | `await replaySuite(suite, { recordings, filter, prices })` | Report from applying the current checks to a copy of the saved suite. |
+ | `buildReport(resultRoot, { filter, prices, gates, baseline })` | Structured counts, rows, comparisons, gate decisions, and observer errors for saved grades. Set `baseline` to an earlier result directory to compare the same activation mode. |
++| `summarizeSpend(rows)` | Recomputes the spend object from parsed `report.rows` JSON, without I/O or pricing lookup. |
+ | `await runTrial(options)` | One attempt’s run metadata. Supply `task`, `prompt`, `mode`, `model`, `harness`, and a fresh `result` path. Inspect `terminal_status` and `process_exit` before grading. |
+ | `await gradeTrial(result, checks, { revision })` | Grade bound to the verified recording, also written to `grade.json`. |
+@@ -135,4 +137,12 @@
+ ## Interpret effort
+ 
++### Spend report
++
++`buildReport(...).spend` and `summarizeSpend(rows)` return the same additive object in schema version 1: `{ trials, accepted, attempts, unpriced, byCurrency, perAccepted }`. `trials` counts selected rows (excluding `selected: false` and `status: "skipped"`), including incomplete rows. `accepted` counts each selected trial once only when its final row is completed, graded, has zero grader setup errors, at least one passed check and no failed checks. Gate exemptions do not affect acceptance. Selected retries and failed attempts all count; external comparison baselines never add spend.
++
++`attempts` counts every element in each selected row's `attempts` array, regardless of status or bill. Every attempt includes `cost`: the complete telemetry Cost object (`value`, `currency`, `unit`, `entries`, `provenance`) or `null` when telemetry is absent. This preserves evidence for auditing all attempts; `effort.cost` and other latest-attempt effort fields retain their existing meaning. Provenance `reported` and `estimate` determine the subtotal category. Reported provider amounts take precedence over estimates under the existing price rules. Multi-currency bills remain in separate exact-currency buckets; known zero is priced. `byCurrency` maps each currency to numeric `reported` and `estimated` subtotals, both present even when zero. `unpriced` counts attempts with missing, unavailable, malformed, incompatible or otherwise unusable prices once per attempt, while preserving any known subtotal from a partially valid bill.
++
++`perAccepted` is `{ value, currency }`, using all selected-attempt spend divided by accepted trials, only when at least one trial is accepted, every attempt is priced, and exactly one currency is present. Otherwise it is `null`. Filters apply to selected rows. For example, CI can request `acp-evals report DIR --format spend`; the command prints JSON plus a newline and retains the normal report exit code and diagnostics. To recompute from a saved report, import `summarizeSpend` from `acp-evals` and pass parsed `report.rows`.
++
+ The JSON report lists the outcome and relative evidence path for each trial, then the paired comparisons and gate decisions. [Example report](../examples/report.example.json)
+ 
+--- a/examples/report.example.json
++++ b/examples/report.example.json
+@@ -4,4 +4,5 @@
+   "run_id": "run-example",
+   "suite_status": "complete",
++  "spend": { "trials": 2, "accepted": 1, "attempts": 2, "unpriced": 1, "byCurrency": { "USD": { "reported": 0, "estimated": 0 } }, "perAccepted": null },
+   "counts": {
+     "planned": { "value": 2, "denominator": 2 },
+@@ -49,5 +50,5 @@
+       "diagnostics": [],
+       "evidence": "run-example/measured__local__absent__r1/attempt-1",
+-      "attempts": [{ "attempt": 1, "status": "completed", "evidence": "run-example/measured__local__absent__r1/attempt-1", "peak_context_used": 0 }],
++      "attempts": [{ "attempt": 1, "status": "completed", "evidence": "run-example/measured__local__absent__r1/attempt-1", "peak_context_used": 0, "cost": { "value": 0, "currency": "USD", "unit": "USD", "entries": [], "provenance": { "kind": "reported", "source": "telemetry" } } }],
+       "effort": {
+         "duration": { "value": 1.5, "unit": "s" },
+@@ -85,5 +86,5 @@
+       "diagnostics": ["Output did not match the expected text"],
+       "evidence": "run-example/unmetered__local__absent__r1/attempt-1",
+-      "attempts": [{ "attempt": 1, "status": "completed", "evidence": "run-example/unmetered__local__absent__r1/attempt-1", "peak_context_used": null }],
++      "attempts": [{ "attempt": 1, "status": "completed", "evidence": "run-example/unmetered__local__absent__r1/attempt-1", "peak_context_used": null, "cost": null }],
+       "effort": {
+         "duration": { "value": null, "unit": "s" },

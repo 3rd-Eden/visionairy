@@ -31,6 +31,10 @@ The [project vision](examples/coverage/VISION.md) sets a minimum for **each** co
 
 The [evidence procedure](references/evidence.md) works for a command, package or service. If a required release is missing, the check stays blocked. You can see exactly what the verifier could establish.
 
+## Did the worker use the required skills?
+
+A file can pass every test even when the worker skipped a required review. The verifier checks the record for the attempt that produced the file and reports skill use separately from behavior. A confirmed skip fails the requirement. If the record is incomplete, that check stays open. A suggestion for an optional review cannot hold up the build.
+
 ## Who gets the report?
 
 [Planning Agent Work](../planning-agent-work/README.md) records the promises. [Executing Agent Work](../executing-agent-work/README.md) calls this skill on the assembled build. It uses the report to reopen the affected assignments. A corrected build needs fresh evidence. You can also ask for this check directly on an existing release.

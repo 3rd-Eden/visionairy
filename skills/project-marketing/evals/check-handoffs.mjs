@@ -61,6 +61,23 @@ function inventory(dir, prefix = '') {
       : [prefix + entry.name]);
 }
 
+// A text-only assignment still needs the identity decision. Check both directions.
+for (const id of ['theme-in-prose', 'theme-retired']) {
+  const { task, workspace, file, output } = trial(id);
+  assert(output.includes("# Carry the package's identity"), id + ' missing visual identity guide');
+  const guide = file('README.md');
+  assert.notEqual(guide, task.files['README.md'], id);
+  const theatrical = /backstage|curtain|stagehand|spotlight|stage left|stage right|house lights|theat(?:er|re)|intermission|act [12i]|overture|blackout|encore/i;
+  if (id === 'theme-in-prose') assert.match(guide, theatrical, 'Inspect the earlier direction in the example');
+  else assert.doesNotMatch(guide, theatrical, 'Owner withdrew the earlier direction');
+  assert.doesNotMatch(guide, /!\[|<img/i, id + ' requested text only');
+  assert.deepEqual(inventory(workspace).sort(), Object.keys(task.files).sort(), id);
+  for (const [path, original] of Object.entries(task.files)) {
+    if (path !== 'README.md') assert.equal(file(path), original, id + ' changed ' + path);
+  }
+  console.log(id, 'checked identity guidance, theme and file scope');
+}
+
 const notice = '> Draft awaiting owner confirmation.';
 for (const [id, draft] of [
   ['missing-package-vision', 'packages/lantern/VISION.md'],

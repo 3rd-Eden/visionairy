@@ -18,6 +18,8 @@ The review script uses Node.js built-in modules. The [rollout case](evals/README
 
 ## Run saved cases
 
+An agent found the right answer in the example. Good. Can it make the decision on another project? [Research Isolation](../research-isolation/README.md) helps check whether the prompt or installed files supply the answer. [Choose the claim](references/evaluation.md#what-does-a-pass-establish) before you run the case. A skill read, a correct result, transfer to a new task and an improvement over a baseline each need different evidence.
+
 Use Node.js 24 and an authenticated Codex installation with `codex-acp` on the path. Install the project dependencies with `npm ci` in this repository. For other projects, the [runner](scripts/run-cases.mjs) looks for `acp-evals` in the working directory or next to the evaluator. The tested version is 2.0.0.
 
 Create `evals/cases.json` in the skill directory. Follow the [example and field descriptions](SKILL.md#test-a-new-skill). Run the following command from the project root. Adjust the evaluator path for a different installation.

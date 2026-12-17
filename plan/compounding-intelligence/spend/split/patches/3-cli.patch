@@ -1,0 +1,18 @@
+--- a/cli.mjs
++++ b/cli.mjs
+@@ -70,5 +70,7 @@
+ 
+ function present(report, stream, format, interrupted = false) {
+-  stream.write(format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
++  stream.write(format === 'json' ? JSON.stringify(report) + '\n'
++    : format === 'spend' ? JSON.stringify(report.spend) + '\n'
++      : renderTable(report));
+   for (const item of report.observer_errors) process.stderr.write(`reporter error: ${item.error}\n`);
+   return exitStatus({ signal: interrupted, cells: report.rows, suiteStatus: report.suite_status,
+@@ -172,5 +174,5 @@
+   addFilters(program.command('report').addArgument(new Argument('<dir>', 'Saved result directory').argParser(pathValue)).description('Report on saved trials'))
+     .option('--baseline <dir>', 'Compare with the same trials from an earlier instruction revision', pathValue)
+-    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text']).default('text'))
++    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text', 'spend']).default('text'))
+     .option('--prices <file>', 'Model token prices for estimated costs', pathValue)
+     .action(action(report));

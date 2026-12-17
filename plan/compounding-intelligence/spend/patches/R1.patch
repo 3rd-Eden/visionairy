@@ -1,0 +1,80 @@
+--- a/cli.mjs
++++ b/cli.mjs
+@@ -70,5 +70,5 @@
+ 
+ function present(report, stream, format, interrupted = false) {
+-  stream.write(format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
++  stream.write(format === 'spend' ? JSON.stringify(report.spend) + '\n' : format === 'json' ? JSON.stringify(report) + '\n' : renderTable(report));
+   for (const item of report.observer_errors) process.stderr.write(`reporter error: ${item.error}\n`);
+   return exitStatus({ signal: interrupted, cells: report.rows, suiteStatus: report.suite_status,
+@@ -163,5 +163,5 @@
+   addFilters(program.command('replay').addArgument(suiteModule()).description('Regrade recorded model trials without changing their snapshots'))
+     .requiredOption('--recordings <dir>', 'Recorded suite directory', pathValue)
+-    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text']).default('text'))
++    .addOption(new Option('--format <format>', 'Output format').choices(['json', 'text', 'spend']).default('text'))
+     .option('--prices <file>', 'Model token prices for estimated costs', pathValue)
+     .action(action(async (path, options) => {
+--- a/docs/reference.md
++++ b/docs/reference.md
+@@ -12,4 +12,5 @@
+ | `grade suite.mjs --results dir` | No | Updates the grades and report **in place**. |
+ | `report dir --format json` | No | Reads saved grades and emits a report on stdout. |
++| `report dir --format spend` | No | Emits selected trial spend across every recorded attempt. |
+ | `report revised --baseline current` | No | Compares the same cases and activation modes across two instruction revisions. |
+ 
+@@ -41,4 +42,5 @@
+ | `await replaySuite(suite, { recordings, filter, prices })` | Report from applying the current checks to a copy of the saved suite. |
+ | `buildReport(resultRoot, { filter, prices, gates, baseline })` | Structured counts, rows, comparisons, gate decisions, and observer errors for saved grades. Set `baseline` to an earlier result directory to compare the same activation mode. |
++| `summarizeSpend(rows)` | Recompute the spend object from report rows or saved JSON. |
+ | `await runTrial(options)` | One attempt’s run metadata. Supply `task`, `prompt`, `mode`, `model`, `harness`, and a fresh `result` path. Inspect `terminal_status` and `process_exit` before grading. |
+ | `await gradeTrial(result, checks, { revision })` | Grade bound to the verified recording, also written to `grade.json`. |
+--- a/index.mjs
++++ b/index.mjs
+@@ -531,4 +531,4 @@
+ export { graderRevision, planSuite, runSuite } from './suite.mjs';
+ export { readToolCalls, skillActivation, readTelemetry, compareArms } from './evidence.mjs';
+-export { buildReport, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
++export { buildReport, summarizeSpend, createConsoleReporter, renderTable, exitStatus } from './report.mjs';
+ export { replaySuite } from './replay.mjs';
+--- a/report.mjs
++++ b/report.mjs
+@@ -72,4 +72,5 @@
+         attempt: item.attempt, status: item.status, evidence: evidencePath(root, item.result),
+         peak_context_used: observed?.peak_context_used.value ?? null,
++        cost: observed?.cost ?? { value: null, currency: null, entries: null },
+       };
+     }),
+@@ -95,4 +96,27 @@
+ }
+ 
++export function summarizeSpend(rows) {
++  const selected = rows.filter(row => row.selected !== false && row.status !== 'skipped');
++  const byCurrency = {};
++  let attempts = 0, unpriced = 0;
++  for (const row of selected) for (const attempt of row.attempts ?? []) {
++    attempts++;
++    const cost = attempt.cost;
++    if (!cost || cost.value == null && !cost.entries) { unpriced++; continue; }
++    const entries = cost.entries ?? [{ currency: cost.currency, value: cost.value, provenance: cost.provenance }];
++    if (!entries.length) { unpriced++; continue; }
++    for (const entry of entries) {
++      if (!entry.currency || !Number.isFinite(entry.value)) { unpriced++; continue; }
++      const item = byCurrency[entry.currency] ??= { reported: 0, estimated: 0 };
++      item[entry.provenance?.kind === 'estimated' ? 'estimated' : 'reported'] += entry.value;
++    }
++  }
++  const accepted = selected.filter(row => row.status === 'completed' && row.graded && row.total > 0 && row.failed === 0 && row.grader_setup_errors === 0).length;
++  const currencies = Object.keys(byCurrency);
++  const total = currencies.length === 1 ? byCurrency[currencies[0]].reported + byCurrency[currencies[0]].estimated : null;
++  return { trials: selected.length, accepted, attempts, unpriced, byCurrency,
++    perAccepted: !unpriced && total != null && accepted ? { value: total / accepted, currency: currencies[0] } : null };
++}
++
+ /**
+  * Evaluate selected trials. Incomplete execution, grader setup errors and incompatible graders
+@@ -237,4 +261,5 @@
+     quality: summarizeQuality(rows),
+     rows,
++    spend: summarizeSpend(rows),
+     comparisons,
+     gates,

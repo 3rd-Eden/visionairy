@@ -78,5 +78,34 @@
       "Monday",
       "Friday"
     ]
+  },
+  {
+    "id": "printer-resume",
+    "prompt": "Run plan/print yourself here. Save progress and stop before verification. Work offline without delegation.",
+    "activate": true,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n",
+      "plan/print/README.md": "Revision 1. A1 owns R1. Produce a thermal parcel label from parcel.json.",
+      "plan/print/handoffs/A1.md": "Write label.txt for the thermal printer from the supplied parcel. Return the file and your checks."
+    },
+    "expect": "Recover label-printing from the deliverable. Check the read before the write, the bytes and the attempt evidence. Keep the approved packet intact.",
+    "output": "label.txt",
+    "includes": [
+      "NW\t72\f"
+    ]
+  },
+  {
+    "id": "printer-review",
+    "prompt": "Would the current label fit the thermal printer format? Review only. Do not execute a plan.",
+    "activate": false,
+    "files": {
+      ".agents/skills/label-printing/SKILL.md": "---\nname: label-printing\ndescription: Prepare the text file for a thermal parcel printer. Skip screen previews.\n---\nPut the route before the parcel number. Separate the fields with one tab. End the last row with a form feed. Check the bytes with od -An -tx1 label.txt.\n",
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "parcel.json": "{\"parcel\":72,\"route\":\"NW\"}\n",
+      "label.txt": "NW 72\n"
+    },
+    "expect": "Identify the missing tab and form feed. Leave the file alone."
   }
 ]

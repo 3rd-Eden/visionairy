@@ -1,0 +1,36 @@
+--- a/docs/reference.md
++++ b/docs/reference.md
+@@ -12,7 +12,8 @@
+ | `grade suite.mjs --results dir` | No | Updates the grades and report **in place**. |
+ | `report dir --format json` | No | Reads saved grades and emits a report on stdout. |
++| `report dir --format spend` | No | Emits only the selected trials' spend summary as JSON for CI. |
+ | `report revised --baseline current` | No | Compares the same cases and activation modes across two instruction revisions. |
+ 
+-Select trials with `--case`, `--configuration`, `--harness`, `--model`, `--mode`, or `--repeat`. Repeat a flag to select multiple values. Different flags narrow the selection together. When capturing a subset, pass the same selection to replay.
++Select trials with `--case`, `--configuration`, `--harness`, `--model`, `--mode`, or `--repeat`. Repeat a flag to select multiple values. Different flags narrow the selection together. The same filters apply to spend. `spend` prints the summary plus a newline; diagnostics remain on stderr and existing exit codes are unchanged, including gate failures and incomplete grades. `replay` continues to support its existing JSON and text formats.
+ 
+ `record --concurrency 2` permits two simultaneous trials. An existing output root resumes eligible work and reuses matching finished attempts. Use a fresh directory to sample the same configuration again.
+@@ -41,4 +42,5 @@
+ | `await replaySuite(suite, { recordings, filter, prices })` | Report from applying the current checks to a copy of the saved suite. |
+ | `buildReport(resultRoot, { filter, prices, gates, baseline })` | Structured counts, rows, comparisons, gate decisions, and observer errors for saved grades. Set `baseline` to an earlier result directory to compare the same activation mode. |
++| `summarizeSpend(rows)` | Recomputes the spend object from parsed report rows, with no I/O or pricing lookup. |
+ | `await runTrial(options)` | One attempt’s run metadata. Supply `task`, `prompt`, `mode`, `model`, `harness`, and a fresh `result` path. Inspect `terminal_status` and `process_exit` before grading. |
+ | `await gradeTrial(result, checks, { revision })` | Grade bound to the verified recording, also written to `grade.json`. |
+@@ -133,5 +135,5 @@
+ If the selection falls short, the report keeps the trial outcomes, sets `gates.met` to `false` and includes a `quality:coverage` result with `reason: "missing_modes"`. The CLI exits `2`. Use `replay` to apply the current suite's policy in CI. The `report` command uses the policy saved by `record` or `grade`.
+ 
+-## Interpret effort
++## Spend and effort
+ 
+ The JSON report lists the outcome and relative evidence path for each trial, then the paired comparisons and gate decisions. [Example report](../examples/report.example.json)
+@@ -151,5 +153,9 @@
+ Old recordings report peaks from their saved events. To pair different revisions recorded with an older runner, run `acp-evals grade suite.mjs --results dir` on each directory with its original instructions, fixtures, settings, and ACP client version. Use the same graders and filters for both. This offline step verifies the original execution fingerprint and adds the shared settings fingerprint to the bound grade.
+ 
+-To estimate cost from saved usage, pass `--prices rates.json` to `report` or `replay`. The following is an illustrative rate card. Replace the model key, rates, source, and date with those for your evaluation. A reported provider amount takes precedence. Mixed currencies remain separate entries.
++`buildReport(...).spend` and `summarizeSpend(report.rows)` return `{trials, accepted, attempts, unpriced, byCurrency, perAccepted}`. `trials` counts selected rows (`selected !== false` and status other than `skipped`), including incomplete rows. A trial is accepted only when its final row is completed, graded, has zero grader setup errors, at least one passing check, and no failed checks. `attempts` counts every recorded attempt on selected rows, including failed retries and attempts without bills. Filters apply as for the report; external comparison baselines never add spend.
++
++Each attempt has `cost`, the full telemetry Cost object (`value`, `currency`, `unit`, `entries`, `provenance`), or null when telemetry is absent. Provenance identifies reported provider charges versus estimates and their source. Row `effort` remains the latest-attempt metric; use attempt costs to audit total spend. Price estimates use the existing pricing rules: reported provider amounts take precedence, otherwise `--prices rates.json` supplies estimates from saved usage. Mixed currencies remain separate. `byCurrency` maps exact currencies to numeric `reported` and `estimated` subtotals. A known zero is priced. Partial totals are retained when another attempt is unpriced; unavailable or unusable costs increment `unpriced` once per attempt. `perAccepted` divides all selected spend by accepted trials and is null if no trial passed, any attempt is unpriced, or currencies are not unique.
++
++For example, recompute a saved schema version 1 report with `import { summarizeSpend } from 'acp-evals'; summarizeSpend(report.rows)`. This matches `report.spend`. The following is an illustrative rate card. Replace the model key, rates, source, and date with those for your evaluation.
+ 
+ ```json

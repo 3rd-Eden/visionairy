@@ -13,6 +13,8 @@ Then read the [scope procedure](references/scope.md). For multiple end-user requ
 
 ## Build and verify each skill
 
+**Separate the incident, the lesson and the test of transfer.** Keep the original request for replay. Before writing examples, reserve a different task that needs the same judgment. Choose it from another workflow when possible. Keep that task and its solution out of the teaching material and the participant's installation until the trial. A new name on the same example is still a replay. Use research-isolation to check a handoff for clues.
+
 1. Save the user requests as evaluation cases **before** drafting the instructions. Extend the existing suite for this skill. For a new skill, write `<skill>/evals/cases.json` using the format in `writing-agent-evals`. Include a natural request, the expected result and a close bypass. After a split, use the other skill's real request as the bypass. Keep the answer and grading criteria out of the prompt.
 2. Write `SKILL.md` with YAML between `---` lines. Match `name` to the directory. In `description`, identify the task before the agent chooses a tool. In `when_to_use`, give real requests for “Invoke for …” and “Skip this skill for …” with the bypass handler. Repeat the assignments in the body. Give manual skills the command. For invocation controls or strict exports, see the [frontmatter reference](references/frontmatter.md).
 3. Open with the necessary fact or action. Omit the title. Give the decisions an agent needs to adapt examples and check plausible mistakes. Verify commands, inputs, outputs, errors and access. Use only supported fallbacks. Reuse project code for deterministic work. Keep branch details in bundled `references/` with relative links and reading conditions. Keep external citations in the README.
@@ -33,6 +35,6 @@ For each new or changed behavior, verify that the saved cases exist and the run 
 
 Keep a valid failing request as a regression case. Fix the skill and rerun the same request. Never replace a close bypass with an easier question to get a pass. If a fixture or check is wrong, explain the error and preserve the original decision. Report remaining failures and unverified outcomes.
 
-Report each case path, the command, and separate activation, bypass and task outcomes. Verify every other requested artifact, including examples and diagrams.
+Report each case path, the command, and separate activation, bypass and task outcomes. Identify any example the participant could copy. Report transfer only for unfamiliar work. Verify every other requested artifact, including examples and diagrams.
 
 Use `writing-agent-evals` for standalone evaluation, trace analysis and comparisons. Save the original first for comparisons. Use the target skill for requests to run an existing workflow.

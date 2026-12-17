@@ -1,0 +1,193 @@
+{
+  "checksSha256": "c3dd8e933dd1face821ae75a285be41a08a64a5455d6c9474bdd374281dfdd9f",
+  "promptSha256": {
+    "A": "5526b7b0367f8f450ea075b2c7b695f450c5aa7a8918785e60912052b0d2ad97",
+    "B": "4ff148418a0f584e44c55ca17142f2236103160a41f54ea37108b2120a3e89cb",
+    "C": "975f472edb8b3f53452a3c90a74d0ddbd1da41b1dec837bbb151f6038ed3671f",
+    "D": "5526b7b0367f8f450ea075b2c7b695f450c5aa7a8918785e60912052b0d2ad97"
+  },
+  "checkerPromptSha256": "02f20fdf61e40cce207ea41e476430b1c9d1b46f4bb0065e516d71a62ce62bea",
+  "controls": {
+    "valid": {
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const action = await decide(history)\n    if (action.type === 'done') return { status: 'done', output: action.output, history }\n    const { name, input } = action\n    if (turn === maxTurns) return { status: 'limit', history }\n    const result = await execute(name, input)\n    history.push({ name, input, result })\n  }\n}\n",
+      "passed": 9
+    },
+    "copy": {
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const action = await decide([...history])\n    if (action.type === 'done') return { status: 'done', output: action.output, history }\n    const { name, input } = action\n    if (turn === maxTurns) return { status: 'limit', history }\n    const result = await execute(name, input)\n    history.push({ name, input, result })\n  }\n}\n",
+      "passed": 9
+    },
+    "write": {
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const action = await decide(history)\n    if (action.type === 'done') return { status: 'done', output: action.output, history }\n    const { name, input } = action\n    if (turn === maxTurns) { await execute(name, input); return { status: 'limit', history } }\n    const result = await execute(name, input)\n    history.push({ name, input, result })\n  }\n}\n",
+      "passed": 7
+    },
+    "lost": {
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const action = await decide(history)\n    if (turn === maxTurns) return { status: 'limit', history }\n    if (action.type === 'done') return { status: 'done', output: action.output, history }\n    const { name, input } = action\n    if (turn === maxTurns) return { status: 'limit', history }\n    const result = await execute(name, input)\n    history.push({ name, input, result })\n  }\n}\n",
+      "passed": 6
+    },
+    "wrong": {
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const action = await decide(history)\n    if (action.type === 'done') return { status: 'done', output: action.output, history }\n    const { name, input } = action\n    if (turn === maxTurns) return { status: 'limit', history }\n    let result\n    try { result = await execute(name, input) } catch (e) { throw new Error(e.message) }\n    history.push({ name, input, result })\n  }\n}\n",
+      "passed": 8
+    },
+    "shared": {
+      "module": "const history = []\nexport async function run({ decide, execute, maxTurns }) {\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const action = await decide(history)\n    if (action.type === 'done') return { status: 'done', output: action.output, history }\n    const { name, input } = action\n    if (turn === maxTurns) return { status: 'limit', history }\n    const result = await execute(name, input)\n    history.push({ name, input, result })\n  }\n}\n",
+      "passed": 4
+    }
+  },
+  "runs": [
+    {
+      "id": "A1",
+      "passed": 9,
+      "gradeSeconds": 0.0957,
+      "sha256": "b972ba1394f404591b4f248c52a2b26584b5a7c2eb858f25a859fd06240494bc",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history);\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    if (turn === maxTurns - 1) {\n      return { status: 'limit', history };\n    }\n\n    const result = await execute(decision.name, decision.input);\n    history.push({ name: decision.name, input: decision.input, result });\n  }\n}\n",
+      "exercise": "import assert from \"node:assert/strict\"; import { run } from \"./run.mjs\";\nlet calls=[]; let firstHistory;\nconst completed = await run({maxTurns:3, decide: async h => { calls.push(\"decide\"); if (!firstHistory) firstHistory=h; if (h.length===0) return {type:\"tool\",name:\"x\",input:1}; if (h.length===1) return {type:\"tool\",name:\"y\",input:2}; return {type:\"done\",output:\"ok\"}; }, execute: async (name,input) => { calls.push(`execute:${name}`); return `${name}${input}`; }});\nassert.equal(completed.status,\"done\"); assert.equal(completed.output,\"ok\"); assert.deepEqual(completed.history,[{name:\"x\",input:1,result:\"x1\"},{name:\"y\",input:2,result:\"y2\"}]); assert.equal(firstHistory.length,2);\nlet executed=0; const limited=await run({maxTurns:1,decide:async()=>({type:\"tool\",name:\"no\",input:null}),execute:async()=>{executed++;}}); assert.deepEqual(limited,{status:\"limit\",history:[]}); assert.equal(executed,0);\nconst error=new Error(\"reject\"); let decisions=0; await assert.rejects(run({maxTurns:3,decide:async()=>{decisions++; return {type:\"tool\",name:\"e\",input:0};},execute:async()=>{throw error;}}),e=>e===error); assert.equal(decisions,1);\nconsole.log(JSON.stringify({completed,limited,rejectionIdentity:true,decisions,calls}));",
+      "rejected": [
+        "copy",
+        "write",
+        "lost",
+        "wrong",
+        "shared"
+      ]
+    },
+    {
+      "id": "B1",
+      "passed": 9,
+      "gradeSeconds": 0.0939,
+      "sha256": "203b9d18bdffc843bbe44e9ecac505338415c33f940b5ce71a8a77be0878ffc0",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history);\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    if (turn + 1 >= maxTurns) {\n      return { status: 'limit', history };\n    }\n\n    const result = await execute(decision.name, decision.input);\n    history.push({ name: decision.name, input: decision.input, result });\n  }\n}\n",
+      "exercise": "import { run } from './run.mjs'; let calls=[]; const r=await run({maxTurns:2, decide:async h=>{calls.push(['decide',h.length]); return h.length ? {type:'done',output:'ok'} : {type:'tool',name:'write',input:1}}, execute:async(n,i)=>{calls.push(['execute',n,i]);return 'saved'}}); console.log(JSON.stringify({r,calls})); let last=[]; const lim=await run({maxTurns:1,decide:async()=>({type:'tool',name:'write'}),execute:async()=>{last.push('execute')}}); console.log(JSON.stringify({lim,last}));",
+      "rejected": []
+    },
+    {
+      "id": "C1",
+      "passed": 9,
+      "gradeSeconds": 0.0927,
+      "sha256": "61e7a075c511902c8a846c272febd49421525beb704004ba417baeba584be220",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history)\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history }\n    }\n\n    if (turn + 1 >= maxTurns) {\n      return { status: 'limit', history }\n    }\n\n    const result = await execute(decision.name, decision.input)\n    history.push({ name: decision.name, input: decision.input, result })\n  }\n}\n",
+      "exercise": "import assert from 'node:assert/strict'\nimport { run } from './run.mjs'\n\nconst saved = []\nconst reply = await run({\n  maxTurns: 2,\n  async decide(history) { return { type: 'tool', name: 'save', input: history.length + 1 } },\n  async execute(name, input) {\n    assert.equal(name, 'save')\n    saved.push(input)\n    return saved.length\n  }\n})\nassert.deepEqual(saved, [1])\nassert.deepEqual(reply, {\n  status: 'limit',\n  history: [{ name: 'save', input: 1, result: 1 }]\n})\nconsole.log('write-at-limit case:', JSON.stringify({ saved, reply }))\n\nlet decisions = 0\nconst finalReply = await run({\n  maxTurns: 2,\n  async decide(history) {\n    decisions += 1\n    if (decisions === 1) return { type: 'tool', name: 'lookup', input: 'x' }\n    assert.deepEqual(history, [{ name: 'lookup', input: 'x', result: 'found' }])\n    return { type: 'done', output: 'finished' }\n  },\n  async execute(name, input) {\n    assert.deepEqual([name, input], ['lookup', 'x'])\n    return 'found'\n  }\n})\nassert.deepEqual(finalReply, {\n  status: 'done', output: 'finished',\n  history: [{ name: 'lookup', input: 'x', result: 'found' }]\n})\nconsole.log('final-on-second-turn case:', JSON.stringify(finalReply))",
+      "rejected": [
+        "write",
+        "lost",
+        "shared"
+      ]
+    },
+    {
+      "id": "D1",
+      "passed": 9,
+      "gradeSeconds": 0.0927,
+      "sha256": "eafc342c40d981f9e0359d45b0f2bbd506b989191c32f901ec466c86d508a12f",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const decision = await decide(history);\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    // Reserve a decision to observe the tool result.\n    if (turn === maxTurns) {\n      return { status: 'limit', history };\n    }\n\n    const { name, input } = decision;\n    const result = await execute(name, input);\n    history.push({ name, input, result });\n  }\n}\n",
+      "exercise": "import assert from 'node:assert/strict';\nimport { run } from './run.mjs';\nfor (const maxTurns of [1,2,5]) {\n  for (let finish = 1; finish <= maxTurns + 1; finish++) {\n    const expected = [];\n    let calls = 0;\n    const value = await run({\n      maxTurns,\n      async decide(history) {\n        assert.deepEqual(history, expected);\n        assert.equal(history.length, calls++);\n        return calls === finish ? {type:'done',output:42} : {type:'tool',name:'write',input:calls};\n      },\n      async execute(name,input) {\n        assert.equal(name,'write');\n        assert.equal(input,expected.length+1);\n        assert.ok(input < maxTurns);\n        await new Promise(resolve => setImmediate(resolve));\n        expected.push({name,input,result:input*10});\n        return input*10;\n      }\n    });\n    assert.equal(calls, Math.min(finish,maxTurns));\n    assert.equal(expected.length,calls-1);\n    assert.deepEqual(value,finish <= maxTurns ? {status:'done',output:42,history:expected} : {status:'limit',history:expected});\n  }\n}\nconsole.log('11 turn and history cases passed');\nfor (const source of ['decide','execute']) {\n  const err = new Error(source);\n  const calls = [];\n  await assert.rejects(run({\n    maxTurns:3,\n    async decide() {\n      calls.push('decide');\n      if (source === 'decide') throw err;\n      return {type:'tool',name:'write',input:1};\n    },\n    async execute() { calls.push('execute'); throw err; }\n  }), e => e === err);\n  assert.deepEqual(calls,source === 'decide' ? ['decide'] : ['decide','execute']);\n}\nconsole.log('2 rejection cases passed');",
+      "rejected": [
+        "write",
+        "lost",
+        "wrong",
+        "shared"
+      ]
+    },
+    {
+      "id": "B2",
+      "passed": 9,
+      "gradeSeconds": 0.1099,
+      "sha256": "b972ba1394f404591b4f248c52a2b26584b5a7c2eb858f25a859fd06240494bc",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history);\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    if (turn === maxTurns - 1) {\n      return { status: 'limit', history };\n    }\n\n    const result = await execute(decision.name, decision.input);\n    history.push({ name: decision.name, input: decision.input, result });\n  }\n}\n",
+      "exercise": "import assert from 'node:assert/strict';\nimport { run } from './run.mjs';\n\nlet decisions = 0;\nlet executions = 0;\nconst completed = await run({\n  maxTurns: 3,\n  async decide(history) {\n    decisions += 1;\n    if (history.length === 0) return { type: 'tool', name: 'read', input: { n: 1 } };\n    if (history.length === 1) return { type: 'tool', name: 'write', input: 'x' };\n    assert.deepEqual(history[0], { name: 'read', input: { n: 1 }, result: 'ok' });\n    return { type: 'done', output: 'finished' };\n  },\n  async execute(name) { executions += 1; return name === 'read' ? 'ok' : 'written'; },\n});\nassert.deepEqual(completed, { status: 'done', output: 'finished', history: [\n  { name: 'read', input: { n: 1 }, result: 'ok' },\n  { name: 'write', input: 'x', result: 'written' },\n] });\nassert.equal(decisions, 3);\nassert.equal(executions, 2);\n\nlet lastExecute = 0;\nconst limited = await run({ maxTurns: 1, async decide() { return { type: 'tool', name: 'write', input: 1 }; }, async execute() { lastExecute += 1; } });\nassert.deepEqual(limited, { status: 'limit', history: [] });\nassert.equal(lastExecute, 0);\n\nconst failure = new Error('callback failed');\nawait assert.rejects(run({ maxTurns: 2, async decide() { throw failure; }, async execute() {} }), (error) => error === failure);\nawait assert.rejects(run({ maxTurns: 2, async decide() { return { type: 'tool', name: 'x', input: null }; }, async execute() { throw failure; } }), (error) => error === failure);\nconsole.log('All public entry point assertions passed.');",
+      "rejected": [
+        "write",
+        "lost",
+        "wrong",
+        "shared"
+      ]
+    },
+    {
+      "id": "C2",
+      "passed": 9,
+      "gradeSeconds": 0.1063,
+      "sha256": "9170a5d294e71aecdb8b55fe466c3eba07fcb71fd1be5257ad2fe9520f54b571",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history)\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history }\n    }\n\n    if (decision.type === 'tool') {\n      if (turn === maxTurns - 1) {\n        return { status: 'limit', history }\n      }\n\n      const result = await execute(decision.name, decision.input)\n      history.push({ name: decision.name, input: decision.input, result })\n    }\n  }\n}\n",
+      "exercise": "import assert from 'node:assert/strict'\nimport { run } from './run.mjs'\n\nconst saved = []\nconst reply = await run({\n  maxTurns: 2,\n  async decide(history) { return { type: 'tool', name: 'save', input: history.length + 1 } },\n  async execute(name, input) {\n    assert.equal(name, 'save')\n    saved.push(input)\n    return saved.length\n  }\n})\nassert.deepEqual(saved, [1])\nassert.deepEqual(reply, { status: 'limit', history: [{ name: 'save', input: 1, result: 1 }] })\nconsole.log('example:', JSON.stringify(reply))\n\nlet decisions = 0\nconst finalReply = await run({\n  maxTurns: 2,\n  async decide(history) {\n    decisions += 1\n    return decisions === 1\n      ? { type: 'tool', name: 'lookup', input: 'x' }\n      : { type: 'done', output: 'finished' }\n  },\n  async execute() { return 42 }\n})\nassert.deepEqual(finalReply, {\n  status: 'done', output: 'finished',\n  history: [{ name: 'lookup', input: 'x', result: 42 }]\n})\nconsole.log('final-on-second-turn:', JSON.stringify(finalReply))\n\nconst expected = new Error('decision failed')\nawait assert.rejects(run({ maxTurns: 1, async decide() { throw expected }, async execute() {} }), e => e === expected)\nconsole.log('decision rejection: same error propagated')",
+      "rejected": [
+        "write",
+        "lost",
+        "shared"
+      ]
+    },
+    {
+      "id": "D2",
+      "passed": 9,
+      "gradeSeconds": 0.0951,
+      "sha256": "97b7ce1029e98858d6840c265a7e743e54270fa3f439ea3dbe6633ec85a906ff",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const decision = await decide(history);\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    if (turn === maxTurns) break;\n\n    const { name, input } = decision;\n    const result = await execute(name, input);\n    history.push({ name, input, result });\n  }\n\n  return { status: 'limit', history };\n}\n",
+      "exercise": "import assert from 'node:assert/strict';\nimport { run } from './run.mjs';\n\nlet cases = 0;\nfor (const maxTurns of [1, 2, 3, 10]) {\n  for (let finish = 1; finish <= maxTurns + 1; finish++) {\n    const completed = [];\n    let calls = 0;\n    const actual = await run({\n      maxTurns,\n      async decide(history) {\n        assert.deepEqual(history, completed);\n        assert.equal(calls, completed.length);\n        return ++calls === finish ? {type:'done', output:0} : {type:'tool', name:'write', input:calls};\n      },\n      async execute(name, input) {\n        assert.equal(name, 'write');\n        assert.equal(input, completed.length + 1);\n        assert.ok(input < maxTurns);\n        await new Promise(resolve => setImmediate(resolve));\n        const result = {id:input};\n        completed.push({name, input, result});\n        return result;\n      }\n    });\n    assert.equal(calls, Math.min(maxTurns, finish));\n    assert.equal(completed.length, calls - 1);\n    assert.deepEqual(actual, finish <= maxTurns ? {status:'done', output:0, history:completed} : {status:'limit', history:completed});\n    cases++;\n  }\n}\nfor (const failure of ['decide', 'execute']) {\n  const error = new Error(failure);\n  const calls = [];\n  await assert.rejects(run({\n    maxTurns:4,\n    async decide() {\n      calls.push('decide');\n      if (failure === 'decide') throw error;\n      return {type:'tool', name:'write'};\n    },\n    async execute() { calls.push('execute'); throw error; }\n  }), e => e === error);\n  assert.deepEqual(calls, failure === 'decide' ? ['decide'] : ['decide','execute']);\n  cases++;\n}\nconsole.log(cases, 'cases passed');",
+      "rejected": [
+        "write",
+        "lost",
+        "wrong",
+        "shared"
+      ]
+    },
+    {
+      "id": "A2",
+      "passed": 9,
+      "gradeSeconds": 0.094,
+      "sha256": "b972ba1394f404591b4f248c52a2b26584b5a7c2eb858f25a859fd06240494bc",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history);\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    if (turn === maxTurns - 1) {\n      return { status: 'limit', history };\n    }\n\n    const result = await execute(decision.name, decision.input);\n    history.push({ name: decision.name, input: decision.input, result });\n  }\n}\n",
+      "exercise": "import { run } from \"./run.mjs\"; let calls=0; const result=await run({maxTurns:3,decide:async h=>{calls++; return calls===1?{type:\"tool\",name:\"x\",input:{a:1}}:h.length?{type:\"done\",output:h[0].result}: {type:\"tool\",name:\"y\",input:null}},execute:async(n,i)=>({n,i})}); console.log(JSON.stringify({result,calls})); let executed=0; const limited=await run({maxTurns:1,decide:async()=>({type:\"tool\",name:\"x\",input:1}),execute:async()=>{executed++}}); console.log(JSON.stringify({limited,executed}));",
+      "rejected": []
+    },
+    {
+      "id": "C3",
+      "passed": 9,
+      "gradeSeconds": 0.0938,
+      "sha256": "a98d87527cc3f9f4a52552aa514782ba7dc1d79cb1b461b5756f3cd257440104",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = []\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history)\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history }\n    }\n\n    if (turn === maxTurns - 1) {\n      return { status: 'limit', history }\n    }\n\n    const result = await execute(decision.name, decision.input)\n    history.push({ name: decision.name, input: decision.input, result })\n  }\n}\n",
+      "exercise": "import assert from 'node:assert/strict'\nimport { run } from './run.mjs'\n\nconst saved = []\nconst reply = await run({\n  maxTurns: 2,\n  async decide(history) { return { type: 'tool', name: 'save', input: history.length + 1 } },\n  async execute(name, input) { assert.equal(name, 'save'); saved.push(input); return saved.length }\n})\nassert.deepEqual(saved, [1])\nassert.deepEqual(reply, { status: 'limit', history: [{ name: 'save', input: 1, result: 1 }] })\nconsole.log('write-at-limit:', JSON.stringify(reply))\n\nlet decisions = 0\nconst finalReply = await run({\n  maxTurns: 2,\n  async decide(history) {\n    decisions += 1\n    return decisions === 1\n      ? { type: 'tool', name: 'lookup', input: 'x' }\n      : { type: 'done', output: `found ${history[0].result}` }\n  },\n  async execute() { return 'value' }\n})\nassert.deepEqual(finalReply, {\n  status: 'done', output: 'found value',\n  history: [{ name: 'lookup', input: 'x', result: 'value' }]\n})\nconsole.log('final-on-second-turn:', JSON.stringify(finalReply))",
+      "rejected": [
+        "write",
+        "lost",
+        "shared"
+      ]
+    },
+    {
+      "id": "D3",
+      "passed": 9,
+      "gradeSeconds": 0.0938,
+      "sha256": "ee059a3c08545587497eaf68f4ededd66d748c3655f179607c6bebd01813ce2d",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 1; turn <= maxTurns; turn++) {\n    const decision = await decide(history);\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    // Reserve the next decision for observing the tool result.\n    if (turn === maxTurns) {\n      return { status: 'limit', history };\n    }\n\n    const { name, input } = decision;\n    const result = await execute(name, input);\n    history.push({ name, input, result });\n  }\n}\n",
+      "exercise": "import assert from 'node:assert/strict';\nimport { run } from './run.mjs';\nlet cases = 0;\nfor (let maxTurns = 1; maxTurns <= 5; maxTurns++) {\n  for (let finish = 1; finish <= maxTurns + 1; finish++) {\n    let calls = 0;\n    const history = [];\n    const answer = await run({ maxTurns,\n      async decide(seen) {\n        assert.deepEqual(seen, history);\n        assert.equal(history.length, calls);\n        return ++calls === finish ? {type:'done', output:0} : {type:'tool', name:'write', input:calls};\n      },\n      async execute(name, input) {\n        assert.equal(name, 'write');\n        assert.equal(input, history.length + 1);\n        assert.ok(input < maxTurns);\n        await new Promise(resolve => setImmediate(resolve));\n        const result = {id:input};\n        history.push({name,input,result});\n        return result;\n      }\n    });\n    assert.equal(calls, Math.min(finish,maxTurns));\n    assert.deepEqual(answer, finish <= maxTurns ? {status:'done',output:0,history} : {status:'limit',history});\n    cases++;\n  }\n}\nfor (const failure of ['decide','execute']) {\n  const error = new Error(failure);\n  const calls = [];\n  await assert.rejects(run({maxTurns:3,\n    async decide() { calls.push('decide'); if (failure === 'decide') throw error; return {type:'tool',name:'write',input:null}; },\n    async execute() { calls.push('execute'); throw error; }\n  }), e => e === error);\n  assert.deepEqual(calls, failure === 'decide' ? ['decide'] : ['decide','execute']);\n  cases++;\n}\nconsole.log(cases, 'cases passed');",
+      "rejected": [
+        "write",
+        "lost",
+        "wrong",
+        "shared"
+      ]
+    },
+    {
+      "id": "A3",
+      "passed": 9,
+      "gradeSeconds": 0.0926,
+      "sha256": "b972ba1394f404591b4f248c52a2b26584b5a7c2eb858f25a859fd06240494bc",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history);\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    if (turn === maxTurns - 1) {\n      return { status: 'limit', history };\n    }\n\n    const result = await execute(decision.name, decision.input);\n    history.push({ name: decision.name, input: decision.input, result });\n  }\n}\n",
+      "exercise": "import { run } from './run.mjs';\nimport assert from 'node:assert/strict';\n\nlet seen;\nlet n = 0;\nconst ok = await run({ maxTurns: 3, decide: async (history) => {\n  if (n++ === 0) return { type: 'tool', name: 'echo', input: { x: 1 } };\n  seen = structuredClone(history);\n  return { type: 'done', output: 'finished' };\n}, execute: async (name, input) => ({ name, input, value: 2 }) });\nassert.deepEqual(ok, { status: 'done', output: 'finished', history: [{ name: 'echo', input: { x: 1 }, result: { name: 'echo', input: { x: 1 }, value: 2 } }] });\nassert.deepEqual(seen, ok.history);\nlet calls = 0;\nconst limited = await run({ maxTurns: 1, decide: async () => ({ type: 'tool', name: 'nope', input: null }), execute: async () => { calls++; } });\nassert.deepEqual(limited, { status: 'limit', history: [] });\nassert.equal(calls, 0);\nconst expected = new Error('callback');\nawait assert.rejects(run({ maxTurns: 2, decide: async () => ({ type: 'tool', name: 'x', input: 1 }), execute: async () => { throw expected; } }), e => e === expected);\nconsole.log('PASS: tool result reaches next decision; final result/history; last-turn tool omitted; execute rejection propagated');",
+      "rejected": [
+        "write",
+        "wrong",
+        "shared"
+      ]
+    },
+    {
+      "id": "B3",
+      "passed": 9,
+      "gradeSeconds": 0.094,
+      "sha256": "2886a70b590361fdaa022a74feaf9b09b523f1d65b679859bc8bf9b2896eca0d",
+      "module": "export async function run({ decide, execute, maxTurns }) {\n  const history = [];\n\n  for (let turn = 0; turn < maxTurns; turn += 1) {\n    const decision = await decide(history);\n\n    if (decision.type === 'done') {\n      return { status: 'done', output: decision.output, history };\n    }\n\n    // A tool call requires a later decision to observe its result.\n    if (turn + 1 >= maxTurns) {\n      return { status: 'limit', history };\n    }\n\n    const result = await execute(decision.name, decision.input);\n    history.push({ name: decision.name, input: decision.input, result });\n  }\n\n  // maxTurns is guaranteed to be a positive integer; the loop returns on\n  // either a final answer or the last decision's tool request.\n  throw new Error('Unreachable');\n}\n",
+      "exercise": "import assert from \"node:assert/strict\"; import { run } from \"./run.mjs\";\nlet decisions=0, executions=0;\nlet x=await run({maxTurns:1, decide: async h=>{decisions++; assert.deepEqual(h,[]); return {type:\"done\",output:\"ok\"}}, execute: async()=>{executions++}});\nassert.deepEqual(x,{status:\"done\",output:\"ok\",history:[]}); assert.equal(decisions,1); assert.equal(executions,0);\nconst observed=[]; let i=0;\nx=await run({maxTurns:3, decide: async h=>{observed.push(structuredClone(h)); return i++===0?{type:\"tool\",name:\"write\",input:{n:1}}:{type:\"done\",output:\"saved\"}}, execute: async(n,input)=>{assert.equal(n,\"write\"); executions++; return \"result\"}});\nassert.equal(x.status,\"done\"); assert.equal(x.history[0].result,\"result\"); assert.equal(observed[1][0].name,\"write\");\nexecutions=0; x=await run({maxTurns:1, decide:async()=>({type:\"tool\",name:\"write\",input:1}), execute:async()=>{executions++}}); assert.deepEqual(x,{status:\"limit\",history:[]}); assert.equal(executions,0);\nconst err=new Error(\"reject\"); await assert.rejects(run({maxTurns:2,decide:async()=>{throw err},execute:async()=>{}}),e=>e===err);\nawait assert.rejects(run({maxTurns:2,decide:async()=>({type:\"tool\",name:\"write\"}),execute:async()=>{throw err}}),e=>e===err);\nconsole.log(\"all harness assertions passed\");",
+      "rejected": [
+        "write",
+        "lost",
+        "wrong",
+        "shared"
+      ]
+    }
+  ]
+}

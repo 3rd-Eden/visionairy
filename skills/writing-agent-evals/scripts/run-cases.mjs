@@ -55,13 +55,20 @@ function offline(cases) {
   }
 }
 
-function observe(acp, destination, task, { result, workspace }) {
+/** Read the skill evidence and delivered answer from one recorded ACP turn. */
+export function observe(acp, destination, task, { result, workspace }, skill) {
   const events = read(join(result, 'events.jsonl')).trim().split('\n').map(l => JSON.parse(l).params?.update);
   const calls = acp.readToolCalls(result);
   const native = acp.skillActivation(result, { skill: destination });
-  const shell = calls.some(c => c.kind === 'execute' && c.status === 'completed' &&
-    c.lines.map(line => events[line - 1]?._meta?.terminal_output_delta?.data ?? '').join('')
-      .includes('name: ' + basename(destination) + '\n'));
+  // A later command can fail after the shell has printed the instructions.
+  const expected = skill.replaceAll('\r\n', '\n').trim();
+  const shell = calls.some(function printedSkill(call) {
+    if (call.kind !== 'execute' && call.kind !== 'read') return false;
+    const output = call.lines.map(line => events[line - 1]?._meta?.terminal_output_delta?.data ?? '').join('');
+
+    return expected.length > 0 && output.replaceAll('\r\n', '\n').includes(expected);
+  });
+
   const last = events.findLast(e => e?.sessionUpdate === 'agent_message_chunk');
   const start = last?.messageId ? 0 : events.findLastIndex(e => e?.sessionUpdate?.startsWith('tool_call')) + 1;
   const reply = events.slice(start).filter(e => e?.sessionUpdate === 'agent_message_chunk' && e.messageId === last?.messageId)
@@ -79,7 +86,7 @@ function observe(acp, destination, task, { result, workspace }) {
   return { read: native.status === 'observed' || shell, text, calls: calls.length };
 }
 
-async function live(source, cases, model, digest) {
+async function live(source, cases, model, digest, skill) {
   const local = createRequire(resolve('package.json'));
   let entry;
   try { entry = local.resolve('acp-evals'); } catch { entry = import.meta.resolve('acp-evals'); }
@@ -101,7 +108,7 @@ async function live(source, cases, model, digest) {
       return {
         id, prompt: task.prompt, fixtures, modes: ['discovery'], instructions: { source, destination },
         checks: { 'routing and output': ctx => {
-          const outcome = observe(acp, destination, task, ctx);
+          const outcome = observe(acp, destination, task, ctx, skill);
           observations.set(id, outcome);
           check(task, outcome);
         } },
@@ -148,8 +155,13 @@ async function main() {
   if (values['ci-only']) {
     console.log('Offline grader checked ' + cases.length + ' cases. Live behavior unverified. ' + digest);
   } else {
-    await live(source, cases, values.model, digest);
+    await live(source, cases, values.model, digest, skill);
   }
 }
 
-main().catch(error => { console.error(error.message); process.exitCode = 2; });
+if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename) {
+  main().catch(function failed(error) {
+    console.error(error.message);
+    process.exitCode = 2;
+  });
+}

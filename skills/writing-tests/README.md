@@ -47,7 +47,7 @@ If the address belongs to the open connection, save it before closing. A future 
 
 Change one condition. We promise the address is available **inside the final callback**, and that's where the read failed. Now the test should require the callback to run and check the address while it's running. The implementation can release it immediately afterward.
 
-See [the two historical reports](RESEARCH.md#who-owns-the-failure) and [the paired evaluation](evals/README.md). An agent that always writes a test will get one of them wrong.
+See [the two historical reports](RESEARCH.md#who-owns-the-failure) and [the paired evaluation](evals/README.md). An agent that always writes a test will get one of them wrong. Both answers are on this page. To check whether the agent can apply the rule elsewhere, [Research Isolation](../research-isolation/README.md) helps us keep a different case out of the examples.
 
 ## What should survive a rewrite?
 
