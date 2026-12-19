@@ -30,4 +30,4 @@ Run the common call, the variation and the relevant tests. Verify a new async ca
 
 Read the result again. Remove narration. Report verification, compatibility impact and remaining gaps.
 
-For advice alone, leave files untouched. Use synthetic-developer-testing for independent DX studies, project-marketing for standalone copy and project-glue for ownership audits.
+For advice alone, leave files untouched. Use synthetic-developer-testing for independent DX studies, project-marketing for standalone copy and build-or-reuse for ownership audits.

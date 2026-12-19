@@ -6,7 +6,7 @@ Each story starts with a decision and shows where you can check the result. Keep
 | --- | --- |
 | [From vision to working software](../images/red-thread.gif) | Edit the labels and arrows in [red-thread.html](red-thread.html). [red-thread.js](red-thread.js) draws the yarn and times the highlights. The numbered paths follow the order of the SVG arrows. |
 | [A fresh session](../images/fresh-session.gif) and [verification](../images/verify.gif) | Edit the two examples in [decision.html](decision.html). [decision.js](decision.js) moves the yarn to each step and selects the mascot’s reaction. |
-| [Improving the setup](../images/skill-trials.gif) | [skill-trials.html](skill-trials.html) shows the original and revised [matched trials](../../skills/agent-skills/evals/iteration-results.md#matched-comparison). Each dot represents one trial. Check the results against the [recordings table](../../skills/agent-skills/evals/iteration-trials.csv) before changing this example. |
+| [Improving the setup](../images/skill-trials.gif) | [skill-trials.html](skill-trials.html) shows the original and revised [matched trials](../../skills/skill-authoring/evals/iteration-results.md#matched-comparison). Each dot represents one trial. Check the results against the [recordings table](../../skills/skill-authoring/evals/iteration-trials.csv) before changing this example. |
 
 ## Render the artwork
 

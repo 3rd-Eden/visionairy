@@ -75,7 +75,7 @@ The earlier developer experience discussion asked how to remove work from the ca
 | Writing Tests | Which behavior must the release preserve? | Use the shipped cache and its real storage. Read the value while it is valid. Check that it becomes unavailable when the agreed interval ends. |
 | [Synthetic Developer Testing](../synthetic-developer-testing/references/transfer.md) | Can a developer predict and achieve that result? | Ask someone to keep a result for ten minutes. Observe the first call, any conversion and what they do when the value expires. Keep the answer out of the task. |
 
-[Project Glue](../project-glue/SKILL.md) decides who owns the behavior. A package that chooses a duration must apply it correctly. Its tests need no second implementation of a duration parser. [Writing Agent Evals](../writing-agent-evals/SKILL.md) checks whether an agent can make that distinction on a new problem.
+[Project Glue](../build-or-reuse/SKILL.md) decides who owns the behavior. A package that chooses a duration must apply it correctly. Its tests need no second implementation of a duration parser. [Writing Agent Evals](../writing-agent-evals/SKILL.md) checks whether an agent can make that distinction on a new problem.
 
 A developer study can reveal a missing decision. If developers repeatedly try to reuse closed connections, Synthetic Developer Testing can show why they expect that to work. A clearer example may solve it. If the owner changes the lifetime of the connection data, Writing Code implements that choice and Writing Tests protects it. Repeating the study tells us whether the change helped developers.
 

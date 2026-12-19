@@ -25,6 +25,9 @@ mistakes in review. Those decisions and standards should survive the chat.
 
 - Keep project intent in one place. Point agents to `VISION.md` from
   `AGENTS.md`. Let each skill apply the vision to its own decisions.
+- Give each skill its own `VISION.md`. Use it to decide which changes
+  belong together and where one skill hands work to another. The project
+  that uses the skill keeps its own vision.
 - Work must serve an established responsibility and respect explicit exclusions.
   Do only what the current task requests. Resolve a new responsibility or a
   conflict with the user before proceeding.
@@ -66,3 +69,5 @@ mistakes in review. Those decisions and standards should survive the chat.
   the new decision without edits to every skill.
 - A maintainer can reproduce a recurring mistake and verify that a skill
   corrects it on a new request.
+- A maintainer can trace a request from the project vision to the skill
+  that owns the result and a test that checks where its work stops.

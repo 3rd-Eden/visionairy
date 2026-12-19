@@ -24,14 +24,15 @@ That’s why I open source things.
 
 Great. Take that bit.
 
-[Agent Skills](agent-skills/README.md) is how I get my agents to write
-skills. [Writing Agent Evals](writing-agent-evals/README.md) is how I get
+[Skill Authoring](skill-authoring/README.md) is how I get my agents to write
+skills. It uses [Vision and Scope](vision-and-scope/README.md) to give each skill
+its own `VISION.md`. [Writing Agent Evals](writing-agent-evals/README.md) is how I get
 them to automatically test what they’ve just written. I want to know if a
 fresh agent can figure out when to use a skill, when to leave it alone
 and whether it actually does what I asked.
 
 If that sounds like a good foundation for your own collection, fork the
-repo or literally copy and paste those two directories into yours. Take
+repo or literally copy and paste those three directories into yours. Take
 the scripts and examples with you and keep the [MIT license](../LICENSE)
 with your copy.
 
@@ -40,7 +41,7 @@ Skills run with your agent’s permissions. Run this from your project.
 
 ```sh
 npx skills add 3rd-Eden/visionairy \
-  --skill agent-skills \
+  --skill vision-and-scope skill-authoring \
   writing-agent-evals --copy
 ```
 
@@ -49,18 +50,20 @@ umpteenth time. I’d start there.
 
 ## “I like the whole vision thing, but I want it to do more.”
 
-When I asked an agent to update [Visionairy](visionairy/README.md), it
+When I asked an agent to update [Vision and Scope](vision-and-scope/README.md), it
 gave the skill the job of writing `AGENTS.md` too. I want to be able to
 figure out what we’re building today and decide how to set up my agents
 next week. We actually [tested whether the next agent would keep those
-two jobs separate](agent-skills/evals/iteration-results.md#matched-comparison).
+two jobs separate](skill-authoring/evals/iteration-results.md#matched-comparison).
 
 You might go, “Every single time I approve a vision, I ask my agent to
 generate `AGENTS.md`. Why the hell would I want to ask twice?”
 
 Something I went out of my way to prevent might be the very first thing
 you add. **You have my blessing.** Change the skill. Change the eval.
-Make sure your version generates `AGENTS.md` when you approve the vision
+Record your decision in [the skill’s vision](vision-and-scope/VISION.md).
+Check who owns setup in your collection. Make sure your version
+generates `AGENTS.md` when you approve the vision
 and leaves it alone while you’re still figuring things out.
 
 And if you think, “Hey, maybe he’d like this as well,” by all means,

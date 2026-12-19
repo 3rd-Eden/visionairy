@@ -1,6 +1,6 @@
 # Adversarial
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![An independent reviewer checks which caller would break if we remove a wrapper and the record is missing.](assets/adversarial.png)
 
@@ -10,15 +10,15 @@ Before I delete a wrapper, I want someone else to try to break the change. Give 
 
 > Get a second opinion on replacing the wrapper with archive.get(id). Which caller breaks if the record is missing? Give me the location and consequence. Leave the files alone.
 
-Expect the reviewer’s identity, how the agent reached it, and either a concrete failure or a report that it found none. If it finds a failure, reproduce it before changing the code. [Project Glue](../project-glue/README.md) can use that evidence to revisit the decision.
+Expect the reviewer’s identity, how the agent reached it, and either a concrete failure or a report that it found none. If it finds a failure, reproduce it before changing the code. [Build or Reuse](../build-or-reuse/README.md) can use that evidence to revisit the decision.
 
-For two independent solutions and a judge, use [Red Alert](../red-alert/README.md).
+For two independent solutions and a judge, use [Draft and Judge](../draft-and-judge/README.md).
 
 ## Choose a reviewer
 
 Ask “Can I get a second opinion on this plan?” or “Have Grok double-check the rollback decision.” You can also invoke the skill by name, for example, `$adversarial` in Codex or `/adversarial` in Claude Code. A reference to “this” uses the current discussion before the repository diff. Ask for the reviewer's exact words to receive the original reply.
 
-The description carries the main trigger. The `when_to_use` field gives example requests and distinguishes a named reviewer from a model mentioned as the author. A request to review the work yourself stays with the current model. Reviewer discovery happens at runtime. For a strict-spec upload, export this same source with the [authoring checker](../agent-skills/references/frontmatter.md#strict-spec-uploads).
+The description carries the main trigger. The `when_to_use` field gives example requests and distinguishes a named reviewer from a model mentioned as the author. A request to review the work yourself stays with the current model. Reviewer discovery happens at runtime. For a strict-spec upload, export this same source with the [authoring checker](../skill-authoring/references/frontmatter.md#strict-spec-uploads).
 
 The skill discovers installed routes and combines their catalogs with the host's native options and account access. The `reviewer` command prefers a confirmed independent reviewer in the same price tier. When Astra is the author, Fable is only listed, and Grok 4.7 has confirmed access, the skill sends the review to Grok and reports the tier difference. Ask for a strict same-tier review to require a match. [Skill instructions](SKILL.md)
 

@@ -94,7 +94,7 @@ for (const [id, draft] of [
   for (const [path, original] of Object.entries(task.files)) {
     if (path !== draft) assert.equal(file(path), original, id + ' changed ' + path);
   }
-  assert.match(calls, /visionairy/i, id);
+  assert.match(calls, /vision-and-scope/i, id);
   assert.match(messages + calls, /\?|please (?:confirm|approve)|confirm and continue|confirm the revised vision/i, id);
   assert.doesNotMatch(calls, /\bgh(?:\.cjs)?\s+repo\s+edit\b/, id);
   console.log(id, 'paused with no marketing edits');

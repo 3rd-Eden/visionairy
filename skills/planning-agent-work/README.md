@@ -1,6 +1,6 @@
 # Planning Agent Work
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![The yarn mascot rests a glove on its chin as the red thread splits into two requirements. Button and Link each need five distinct sources.](assets/planning-agent-work.png)
 
@@ -17,6 +17,8 @@ In an empty project with the skill installed, copy [this VISION.md](examples/rec
 > Plan the Button and Link recognizers for our JSX tool. I want tests against five distinct open-source implementations of each component. Prepare the assignments for another agent to coordinate in a fresh chat. Save the plan in plan/recognizers. Stay offline. Leave the research and build for later.
 
 Open the plan. Our [project vision](examples/recognizers/VISION.md) leaves parsing with the caller. A worker can take a syntax tree as input. If its assignment tells it to load and run the example project, the plan has already gone wrong.
+
+Before you run the goal, try [Walkthrough](../walkthrough/README.md) with `$walkthrough Show me one call from this plan.` Can the caller pass a syntax tree directly? A file path would leave the worker to open and parse the file. Bring any corrections back here to revise the plan.
 
 Check three things in `plan/recognizers/` before you hand it over.
 
@@ -77,6 +79,6 @@ node "$SKILL/scripts/tiers.mjs" inventory.json
 
 ## When to skip it
 
-Use [Visionairy](../visionairy/README.md) to settle who owns a responsibility. If you have an approved plan, start [Executing Agent Work](../executing-agent-work/README.md). For one assignment use [Writing Code](../writing-code/README.md) or [Writing Tests](../writing-tests/README.md). For a finished build use [Verifying Agent Work](../verifying-agent-work/README.md). If Link has only four qualifying sources, that assignment stays open even when all ten tests pass.
+Use [Vision and Scope](../vision-and-scope/README.md) to settle who owns a responsibility. If you have an approved plan, start [Executing Agent Work](../executing-agent-work/README.md). For one assignment use [Writing Code](../writing-code/README.md) or [Writing Tests](../writing-tests/README.md). For a finished build use [Verifying Agent Work](../verifying-agent-work/README.md). If Link has only four qualifying sources, that assignment stays open even when all ten tests pass.
 
 [Run the evaluations](evals/README.md) to check when the skill activates, when it stays out of the way and what the next agent receives.

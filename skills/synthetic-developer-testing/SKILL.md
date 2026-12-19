@@ -10,7 +10,7 @@ Start with a usability question. **What does the developer want to do, and how w
 
 ## Design the study
 
-For package work, read the package’s `VISION.md` from visionairy and applicable parent visions. Identify the audience, intended outcome and where the caller takes over. Check each relevant promise against public guidance and the installed version when available. Cite conflicts. Treat drafts and missing intent as assumptions. Use available examples and evidence of use to fill gaps.
+For package work, read the package’s `VISION.md` from `vision-and-scope` and applicable parent visions. Identify the audience, intended outcome and where the caller takes over. Check each relevant promise against public guidance and the installed version when available. Cite conflicts. Treat drafts and missing intent as assumptions. Use available examples and evidence of use to fill gaps.
 
 A **developer persona** describes a pattern of goals, behavior and constraints. A **session** is one encounter with a participant. Report coverage by persona. Read only the guides for the work in scope.
 

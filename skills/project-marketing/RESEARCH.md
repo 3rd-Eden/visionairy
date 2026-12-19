@@ -10,7 +10,7 @@ The original brief starts with a maintenance cost. A package that nobody adopts 
 
 **Use a consistent README structure and quality standard. Give each package its own voice and visual identity.** A developer should know where to find installation instructions even when every project looks different.
 
-1. Read the package vision, the author's decisions and the existing identity. [Visionairy](../visionairy/SKILL.md) establishes intent and boundaries. Use an established vision directly. Get owner confirmation for a new or revised draft before marketing starts. Check the released API, examples and tests for what can be promised today. A placeholder that reserves a name can establish a theme only.
+1. Read the package vision, the author's decisions and the existing identity. [Visionairy](../vision-and-scope/SKILL.md) establishes intent and boundaries. Use an established vision directly. Get owner confirmation for a new or revised draft before marketing starts. Check the released API, examples and tests for what can be promised today. A placeholder that reserves a name can establish a theme only.
 2. Discover the words potential users use. Check the task, alternate terminology, architecture, underlying operations, inputs, outputs and related tags. Use accurate terms across the package description, keywords, headings and examples. A search for a plugin system can miss a middleware stack. Check whether it registers plugins, executes them or does both before claiming support.
 3. Keep the README for people and agents adopting the package. Put contributor setup, build and test procedures, implementation internals and release instructions in `CONTRIBUTING.md`. Link there. Keep installation requirements, runtime constraints and user-visible behavior in the README.
 4. Preserve personality. Primus and its Transformers family, Argh and Timbers show how references can reward recognition. Flying Dutchman illustrates a naming theme only. Its current contents reserve the name. Someone who misses the joke must still be able to use the package.
@@ -24,7 +24,7 @@ The original brief starts with a maintenance cost. A package that nobody adopts 
 - [Project naming](../project-naming/README.md) helps choose a name before publication. Keep the selected name and story. A marketing pass must preserve the identity of an existing package.
 - [Synthetic developer testing](../synthetic-developer-testing/README.md) independently assesses whether developers or coding agents can find and use the package for a specific task. Give the test designer unmodified materials and a task. Keep the marketing rationale out of participant sessions.
 - [Writing code](../writing-code/README.md) owns API changes and developer experience. If a credible example requires excessive setup, show the real steps and report the friction.
-- [Project Glue](../project-glue/references/npm.md) describes the searcher's perspective. Use it to identify missing terms. Search matches alone cannot establish fit.
+- [Project Glue](../build-or-reuse/references/npm.md) describes the searcher's perspective. Use it to identify missing terms. Search matches alone cannot establish fit.
 
 The [saved cases](evals/cases.json) cover a themed, complete micro package with years of inactivity, a misleading synonym, an unshipped feature and requests to name or test a package.
 

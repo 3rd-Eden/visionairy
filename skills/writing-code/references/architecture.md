@@ -4,7 +4,7 @@ Before designing a helper, delete its proposed name from the example. If the cal
 
 ## Find the work the project owns
 
-Identify the decisions that make the product distinct. Check runtime, host and dependency APIs for the rest. Inspect exports and try the relevant behavior, including the case where a convenient method fails. Check lower-level operations and composition before replacing a dependency. Use project-glue when available for a build-versus-reuse decision. Where a capability is missing, describe the gap and explore existing alternatives before taking on maintenance.
+Identify the decisions that make the product distinct. Check runtime, host and dependency APIs for the rest. Inspect exports and try the relevant behavior, including the case where a convenient method fails. Check lower-level operations and composition before replacing a dependency. Use build-or-reuse when available for a build-versus-reuse decision. Where a capability is missing, describe the gap and explore existing alternatives before taking on maintenance.
 
 ## Start with the operation
 

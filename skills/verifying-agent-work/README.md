@@ -1,6 +1,6 @@
 # Verifying Agent Work
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![The yarn judge follows a red thread from ten passing tests to six sources for Button and only four for Link.](assets/verifying-agent-work.png)
 

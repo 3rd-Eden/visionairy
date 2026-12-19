@@ -1,6 +1,6 @@
 # Project Marketing
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![Timbers expands c to cwd and keeps both keys in the result.](assets/project-marketing.png)
 
@@ -8,7 +8,7 @@ We went looking for a plugin system. The package we needed called it middleware.
 
 [Project Marketing](SKILL.md) helps developers find your project, try it and explain why it helped. It keeps the name, the artwork and the jokes that make it yours.
 
-Start with [the vision](../visionairy/README.md) and the name you chose with [Project Naming](../project-naming/README.md). I want the first example to prove the same promise we made before we wrote the code. Sometimes the best way to shorten the README is to go back and [fix the API](../writing-code/README.md).
+Start with [the vision](../vision-and-scope/README.md) and the name you chose with [Project Naming](../project-naming/README.md). I want the first example to prove the same promise we made before we wrote the code. Sometimes the best way to shorten the README is to go back and [fix the API](../writing-code/README.md).
 
 “Use Project Marketing for this package” starts a full pass, even after an earlier assignment covered only the README. A new name can keep the setting you liked. If you ask for words alone, the agent can carry that setting through the examples without making artwork.
 
@@ -68,7 +68,7 @@ flowchart TD
     K --> G[Five tweets and an article in chat]
 ```
 
-**Confirm a new vision before marketing starts.** If the project has no `VISION.md`, Visionairy drafts it at the project root. The agent shows the proposed audience, purpose, scope and assumptions in a confirmation popup. In a text-only host, it asks in chat. It waits for your answer and asks again after revisions. An existing approved vision needs no new confirmation. Reviews and file restrictions keep new drafts in chat when the agent cannot edit `VISION.md`.
+**Confirm a new vision before marketing starts.** If the project has no `VISION.md`, Vision and Scope drafts it at the project root. The agent shows the proposed audience, purpose, scope and assumptions in a confirmation popup. In a text-only host, it asks in chat. It waits for your answer and asks again after revisions. An existing approved vision needs no new confirmation. Reviews and file restrictions keep new drafts in chat when the agent cannot edit `VISION.md`.
 
 In a workspace, the parent vision sets shared boundaries. The package vision supplies the specific promise. If a library offers several independent utilities, the opening explains their common purpose. A concrete example then shows how to use one of them.
 
@@ -96,6 +96,6 @@ When you split a package, [Planning Agent Work](../planning-agent-work/README.md
 
 ## Where this fits
 
-[Visionairy](../visionairy/README.md) defines the purpose. [Project Naming](../project-naming/README.md) chooses the name. [Synthetic developer testing](../synthetic-developer-testing/README.md) checks whether developers can complete a technical task. Project Marketing keeps the public API intact. It can flag adoption problems for [Writing Code](../writing-code/README.md).
+[Vision and Scope](../vision-and-scope/README.md) defines the purpose. [Project Naming](../project-naming/README.md) chooses the name. [Synthetic developer testing](../synthetic-developer-testing/README.md) checks whether developers can complete a technical task. Project Marketing keeps the public API intact. It can flag adoption problems for [Writing Code](../writing-code/README.md).
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -1,6 +1,6 @@
 # Use Subscriptions
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![A weekly plan with 35% left and one day to go has more to spare than one with 70% left and six days to go.](assets/use-subscriptions.png)
 
@@ -14,7 +14,7 @@ I’ve already paid for the subscription. How much work can I give another agent
 
 > While I check what archive.get(id) returns, use a subscription to find every caller of our wrapper. Report the file, line and what each caller expects when the record is missing. Leave the files alone.
 
-That gives [Project Glue](../project-glue/README.md) the other half of the decision. Can every caller use the dependency directly? For a second opinion on the decision itself, use [Adversarial](../adversarial/README.md).
+That gives [Build or Reuse](../build-or-reuse/README.md) the other half of the decision. Can every caller use the dependency directly? For a second opinion on the decision itself, use [Adversarial](../adversarial/README.md).
 
 Check what you can share before you send a task. Ask how much quota is left to check usage without launching a worker.
 

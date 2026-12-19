@@ -1,6 +1,6 @@
 # Writing Agent Evals
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![A review-only agent schedules a deployment and then cancels it. The final state looks right, but the action history fails the test.](assets/writing-agent-evals.png)
 
@@ -12,7 +12,9 @@ Suppose a reviewer books a deployment, cancels it and hands back the right repor
 
 Use the [rollout incident](evals/fixtures/rollout.md) to reconstruct what the agent saw. Check the actions as well as the final report. A complete report in a different order should pass. Missing a team or scheduling a deployment should fail.
 
-For a new skill, [Agent Skills](../agent-skills/README.md) saves the requests before writing the instructions. For an existing one, bring the original request and trace. Find the first wrong action. Could the agent see the instruction at the time? If it never opened the skill, rewriting paragraph five won’t fix that run.
+For a new skill, [Skill Authoring](../skill-authoring/README.md) saves the requests before writing the instructions. For an existing one, bring the original request and trace. Find the first wrong action. Could the agent see the instruction at the time? If it never opened the skill, rewriting paragraph five won’t fix that run.
+
+[Agent Setup](../agent-setup/README.md) uses the recordings to decide which lines belong in the first `AGENTS.md`. [Instruction Retro](../instruction-retro/README.md) checks later changes. Keep the case that caught the original mistake so the next review can check for a recurrence.
 
 The review script uses Node.js built-in modules. The [rollout case](evals/README.md) uses the repository's acp-evals installation.
 

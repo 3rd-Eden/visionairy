@@ -33,4 +33,4 @@ Report what the caller observed, which checks ran, failures, skips and remaining
 
 ## Hand off the right question
 
-Use writing-code for implementation and API design. For a combined fix, use the public reproduction to guide the repair, then run it again. Use project-glue for ownership disputes. Use synthetic-developer-testing to study whether developers can discover or understand the behavior. Use writing-agent-evals to evaluate an agent's work.
+Use writing-code for implementation and API design. For a combined fix, use the public reproduction to guide the repair, then run it again. Use build-or-reuse for ownership disputes. Use synthetic-developer-testing to study whether developers can discover or understand the behavior. Use writing-agent-evals to evaluate an agent's work.

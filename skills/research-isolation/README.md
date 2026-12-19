@@ -1,6 +1,6 @@
 # Research Isolation
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![The yarn mascot seals the prediction in an envelope. Send “Time both builds.” Keep “I bet caching wins.” private.](assets/research-isolation.png)
 
@@ -30,7 +30,7 @@ A fresh investigator now has enough information to tell you the cache costs time
 
 For independent research, give the investigator the problem, constraints and permitted sources. Keep caching in the question. “How can we speed up builds?” could get you an excellent report on parallel compilation that never measures the cache.
 
-Save the findings before showing the investigator your implementation. If you also want an audit, apply those findings to the project in a separate step. [Visionairy](../visionairy/README.md) supplies the project responsibilities for that step.
+Save the findings before showing the investigator your implementation. If you also want an audit, apply those findings to the project in a separate step. [Vision and Scope](../vision-and-scope/README.md) supplies the project responsibilities for that step.
 
 Change the question to “Why did our last build miss the cache?” Start with the build log and configuration. Skip the independent study.
 

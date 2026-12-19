@@ -3,7 +3,7 @@ name: writing-agent-evals
 description: Write or improve evaluations for agent workflows and skills, diagnose failures from traces, or compare agent behavior across revisions.
 when_to_use: >-
   Invoke for “Improve the eval for our review skill” or “Why did this run pass with a wrong answer?”
-  Skip this skill for “Turn this workflow into a skill.” Use agent-skills to author it, then use this skill to test it.
+  Skip this skill for “Turn this workflow into a skill.” Use skill-authoring to author it, then use this skill to test it.
 ---
 
 Identify the decision the evaluation must support. For a single incident, compare the user's request with the work delivered. Locate the first wrong action and check what the agent could see. Separate observations from possible causes. An edit inside a skill cannot explain a missed activation if the agent never saw the edit.
@@ -41,4 +41,4 @@ Review the output, actions and final files against `expect`. Report the saved pa
 - To build a case or compare drafts, follow the [evaluation procedure](references/evaluation.md). Give the fresh agent the original user task. Keep the incident, answer and scoring rules with the grader. Preserve the starting files, permissions and misleading evidence.
 - To check a generated skill, give it to a fresh agent. Inspect its actions and the outcome. A proposed command cannot prove execution.
 
-Report activation, bypass and task success separately. Check compliance, transfer to new work and improvement over a baseline only when the evidence permits each claim. Keep incomplete attempts visible. Use matched passing trials for resource comparisons. For routine skill edits and local checks, use `agent-skills`.
+Report activation, bypass and task success separately. Check compliance, transfer to new work and improvement over a baseline only when the evidence permits each claim. Keep incomplete attempts visible. Use matched passing trials for resource comparisons. For routine skill edits and local checks, use `skill-authoring`.

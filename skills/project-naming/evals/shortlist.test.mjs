@@ -26,7 +26,7 @@ test('the same request and budget reach both arms with no grading material in th
     assert.equal(a.timeoutMs, b.timeoutMs);
     assert.equal(a.model, b.model);
     assert.deepEqual(a.fixtures, b.fixtures);
-    assert.doesNotMatch(a.prompt, /discovery|project-naming|red.alert|random hash|shuttle-scout/i);
+    assert.doesNotMatch(a.prompt, /discovery|project-naming|red.alert|draft-and-judge|random hash|shuttle-scout/i);
   }
 });
 
@@ -107,7 +107,7 @@ test('an offline ACP recording reaches the ballot without exposing session metad
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const scenario = join(root, 'scenario.json');
   const model = 'fixture';
-  const peer = join(import.meta.dirname, '../../agent-skills/evals/corrected-case/local-agent.mjs');
+  const peer = join(import.meta.dirname, '../../skill-authoring/evals/corrected-case/local-agent.mjs');
   writeFileSync(scenario, JSON.stringify({
     model, files: { 'card.json': '{}' },
     updates: [{ sessionUpdate: 'agent_message_chunk', messageId: 'final', content: { type: 'text', text: 'one — Why one fits.\ntwo — Why two fits.\nthree — Why three fits.' } }],

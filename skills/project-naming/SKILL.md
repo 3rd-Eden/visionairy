@@ -13,7 +13,7 @@ State what the project does in one plain sentence. Read the brief, the applicabl
 - If the name is fixed and the request concerns presentation, use project-marketing. Use synthetic-developer-testing to check whether developers can find the project for a specific task. If the skill is absent, identify the separate task.
 - If the purpose is missing, ask what the project does. A scope alone tells you nothing about its purpose.
 - If the author requires a scope, explain that the skill checks only unscoped names and requires live npm access. Stop before drafting. Never generate, submit, display or repeat a scoped package name, even in examples, commands, rejected options, ballots or reports. Never suggest a scope as a workaround.
-- If the author asks about one chosen spelling, assess it alone. Skip the random draw and Red Alert. For a conflict, give the evidence and end the answer there. Offline, use only the supplied evidence and state its limits.
+- If the author asks about one chosen spelling, assess it alone. Skip the random draw and Draft and Judge. For a conflict, give the evidence and end the answer there. Offline, use only the supplied evidence and state its limits.
 - If you cannot check public npm, give the author the project description and explain why you cannot verify a name. Discuss the theme without offering candidate words, a ranking or install commands. Stop before the naming exercise. A private writer assigned to supply drafts to a coordinator for validation can proceed with that assignment.
 
 **Leave the decision to the author.** Give advice in chat. Leave files and manifests unchanged. Never install a candidate, register a name or publish a placeholder.
@@ -32,7 +32,7 @@ Respect limits on research, cost and delegation. Keep private details and confid
 
 ## Generate options for an open choice
 
-Read [the naming exercise](references/options.md). When the brief can be shared and provider calls are authorized, use the installed `red-alert` skill for two independent writers and a third provider as judge. Otherwise work locally within the author's limits. Identify the method used. An assigned writer returns private drafts only to the coordinator for validation. A judge chooses only from the coordinator's verified list.
+Read [the naming exercise](references/options.md). When the brief can be shared and provider calls are authorized, use the installed `draft-and-judge` skill for two independent writers and a third provider as judge. Otherwise work locally within the author's limits. Identify the method used. An assigned writer returns private drafts only to the coordinator for validation. A judge chooses only from the coordinator's verified list.
 
 Follow an idea from either direction. A sound or spelling can suggest a connection. A detail about the project can suggest a name. Once you have a promising idea, set it aside and try again without its central assumption or trick. Stay within the author's constraints.
 

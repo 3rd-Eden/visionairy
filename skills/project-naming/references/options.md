@@ -21,7 +21,7 @@ Honor requested methods and languages regardless of the draw. Keep the seed and 
 
 ## Draft independently
 
-Use Red Alert for provider selection, dispatch and verification. It requires the installed `adversarial` skill and three distinct providers. Give each writer the same public brief, constraints, source notes and criteria. Give each its own starting point. For extra writers, continue through the hash. Keep the other drafts private.
+Use `draft-and-judge` for provider selection, dispatch and verification. It requires the installed `adversarial` skill and three distinct providers. Give each writer the same public brief, constraints, source notes and criteria. Give each its own starting point. For extra writers, continue through the hash. Keep the other drafts private.
 
 For creative briefs, include this exercise in each assignment. Apply it yourself on a local pass.
 
@@ -54,4 +54,4 @@ Give the judge the brief, evidence, complete labeled drafts and the exact spelli
 
 The coordinator checks every entry and presents the complete shortlist in the judge's order. If the judge omitted qualified choices below the requested count or added an unverified spelling, ask for a corrected ranking from the verified list. Never splice drafts together or add a scope. Any new spelling must go through the checks again.
 
-Report the roles that ran and any missing or replaced role. If a dependency or provider is missing, keep completed drafts. On a local pass, explore both starting points separately and identify the judgment as your own. If the author requires independent judgment, leave that decision open. Never count multiple attempts on one provider as Red Alert.
+Report the roles that ran and any missing or replaced role. If a dependency or provider is missing, keep completed drafts. On a local pass, explore both starting points separately and identify the judgment as your own. If the author requires independent judgment, leave that decision open. Never count multiple attempts on one provider as Draft and Judge.

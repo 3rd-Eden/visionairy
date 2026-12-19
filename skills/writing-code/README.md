@@ -1,6 +1,6 @@
 # Writing Code
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![A preview caller can ask for a 16∶9 ratio directly when the project owns the height calculation.](assets/writing-code.png)
 
@@ -32,7 +32,7 @@ await preview(source, { width, height });
 
 ## I’m going to read the source too
 
-[Project Glue](../project-glue/README.md) asks which code we should own. Once we know that, I care just as much about [where it lives](references/architecture.md).
+[Build or Reuse](../build-or-reuse/README.md) asks which code we should own. Once we know that, I care just as much about [where it lives](references/architecture.md).
 
 If a private helper has one caller, keep the work in that caller. Calling it twice still gives you one caller. We care enough about this distinction to [teach Biome how to count](scripts/writing.js) and [test the rule](evals/lint.test.mjs) against callbacks, recursion and repeated calls.
 

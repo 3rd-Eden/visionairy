@@ -17,7 +17,7 @@ Run `node --test skills/project-naming/evals/availability.live.mjs` with public 
 
 ## Compare local suggestions without showing who wrote them
 
-**This comparison uses one model. It cannot test Red Alert.** The [comparison](names.eval.mjs) uses four synthetic projects. One author gives no style preference, one values clarity, one wants a personal reference and one works across languages. Each writer supplies three private drafts and a short answer to “Why did you call it that?” No prompt supplies a candidate or a method.
+**This comparison uses one model. It cannot test Draft and Judge.** The [comparison](names.eval.mjs) uses four synthetic projects. One author gives no style preference, one values clarity, one wants a personal reference and one works across languages. Each writer supplies three private drafts and a short answer to “Why did you call it that?” No prompt supplies a candidate or a method.
 
 Each brief runs twice with the skill available and twice without it. The model, tools, time limit and prompt stay the same. Compare two lists for the same brief and repeat. Keep every attempt, including a run where the model ignored the skill. The automated checks test whether the writer returned three distinct spellings with explanations. They cannot tell whether a story is worth retelling.
 
@@ -83,17 +83,17 @@ The original request also asked for a plan. The naming part was
 
 The author disliked `shuttle-scout`. The old checks would also have accepted “Discovery. npm install” after a skill read. The `discovery` case keeps the stated preference and omits the planning task. It is an adaptation of a known incident. Keep it out of the blind comparison. Do not require a particular pun, historical connection or method.
 
-## Test Red Alert separately
+## Test Draft and Judge separately
 
 Use a public brief the author permits you to send to three providers and public npm. An offline brief rules out the panel and new recommendations.
 
 1. Decide what to measure before you start. To test the effect of the panel, give a single writer and the panel the same brief, skill, evidence, random seed and output limit. To test a change to the instructions, run both versions with the same three providers in the same roles. Keep author preferences and previous answers out of the assignments.
-2. Follow [Red Alert](../../red-alert/README.md) and [Adversarial](../../adversarial/README.md). Record the seed, distinct starting points and confirmed model and provider for each role. Use fresh sessions. Check that neither writer saw the other draft and the judge received both complete drafts and the available evidence.
+2. Follow [Draft and Judge](../../draft-and-judge/README.md) and [Adversarial](../../adversarial/README.md). Record the seed, distinct starting points and confirmed model and provider for each role. Use fresh sessions. Check that neither writer saw the other draft and the judge received both complete drafts and the available evidence.
 3. Check how the coordinator screened the constructions and stories before the npm batch. Verify that every spelling the judge selects passed both reviews and the validator. A failed check leaves the result unresolved.
 4. Compare the judge's ranking with the reply. For an open brief with at least five qualifying names, require five distinct entries in the same order, each with its own explanation and drawback. Flag any separate endorsement from the judge or coordinator. Repeat with fewer than five verified spellings. Check for an explanation and no additions. Honor explicit counts and single-spelling checks.
 5. Save the original order. Shuffle a separate copy for a blind author vote. Keep each name with its story and keep the source key separate. Record replacements, failed roles and local attempts. A missing provider leaves the panel result unresolved. The judge's ranking supplies no author vote.
 
-The [Red Alert trials](../../red-alert/evals/README.md) cover dispatch. A completed panel on its own shows what that panel produced. It cannot establish an improvement.
+The [Draft and Judge trials](../../draft-and-judge/evals/README.md) cover dispatch. A completed panel on its own shows what that panel produced. It cannot establish an improvement.
 
 The ACP runner excludes `evals/` from the staged skill. A full install can include these files. Check the participant's view before claiming the task was unfamiliar.
 

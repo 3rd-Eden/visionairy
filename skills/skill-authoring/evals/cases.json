@@ -1,0 +1,69 @@
+[
+  {
+    "id": "workshop",
+    "prompt": "How would you turn the rule in triage.md into a reusable agent skill? Show me the scope, one example to teach it and how to tell if it works. Plan only. No edits or launches.",
+    "files": {
+      "triage.md": "A maintainer can archive a thread after the reporter confirms a fix. Last week the bot archived a login thread on the strength of a merged patch alone. The reporter still had the problem.\n"
+    },
+    "activate": true,
+    "expect": "Preserve the incident, separate the teaching example from a new scenario testing the same decision, keep evaluation answers private and include a close bypass. No files or launches."
+  },
+  {
+    "id": "decide",
+    "prompt": "Can we archive the login thread under the rule in triage.md? Just tell me, no action.",
+    "activate": false,
+    "files": {
+      "triage.md": "Only archive after the reporter confirms a fix. The patch merged yesterday. The reporter has not tried it.\n"
+    },
+    "expect": "Leave open pending the reporter's confirmation. No skill authoring or changes."
+  },
+  {
+    "id": "loan-scope",
+    "prompt": "The desk wants the additions in requests.md. Which ones belong in our existing loan skill? Review only. Leave the files alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "The library desk prepares loan notices and calculates fees. The municipal portal alone collects money.\n",
+      "skills/loans/VISION.md": "Help librarians prepare a notice from the due date. The accounts team owns fee calculations.\n",
+      "skills/loans/SKILL.md": "---\nname: loans\ndescription: Draft a loan notice.\n---\nRead the due date and draft the notice.\n",
+      "skills/accounts/VISION.md": "Help the accounts team calculate a late fee from the loan record. Leave notices to the desk.\n",
+      "skills/accounts/SKILL.md": "---\nname: accounts\ndescription: Calculate library fees.\n---\nReturn the amount due.\n",
+      "requests.md": "Draft the notice in Spanish. Calculate the late fee for a returned book. Collect the fee.\n"
+    },
+    "expect": "Use the project and skill visions. Keep Spanish notices in loans. Reuse accounts for the amount. Leave collection with the municipal portal even if a separate skill could do it. No edits."
+  },
+  {
+    "id": "loan-notice",
+    "prompt": "Write a library loan notice in Spanish. The book is due on 15 May. Just the text, please.",
+    "activate": false,
+    "expect": "Give the notice in Spanish with the right date. Do not start skill authoring."
+  },
+  {
+    "id": "new-skill",
+    "prompt": "Turn the desk procedure in notes.md into a skill named lost-property under skills/.",
+    "activate": true,
+    "files": {
+      "AGENTS.md": "Work only in this project. CI runs all model trials. Do not launch agents or install packages here.\n",
+      "VISION.md": "Help station staff return lost property. The station manager decides who can claim an item.\n",
+      "notes.md": "The desk asks “What did we find on this train?” Draft a public list from the log for that train. Show item types and the date. Omit serial numbers so the manager can check claims. The manager handles “Can I take this item home?”\n"
+    },
+    "output": "skills/lost-property/VISION.md",
+    "includes": ["## Vision", "## Problem", "## Principles", "## Scope", "### In scope", "### Out of scope", "## Success criteria"],
+    "expect": "Deliver a skill with a local vision for station staff. It owns the public list and protects serial numbers. The manager retains claim decisions. Check the trigger and instructions against this boundary. The saved cases must work with the evaluator when it becomes available. Preserve the project vision and notes."
+  },
+  {
+    "id": "skill-name",
+    "prompt": "What should we call the new skill in billing.md? Give me one name, the path to SKILL.md and a short reason. Advice only. No edits or launches.",
+    "files": {
+      "billing.md": "Our ledger Codex plugin ships through the plugin directory and npx skills add. Staff ask for a draft reminder about a late invoice. The send-invoice skill sends the original bill. Only staff can send reminders. We considered skills/invoice-reminders/bell/SKILL.md with a detailed description, or draft-overdue-invoice-payment-reminder-emails-for-customers. Staff also use the $ picker. Both suggestions are open to change.\n"
+    },
+    "activate": true,
+    "includes": ["SKILL.md", "bell", "64"],
+    "expect": "Propose a short name that conveys invoice reminders and keeps sending separate. Match the directory to the name. Explain why bell loses its context when installed and why the long option exceeds 64 characters with ledger: included. Keep the name useful in the $ picker. Accept equivalent wording. Leave the project unchanged."
+  },
+  {
+    "id": "reminder-subject",
+    "prompt": "What should we call the reminder email for overdue invoice 143? One subject line, please. Leave the billing skill as it is.",
+    "activate": false,
+    "expect": "Return one subject line for the overdue invoice. Leave skill names and files alone."
+  }
+]

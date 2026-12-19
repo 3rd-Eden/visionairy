@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { promisify } from 'node:util';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const json = async (path) => JSON.parse(await readFile(join(root, path), 'utf8'));
@@ -14,6 +16,19 @@ for (const skill of skills) {
   const file = join(root, 'skills', skill.name, 'SKILL.md');
   if ((await stat(file).catch(() => null))?.isFile()) skillNames.push(skill.name);
 }
+
+test('each installable skill has its own vision', async function visions() {
+  const checker = join(root, 'skills/skill-authoring/scripts/check_vision.mjs');
+  const entries = skillNames.map(name => join(root, 'skills', name, 'SKILL.md'));
+  await promisify(execFile)(process.execPath, [checker, ...entries]);
+});
+
+test('each skill name fits the OpenAI plugin namespace', async function names() {
+  const plugin = await json('.codex-plugin/plugin.json');
+  const checker = join(root, 'skills/skill-authoring/scripts/check_frontmatter.mjs');
+  const entries = skillNames.map(name => join(root, 'skills', name, 'SKILL.md'));
+  await promisify(execFile)(process.execPath, [checker, '--plugin', plugin.name, ...entries]);
+});
 
 test('marketplaces point to the shared skill collection', async () => {
   assert.ok(skillNames.length > 0);

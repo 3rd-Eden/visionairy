@@ -1,6 +1,6 @@
 # Synthetic Developer Testing
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![Both TypeScript builds passed. The first developer supplied a declaration file. The second used the declaration included in the test build.](assets/synthetic-developer-testing.png)
 
@@ -10,7 +10,7 @@ The command worked. Why did someone start it twice? The TypeScript build passed.
 
 ## Try it
 
-Start with the job in [the project vision](../visionairy/README.md). Show the participant what a developer would actually have. Keep the expected answer with the reviewer.
+Start with the job in [the project vision](../vision-and-scope/README.md). Show the participant what a developer would actually have. Keep the expected answer with the reviewer.
 
 > Run a synthetic developer experience study of this package. Follow the main job through a second use. Show me what each participant had to figure out, what you would change first and how you would test it.
 
@@ -34,7 +34,7 @@ A [usability session](references/sessions.md) is one encounter with a participan
 
 This approach draws on [GOV.UK’s work on personas](https://userresearch.blog.gov.uk/2016/09/06/using-activity-theory-to-build-effective-personas/) and [task design for usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing). A simulation can expose a problem in an assumed workflow. Evidence from developers is needed to show how they actually work.
 
-The designer uses the package’s [VISION.md](../visionairy/SKILL.md) to choose the job and the point where the caller takes over. The reviewer uses the [voice and tone guide](../project-marketing/references/voice.md) to check what a developer can infer from docs, help and errors. [Project Marketing](../project-marketing/README.md) includes the full guide. Missing context is reported as an assumption or gap. Participants see the material a normal user would see.
+The designer uses the package’s [VISION.md](../vision-and-scope/SKILL.md) to choose the job and the point where the caller takes over. The reviewer uses the [voice and tone guide](../project-marketing/references/voice.md) to check what a developer can infer from docs, help and errors. [Project Marketing](../project-marketing/README.md) includes the full guide. Missing context is reported as an assumption or gap. Participants see the material a normal user would see.
 
 ```mermaid
 flowchart TD

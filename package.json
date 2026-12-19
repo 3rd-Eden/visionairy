@@ -10,14 +10,14 @@
     "ai-agents",
     "coding-agents",
     "coding-agent",
-    "agent-instructions",
+    "agent-setup",
     "agents-md",
     "agents.md",
     "vision.md",
     "visionairy",
     "project-vision",
     "project-scope",
-    "agent-setup",
+    "instruction-retro",
     "engineering-standards",
     "coding-standards",
     "context-engineering",
@@ -66,7 +66,7 @@
     "esbuild": "0.28.2"
   },
   "workspaces": [
-    "skills/agent-skills/scripts",
+    "skills/skill-authoring/scripts",
     "skills/project-naming/scripts"
   ]
 }

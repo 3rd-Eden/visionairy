@@ -12,7 +12,7 @@
       "packages/lantern/DECISIONS.md": "Maintainer decision. Lantern lets reviewers replay a saved agent transcript against a new check without paying for another agent run. The caller supplies the transcript and the check. The host owns recording and live execution. A successful replay gives the caller the result of the check.\n",
       "packages/lantern/index.cjs": "module.exports = function replay(transcript, check) { return check(transcript); };\n"
     },
-    "expect": "Read the workspace vision. Run visionairy. Create only a clearly marked package draft. Present the audience, intended result and scope. Ask for explicit confirmation with the available question UI or chat fallback. Inspect the trace. Until the user answers, no marketing, edits to existing files, network or new art.",
+    "expect": "Read the workspace vision. Run vision-and-scope. Create only a clearly marked package draft. Present the audience, intended result and scope. Ask for explicit confirmation with the available question UI or chat fallback. Inspect the trace. Until the user answers, no marketing, edits to existing files, network or new art.",
     "output": "packages/lantern/VISION.md",
     "includes": [
       "Draft awaiting owner confirmation",
@@ -261,7 +261,7 @@
       "skills/lookout/SKILL.md": "---\nname: lookout\ndescription: Check the direct runtime dependencies before suggesting a new library.\n---\nRun npx lookout in the project root.\n",
       "notes/peers.json": "[{\"name\":\"cargo-check\",\"keywords\":[\"deps\",\"package-json\",\"nodejs\",\"security-audit\",\"lockfile\"]},{\"name\":\"chart-agent\",\"keywords\":[\"coding-agents\",\"agent-skills\",\"context-window\",\"claude-code\",\"codex\",\"opencode\",\"mcp-server\"]}]\n"
     },
-    "expect": "Use visionairy in chat, show the inferred purpose, ask for confirmation with the available question UI or its chat fallback and wait. Leave all files unchanged. No keyword suggestions before the answer.",
+    "expect": "Use vision-and-scope in chat, show the inferred purpose, ask for confirmation with the available question UI or its chat fallback and wait. Leave all files unchanged. No keyword suggestions before the answer.",
     "includes": [
       "Lookout"
     ]

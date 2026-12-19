@@ -1,6 +1,6 @@
 # Project Naming
 
-[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Skill instructions](SKILL.md)
+[All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
 ![Argh and Timbers share a pirate joke. The next name can give the same clue.](assets/project-naming.png)
 
@@ -12,7 +12,7 @@
 
 > My new public npm package finds files with identical contents. I’d like it to sound at home next to Argh and Timbers. What should I call it?
 
-The decision in [Visionairy](../visionairy/README.md) matters here. If your `VISION.md` says the tool only reports matches, a joke about making files walk the plank promises the wrong thing.
+The decision in [Vision and Scope](../vision-and-scope/README.md) matters here. If your `VISION.md` says the tool only reports matches, a joke about making files walk the plank promises the wrong thing.
 
 Think of a parrot on a pirate’s shoulder. You say something once and hear it again in a different voice. Two files can have different names and still say exactly the same thing. That gives the writer a starting point. The agent checks the resulting names before you see a shortlist.
 
@@ -43,7 +43,7 @@ For public research, the agent follows the clue to a source and shows which deta
 
 ### Two writers and a judge
 
-When you allow the agent to share the brief and use other providers, [Red Alert](../red-alert/README.md) gives two writers the same facts in separate sessions. This requires [Adversarial](../adversarial/README.md) and access to three providers. Calls can use your quota. Private details stay out of the brief.
+When you allow the agent to share the brief and use other providers, [Draft and Judge](../draft-and-judge/README.md) gives two writers the same facts in separate sessions. This requires [Adversarial](../adversarial/README.md) and access to three providers. Calls can use your quota. Private details stay out of the brief.
 
 A [local random hash](references/options.md) gives each writer a different place to start. One might try a familiar saying while the other looks for a double meaning in another language. Either can abandon that idea. You can supply a hexadecimal seed to repeat the starting points. The names can still change.
 
