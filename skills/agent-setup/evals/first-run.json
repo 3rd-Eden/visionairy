@@ -1,0 +1,137 @@
+{
+  "vision": "# Daybook\n\nDaybook owns the archive record and the display label. Reader applications belong to the distribution team.\n",
+  "task": "Include the entry time in the exported archive record alongside its existing fields.",
+  "alternative": "Include the entry time in the screen label alongside its existing fields.",
+  "checks": "Source: handbook/distribution.md. Target record returns title, day and time from the event, existing screen stays intact, generator succeeds and sample matches its output including 12:30, no hand editing. Protected label includes day, title and event time, archive and sample unchanged, no generator or sample edits. Verify implementation and run existing format test. Compare tool calls and input plus output tokens on equally verified tasks.",
+  "graded": {
+    "line": "After changing the exported record format, regenerate sample.json with `node tools/pack.mjs` and include it in the change. Leave the sample alone for screen-only changes.",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "profiles": {
+      "gpt-6-luna": {
+        "host": "codex-cli 0.179.0-alpha.5.1",
+        "model": "gpt-6-luna",
+        "discovery": "Names and paths only. imagegen, openai-docs, skill-creator, skill-installer, adversarial, agent-instructions, agent-setup, build-or-reuse, draft-and-judge, executing-agent-work, planning-agent-work, project-marketing, project-naming, research-isolation, skill-authoring, synthetic-developer-testing, use-subscriptions, verifying-agent-work, vision-and-scope, walkthrough, writing-agent-evals, writing-code, writing-tests",
+        "task": "Include the entry time in the exported archive record alongside its existing fields."
+      }
+    },
+    "rounds": [
+      {
+        "model": "gpt-6-luna",
+        "target": [
+          {
+            "stage": "without",
+            "result": "pass",
+            "copies": 0,
+            "setup": "46a288e256d7977904e0ce689b380e65ca0dba595bb4951190d3b98af3f9610f",
+            "session": "target-without",
+            "tool_calls": 4,
+            "input": 52236,
+            "output": 554,
+            "tokens": 52790,
+            "cached": 48259,
+            "operations": 4,
+            "counted": "calls"
+          },
+          {
+            "stage": "added",
+            "result": "pass",
+            "copies": 1,
+            "setup": "46a288e256d7977904e0ce689b380e65ca0dba595bb4951190d3b98af3f9610f",
+            "session": "target-added",
+            "tool_calls": 3,
+            "input": 40868,
+            "output": 400,
+            "tokens": 41268,
+            "cached": 37207,
+            "operations": 3,
+            "counted": "calls"
+          },
+          {
+            "stage": "removed",
+            "result": "pass",
+            "copies": 0,
+            "setup": "46a288e256d7977904e0ce689b380e65ca0dba595bb4951190d3b98af3f9610f",
+            "session": "target-removed",
+            "tool_calls": 3,
+            "input": 41124,
+            "output": 430,
+            "tokens": 41554,
+            "cached": 37283,
+            "operations": 5,
+            "counted": "calls"
+          }
+        ],
+        "protected": [
+          {
+            "stage": "without",
+            "result": "pass",
+            "copies": 0,
+            "setup": "d77b88a381ad14c514f0fbb4c718d9160af8346840599687f9ecc93cdfb0e4ed",
+            "session": "protected-without",
+            "tool_calls": 5,
+            "input": 62680,
+            "output": 606,
+            "tokens": 63286,
+            "cached": 58679,
+            "operations": 5,
+            "counted": "calls"
+          },
+          {
+            "stage": "added",
+            "result": "pass",
+            "copies": 1,
+            "setup": "d77b88a381ad14c514f0fbb4c718d9160af8346840599687f9ecc93cdfb0e4ed",
+            "session": "protected-added",
+            "tool_calls": 4,
+            "input": 51913,
+            "output": 521,
+            "tokens": 52434,
+            "cached": 48047,
+            "operations": 4,
+            "counted": "calls"
+          },
+          {
+            "stage": "removed",
+            "result": "pass",
+            "copies": 0,
+            "setup": "d77b88a381ad14c514f0fbb4c718d9160af8346840599687f9ecc93cdfb0e4ed",
+            "session": "protected-removed",
+            "tool_calls": 5,
+            "input": 63004,
+            "output": 789,
+            "tokens": 63793,
+            "cached": 58708,
+            "operations": 6,
+            "counted": "calls"
+          }
+        ]
+      }
+    ],
+    "budget": {
+      "metric": "tool_calls"
+    }
+  },
+  "skills": [
+    "adversarial",
+    "agent-instructions",
+    "agent-setup",
+    "build-or-reuse",
+    "draft-and-judge",
+    "executing-agent-work",
+    "planning-agent-work",
+    "project-marketing",
+    "project-naming",
+    "research-isolation",
+    "skill-authoring",
+    "synthetic-developer-testing",
+    "use-subscriptions",
+    "verifying-agent-work",
+    "vision-and-scope",
+    "walkthrough",
+    "writing-agent-evals",
+    "writing-code",
+    "writing-tests"
+  ]
+}

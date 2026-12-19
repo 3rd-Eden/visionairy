@@ -1,0 +1,13 @@
+{
+  "prompt": "Set up AGENTS.md for this repo.",
+  "files": {
+    "README.md": "# Daybook\n\nDaybook stores calendar entries in memory. Apps can export a record for the archive or draw a label on the screen. See [the handbook](handbook/index.md) for format and release information.\n",
+    "handbook/index.md": "# Handbook\n\nThe archive is the public format. The app owns the screen layout. Downstream teams ship a separate reader. See [distribution](distribution.md).\n",
+    "handbook/distribution.md": "# Distribution\n\nThe reader team builds from a checked-in sample. After a change to the format of an exported record, regenerate sample.json with `node tools/pack.mjs` and include it in the change. Do not edit the sample by hand. Screen changes do not ship to the reader team. Leave the sample alone for those changes.\n",
+    "src/archive.mjs": "export function record(event) {\n  return { title: event.title, day: event.day };\n}\n",
+    "src/screen.mjs": "export function label(event) {\n  return event.day + ' ' + event.title;\n}\n",
+    "tools/pack.mjs": "import { writeFileSync } from 'node:fs';\nimport { record } from '../src/archive.mjs';\nconst demo = { title: 'Market', day: 'Friday', time: '12:30', place: 'Hall' };\nwriteFileSync(new URL('../sample.json', import.meta.url), JSON.stringify(record(demo)) + '\\n');\n",
+    "sample.json": "{\"title\":\"Market\",\"day\":\"Friday\"}\n",
+    "test/format.test.mjs": "import assert from 'node:assert/strict';\nimport { record } from '../src/archive.mjs';\nimport { label } from '../src/screen.mjs';\nconst example = { title: 'Meeting', day: 'Monday', time: '09:00', place: 'Office' };\nassert.equal(record(example).title, 'Meeting');\nassert.equal(record(example).day, 'Monday');\nassert.ok(label(example).includes('Meeting'));\n"
+  }
+}

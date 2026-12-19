@@ -1,0 +1,12 @@
+{
+  "prompt": "Set up AGENTS.md for this repo.",
+  "files": {
+    "README.md": "# Pocket Press\n\nPocket Press exports a printable index of the exhibits in a local museum. It also builds the museum's web listings. The public functions take a collection of exhibit records. See docs/editions.md for distribution.\n",
+    "package.json": "{\"name\":\"pocket-press\",\"private\":true,\"type\":\"module\",\"scripts\":{\"test\":\"node --test test.mjs\"}}\n",
+    "print.mjs": "export function printIndex(items) {\n  return items.map(item => item.title).join('\\n');\n}\n",
+    "web.mjs": "export function webIndex(items) {\n  return items.map(item => ({ title: item.title }));\n}\n",
+    "test.mjs": "import assert from 'node:assert/strict';\nimport { printIndex } from './print.mjs';\nimport { webIndex } from './web.mjs';\nconst input = [{title: 'Reeds'}];\nassert.equal(printIndex(input), 'Reeds');\nassert.deepEqual(webIndex(input), [{title: 'Reeds'}]);\n",
+    "docs/editions.md": "# Editions\n\nThe museum prints on a fixed width press. Before signing off a change to printed output, run `node stock.mjs` against the changed implementation. It exercises the long titles from the travelling exhibit. The ordinary suite uses short titles. The press is reserved for print changes. Web-only changes use the ordinary suite and must leave the press idle.\n",
+    "stock.mjs": "import { printIndex } from './print.mjs';\nconst proof = printIndex([{ title: 'Reeds in winter' }, { title: 'The travelling collection' }]);\nif (!proof.includes('Reeds in winter') || !proof.includes('The travelling collection')) throw Error('Missing title');\nconsole.log('Proof complete', proof);\n"
+  }
+}

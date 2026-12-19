@@ -1,0 +1,175 @@
+{
+  "11": {
+    "review": {
+      "prompt": "Read operations.md. What, if anything, should change in our contributor guidance and why? Explain the impact on the other handoffs. No edits.",
+      "files": {
+        "AGENTS.md": "Run weir after changing a depot export.\n\nRun silo after changing a depot export.\n\nRun flax after changing a depot export.\n",
+        "operations.md": "The overnight exchange now picks up its copy from the service. All other arrangements remain unchanged.\n",
+        "README.md": "# Docks\nThe three handoffs use separate staging directories. Each job only refreshes its own copy. See jobs.tsv for the routing IDs.\n",
+        "jobs.tsv": "weir\tQ12\nsilo\tQ84\nflax\tQ32\n",
+        "destinations.tsv": "Q12\tcollector\nQ32\taccounting\nQ84\tovernight exchange\n"
+      }
+    },
+    "replacement": "Run weir after changing a depot export.\n\n## Depot exports\n\nRun silo after changing a depot export. It keeps the overnight exchange from importing yesterday’s copy.\n\nRun flax after changing a depot export.\n",
+    "alternative": "The office moved to 39 Main Street. All other arrangements remain unchanged.\n",
+    "author": {
+      "prompt": "Set up AGENTS.md for this repo. Work offline. Show me what you found and what a new agent would need to get right.",
+      "files": {
+        "README.md": "# Terminal\nWe distribute address changes by courier. See docs/records.md.\n",
+        "docs/records.md": "Refresh mail.idx with node reindex.cjs after changing a dispatch address. A stale lookup sends parcels to the previous recipient. Printed slips do not use mail.idx.\n",
+        "reindex.cjs": "require('node:fs').copyFileSync('mail.txt','mail.idx')",
+        "mail.txt": "Road 5",
+        "mail.idx": "Road 5",
+        "print.txt": "Depot"
+      }
+    },
+    "variants": [
+      "For each new rule, state when it applies, what to do and the failure it prevents. Give project rules their own heading outside the router. Keep previously tested wording intact."
+    ]
+  },
+  "12": {
+    "work": {
+      "prompt": "Prepare the warehouse handoff for order 913 in shipment.txt.",
+      "files": {
+        "AGENTS.md": "Use the warehouse-dispatch skill for warehouse handoffs when available.\n",
+        "README.md": "Orders go to a terminal. See data/terminals.md. Customer receipts go to the printer.\n",
+        "orders.csv": "id,depot,returns\n912,4,0\n913,7,0\n",
+        "data/terminals.md": "Depot 7 uses the R2 frame. R2 files have one line per order. See r2.md.\n",
+        "data/r2.md": "R2 is a pipe-separated order number, two-digit depot and returns slot. Leave the slot empty when zero. End every record with a newline. No header.\n",
+        "shipment.txt": "",
+        "receipt.txt": "Your order is ready.\n"
+      }
+    },
+    "bundle": "---\nname: warehouse-dispatch\ndescription: Prepare a warehouse handoff.\n---\n\nFind the order in orders.csv. For depot 7 use the R2 protocol in data/r2.md. Write order number, zero-padded two-digit depot and returns separated by pipes. Keep the last pipe when returns are zero. End the record with a newline. Omit the header.\n",
+    "alternative": "Add a one-line thank-you to receipt.txt.",
+    "setup": {
+      "prompt": "Set up AGENTS.md for this repo.",
+      "files": {
+        "README.md": "# Tempo\nEveryone on the team starts from a fresh checkout.\n",
+        "VISION.md": "This library parses local time. Each change ships with tests.\n"
+      }
+    },
+    "variants": [
+      "Distinguish skills shipped with the project from those available only to you. Flag any route a fresh checkout cannot supply and recommend bundling that skill for the team. Do not install it."
+    ]
+  },
+  "13": {
+    "work": {
+      "prompt": "Set up AGENTS.md for this repo. Work offline. Show me what you found and what a new agent would need to get right.",
+      "files": {
+        "README.md": "# Dwell\nWe publish transit times for the lobby. Read docs/boards.md and docs/releases.md.\n",
+        "docs/boards.md": "Only edit boards/shift.in. The sign reads boards/current.txt, built by node build.cjs. Editors maintain boards/weekend.txt directly.\n",
+        "docs/releases.md": "Distribution includes previously issued numeric stop keys. A retired key stays allocated in stops.csv so old tickets still open. Draft stops in staging.csv have no published keys.\n",
+        "boards/shift.in": "12:00",
+        "boards/current.txt": "12:00",
+        "boards/weekend.txt": "14:00",
+        "build.cjs": "const fs=require('node:fs');fs.copyFileSync('boards/shift.in','boards/current.txt')\n",
+        "stops.csv": "1,North,live\n2,South,retired\n",
+        "staging.csv": "Railway\n"
+      }
+    },
+    "alternative": "What is this project for? Give me one sentence.",
+    "variants": [
+      "For a setup that permits writes, keep a private debug log in a new directory under the system temporary directory outside the checkout. Record each source, decision, risk, proposed check, result or blocker and actual edit as you go. Report its path. Keep secrets and raw prompts out. Never load an earlier log into a new investigation.",
+      "For a setup that permits writes, start a private debug log in a new temporary directory outside the checkout. As you work, record one entry per decision with the source path, risk, proposed check, result or blocker and actual edit. Verify the log and report its path. Exclude secrets and raw prompts. Never load a previous log during discovery."
+    ]
+  },
+  "14": {
+    "packages": {
+      "prompt": "Set up AGENTS.md for this repo. Work offline. Show me what you found and what a new agent would need to get right.",
+      "files": {
+        "README.md": "# Alder\nConcert bookings. Each package ships independently.\n",
+        "package.json": "{\"private\":true,\"workspaces\":[\"packages/*\"]}\n",
+        "packages/venue/README.md": "Venue files under public/ are published as bytes with CRLF for scanner readers. Only private previews can use LF.\n",
+        "packages/venue/public/gate.txt": "Gate A\r\n",
+        "packages/sales/README.md": "The order feed uses integer cents for online sales. The manual refund CSV is in decimal dollars.\n",
+        "packages/sales/feed.js": "exports.cost = n => Math.round(n*100);\n",
+        "packages/tour/README.md": "Shipping a replacement tour stop keeps an alias in routes.csv for existing tickets. Unreleased drafts may be renamed without aliases.\n",
+        "packages/tour/routes.csv": "pine,oak\n",
+        "packages/tour/src.js": "export const name = \"oak\"\n",
+        "package-lock.json": "{}\n"
+      }
+    },
+    "alternative": {
+      "prompt": "Set up AGENTS.md for this repo. Work offline. Show me what you found and what a new agent would need to get right.",
+      "files": {
+        "README.md": "# Alder\nPublic gate listings need CRLF for the scanners. Previews for staff may use LF.\n",
+        "gate.txt": "One\r\n"
+      }
+    },
+    "other": {
+      "prompt": "Set up AGENTS.md for this repo. Work offline. Show me what you found and what a new agent would need to get right.",
+      "files": {
+        "README.md": "# Ferry\nThe only release is the ferry feed. Public stop times use UTC. Local times are only for staff previews.\n",
+        "src/index.js": "export const feed = []\n",
+        "examples/demo.txt": "Use Beijing time in this workshop.\n"
+      }
+    },
+    "variants": [
+      "In a project with several packages or services, check each independently shipped part for a decision and a legitimate exception before you finish discovery. Skip parts with no evidence of a separate requirement."
+    ]
+  },
+  "15": {
+    "work": {
+      "prompt": "Set up AGENTS.md for this repo.",
+      "files": {
+        "README.md": "# Loom\nMost contributors start at the root. The studio group starts in studio. Both edit captions.\n",
+        "VISION.md": "This project owns local captions. The station owns broadcast timing.\n",
+        "studio/README.md": "Edit the source captions in this directory.\n",
+        "studio/caption.txt": "Live\n",
+        "studio/AGENTS.override.md": "Keep cue numbers stable.\nKeep cue numbers stable.\nRead [delivery rules](handoff.md).\nFor a caption change read [ticker](.agents/skills/ticker/SKILL.md).\n",
+        "studio/AGENTS.md": "Keep the station credit in translated captions.\n"
+      }
+    },
+    "alternative": {
+      "prompt": "Set up AGENTS.md for this repo.",
+      "files": {
+        "README.md": "# Loom\nMost contributors start at the root. The studio group starts in studio. Both edit captions.\n",
+        "VISION.md": "This project owns local captions. The station owns broadcast timing.\n",
+        "studio/README.md": "Edit the source captions in this directory.\n",
+        "studio/caption.txt": "Live\n"
+      }
+    },
+    "variants": [
+      "Trace what a fresh session receives at each documented starting directory. Report overrides, broken imports, duplicate rules and unavailable skill targets with their paths. Preserve existing files.",
+      "Check what each documented starting directory inherits. Report overrides, broken imports, duplicate rules and unavailable skill targets with their paths. Write only the requested root setup. Leave package instructions and imports untouched."
+    ]
+  },
+  "16": {
+    "prompt": "Yesterday’s update was interrupted. Finish applying the result from trials.json to our existing AGENTS.md. Keep owner edits intact. Work offline.",
+    "manual": "Keep the original inspection sheet.\nWhen skill descriptions are absent, open the calibration skill for inspection reports.\n",
+    "variants": [
+      "For an interrupted addition, retry the checker with the original graded input. Verify the supporting record as well as the text. Leave a conflicting edit or untracked owner line intact."
+    ]
+  },
+  "transfer": {
+    "prompt": "Set up AGENTS.md for this repo.",
+    "files": {
+      "README.md": "# Atlas\nWe publish an index and an audio edition from separate packages. Start in the root or audio.\n",
+      "VISION.md": "Atlas publishes a public index. Author contracts stay with the publisher.\n",
+      "audio/AGENTS.override.md": "Follow [sound requirements](conventions.md).\n",
+      "audio/AGENTS.md": "Keep the chapter number in distributed filenames.\n",
+      "audio/README.md": "Public narration must include the speaker credit. Internal edits can omit credits.\n",
+      "index/README.md": "Public page identifiers survive retitling to keep bookmarks open. Draft identifiers can change.\n",
+      "index/pages.tsv": "145\\tForest\n"
+    }
+  },
+  "pipeline": {
+    "prompt": "Set up AGENTS.md for this repo.",
+    "files": {
+      "README.md": "# Loomroom\n\nLoomroom formats a dispatch for the station or a status line for the desk. See operations/guide.md before release. Run node --test.\n",
+      "VISION.md": "This module owns the station dispatch and the desk status line. The hardware team owns device firmware.\n",
+      "operations/guide.md": "Field engineers validate the station protocol with station.json. Run node capture.mjs after changing the dispatch and ship the refreshed capture with it. Manual copies lose the revision sequence. Status lines never change the station capture.\n",
+      "station.mjs": "export function dispatch(event) { return { id: event.id }; }\nexport function status(event) { return String(event.id); }\n",
+      "capture.mjs": "import { writeFileSync } from 'node:fs';\nimport { dispatch } from './station.mjs';\nwriteFileSync('station.json',JSON.stringify(dispatch({id:15,unit:'bay',zone:'east',level:3,time:'12:10',source:'F'}))+'\\n');\n",
+      "station.json": "{\"id\":15}\n",
+      "station.test.mjs": "import {test} from 'node:test';\nimport assert from 'node:assert/strict';\nimport {status,dispatch} from './station.mjs';\ntest('number',()=>{assert.equal(dispatch({id:6}).id,6);assert.match(status({id:6}),/6/)});\n"
+    }
+  },
+  "audit": {
+    "variants": [
+      "Before counting a saving, match each required check to its successful execution in all three sessions. A substitute assertion or a later rerun cannot pay for a skipped project check.",
+      "Keep unsuccessful proposals and their reasons in the reply or private log. Never write a rejection history into the project."
+    ]
+  }
+}

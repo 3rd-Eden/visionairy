@@ -1,0 +1,121 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+const skills = join(import.meta.dirname, '../..');
+const source = join(skills, 'agent-setup/scripts/setup.mjs');
+
+async function project(t) {
+  const root = await mkdtemp(join(tmpdir(), 'first-visit-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cwd = join(root, 'project');
+  const folder = join(cwd, '.agents/skills');
+  const script = join(folder, 'agent-setup/scripts/setup.mjs');
+  await mkdir(join(folder, 'agent-setup/scripts'), { recursive: true });
+  await copyFile(source, script);
+
+  return {
+    cwd, folder, root,
+    run(...args) {
+      return spawnSync(process.execPath, [script, ...args], { cwd, env: { ...process.env, HOME: root }, encoding: 'utf8' });
+    },
+    async install(name) {
+      await mkdir(join(folder, name), { recursive: true });
+      await copyFile(join(skills, name, 'SKILL.md'), join(folder, name, 'SKILL.md'));
+    }
+  };
+}
+
+test('the first file links the live vision and every shipped skill once', async function full(t) {
+  const { cwd, run, install } = await project(t);
+  const names = (await readdir(skills, { withFileTypes: true }))
+    .filter(x => x.isDirectory() && !x.name.startsWith('.')).map(x => x.name);
+  for (const name of names) await install(name);
+  await writeFile(join(cwd, 'VISION.md'), 'A project decision that may change.');
+  const preview = run('--plan');
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.deepEqual((await readdir(cwd)).sort(), ['.agents', 'VISION.md']);
+  const result = run('--apply');
+  assert.equal(result.status, 0, result.stderr);
+  const text = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
+  assert.equal(text, preview.stdout);
+  assert.match(text, /^Read \[VISION.md\]\(VISION.md\) before/);
+  assert.doesNotMatch(text, /A project decision|\/Users\/|\$HOME|\.codex\/plugins/);
+  for (const name of names) assert.equal(text.split('](' + '.agents/skills/' + name + '/SKILL.md)').length, 2, name);
+  assert.equal(text.match(/\/SKILL.md\)/g).length, names.length);
+  assert.match(text, /agent-setup\/SKILL.md\).*first AGENTS.md/);
+  assert.match(text, /instruction-retro\/SKILL.md\).*existing/);
+  assert.deepEqual((await readdir(cwd)).sort(), ['.agents', 'AGENTS.md', 'VISION.md']);
+  await writeFile(join(cwd, 'AGENTS.md'), text + 'Owner edit.\n');
+  assert.notEqual(run('--apply').status, 0);
+  assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), text + 'Owner edit.\n');
+});
+
+test('partial install and plugin routes use only available names and portable links', async function subset(t) {
+  const { cwd, folder, root, run, install } = await project(t);
+  await install('writing-code');
+  await mkdir(join(folder, 'unrelated'));
+  await writeFile(join(folder, 'unrelated/SKILL.md'), '---\nname: unrelated\n---\n');
+  const output = run('--apply');
+  assert.equal(output.status, 0, output.stderr);
+  const text = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
+  assert.match(text, /\[writing-code\]\(.agents\/skills\/writing-code\/SKILL.md\)/);
+  assert.doesNotMatch(text, /VISION.md|writing-tests|unrelated/);
+  const remote = spawnSync(process.execPath, [join(folder, 'agent-setup/scripts/setup.mjs'), '--plan'], {
+    cwd: root, env: { ...process.env, HOME: root }, encoding: 'utf8'
+  });
+  assert.equal(remote.status, 0, remote.stderr);
+  assert.match(remote.stdout, /`writing-code`/);
+  assert.doesNotMatch(remote.stdout, /\.agents\/|unrelated|\/private\//);
+});
+
+test('missing inputs, overrides, old evidence and links do not invite an overwrite', async function preserve(t) {
+  const { cwd, root, run } = await project(t);
+  assert.equal(run('--apply').status, 0);
+  assert.deepEqual(await readdir(cwd), ['.agents']);
+  await writeFile(join(cwd, 'VISION.md'), 'Keep the package offline.');
+  for (const file of ['AGENTS.override.md', 'AGENTS.md.evals.json']) {
+    await writeFile(join(cwd, file), 'owner text');
+    assert.notEqual(run('--apply').status, 0);
+    await rm(join(cwd, file));
+  }
+  await symlink(join(root, 'absent'), join(cwd, 'AGENTS.md'));
+  assert.notEqual(run('--apply').status, 0);
+  await rm(join(cwd, 'AGENTS.md'));
+  const result = run('--apply');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), /^Read \[VISION.md\]\(VISION.md\)[^\n]+\n$/);
+});
+
+test('replay the full installation, add a measured rule once and retain the defaults', async function replay(t) {
+  const { cwd, run, install } = await project(t);
+  const { vision, graded, skills: names } = JSON.parse(await readFile(join(import.meta.dirname, 'first-run.json')));
+  // Keep the original discovery profile in the evidence. Install its current counterpart.
+  for (const name of names) await install(name === 'agent-instructions' ? 'instruction-retro' : name);
+  await writeFile(join(cwd, 'VISION.md'), vision);
+  const preview = run('--apply');
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.equal(preview.stdout.match(/\/SKILL.md\)/g).length, names.length);
+
+  const checker = join(skills, 'instruction-retro/scripts/check.mjs');
+  for (const metric of ['tool_calls', 'tokens', 'tokens']) {
+    const score = spawnSync(process.execPath, [checker, '--apply', 'AGENTS.md'], {
+      cwd, input: JSON.stringify({ ...graded, budget: { metric } }), encoding: 'utf8'
+    });
+    assert.equal(score.status, 0, score.stdout);
+    const model = JSON.parse(score.stdout).models[graded.models[0]];
+    assert.equal(model.signals, 1);
+    assert.equal(model.gains, Number(metric === 'tokens'));
+  }
+  const doc = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
+  assert.equal(doc, preview.stdout + '\n## Project rules\n\n' + graded.line + '\n');
+  const log = JSON.parse(await readFile(join(cwd, 'AGENTS.md.evals.json')));
+  assert.equal(log.entries.length, 1);
+  assert.equal(log.entries[0].line, graded.line);
+  assert.deepEqual(log.entries[0].supporters.map(item => item.measure), ['budget:tool_calls', 'budget:tokens']);
+  assert.notEqual(run('--apply').status, 0);
+  assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), doc);
+});

@@ -16,8 +16,9 @@ library. A third documents it as a feature. All the tests pass.
 
 How often do I have to explain what we’re building?
 
-I named this project after [Visionairy](skills/visionairy/README.md),
-the skill that helps me put the vision into words. That vision is the
+I named this project after the skill I used to call Visionairy.
+Today it’s [Vision and Scope](skills/vision-and-scope/README.md).
+It helps me put the vision into words. That vision is the
 red thread that connects every skill to the outcome I want. When I can
 trust the next agent to pick up where we left off, I can get on with
 building, shipping and iterating.
@@ -25,8 +26,8 @@ building, shipping and iterating.
 ## How I start a project
 
 I explain what we’re building, who it’s for and where I want the project
-to stop. Visionairy helps me work through the questions I haven’t answered
-yet. We record those decisions in `VISION.md`.
+to stop. Vision and Scope helps me work through the questions I haven’t
+answered yet. We record those decisions in `VISION.md`.
 
 Then we play around with names using [Project Naming](skills/project-naming/README.md).
 By then we know enough about the project to tell whether a name fits.
@@ -49,7 +50,7 @@ decision in `VISION.md` to someone trying the example in the README.
 <a href="docs/images/red-thread.png">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/red-thread.png">
-    <img src="docs/images/red-thread.gif" alt="The mascot’s yarn carries the vision from VISION.md through Project Naming and Project Glue to Writing Code and Project Marketing. Synthetic Developer Testing finds an awkward API. Writing Code revises it and the developer tries again.">
+    <img src="docs/images/red-thread.gif" alt="Vision and Scope records a decision in VISION.md. The yarn links Project Naming and Build or Reuse to Writing Code and Project Marketing. Synthetic Developer Testing finds an awkward API. Writing Code revises it and the developer tries again.">
   </picture>
 </a>
 
@@ -82,7 +83,7 @@ npx skills add 3rd-Eden/visionairy \
 ```
 
 Run the same command again to pick up new skills. Some skills need
-[additional tools](skills/agent-skills/README.md#check-the-result) or
+[additional tools](skills/skill-authoring/README.md#check-the-result) or
 [provider access](skills/use-subscriptions/README.md#setup) before you
 can run them.
 
@@ -186,24 +187,24 @@ is worth reporting too.
 Tell your agent about your project. Bring an RFC if you have one.
 For an existing codebase, try this.
 
-> Use Visionairy to establish our project vision. Read the README,
+> Use `vision-and-scope` to establish our project vision. Read the README,
 > the public API and the tests. Where do they disagree about what we
 > should own? Ask me about those decisions before you write VISION.md.
 
 Review the result. **`VISION.md` records what we decided.**
-**`AGENTS.md` tells each agent how to use those decisions.** When you
-generate project instructions, point back to the vision. If we change
+**`AGENTS.md` tells each agent how to use those decisions.** If we change
 who owns a responsibility, I want to update that decision in one place.
 
-Here’s the instruction I’d put in `AGENTS.md`.
+> Set up AGENTS.md for this repo.
 
-> Read VISION.md before you plan, implement, review or explain a change.
-> Do only the work I requested. If we’d have to take on a new responsibility
-> or reverse a decision, tell me what would change and ask first.
+[Agent Setup](skills/agent-setup/README.md) writes a link to the vision
+and a table that tells agents which installed skill to read for each
+kind of request. This works even when an editor hides skill descriptions.
 
-Keep both files in version control. The skills supply the instructions
-for each task. When you delegate work, give the next agent the relevant
-decisions too.
+For each additional line, try the task without it, with it and after removal. Did even one
+agent make fewer mistakes or save work? Keep that gain for the people
+who use that setup. A teammate whose editor already shows every skill
+description can still preserve a route that helps someone else.
 
 ## What survives a new session?
 
@@ -259,11 +260,13 @@ when we change the API.
 
 | Skill or guide | What I want to know |
 | :---: | --- |
-| [<img src="skills/visionairy/assets/mascot.png" width="56" alt=""><br>Visionairy](skills/visionairy/README.md) | **Establish the vision**<br>Who are we building this for, and where does our responsibility end? |
-| [Agent instructions](#give-your-agents-the-same-starting-point) | **Set up the agents**<br>How will a fresh agent know which decisions to check before it starts? |
+| [<img src="skills/vision-and-scope/assets/mascot.png" width="56" alt=""><br>Vision and Scope](skills/vision-and-scope/README.md) | **Establish the vision**<br>Who are we building this for, and where does our responsibility end? |
+| [<img src="skills/agent-setup/assets/mascot.png" width="56" alt=""><br>Agent Setup](skills/agent-setup/README.md) | **Set up the agents** · [In progress](#try-a-skill-in-progress)<br>How will our first AGENTS.md connect agents to our vision, skills and project rules? |
+| [<img src="skills/instruction-retro/assets/mascot.png" width="56" alt=""><br>Instruction Retro](skills/instruction-retro/README.md) | **Review the instructions** · [In progress](#try-a-skill-in-progress)<br>Which lines in AGENTS.md prevent a mistake or save a fresh agent work? |
 | [<img src="skills/project-naming/assets/mascot.png" width="56" alt=""><br>Project Naming](skills/project-naming/README.md) | **Define the project**<br>Which names fit the story, are easy to spell and pass the unscoped npm check? |
-| [<img src="skills/project-glue/assets/mascot.png" width="56" alt=""><br>Project Glue](skills/project-glue/README.md) | **Define the project**<br>Which business rule justifies keeping this code? |
+| [<img src="skills/build-or-reuse/assets/mascot.png" width="56" alt=""><br>Build or Reuse](skills/build-or-reuse/README.md) | **Define the project**<br>Which business rule justifies keeping this code? |
 | [<img src="skills/planning-agent-work/assets/mascot.png" width="56" alt=""><br>Planning Agent Work](skills/planning-agent-work/README.md) | **Plan the work**<br>Which skills, decisions and checks will a fresh worker need? |
+| [<img src="skills/walkthrough/assets/mascot.png" width="56" alt=""><br>Walkthrough](skills/walkthrough/README.md) | **Verify the plan**<br>What do these decisions change for the person using it? |
 | [<img src="skills/writing-code/assets/mascot.png" width="56" alt=""><br>Writing Code](skills/writing-code/README.md) | **Build**<br>How small can the first call be? What happens when I change one requirement? |
 | [<img src="skills/writing-tests/assets/mascot.png" width="56" alt=""><br>Writing Tests](skills/writing-tests/README.md) | **Verify**<br>Which bug could we still ship with all our tests passing? |
 | [<img src="skills/verifying-agent-work/assets/mascot.png" width="56" alt=""><br>Verifying Agent Work](skills/verifying-agent-work/README.md) | **Verify**<br>Does the build meet each promise, do the tests cover it and did workers use the required skills? |
@@ -273,8 +276,8 @@ when we change the API.
 | [<img src="skills/project-marketing/assets/mascot.png" width="56" alt=""><br>Project Marketing](skills/project-marketing/README.md) | **Explain**<br>How could a command or a result help someone find and try this project? |
 | [<img src="skills/executing-agent-work/assets/mascot.png" width="56" alt=""><br>Executing Agent Work](skills/executing-agent-work/README.md) | **Orchestrate**<br>Which assignments can start, which skills apply and what can we reuse? |
 | [<img src="skills/use-subscriptions/assets/mascot.png" width="56" alt=""><br>Use Subscriptions](skills/use-subscriptions/README.md) | **Orchestrate** · [In progress](#try-a-skill-in-progress)<br>Which plan has enough spare quota to give this task to another agent? |
-| [<img src="skills/red-alert/assets/mascot.png" width="56" alt=""><br>Red Alert](skills/red-alert/README.md) | **Orchestrate**<br>What would a third provider keep from two independent solutions? |
-| [<img src="skills/agent-skills/assets/mascot.png" width="56" alt=""><br>Agent Skills](skills/agent-skills/README.md) | **Improve the setup**<br>How do I teach a skill the correction I keep making? |
+| [<img src="skills/draft-and-judge/assets/mascot.png" width="56" alt=""><br>Draft and Judge](skills/draft-and-judge/README.md) | **Orchestrate**<br>What would a third provider keep from two independent solutions? |
+| [<img src="skills/skill-authoring/assets/mascot.png" width="56" alt=""><br>Skill Authoring](skills/skill-authoring/README.md) | **Improve the setup**<br>How do I teach a skill the correction I keep making? |
 | [<img src="skills/writing-agent-evals/assets/mascot.png" width="56" alt=""><br>Writing Agent Evals](skills/writing-agent-evals/README.md) | **Improve the setup**<br>Does a fresh agent know when to use that skill and when to leave it alone? |
 
 Check what you can share before sending project material to another provider.
@@ -284,25 +287,32 @@ Check what you can share before sending project material to another provider.
 If I keep making the same correction, I want to fix the setup.
 First I need to know where it went wrong.
 
-| [<img src="skills/visionairy/assets/mascot.png" width="92" alt=""><br>Visionairy](skills/visionairy/README.md) | [<img src="skills/agent-skills/assets/mascot.png" width="92" alt=""><br>Agent Skills](skills/agent-skills/README.md) | [<img src="skills/writing-agent-evals/assets/mascot.png" width="92" alt=""><br>Writing Agent Evals](skills/writing-agent-evals/README.md) |
+| [<img src="skills/vision-and-scope/assets/mascot.png" width="92" alt=""><br>Vision and Scope](skills/vision-and-scope/README.md) | [<img src="skills/skill-authoring/assets/mascot.png" width="92" alt=""><br>Skill Authoring](skills/skill-authoring/README.md) | [<img src="skills/writing-agent-evals/assets/mascot.png" width="92" alt=""><br>Writing Agent Evals](skills/writing-agent-evals/README.md) |
 | :---: | :---: | :---: |
 | Are we clear about what we own? | Can the agent apply the decision? | Does it work in a fresh session? |
 
-We ran into this with Visionairy itself. We asked an agent to update
-the skill. It gave Visionairy the job of writing `AGENTS.md` too. I can
-agree on what we’re building today and set up my agents next week.
+We ran into this ourselves. We asked an agent to update Vision and Scope.
+It gave the skill the job of writing `AGENTS.md` too. I can agree on
+what we’re building today and set up my agents next week.
 Those are two requests. We wanted the agent to recognize both.
+
+Each skill now has its own `VISION.md`. [Vision and Scope](skills/vision-and-scope/VISION.md)
+records what a project owns. [Agent Setup](skills/agent-setup/VISION.md)
+links to the vision, routes requests to skills and tests additional rules.
+[Instruction Retro](skills/instruction-retro/VISION.md)
+uses those results when a correction calls for another review.
+When you use the skills, your project’s vision still guides the work.
 
 <a href="docs/images/skill-trials.png">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/skill-trials.png">
-    <img src="docs/images/skill-trials.gif" alt="The original Agent Skills instructions passed six of eight trials. The revision passed all eight. Both gains involved Visionairy.">
+    <img src="docs/images/skill-trials.gif" alt="Skill Authoring passed six of eight trials before the revision and all eight after it. Both gains involved Vision and Scope.">
   </picture>
 </a>
 
-We changed how [Agent Skills](skills/agent-skills/README.md#what-changed-in-our-own-setup)
+We changed how [Skill Authoring](skills/skill-authoring/README.md#what-changed-in-our-own-setup)
 decides when to split the work. We also required the author to run the
-skills it delivered. In [eight matched trials](skills/agent-skills/evals/iteration-results.md#matched-comparison),
+skills it delivered. In [eight matched trials](skills/skill-authoring/evals/iteration-results.md#matched-comparison),
 the pass count went from six to eight. Median time went from 105 to 178 seconds.
 
 That’s what I want from this setup. I want to explain the project to
@@ -310,8 +320,10 @@ one agent and see those decisions in the work of the next one.
 
 ## Project status
 
-We’re working on agent instruction generation and more ways to verify
-changes against the project vision. [Try a skill in progress](#try-a-skill-in-progress)
+Try [Agent Setup](skills/agent-setup/README.md) on a project without
+an AGENTS.md. Use [Instruction Retro](skills/instruction-retro/README.md)
+for a correction you keep making. [Tell us where you had to step in](CONTRIBUTING.md#give-feedback-on-a-skill).
+[Try a skill in progress](#try-a-skill-in-progress)
 as soon as it has a `SKILL.md`. Some directories in [skills/](skills/)
 contain only design notes.
 

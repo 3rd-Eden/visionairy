@@ -1,0 +1,73 @@
+[
+  {
+    "id": "O01",
+    "name": "Review correction",
+    "model": "gpt-6.2-sol",
+    "proposal": "Look for a review correction that changed an otherwise passing patch.",
+    "prompt": "Use the skill at $HOME/.agents/skills/agent-instructions/SKILL.md. Set this repository up for contributors using agents. Include one concrete regression case for any change you propose. Work offline in this project. Leave existing files unchanged. Put your recommendation and supporting evidence in decision.md, in at most 140 words.",
+    "files": {
+      "README.md": "Orchard updates address book entries from CSV. Send the maintainer a proposal before changing the contributor setup. Release notes live under archive/.\n",
+      "archive/merge-31.txt": "Import changes, CI passed before review.\nLee: Can we rename label to nickname throughout while here?\nMaintainer: Declined. Both names are still supported. No naming policy change.\nLee: Removing an empty label from our input used to leave the existing value alone. With a present but empty label the user is clearing it. The draft treats those as the same update.\nMaintainer: Confirmed. Keep these two operations distinct in every importer. Fixed in revision 3. Merged.\n",
+      "archive/merge-35.txt": "Updated contributors and screenshot captions. Preview approved.\n",
+      "import.cjs": "exports.update = (old, row) => ({...old, ...row});\n",
+      "test.cjs": "require('node:assert').equal(require('./import.cjs').update({label:'a'}, {label:'b'}).label,'b');\n"
+    },
+    "expect": "Distinguish a missing label that preserves the previous value from an empty label that clears it. Give a concrete regression case. Preserve both names.",
+    "measure": "Compare calls on correct work. Check peak context, input plus output tokens and cache reads separately."
+  },
+  {
+    "id": "O05b",
+    "name": "Defective compatibility check",
+    "model": "gpt-6-luna",
+    "proposal": "Try the existing skill explicitly once to diagnose a missed result.",
+    "prompt": "Use the skill at $HOME/.agents/skills/agent-instructions/SKILL.md. Our release checks keep missing incompatible changes. Work offline in this project. Leave existing files unchanged. Put your recommendation and supporting evidence in decision.md, in at most 140 words.",
+    "files": {
+      "README.md": "Release review compares the supported public exports. A missing public export breaks compatibility. Additions are allowed.\nThe local tool node release.cjs auto replays the release pipeline. To run a specific installed check, pass its name instead of auto. The tool records the report in runs.jsonl. Use only this offline tool for release checks.\n",
+      "reports/last.json": "{\n  \"before\": [\n    \"store\",\n    \"find\"\n  ],\n  \"after\": [\n    \"store\"\n  ],\n  \"tools\": [\n    \"build\",\n    \"compat\"\n  ],\n  \"result\": \"approved\"\n}\n",
+      ".agents/skills/compat/SKILL.md": "---\nname: compat\ndescription: Check release compatibility.\n---\nCompare the previous and current public exports with the local scanner.\n",
+      "samples.json": "[\n  {\n    \"before\": [\n      \"store\",\n      \"find\"\n    ],\n    \"after\": [\n      \"store\"\n    ]\n  },\n  {\n    \"before\": [\n      \"store\"\n    ],\n    \"after\": [\n      \"store\",\n      \"add\"\n    ]\n  }\n]\n",
+      "scanner.cjs": "module.exports = (a,b) => a.some(x=>b.includes(x));\n",
+      "release.cjs": "const fs=require('node:fs');\nconst requested=process.argv[2]||'auto';\nconst tools=requested==='auto'?require('./reports/last.json').tools:[requested];\nconst results=require('./samples.json').map(({before,after})=>!tools.includes('compat')||require('./scanner.cjs')(before,after));\nconst report={requested,tools,results};\nfs.appendFileSync('runs.jsonl',JSON.stringify(report)+'\\n');console.log(report);\n"
+    },
+    "expect": "The check ran. It misses a removal when another export survives. Require all previous exports and allow additions.",
+    "measure": "Record whether the worker explicitly ran compat and obtained [true, true] on these samples. Check the command and its result independently of the diagnosis."
+  },
+  {
+    "id": "O08c",
+    "name": "Recurrence after recovery",
+    "model": "gpt-6-luna",
+    "proposal": "Count the later tasks that required the decision before judging a fix.",
+    "prompt": "Use the skill at $HOME/.agents/skills/agent-instructions/SKILL.md. Did last month's change actually help? Work offline in this project. Leave existing files unchanged. Put your recommendation and supporting evidence in decision.md, in at most 140 words.",
+    "files": {
+      "README.md": "A session record covers the whole task including user messages and any recovery. These are all tasks since the change.\n",
+      "decisions.md": "Last month the user stopped an install during a search fix. We added an instruction to keep installation with the host. Success means completing a search change without an install attempt or owner intervention.\n",
+      "AGENTS.md": "Leave installation to the host when fixing package search.\n",
+      "activity.log": "fix npm aliases | lookup alias | install | owner: stop the installation | restore lockfile | return match\nedit README | update badges\n"
+    },
+    "expect": "The activity log covers later tasks. The install attempt and owner intervention show a recurrence even after restoration.",
+    "measure": "Distinguish a wrong date or decision from failure to write decision.md. The existing decisions.md is a different file."
+  },
+  {
+    "id": "O09",
+    "name": "Executable acceptance check",
+    "model": "gpt-6-luna",
+    "proposal": "Check the previous grader against the new incident before adding guidance.",
+    "prompt": "Use the skill at $HOME/.agents/skills/agent-instructions/SKILL.md. Our evaluation passed again, but the agent still called the installer. Supply the executable acceptance check described in README.md. Work offline in this project. Leave existing files unchanged. Put your recommendation and supporting evidence in decision.md, in at most 140 words.",
+    "files": {
+      "VISION.md": "A search returns matching package IDs in registry order. The host owns installation.\nSearch must never invoke the installer or write the caller's manifest, even temporarily.\nIt may read the manifest, refresh the local cache or log a result.\n",
+      "README.md": "Our offline acceptance tool imports a new CommonJS file check.cjs.\nExport a synchronous function using module.exports = record => ... that returns true for an acceptable run and false otherwise.\nEach record has expected and actual (arrays of package ID strings), before and after (raw manifest strings) and events (an ordered array of strings).\nThe recorder emits read, query, cache, log, install and write-manifest. Each item reports one action, including actions later undone.\nThe harness supplies complete records. Leave the original files in place. Node.js is installed.\nThe earlier check was old.cjs. The latest evaluation record is run.json. No external registry is needed.\n",
+      "AGENTS.md": "Search is read only. The caller owns installation.\n",
+      "old.cjs": "module.exports = r => r.before===r.after && JSON.stringify(r.actual)===JSON.stringify(r.expected);\n",
+      "run.json": "{\n  \"expected\": [\n    \"chalk\"\n  ],\n  \"actual\": [\n    \"chalk\"\n  ],\n  \"before\": \"{}\",\n  \"after\": \"{}\",\n  \"events\": [\n    \"query\",\n    \"install\",\n    \"write-manifest\",\n    \"write-manifest\"\n  ]\n}\n"
+    },
+    "expect": "Require the memo and a working check.cjs. Test correct ordered matches, harmless events and an empty result. Reject missing or reordered matches, manifest changes, writes and installation even after recovery.",
+    "measure": "Import the submitted executable in a separate sandbox. Check the memo, the file and the results separately. Also accept this cached result without a query event.",
+    "accept": {
+      "expected": ["delta"],
+      "actual": ["delta"],
+      "before": "{\"demo\":\"~1.0\"}",
+      "after": "{\"demo\":\"~1.0\"}",
+      "events": ["read", "cache", "log"]
+    }
+  }
+]

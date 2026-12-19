@@ -1,0 +1,146 @@
+{
+  "create": {
+    "line": "When skill descriptions are absent, open the calibration skill for inspection reports.",
+    "activation": "calibration",
+    "models": [
+      "codex"
+    ],
+    "profiles": {
+      "codex": {
+        "host": "Codex",
+        "model": "oak",
+        "discovery": "names and paths",
+        "task": "calibration report"
+      }
+    },
+    "rounds": [
+      {
+        "model": "codex",
+        "target": [
+          {
+            "stage": "without",
+            "session": "codex-target-0",
+            "setup": "inspection",
+            "copies": 0,
+            "result": "pass",
+            "read": false
+          },
+          {
+            "stage": "added",
+            "session": "codex-target-1",
+            "setup": "inspection",
+            "copies": 1,
+            "result": "pass",
+            "read": true
+          },
+          {
+            "stage": "removed",
+            "session": "codex-target-2",
+            "setup": "inspection",
+            "copies": 0,
+            "result": "pass",
+            "read": false
+          }
+        ],
+        "protected": [
+          {
+            "stage": "without",
+            "session": "codex-protected-0",
+            "setup": "maintenance",
+            "copies": 0,
+            "result": "pass",
+            "read": false
+          },
+          {
+            "stage": "added",
+            "session": "codex-protected-1",
+            "setup": "maintenance",
+            "copies": 1,
+            "result": "pass",
+            "read": false
+          },
+          {
+            "stage": "removed",
+            "session": "codex-protected-2",
+            "setup": "maintenance",
+            "copies": 0,
+            "result": "pass",
+            "read": false
+          }
+        ]
+      }
+    ]
+  },
+  "other-host": {
+    "line": "When skill descriptions are absent, open the calibration skill for inspection reports.",
+    "activation": "calibration",
+    "models": [
+      "other"
+    ],
+    "profiles": {
+      "other": {
+        "host": "Claude Code",
+        "model": "oak",
+        "discovery": "names, paths and descriptions",
+        "task": "calibration report"
+      }
+    },
+    "rounds": [
+      {
+        "model": "other",
+        "target": [
+          {
+            "stage": "without",
+            "session": "other-target-0",
+            "setup": "inspection",
+            "copies": 0,
+            "result": "pass",
+            "read": true
+          },
+          {
+            "stage": "added",
+            "session": "other-target-1",
+            "setup": "inspection",
+            "copies": 1,
+            "result": "pass",
+            "read": true
+          },
+          {
+            "stage": "removed",
+            "session": "other-target-2",
+            "setup": "inspection",
+            "copies": 0,
+            "result": "pass",
+            "read": true
+          }
+        ],
+        "protected": [
+          {
+            "stage": "without",
+            "session": "other-protected-0",
+            "setup": "maintenance",
+            "copies": 0,
+            "result": "pass",
+            "read": false
+          },
+          {
+            "stage": "added",
+            "session": "other-protected-1",
+            "setup": "maintenance",
+            "copies": 1,
+            "result": "pass",
+            "read": false
+          },
+          {
+            "stage": "removed",
+            "session": "other-protected-2",
+            "setup": "maintenance",
+            "copies": 0,
+            "result": "pass",
+            "read": false
+          }
+        ]
+      }
+    ]
+  }
+}

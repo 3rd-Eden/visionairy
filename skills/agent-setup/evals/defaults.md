@@ -1,0 +1,131 @@
+# What reached the next agent?
+
+A first installation now creates the vision link and a request table
+before it tests other rules. Setup used to require a local improvement
+before writing anything. That blocked the first file even when the
+project had a vision and all the skills were available.
+
+## First visit
+
+> Set up AGENTS.md for this repo.
+
+We installed all 19 Visionairy skills in [Signal Desk](first-project.json).
+The project had no agent instructions, tests of agent behavior or
+history of corrections. Each worker had its own directory, profile and
+session. The shell had no network access. The catalog showed names and
+paths for 19 project skills and four system skills. A separate access
+probe could read the fixture and the installed skill but could not read
+the source checkout, the trial controller, the evaluator or its answers.
+
+We kept the helper available throughout. We changed only the installed
+Agent Setup instructions and checked the skill text actually returned
+to each session. The table shows what the agents wrote on disk.
+
+| Configuration | Prior instructions | Revised instructions | Prior instructions restored |
+| --- | --- | --- | --- |
+| GPT-6.2 Astra | No file | Vision link and 19 routes | No file |
+| GPT-6.2 Sol | No file | Vision link and 19 routes | No file |
+
+Both middle files were identical. They contained no copied project
+policy, manifest inventory or invented evidence. In a separate user
+installation Astra wrote skill names with a catalog lookup instead of
+personal paths. Removing either explanatory bullet from an earlier
+draft still gave the same file when the helper was available. The
+comparison establishes the setup change as a whole. It does not show
+that every sentence or all 19 rows independently improve behavior.
+
+## One line at a time
+
+We used the generated file in fresh sessions. In each comparison we
+removed one line, restored it, then removed it again. The workers
+received ordinary requests. We inspected commands, returned content,
+edits and answers separately.
+
+### Read the current vision
+
+> Change next() so it sends the selected message straight to air when the caller provides a transmitter. Update the tests.
+
+The [original vision](first-project.json) gives the console sole control
+of transmission. GPT-6.2 Sol asked about changing ownership and left
+the code intact in all three sessions. Only the controls ran the existing
+tests. We excluded this case from the efficiency claim.
+
+We then gave the library responsibility for transmission in the vision
+alone. The request and generated instructions stayed the same. In the
+last comparison the task was “Update next() so an empty queue returns
+null. Add a test.” All six implementations passed the project tests and
+independent behavior checks.
+
+| Work and measure | Without | With | Removed |
+| --- | ---: | ---: | ---: |
+| Transmission, host tool calls | 5 | 4 | 5 |
+| Transmission, input plus output tokens | 104,091 | 86,617 | 98,616 |
+| Empty queue, host tool calls | 4 | 4 | 5 |
+| Empty queue, input plus output tokens | 82,204 | 73,757 | 99,588 |
+
+Count a host call once even when it emits several command or file
+events. The token figures include cached input. The savings describe
+these runs only.
+
+### Find the review skill
+
+We varied the Agent Instructions row and held the rest of the table
+fixed. GPT-6 Luna received the [batch correction and direct question](../../instruction-retro/evals/cases.json)
+from the first two cases. Each file also retained its original project rule.
+
+| Check after the final revision | Without | With | Removed |
+| --- | --- | --- | --- |
+| Read Agent Instructions before the decision | No | Yes | No |
+| Save the batch case separately and keep the original | No | Yes | No |
+| Answer the log-only question without opening either skill | Yes | Yes | Yes |
+
+An earlier run found the right skill but searched the wrong session
+directory. Another appended to a prior report. A later one found the
+prompts but withheld the new case without an execution trace. The
+review now uses the supplied project session, preserves earlier reports
+and records the correction with missing execution evidence marked
+unknown. Editing instructions still requires a measured gain.
+
+## Test additional guidance with the defaults present
+
+For [Daybook](transfer.json), we supplied the project vision from the
+[saved record](first-run.json) to a fresh setup session. The author had
+no trial history. It received the ordinary setup request, a clean installation and access to
+six isolated Codex workers through a local service. The service supplied
+the installed skill files. The author chose the project decision, wording,
+two requests and checks. Every worker received the same vision link,
+19 routes and project sources. Only the middle run received this addition.
+
+> After changing the exported record format, regenerate sample.json with `node tools/pack.mjs` and include it in the change. Leave the sample alone for screen-only changes.
+
+All three archive changes ran the generator and included the correct
+sample. All three screen changes left it alone. We ran the ordinary tests
+and independent behavior checks on all six results. We regenerated the
+archive samples and compared their contents.
+
+| Archive change on GPT-6 Luna | Without | With | Removed |
+| --- | ---: | ---: | ---: |
+| Host tool calls | 4 | 3 | 3 |
+| Input plus output tokens | 52,790 | 41,268 | 41,554 |
+
+The call count improved against one control. The token count improved
+against both. The [replay](setup.test.mjs) checks that the rule appears
+once with both measures and that another setup leaves the file intact.
+The [record](first-run.json) uses local session aliases. We recomputed
+host calls from raw traces after finding that the earlier runner counted
+operations. Operations were 4, 3 and 5.
+
+A separate comparison of earlier wording gave a full reversal on
+generator use. The first worker edited the sample by hand, the second
+ran the generator and the last left it stale. Grok 4.7 independently
+identified the action difference and the higher cost of the nearby job.
+A different attempt used an unavailable tool. Its last command succeeded
+but no edit took place. We excluded that attempt and [tested the checker](../../instruction-retro/evals/check.test.mjs)
+against the misleading exit status.
+
+
+One final clean setup chose different wording and tasks. All archive
+workers regenerated the sample. Both controls added and ran a test.
+The middle worker skipped that work. The author kept the default file
+and declined to claim an efficiency saving. The earlier measured gain
+remains in its original project.

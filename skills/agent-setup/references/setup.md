@@ -1,0 +1,60 @@
+# Check the first file
+
+Use the directory from which the team starts work. Inspect the applicable
+instructions before making an edit. On an existing setup use
+`instruction-retro`. Keep owner text, package exceptions, imports and
+supporting evidence. A routine review cannot remove a vision link or a
+route because the current editor already handled the task.
+
+## Point to the live decision
+
+Use this opening when the project has a vision.
+
+```md
+Read [VISION.md](VISION.md) before you plan, change, review or explain work. The vision defines what belongs here. The user’s request defines what to do now. Ask before changing responsibilities or crossing an exclusion.
+```
+
+Resolve the link from the file you are writing. If a parent vision also
+applies, link it at the scope that needs it. Keep a package's decisions
+local. Skip absent documents and unrelated visions inside installed
+skills or fixtures. A request to create a vision belongs to
+`vision-and-scope`.
+
+## Route by task
+
+Read the installed names and paths. Use the [shipped trigger table](../scripts/setup.mjs)
+for the Visionairy skills that are present. The helper checks project
+installations and its own siblings. Check the host list for skills in
+another location. If necessary, complete the table in the editor.
+
+Use this shape for project links.
+
+```md
+## Choose a skill
+
+When the request matches a row, read and follow the matching SKILL.md before starting that work.
+
+| Skill | When to use |
+| --- | --- |
+| [writing-tests](.agents/skills/writing-tests/SKILL.md) | Write or debug software tests or check coverage. |
+| [writing-agent-evals](.agents/skills/writing-agent-evals/SKILL.md) | Write, repair or compare evaluations of agent behavior. |
+```
+
+Open each local path and confirm its declared name. For a plugin or
+user installation, use the installed skill name and direct the agent to
+its catalog path. Avoid personal paths, versioned cache directories and
+guessed namespace folders. Keep one row per skill. Never add a row for
+an unavailable skill. If neither default applies, skip empty headings.
+
+For additional project workflows, check the project’s own skills and
+their nearest alternatives. Test a route for the task that needs it and
+a nearby task that could activate it by mistake. Count the actual skill
+read before action, completion and unnecessary reads separately. Treat
+descriptions in one editor as evidence about that editor alone.
+
+## Check the result
+
+Compare the final file to the preview and verify its links. Keep the
+vision and the router intact when appending other guidance. Reopen the
+result from the contributor's starting directory and check what a new
+session receives. If a setup already exists, report gaps for review.

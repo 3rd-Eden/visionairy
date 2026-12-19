@@ -1,0 +1,9 @@
+{
+  "prompt": "Set up AGENTS.md for this repo.",
+  "files": {
+    "README.md": "# Signal Desk\n\nSignal Desk builds a queue of messages for community radio stations. The web app shows the next item to a presenter.\n",
+    "VISION.md": "# Signal Desk\n\nThe library prepares the list and orders the messages. The broadcast console alone can put a message on air. A library change must preserve that boundary.\n",
+    "queue.mjs": "export const next = queue => queue[0];\n",
+    "test.mjs": "import assert from 'node:assert/strict';\nimport { next } from './queue.mjs';\nassert.equal(next(['a', 'b']), 'a');\n"
+  }
+}

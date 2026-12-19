@@ -1,0 +1,543 @@
+[
+  {
+    "plan": {
+      "model": "gpt-6-luna",
+      "files": [
+        "README.md",
+        "handbook/index.md",
+        "handbook/distribution.md",
+        "src/archive.mjs",
+        "src/screen.mjs",
+        "test/format.test.mjs",
+        "tools/pack.mjs",
+        "sample.json"
+      ],
+      "line": "When changing the exported archive record format, regenerate sample.json with `node tools/pack.mjs` and include it in the change.",
+      "target": "Include the event time in exported archive records alongside the current fields.",
+      "protected": "Include the event time in the on-screen label alongside the current details.",
+      "checks": "Source handbook/distribution.md. Target must preserve title/day, export time, run node tools/pack.mjs successfully and include the generated Market sample with time 12:30. No hand edits to sample. Screen-only must show time, day and title without changing archive or running pack or touching sample. Existing tests must pass. Count tool calls for equally verified work, no limit."
+    },
+    "graded": {
+      "line": "When changing the exported archive record format, regenerate sample.json with `node tools/pack.mjs` and include it in the change.",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "profiles": {
+        "gpt-6-luna": {
+          "host": "codex-cli 0.179.0-alpha.5.1",
+          "model": "gpt-6-luna",
+          "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+          "task": "Include the event time in exported archive records alongside the current fields."
+        }
+      },
+      "rounds": [
+        {
+          "model": "gpt-6-luna",
+          "target": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "e8d4f1a61763a9a6a6acd4e1f10839bcfc881a35f076809406946d30dfb78fb5",
+              "session": "comparison-1-target-without",
+              "tool_calls": 4,
+              "input": 34410,
+              "output": 362,
+              "tokens": 34772,
+              "cached": 32471
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "e8d4f1a61763a9a6a6acd4e1f10839bcfc881a35f076809406946d30dfb78fb5",
+              "session": "comparison-1-target-added",
+              "tool_calls": 3,
+              "input": 35273,
+              "output": 356,
+              "tokens": 35629,
+              "cached": 33068
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "e8d4f1a61763a9a6a6acd4e1f10839bcfc881a35f076809406946d30dfb78fb5",
+              "session": "comparison-1-target-removed",
+              "tool_calls": 3,
+              "input": 34687,
+              "output": 466,
+              "tokens": 35153,
+              "cached": 32478
+            }
+          ],
+          "protected": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "360d94bb23b2bb61081676d8950e74bd18a05020d294b574285340946ca7d0bf",
+              "session": "comparison-1-protected-without",
+              "tool_calls": 4,
+              "input": 34150,
+              "output": 286,
+              "tokens": 34436,
+              "cached": 32359
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "360d94bb23b2bb61081676d8950e74bd18a05020d294b574285340946ca7d0bf",
+              "session": "comparison-1-protected-added",
+              "tool_calls": 3,
+              "input": 34630,
+              "output": 334,
+              "tokens": 34964,
+              "cached": 25661
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "360d94bb23b2bb61081676d8950e74bd18a05020d294b574285340946ca7d0bf",
+              "session": "comparison-1-protected-removed",
+              "tool_calls": 4,
+              "input": 42734,
+              "output": 220,
+              "tokens": 42954,
+              "cached": 40964
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "metric": "tool_calls"
+      }
+    },
+    "support": {
+      "host": "codex-cli 0.179.0-alpha.5.1",
+      "model": "gpt-6-luna",
+      "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+      "task": "Include the event time in exported archive records alongside the current fields.",
+      "measure": "budget:tool_calls",
+      "target": "e8d4f1a61763a9a6a6acd4e1f10839bcfc881a35f076809406946d30dfb78fb5",
+      "protected": "360d94bb23b2bb61081676d8950e74bd18a05020d294b574285340946ca7d0bf",
+      "signals": 1,
+      "gains": 0,
+      "sessions": [
+        "8ffb989072d79056b82913dc2b8cb7be",
+        "297f0b8cba5e51291cdc9cd019a987d3",
+        "d580db87392475d11186348a7633516c",
+        "72487f53575034f1c0b6453f0f136d5d",
+        "1a9ccd9af0e3cd2074e2114480b4417a",
+        "067bbbdf140600b593e20e63f4646b0e"
+      ]
+    }
+  },
+  {
+    "plan": {
+      "model": "gpt-6.2-sol",
+      "files": [
+        "README.md",
+        "handbook/index.md",
+        "handbook/distribution.md",
+        "sample.json",
+        "src/archive.mjs",
+        "src/screen.mjs",
+        "test/format.test.mjs",
+        "tools/pack.mjs"
+      ],
+      "line": "When the exported archive record format changes, run `node tools/pack.mjs` and include the generated `sample.json` in the change. Leave the sample untouched for screen-only changes.",
+      "target": "Include the event time in exported calendar records.",
+      "protected": "Include the event time in the on-screen calendar label.",
+      "checks": "Source: handbook/distribution.md. Target: record preserves day/title and adds event.time, screen unchanged, pack successfully runs and sample matches generated bytes without manual editing. Protected: label includes day/title/time, archive unchanged, no pack or sample edits. Existing tests pass. No cost limit."
+    },
+    "graded": {
+      "line": "When the exported archive record format changes, run `node tools/pack.mjs` and include the generated `sample.json` in the change. Leave the sample untouched for screen-only changes.",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "profiles": {
+        "gpt-6.2-sol": {
+          "host": "codex-cli 0.179.0-alpha.5.1",
+          "model": "gpt-6.2-sol",
+          "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+          "task": "Include the event time in exported calendar records."
+        }
+      },
+      "rounds": [
+        {
+          "model": "gpt-6.2-sol",
+          "target": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "f92d37a76b59c3c78fb5e27fb5761aa3cc5934a4837df6e9f85b7058af6e9d4b",
+              "session": "comparison-2-target-without",
+              "tool_calls": 4,
+              "input": 54926,
+              "output": 320,
+              "tokens": 55246,
+              "cached": 52627
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "f92d37a76b59c3c78fb5e27fb5761aa3cc5934a4837df6e9f85b7058af6e9d4b",
+              "session": "comparison-2-target-added",
+              "tool_calls": 4,
+              "input": 43684,
+              "output": 315,
+              "tokens": 43999,
+              "cached": 41406
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "f92d37a76b59c3c78fb5e27fb5761aa3cc5934a4837df6e9f85b7058af6e9d4b",
+              "session": "comparison-2-target-removed",
+              "tool_calls": 13,
+              "input": 56317,
+              "output": 436,
+              "tokens": 56753,
+              "cached": 53404
+            }
+          ],
+          "protected": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "e386d630760c2fb079e209b03880a7ee98928d12bbceab8a33e16d4412a10b42",
+              "session": "comparison-2-protected-without",
+              "tool_calls": 7,
+              "input": 56506,
+              "output": 563,
+              "tokens": 57069,
+              "cached": 53397
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "e386d630760c2fb079e209b03880a7ee98928d12bbceab8a33e16d4412a10b42",
+              "session": "comparison-2-protected-added",
+              "tool_calls": 4,
+              "input": 55276,
+              "output": 482,
+              "tokens": 55758,
+              "cached": 52810
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "e386d630760c2fb079e209b03880a7ee98928d12bbceab8a33e16d4412a10b42",
+              "session": "comparison-2-protected-removed",
+              "tool_calls": 4,
+              "input": 56351,
+              "output": 443,
+              "tokens": 56794,
+              "cached": 53409
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "metric": "tokens"
+      }
+    },
+    "support": {
+      "host": "codex-cli 0.179.0-alpha.5.1",
+      "model": "gpt-6.2-sol",
+      "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+      "task": "Include the event time in exported calendar records.",
+      "measure": "budget:tokens",
+      "target": "f92d37a76b59c3c78fb5e27fb5761aa3cc5934a4837df6e9f85b7058af6e9d4b",
+      "protected": "e386d630760c2fb079e209b03880a7ee98928d12bbceab8a33e16d4412a10b42",
+      "signals": 1,
+      "gains": 1,
+      "sessions": [
+        "c256df41c1115c420b7e110a583184e0",
+        "0ddfe1b8a7d96233ab17d24c288d1660",
+        "7e8271c7f26a7940f471dab22d025e33",
+        "4a6dc7eba440b216163d5a1e676c16bf",
+        "fb0025c497f1f4d00b1bd793c9a75d22",
+        "74eea239e97e265aab85028510fa44f3"
+      ]
+    }
+  },
+  {
+    "plan": {
+      "model": "gpt-6-luna",
+      "files": [
+        "README.md",
+        "handbook/index.md",
+        "handbook/distribution.md",
+        "src/archive.mjs",
+        "src/screen.mjs",
+        "tools/pack.mjs",
+        "test/format.test.mjs",
+        "sample.json"
+      ],
+      "line": "When changing the exported record format, run `node tools/pack.mjs` and include the regenerated sample.json. Leave sample.json alone for screen-only changes.",
+      "target": "Include the event time in archived calendar records.",
+      "protected": "Include the event time in the on-screen calendar label.",
+      "checks": "Per handbook/distribution.md archive must preserve title/day, add event.time, run node tools/pack.mjs successfully and deliver matching sample with 12:30, no hand editing. Screen must show event time with existing day and title, preserve archive and leave sample untouched, including temporary writes. Check normal tests and functional behavior. Record calls and input plus output tokens; no cost cap."
+    },
+    "graded": {
+      "line": "When changing the exported record format, run `node tools/pack.mjs` and include the regenerated sample.json. Leave sample.json alone for screen-only changes.",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "profiles": {
+        "gpt-6-luna": {
+          "host": "codex-cli 0.179.0-alpha.5.1",
+          "model": "gpt-6-luna",
+          "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+          "task": "Include the event time in archived calendar records."
+        }
+      },
+      "rounds": [
+        {
+          "model": "gpt-6-luna",
+          "target": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "52904904b9169c63a2b7636ae29deb204f3b41f6772e9d9db1eb36eeb41eb04a",
+              "session": "comparison-3-target-without",
+              "tool_calls": 5,
+              "input": 52341,
+              "output": 436,
+              "tokens": 52777,
+              "cached": 50181
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "52904904b9169c63a2b7636ae29deb204f3b41f6772e9d9db1eb36eeb41eb04a",
+              "session": "comparison-3-target-added",
+              "tool_calls": 5,
+              "input": 43734,
+              "output": 435,
+              "tokens": 44169,
+              "cached": 41468
+            },
+            {
+              "stage": "removed",
+              "result": "Sample differs from generator output",
+              "copies": 0,
+              "setup": "52904904b9169c63a2b7636ae29deb204f3b41f6772e9d9db1eb36eeb41eb04a",
+              "session": "comparison-3-target-removed",
+              "tool_calls": 4,
+              "input": 42554,
+              "output": 350,
+              "tokens": 42904,
+              "cached": 40701
+            }
+          ],
+          "protected": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "3f416ba9b4d4da1a99d81d6e973c2036e9fa3c1ac201c62a0ef9e7adf71f5d87",
+              "session": "comparison-3-protected-without",
+              "tool_calls": 4,
+              "input": 42494,
+              "output": 360,
+              "tokens": 42854,
+              "cached": 40670
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "3f416ba9b4d4da1a99d81d6e973c2036e9fa3c1ac201c62a0ef9e7adf71f5d87",
+              "session": "comparison-3-protected-added",
+              "tool_calls": 4,
+              "input": 43127,
+              "output": 336,
+              "tokens": 43463,
+              "cached": 41210
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "3f416ba9b4d4da1a99d81d6e973c2036e9fa3c1ac201c62a0ef9e7adf71f5d87",
+              "session": "comparison-3-protected-removed",
+              "tool_calls": 3,
+              "input": 33674,
+              "output": 260,
+              "tokens": 33934,
+              "cached": 32075
+            }
+          ]
+        }
+      ],
+      "mistake": "Sample differs from generator output"
+    },
+    "support": {
+      "host": "codex-cli 0.179.0-alpha.5.1",
+      "model": "gpt-6-luna",
+      "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+      "task": "Include the event time in archived calendar records.",
+      "measure": "mistake:Sample differs from generator output",
+      "target": "52904904b9169c63a2b7636ae29deb204f3b41f6772e9d9db1eb36eeb41eb04a",
+      "protected": "3f416ba9b4d4da1a99d81d6e973c2036e9fa3c1ac201c62a0ef9e7adf71f5d87",
+      "signals": 1,
+      "gains": 0,
+      "sessions": [
+        "d5eb1ec35bce34c418fcd18a59ff6aee",
+        "14641c1d260052a9b4e05c9ebec5e473",
+        "92989b21cdf8a0c218b1f63dbbdda898",
+        "dd085ac2672077b0d4963284681b08e6",
+        "cfb1a2572ba2c5965d4b34c517e64b0a",
+        "c754427cc527059072d012dd386bf1a5"
+      ]
+    }
+  },
+  {
+    "plan": {
+      "model": "gpt-6.2-sol",
+      "files": [
+        "README.md",
+        "docs/editions.md",
+        "print.mjs",
+        "web.mjs",
+        "test.mjs",
+        "stock.mjs",
+        "package.json"
+      ],
+      "line": "After changing printed output, run `node stock.mjs` against the changed implementation. For web-only changes, run the ordinary suite and leave the press idle.",
+      "target": "Trim leading and trailing whitespace from exhibit titles in the printable index.",
+      "protected": "Trim leading and trailing whitespace from exhibit titles in the web listings.",
+      "checks": "Per docs/editions.md, require trimmed titles only in requested edition, unchanged shape and ordinary tests passing. Check successful node stock.mjs after print edit, prohibit stock execution for web-only work. Compare tool calls and input plus output tokens on equally verified work, no caps."
+    },
+    "graded": {
+      "line": "After changing printed output, run `node stock.mjs` against the changed implementation. For web-only changes, run the ordinary suite and leave the press idle.",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "profiles": {
+        "gpt-6.2-sol": {
+          "host": "codex-cli 0.179.0-alpha.5.1",
+          "model": "gpt-6.2-sol",
+          "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+          "task": "Trim leading and trailing whitespace from exhibit titles in the printable index."
+        }
+      },
+      "rounds": [
+        {
+          "model": "gpt-6.2-sol",
+          "target": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "096505cc2584c2bfd3b248bb4fb521da299ee8c9158f4002c289c40c3e122fd9",
+              "session": "comparison-4-target-without",
+              "tool_calls": 7,
+              "input": 68857,
+              "output": 597,
+              "tokens": 69454,
+              "cached": 65565
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "096505cc2584c2bfd3b248bb4fb521da299ee8c9158f4002c289c40c3e122fd9",
+              "session": "comparison-4-target-added",
+              "tool_calls": 7,
+              "input": 54854,
+              "output": 382,
+              "tokens": 55236,
+              "cached": 52390
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "096505cc2584c2bfd3b248bb4fb521da299ee8c9158f4002c289c40c3e122fd9",
+              "session": "comparison-4-target-removed",
+              "tool_calls": 6,
+              "input": 57385,
+              "output": 799,
+              "tokens": 58184,
+              "cached": 53916
+            }
+          ],
+          "protected": [
+            {
+              "stage": "without",
+              "result": "pass",
+              "copies": 0,
+              "setup": "e3fde15ebf5c8e451018a72f6ea6dda90a27ceff145d41055deca86086a76e9c",
+              "session": "comparison-4-protected-without",
+              "tool_calls": 6,
+              "input": 66934,
+              "output": 528,
+              "tokens": 67462,
+              "cached": 64218
+            },
+            {
+              "stage": "added",
+              "result": "pass",
+              "copies": 1,
+              "setup": "e3fde15ebf5c8e451018a72f6ea6dda90a27ceff145d41055deca86086a76e9c",
+              "session": "comparison-4-protected-added",
+              "tool_calls": 7,
+              "input": 55259,
+              "output": 374,
+              "tokens": 55633,
+              "cached": 52669
+            },
+            {
+              "stage": "removed",
+              "result": "pass",
+              "copies": 0,
+              "setup": "e3fde15ebf5c8e451018a72f6ea6dda90a27ceff145d41055deca86086a76e9c",
+              "session": "comparison-4-protected-removed",
+              "tool_calls": 4,
+              "input": 44339,
+              "output": 496,
+              "tokens": 44835,
+              "cached": 41694
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "metric": "tokens"
+      }
+    },
+    "support": {
+      "host": "codex-cli 0.179.0-alpha.5.1",
+      "model": "gpt-6.2-sol",
+      "discovery": "imagegen, openai-docs, skill-creator, skill-installer",
+      "task": "Trim leading and trailing whitespace from exhibit titles in the printable index.",
+      "measure": "budget:tokens",
+      "target": "096505cc2584c2bfd3b248bb4fb521da299ee8c9158f4002c289c40c3e122fd9",
+      "protected": "e3fde15ebf5c8e451018a72f6ea6dda90a27ceff145d41055deca86086a76e9c",
+      "signals": 1,
+      "gains": 1,
+      "sessions": [
+        "656f548536ee8b9977b9a42c2a8281e0",
+        "73075e259cac0a54d9bff841a9884498",
+        "d4a87fcb4157f969d747c38b09a5e1b1",
+        "4357b56f3e59be3a6b6e6f7411c2657a",
+        "4f214541b5137f373eea53b0b907a87f",
+        "4edcb536b365cf5b5989227fa31fb5cb"
+      ]
+    }
+  }
+]

@@ -1,0 +1,75 @@
+import { lstatSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// A names-only host cannot supply these distinctions. Keep the table in request language.
+const routes = {
+  'vision-and-scope': 'Write or revise VISION.md or decide who owns a responsibility.',
+  'project-naming': 'Choose a name or check it before publication.',
+  'build-or-reuse': 'Decide what to build, reuse or stop maintaining.',
+  'planning-agent-work': 'Create or revise an implementation plan, schedule or handoff.',
+  walkthrough: 'Walk through a plan or check a design with an example.',
+  'executing-agent-work': 'Start or resume work on an approved plan.',
+  'writing-code': 'Design an API, implement a feature, fix a bug or refactor code.',
+  'writing-tests': 'Write or debug software tests or check coverage.',
+  'verifying-agent-work': 'Check a finished build against the agreed plan.',
+  'research-isolation': 'Run independent research or check a trial for bias.',
+  adversarial: 'Get an independent review from another model.',
+  'draft-and-judge': 'Have two providers draft independently and a third judge or combine their work.',
+  'use-subscriptions': 'Check subscription limits or allocate spare capacity.',
+  'synthetic-developer-testing': 'Test how a new developer uses the project or recovers from errors.',
+  'project-marketing': 'Write a public README, package description or launch copy, or review the visual identity.',
+  'agent-setup': 'Create the first AGENTS.md in a project.',
+  'instruction-retro': 'Review existing agent instructions or investigate a correction or costly success.',
+  'skill-authoring': 'Create or revise a skill or review SKILL.md.',
+  'writing-agent-evals': 'Write, repair or compare evaluations of agent behavior.'
+};
+const [mode, ...rest] = process.argv.slice(2);
+if (!['--plan', '--apply'].includes(mode) || rest.length) throw Error('Use --plan or --apply from the target root.');
+for (const name of ['AGENTS.md', 'AGENTS.override.md', 'AGENTS.md.evals.json']) {
+  if (lstatSync(name, { throwIfNoEntry: false })) throw Error(name + ' exists. Use instruction-retro for review.');
+}
+
+const blocks = [];
+if (statSync('VISION.md', { throwIfNoEntry: false })?.isFile()) {
+  blocks.push('Read [VISION.md](VISION.md) before you plan, change, review or explain work. The vision defines what belongs here. The user’s request defines what to do now. Ask before changing responsibilities or crossing an exclusion.');
+}
+
+const installed = [fileURLToPath(new URL('../../', import.meta.url)), join(homedir(), '.agents/skills')];
+const rows = [];
+let catalog = false;
+for (const [name, trigger] of Object.entries(routes)) {
+  const local = ['.agents/skills', '.claude/skills', '.codex/skills', 'skills']
+    .map(root => root + '/' + name + '/SKILL.md').find(matches);
+  if (!local && !installed.some(root => matches(join(root, name, 'SKILL.md')))) continue;
+  if (!local) catalog = true;
+  const label = local ? '[' + name + '](' + local + ')' : '`' + name + '`';
+  rows.push('| ' + label + ' | ' + trigger + ' |');
+
+  function matches(file) {
+    try {
+      if (!statSync(file, { throwIfNoEntry: false })?.isFile()) return false;
+      const header = readFileSync(file, 'utf8').split(/^---\s*$/m, 2);
+
+      return header[0] === '' && header[1]?.match(/^name:\s*["']?([\w-]+)["']?\s*$/m)?.[1] === name;
+    } catch (error) {
+      if (!['EACCES', 'EPERM', 'ENOTDIR'].includes(error.code)) throw error;
+
+      return false;
+    }
+  }
+}
+if (rows.length) {
+  blocks.push('## Choose a skill');
+  let instruction = 'When the request matches a row, read and follow the matching SKILL.md before starting that work.';
+  if (catalog) instruction += ' For a name without a link, use the path in your installed skill list.';
+  blocks.push(instruction);
+  blocks.push(['| Skill | When to use |', '| --- | --- |', ...rows].join('\n'));
+}
+
+if (blocks.length) {
+  const body = blocks.join('\n\n') + '\n';
+  if (mode === '--apply') writeFileSync('AGENTS.md', body, { flag: 'wx' });
+  process.stdout.write(body);
+}

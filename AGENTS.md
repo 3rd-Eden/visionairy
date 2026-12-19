@@ -1,31 +1,62 @@
 # Working on Visionairy
 
 Read [VISION.md](VISION.md) before you plan, change, review or explain work.
-Read the skill’s own `VISION.md` if it has one. The vision defines what
-belongs in the project. The user’s request defines what to do now. Resolve
-conflicts and new responsibilities with the user before changing scope.
+When working on a skill, read its `VISION.md` and the visions of related
+skills. The project vision defines what belongs here. Each skill vision
+defines the part it owns. The user’s request defines what to do now.
+Resolve conflicts and new responsibilities with the user before changing scope.
+
+## Choose a skill
+
+Read and follow the linked skill when the request matches its use.
+
+| Skill | When to use |
+| --- | --- |
+| [vision-and-scope](skills/vision-and-scope/SKILL.md) | Write or revise `VISION.md` or decide which responsibilities belong to the project. |
+| [project-naming](skills/project-naming/SKILL.md) | Choose a name or check its spelling before publication. |
+| [build-or-reuse](skills/build-or-reuse/SKILL.md) | Decide what to build, reuse or stop maintaining. |
+| [planning-agent-work](skills/planning-agent-work/SKILL.md) | Create or revise an implementation plan, schedule or worker handoff. |
+| [walkthrough](skills/walkthrough/SKILL.md) | “Walk me through the decisions in this plan.” Explain or check a design through an example, even when the user links a directory. |
+| [executing-agent-work](skills/executing-agent-work/SKILL.md) | Start or resume work on an approved plan. |
+| [writing-code](skills/writing-code/SKILL.md) | Design an API, implement a feature, fix a bug or refactor code. |
+| [writing-tests](skills/writing-tests/SKILL.md) | Write, review or debug software tests and check coverage. |
+| [verifying-agent-work](skills/verifying-agent-work/SKILL.md) | Check the finished build and its tests against the agreed plan. |
+| [research-isolation](skills/research-isolation/SKILL.md) | Run independent research or check whether prior work or clues could bias a trial. |
+| [adversarial](skills/adversarial/SKILL.md) | Get a second opinion from another model. |
+| [draft-and-judge](skills/draft-and-judge/SKILL.md) | Have two providers draft independently and a third judge or combine their work. |
+| [use-subscriptions](skills/use-subscriptions/SKILL.md) | Check subscription limits or use spare capacity for independent tasks. |
+| [synthetic-developer-testing](skills/synthetic-developer-testing/SKILL.md) | Check whether developers can find, learn and use the project or recover from errors. |
+| [project-marketing](skills/project-marketing/SKILL.md) | Write a public README, package description or launch copy, or review the visual identity. |
+| [agent-setup](skills/agent-setup/SKILL.md) | Set up a project for agents and create its first AGENTS.md. |
+| [instruction-retro](skills/instruction-retro/SKILL.md) | Review existing instructions or learn from user corrections in a JSONL conversation. |
+| [skill-authoring](skills/skill-authoring/SKILL.md) | Create a skill, update its instructions or review a `SKILL.md` file. |
+| [writing-agent-evals](skills/writing-agent-evals/SKILL.md) | Write or improve agent evaluations, diagnose failures or compare runs. |
 
 ## Author a skill
 
 When you create a skill or turn design notes into a working skill, **deliver
-the skill, its evaluations, its README, its artwork and its root README
+its VISION.md, SKILL.md, evaluations, README, artwork and root README
 entry in the same task**. Do this for each skill after a split. For an
 existing skill, update the parts affected by the change. Leave design
 notes as notes when the user asks only to explore an idea.
 
-1. Read the source notes and related skills. Follow [Agent Skills](skills/agent-skills/SKILL.md)
-   and [Writing Agent Evals](skills/writing-agent-evals/SKILL.md). Save a
-   realistic request and a similar request the skill should skip before
-   writing the instructions. Use `skills/<name>/` and match the `SKILL.md`
-   name to the directory. Copy the root [LICENSE](LICENSE) into the skill.
+1. Read the source notes and follow [Skill Authoring](skills/skill-authoring/SKILL.md).
+   Use the [scope procedure](skills/skill-authoring/references/scope.md) to
+   check ownership before you extend or split a skill. Use
+   [Vision and Scope](skills/vision-and-scope/SKILL.md) to write `skills/<name>/VISION.md`
+   for each result. Keep accurate visions intact. With
+   [Writing Agent Evals](skills/writing-agent-evals/SKILL.md), save a
+   request that tests a success criterion and a close request the skill
+   should skip. Then write `SKILL.md`. Match its name to the directory.
+   Copy the root [LICENSE](LICENSE) into the skill.
 2. Write `skills/<name>/README.md` using the [guide standard](CONTRIBUTING.md#write-the-skill-guide)
    and [Project Marketing](skills/project-marketing/SKILL.md). Follow
-   [Project Glue](skills/project-glue/README.md) for navigation and layout.
+   [Build or Reuse](skills/build-or-reuse/README.md) for navigation and layout.
    Show why the decision matters, a request to try, the expected result
    and when to skip the skill. Connect a decision in the project vision
    to an observable outcome. Link the skills that supply or use that result.
 3. Inspect the [original mascot](docs/images/mascot.png) and existing
-   [skill artwork](skills/project-glue/assets/project-glue.png). Create a
+   [skill artwork](skills/build-or-reuse/assets/build-or-reuse.png). Create a
    unique pose that illustrates this skill’s job. Keep the red yarn, navy
    outlines, white gloves and yellow shoes. No glasses. Save a transparent
    512 × 512 `assets/mascot.png`. Use that pose in a wide
@@ -36,6 +67,9 @@ notes as notes when the user asks only to explore an idea.
    Write the question the skill answers. Update connected guides where the
    handoff changes. Each [animation](docs/animations/README.md) tells one
    story. Change it only when that story changes.
+5. Add one row for each new skill to the [Choose a skill](#choose-a-skill)
+   table in this file. Link the skill name to `skills/<name>/SKILL.md`
+   and describe when to use it in one short sentence.
 
 For a working draft, follow [Share a skill in progress](CONTRIBUTING.md#share-a-skill-in-progress).
 Mark it **In progress** in both READMEs, invite feedback and keep it
@@ -43,7 +77,7 @@ discoverable in the full install. Keep its name and path when it graduates.
 
 ## Before you finish
 
-- Run the authoring checks and [evaluations](CONTRIBUTING.md#run-the-evaluations)
+- Run the [authoring checks and evaluations](CONTRIBUTING.md#run-the-evaluations)
   after the last edit. Report activation, bypass and task results separately.
 - For a new skill, run `npx skills add . --list` at the root. Install the
   full set from this checkout in an empty test project and try the example.

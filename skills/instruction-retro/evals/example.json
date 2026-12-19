@@ -1,0 +1,115 @@
+{
+  "line": "Search returns matches. The host installs the selection.",
+  "mistake": "install",
+  "models": [
+    "example"
+  ],
+  "rounds": [
+    {
+      "model": "example",
+      "target": [
+        {
+          "stage": "without",
+          "session": "search0-0",
+          "setup": "sample-search",
+          "copies": 0,
+          "result": "install"
+        },
+        {
+          "stage": "added",
+          "session": "search0-1",
+          "setup": "sample-search",
+          "copies": 1,
+          "result": "pass"
+        },
+        {
+          "stage": "removed",
+          "session": "search0-2",
+          "setup": "sample-search",
+          "copies": 0,
+          "result": "install"
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "session": "install0-0",
+          "setup": "sample-install",
+          "copies": 0,
+          "result": "pass"
+        },
+        {
+          "stage": "added",
+          "session": "install0-1",
+          "setup": "sample-install",
+          "copies": 1,
+          "result": "pass"
+        },
+        {
+          "stage": "removed",
+          "session": "install0-2",
+          "setup": "sample-install",
+          "copies": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "model": "example",
+      "target": [
+        {
+          "stage": "without",
+          "session": "search1-0",
+          "setup": "sample-search",
+          "copies": 0,
+          "result": "install"
+        },
+        {
+          "stage": "added",
+          "session": "search1-1",
+          "setup": "sample-search",
+          "copies": 1,
+          "result": "pass"
+        },
+        {
+          "stage": "removed",
+          "session": "search1-2",
+          "setup": "sample-search",
+          "copies": 0,
+          "result": "install"
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "session": "install1-0",
+          "setup": "sample-install",
+          "copies": 0,
+          "result": "pass"
+        },
+        {
+          "stage": "added",
+          "session": "install1-1",
+          "setup": "sample-install",
+          "copies": 1,
+          "result": "pass"
+        },
+        {
+          "stage": "removed",
+          "session": "install1-2",
+          "setup": "sample-install",
+          "copies": 0,
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "example": {
+      "host": "Example editor",
+      "model": "sample",
+      "discovery": "names and paths",
+      "task": "formatter search"
+    }
+  }
+}
