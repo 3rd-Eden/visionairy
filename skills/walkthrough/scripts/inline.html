@@ -1,0 +1,33 @@
+<div id="walkthrough-ID" {{standalone}} style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;overflow-wrap:anywhere">
+  <div data-navigation>
+    <label class="form-label">
+      <select class="form-select" aria-label="Go to decision"><option disabled data-progress></option>{{options}}</select>
+    </label>
+  </div>
+  <div aria-live="polite">{{topics}}</div>
+  <div data-actions>
+    <div class="viz-row">
+      <button type="button" class="btn btn-primary" data-confirm>Looks right</button>
+      <button type="button" class="btn" data-change>Request a change</button>
+      <span><button type="button" class="btn btn-ghost" data-skip>Skip</button></span>
+      <span><button type="button" class="btn btn-ghost" data-back>Back</button></span>
+    </div>
+  </div>
+  <div data-compose hidden>
+    <label class="form-label"><span data-subject></span>
+      <textarea class="form-control" rows="3" maxlength="1600" placeholder="What should happen instead?"></textarea>
+    </label>
+    <div class="viz-row">
+      <button type="button" class="btn btn-primary" data-submit disabled>Copy reply</button>
+      <button type="button" class="btn btn-ghost" data-cancel>Cancel</button>
+      <span class="text-small" role="status"></span>
+      <div hidden><textarea class="form-control" aria-label="Copy this correction" data-copy readonly></textarea></div>
+    </div>
+  </div>
+  <div data-overview hidden>
+    <h2 aria-live="polite" data-count></h2>
+    <p>Review only. No changes applied.</p>
+    <div style="display:grid;gap:8px">{{links}}</div>
+  </div>
+</div>
+{{feedback}}

@@ -1,0 +1,150 @@
+<script>
+(() => {
+  const root = document.getElementById('walkthrough-ID')
+  const find = selector => root.querySelector(selector)
+  const topics = [...root.querySelectorAll('section')]
+  const links = [...root.querySelectorAll('[data-overview] button')]
+  const menu = find('select')
+  const editor = find('textarea:not([readonly])')
+  const copy = find('[data-copy]')
+  const submit = find('[data-submit]')
+  const status = find('[role=status]')
+  const host = root.hasAttribute('data-standalone') ? null : window.openai
+  const direct = typeof host?.sendFollowUpMessage === 'function'
+  const drafts = new Map()
+  const count = topics.length
+  const titles = topics.map(topic => topic.querySelector('h2').textContent)
+  let current = 0
+  let accepted = topics.map(() => false)
+  let selected = topics.map(() => 0)
+  let draft
+  if (direct) submit.textContent = 'Send to chat'
+
+  function render() {
+    const done = current === count
+    const total = accepted.filter(Boolean).length
+    draft = undefined
+    find('[data-compose]').hidden = true
+    find('[data-actions]').hidden = done
+    find('[data-overview]').hidden = !done
+    find('[data-navigation]').hidden = done || count === 1
+    find('[data-count]').textContent = total === count ? 'Review complete' : total + ' of ' + count + ' confirmed'
+    find('[data-back]').parentElement.hidden = current === 0
+    find('[data-skip]').parentElement.hidden = count === 1
+    find('[data-confirm]').textContent = current === count - 1 ? 'Looks right · Finish' : 'Looks right · Next'
+    if (!done) {
+      menu.selectedIndex = 0
+      find('[data-progress]').textContent = 'Decision ' + (current + 1) + ' of ' + count
+    }
+    topics.forEach((topic, index) => {
+      topic.hidden = current !== index
+      const title = (accepted[index] ? '✓ ' : '') + titles[index]
+      menu.options[index + 1].textContent = title
+      links[index].nextElementSibling.querySelector('strong').textContent = accepted[index] ? 'Confirmed' : 'Open'
+      topic.querySelectorAll('input').forEach((input, i) => {
+        input.checked = selected[index] === i
+        document.getElementById(input.getAttribute('aria-controls')).hidden = !input.checked
+      })
+    })
+  }
+
+  function go(index) {
+    if (index < 0 || index > count) return
+    current = index
+    render()
+    save()
+  }
+
+  function save() {
+    host?.setWidgetState?.({privateContent:{current, accepted:[...accepted], selected:[...selected]}})?.catch(() => {})
+  }
+
+  function restore(state) {
+    const saved = state?.privateContent
+    if (!saved || !Number.isInteger(saved.current) || saved.current < 0 || saved.current > count) return
+    if (!Array.isArray(saved.accepted) || !Array.isArray(saved.selected)) return
+    if (!topics.every((topic, i) => typeof saved.accepted[i] === 'boolean' &&
+        Number.isInteger(saved.selected[i]) && topic.querySelectorAll('input')[saved.selected[i]])) return
+    if (saved.current === current && topics.every((_, i) => saved.accepted[i] === accepted[i] && saved.selected[i] === selected[i])) return
+    current = saved.current
+    accepted = saved.accepted.slice(0, count)
+    selected = saved.selected.slice(0, count)
+    render()
+  }
+
+  menu.onchange = () => go(menu.selectedIndex - 1)
+  links.forEach((link, index) => { link.onclick = () => go(index) })
+  topics.forEach(topic => topic.querySelectorAll('input').forEach((input, i) => {
+    input.onchange = () => {
+      selected[current] = i
+      go(current)
+    }
+  }))
+  find('[data-back]').onclick = () => go(current - 1)
+  find('[data-skip]').onclick = () => {
+    accepted[current] = false
+    go(current + 1)
+  }
+  find('[data-confirm]').onclick = () => {
+    accepted[current] = true
+    go(current + 1)
+    if (current === count) links[0].focus()
+  }
+
+  const change = find('[data-change]')
+  change.onclick = () => {
+    const input = topics[current].querySelector('input:checked')
+    draft = input.id
+    find('[data-subject]').textContent = titles[current] + ' · ' + input.labels[0].textContent
+    copy.parentElement.hidden = true
+    editor.value = drafts.get(draft) ?? ''
+    submit.disabled = !editor.value.trim()
+    status.textContent = direct ? '' : 'Paste the copied reply into chat.'
+    find('[data-compose]').hidden = false
+    find('[data-actions]').hidden = true
+    editor.focus()
+  }
+  find('[data-cancel]').onclick = () => {
+    drafts.delete(draft)
+    render()
+    change.focus()
+  }
+  editor.oninput = () => {
+    copy.parentElement.hidden = true
+    drafts.set(draft, editor.value)
+    submit.disabled = !editor.value.trim()
+    status.textContent = ''
+  }
+  submit.onclick = async () => {
+    const note = editor.value.trim()
+    if (!note || submit.disabled) return
+    const before = draft
+    const subject = find('[data-subject]').textContent
+    const prompt = 'Walkthrough correction for “' + subject + '” (' + (current + 1) + ' of ' + count +
+      '). ' + note + ' Show the corrected example and continue the walkthrough from here.'
+    if (accepted[current]) {
+      accepted[current] = false
+      menu.options[current + 1].textContent = titles[current]
+      save()
+    }
+    submit.disabled = true
+    try {
+      if (direct) await host.sendFollowUpMessage({ prompt, title: 'Send this change to chat?' })
+      else await navigator.clipboard.writeText(prompt)
+      if (draft === before) status.textContent = direct ? 'Check the conversation for your reply.' : 'Copied. Paste into chat to send.'
+    } catch {
+      if (draft === before) {
+        copy.parentElement.hidden = false
+        copy.value = prompt
+        copy.select()
+        status.textContent = 'Copy the selected reply and paste it into chat.'
+      }
+    }
+    if (draft === before) submit.disabled = !editor.value.trim()
+  }
+
+  render()
+  restore(host?.widgetState)
+  window.addEventListener('openai:set_globals', event => restore(event.detail?.globals?.widgetState))
+})()
+</script>

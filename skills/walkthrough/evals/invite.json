@@ -1,0 +1,19 @@
+{
+  "title": "What happens when you click Invite?",
+  "recommendation": "Preview the guest list first. A wrong selection can reach 400 people.",
+  "steps": [
+    {
+      "label": "Preview first",
+      "example": "Select 400 guests → Invite → Review",
+      "result": "0 emails sent. Check the list or cancel."
+    },
+    {
+      "label": "Send immediately",
+      "example": "Select 400 guests → Invite → Send",
+      "result": "400 emails sent. You save a click and lose the chance to cancel."
+    }
+  ],
+  "details": {
+    "When does the app call the mail service?": "The preview waits for a separate Send click. Closing it makes zero calls."
+  }
+}
