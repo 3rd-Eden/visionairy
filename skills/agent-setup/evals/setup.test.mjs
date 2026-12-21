@@ -43,7 +43,7 @@ test('the first file links the live vision and every shipped skill once', async 
   const text = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
   assert.equal(text, preview.stdout);
   assert.match(text, /^Read \[VISION.md\]\(VISION.md\) before/);
-  assert.match(text, /\n\nLead replies with the direct answer or what needs the user’s attention: .*read and follow `walkthrough` before asking instead of listing options in prose\.\n\n## Choose a skill\n/);
+  assert.match(text, /\n\nPut completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure .*End the visible reply with the direct answer or only what needs the user’s attention: .*read and follow `walkthrough` before asking instead of listing options in prose\.\n\n## Choose a skill\n/);
   assert.doesNotMatch(text, /A project decision|\/Users\/|\$HOME|\.codex\/plugins/);
   for (const name of names) assert.equal(text.split('](' + '.agents/skills/' + name + '/SKILL.md)').length, 2, name);
   assert.equal(text.match(/\/SKILL.md\)/g).length, names.length);
@@ -64,7 +64,7 @@ test('partial install and plugin routes use only available names and portable li
   assert.equal(output.status, 0, output.stderr);
   const text = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
   assert.match(text, /\[writing-code\]\(.agents\/skills\/writing-code\/SKILL.md\)/);
-  assert.match(text, /^Lead replies with the direct answer or what needs the user’s attention:/);
+  assert.match(text, /^Put completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure/);
   assert.doesNotMatch(text, /VISION\.md|writing-tests|walkthrough|unrelated/);
   const remote = spawnSync(process.execPath, [join(folder, 'agent-setup/scripts/setup.mjs'), '--plan'], {
     cwd: root, env: { ...process.env, HOME: root }, encoding: 'utf8'
@@ -90,7 +90,7 @@ test('missing inputs, overrides, old evidence and links do not invite an overwri
   const result = run('--apply');
   assert.equal(result.status, 0, result.stderr);
   const visionOnly = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
-  assert.match(visionOnly, /^Read \[VISION.md\]\(VISION.md\)[^\n]+\n\nLead replies with the direct answer[^\n]+\n$/);
+  assert.match(visionOnly, /^Read \[VISION.md\]\(VISION.md\)[^\n]+\n\nPut completed work, verification receipts and background first[^\n]+\n$/);
   assert.doesNotMatch(visionOnly, /walkthrough|## Choose a skill/);
 });
 

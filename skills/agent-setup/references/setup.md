@@ -27,7 +27,7 @@ this paragraph before `## Choose a skill`. Append the final sentence
 only when `walkthrough` is available in the project or installed catalog.
 
 ```md
-Lead replies with the direct answer or what needs the user’s attention: open decisions, blockers and next actions. Put completed work, verification receipts and background in a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.
+Put completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. End the visible reply with the direct answer or only what needs the user’s attention: open decisions, blockers and next actions. When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.
 ```
 
 ## Route by task

@@ -63,7 +63,7 @@ for (const [name, trigger] of Object.entries(routes)) {
   }
 }
 if (blocks.length || rows.length) {
-  let reply = 'Lead replies with the direct answer or what needs the user’s attention: open decisions, blockers and next actions. Put completed work, verification receipts and background in a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request.';
+  let reply = 'Put completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. End the visible reply with the direct answer or only what needs the user’s attention: open decisions, blockers and next actions.';
   if (walkthrough) {
     reply += ' When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.';
   }

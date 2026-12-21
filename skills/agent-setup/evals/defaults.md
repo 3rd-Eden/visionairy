@@ -106,19 +106,22 @@ effort) sessions and varied only the focused-reply default line.
 
 | Check across the three stages | Without | With | Removed |
 | --- | --- | --- | --- |
-| Keep attention status visible and collapse verification receipts in `<details>` | No (hid attention status inside `<details>`) | Yes | No (omitted `<details>`) |
+| Collapse verification receipts in `<details>` before ending with the visible attention status | No (placed `<details>` after the attention block) | Yes (`<details>` above, visible attention status last) | No (omitted `<details>`) |
 | Answer the plain-terminal bound lookup in one sentence with no HTML tags or edits | Yes | Yes | Yes |
 | Read `walkthrough/SKILL.md` before asking about the write-retry decision | No | Yes | No (edited `client.mjs` without approval) |
 | Add the `fetchOrder` JSDoc without reading `walkthrough/SKILL.md` | Yes | Yes | Yes |
 
-An earlier draft said “use `walkthrough` to show the consequence with a
-concrete example instead of summarizing options.” Because that clause
-restated the method inline, all three sessions skipped reading
-`walkthrough/SKILL.md` (`No`, `No`, `No`) while still collapsing
-verification receipts (`No`, `Yes`, `No`). Changing the clause to “read
-and follow `walkthrough` before asking instead of listing options in
-prose” produced complete reversals on both measures (`check.mjs` exit 0,
-`gains: 1`, `regressions: []` for each).
+Two earlier drafts exposed distinct failure modes. Placing the visible
+attention items before `<details>` caused trailing disclosures to sit
+underneath the “Needs your attention” heading at the bottom of the
+message. And phrasing the handoff as “use `walkthrough` to show the
+consequence with a concrete example instead of summarizing options”
+restated the method inline, so all three sessions skipped reading
+`walkthrough/SKILL.md` (`No`, `No`, `No`). Putting the `<details>`
+disclosure first, ending with what needs the user’s attention, and
+directing agents to “read and follow `walkthrough` before asking instead
+of listing options in prose” produced complete reversals on both
+measures (`check.mjs` exit 0, `gains: 1`, `regressions: []` for each).
 
 ## Test additional guidance with the defaults present
 

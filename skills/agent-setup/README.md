@@ -34,11 +34,12 @@ evaluations or corrections. If you have a [project vision](../vision-and-scope/R
 the file opens with a link and a direction to read it before planning,
 changing, reviewing or explaining work. Change an ownership decision in
 the vision and the next agent sees the new decision. It also sets a
-focused reply default: keep direct answers, open decisions, blockers and
-next actions visible, fold completed work and verification receipts into
-`<details>` disclosures when HTML renders (or omit them in plain
-terminals), and read [Walkthrough](../walkthrough/README.md) before
-asking about an open plan or design choice.
+focused reply default: put completed work and verification receipts
+first inside `<details>` disclosures when HTML renders (or omit them in
+plain terminals), end the visible reply with direct answers, open
+decisions, blockers and next actions so the actionable items stay at the
+bottom of the message, and read [Walkthrough](../walkthrough/README.md)
+before asking about an open plan or design choice.
 
 The **Choose a skill** table maps requests to the Visionairy skills you
 installed. For example, “Write tests for this parser” leads to Writing
