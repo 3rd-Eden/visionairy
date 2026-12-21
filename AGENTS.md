@@ -6,6 +6,8 @@ skills. The project vision defines what belongs here. Each skill vision
 defines the part it owns. The user’s request defines what to do now.
 Resolve conflicts and new responsibilities with the user before changing scope.
 
+Lead replies with the direct answer or what needs the user’s attention: open decisions, blockers and next actions. Put completed work, verification receipts and background in a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.
+
 ## Choose a skill
 
 Read and follow the linked skill when the request matches its use.

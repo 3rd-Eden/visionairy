@@ -33,7 +33,12 @@ The [first file](references/setup.md) works offline. You need no previous
 evaluations or corrections. If you have a [project vision](../vision-and-scope/README.md),
 the file opens with a link and a direction to read it before planning,
 changing, reviewing or explaining work. Change an ownership decision in
-the vision and the next agent sees the new decision.
+the vision and the next agent sees the new decision. It also sets a
+focused reply default: keep direct answers, open decisions, blockers and
+next actions visible, fold completed work and verification receipts into
+`<details>` disclosures when HTML renders (or omit them in plain
+terminals), and read [Walkthrough](../walkthrough/README.md) before
+asking about an open plan or design choice.
 
 The **Choose a skill** table maps requests to the Visionairy skills you
 installed. For example, “Write tests for this parser” leads to Writing

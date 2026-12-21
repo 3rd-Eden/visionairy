@@ -34,6 +34,7 @@ for (const [index, task] of cases.entries()) {
     if (task.files['VISION.md']) {
       assert.match(lines.shift(), /^Read \[VISION\.md\]\(VISION\.md\) before you plan, change, review or explain work\./);
     } else assert(!doc.includes('](VISION.md)'));
+    assert.match(lines.shift(), /^Lead replies with the direct answer or what needs the user’s attention:/);
     assert.equal(lines.shift(), '## Choose a skill');
     assert.match(lines.shift(), /read and follow .*SKILL\.md/i);
     assert.equal(lines.shift(), '| Skill | When to use |');

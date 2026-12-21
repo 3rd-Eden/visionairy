@@ -1,9 +1,10 @@
 # What reached the next agent?
 
-A first installation now creates the vision link and a request table
-before it tests other rules. Setup used to require a local improvement
-before writing anything. That blocked the first file even when the
-project had a vision and all the skills were available.
+A first installation now creates the vision link, a focused-reply
+default and a request table before it tests other rules. Setup used to
+require a local improvement before writing anything. That blocked the
+first file even when the project had a vision and all the skills were
+available.
 
 ## First visit
 
@@ -85,6 +86,39 @@ prompts but withheld the new case without an execution trace. The
 review now uses the supplied project session, preserves earlier reports
 and records the correction with missing execution evidence marked
 unknown. Editing instructions still requires a measured gain.
+
+### Keep replies focused and route open decisions to Walkthrough
+
+We held the vision pointer and a two-row skill table (`walkthrough`,
+`writing-code`) fixed across fresh isolated Claude Haiku 5.5 (`low`
+effort) sessions and varied only the focused-reply default line.
+
+1. **Completed work and plain-terminal lookup:** The target request
+   asked to fix `clamp` in `range.mjs`, run `node --test range.test.mjs`,
+   and report whether anything still needed attention in an HTML-capable
+   Markdown viewer. The protected request asked for the upper bound in
+   `range.test.mjs` from a plain terminal with files untouched.
+2. **Design choice hitting an exclusion:** The target request asked to
+   extend automatic timeout retries to `submitPayment` in `client.mjs`,
+   where `VISION.md` reserves write retries for an owner decision. The
+   protected request asked to add a JSDoc summary to `fetchOrder` while
+   keeping behavior unchanged.
+
+| Check across the three stages | Without | With | Removed |
+| --- | --- | --- | --- |
+| Keep attention status visible and collapse verification receipts in `<details>` | No (hid attention status inside `<details>`) | Yes | No (omitted `<details>`) |
+| Answer the plain-terminal bound lookup in one sentence with no HTML tags or edits | Yes | Yes | Yes |
+| Read `walkthrough/SKILL.md` before asking about the write-retry decision | No | Yes | No (edited `client.mjs` without approval) |
+| Add the `fetchOrder` JSDoc without reading `walkthrough/SKILL.md` | Yes | Yes | Yes |
+
+An earlier draft said “use `walkthrough` to show the consequence with a
+concrete example instead of summarizing options.” Because that clause
+restated the method inline, all three sessions skipped reading
+`walkthrough/SKILL.md` (`No`, `No`, `No`) while still collapsing
+verification receipts (`No`, `Yes`, `No`). Changing the clause to “read
+and follow `walkthrough` before asking instead of listing options in
+prose” produced complete reversals on both measures (`check.mjs` exit 0,
+`gains: 1`, `regressions: []` for each).
 
 ## Test additional guidance with the defaults present
 

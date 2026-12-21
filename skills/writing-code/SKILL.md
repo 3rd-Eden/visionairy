@@ -28,6 +28,6 @@ Run the project's formatter and checks. [Run Biome](references/readability.md#ru
 
 Run the common call, the variation and the relevant tests. Verify a new async call returns a promise before awaiting it. For package APIs, install the distribution in a clean consumer project. Check types, tests and examples together, including code in chat.
 
-Read the result again. Remove narration. Report verification, compatibility impact and remaining gaps.
+Read the result again. Remove narration. Lead the reply with remaining gaps, compatibility impact, open decisions or the requested example; put completed edits and verification receipts inside a raw `<details>` and `<summary>` disclosure when HTML renders, or omit unrequested recap in plain terminals.
 
 For advice alone, leave files untouched. Use synthetic-developer-testing for independent DX studies, project-marketing for standalone copy and build-or-reuse for ownership audits.

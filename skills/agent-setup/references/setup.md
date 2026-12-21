@@ -20,6 +20,16 @@ local. Skip absent documents and unrelated visions inside installed
 skills or fixtures. A request to create a vision belongs to
 `vision-and-scope`.
 
+## Keep replies focused on open work
+
+Whenever `AGENTS.md` includes a vision link or installed routes, include
+this paragraph before `## Choose a skill`. Append the final sentence
+only when `walkthrough` is available in the project or installed catalog.
+
+```md
+Lead replies with the direct answer or what needs the user’s attention: open decisions, blockers and next actions. Put completed work, verification receipts and background in a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.
+```
+
 ## Route by task
 
 Read the installed names and paths. Use the [shipped trigger table](../scripts/setup.mjs)

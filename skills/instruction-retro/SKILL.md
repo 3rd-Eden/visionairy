@@ -38,4 +38,4 @@ For an interrupted addition, retry the checker with the original graded input. V
 
 When edits are requested, apply each supported addition with a tool. Read the resulting `AGENTS.md` and verify the exact line occurs once alongside the original text before reporting success.
 
-Routine reviews only add. Keep owner text, the vision link, installed skill routes and prior gains. A host that shows descriptions cannot retire a route for one that hides them. For explicit removal, follow the [retirement checks](references/replay.md#retire-a-line) for every supporting host, model, discovery mode and task. A different editor cannot retire their evidence.
+Routine reviews only add. Keep owner text, the vision link, the reply default, installed skill routes and prior gains. A host that shows descriptions cannot retire a route for one that hides them. For explicit removal, follow the [retirement checks](references/replay.md#retire-a-line) for every supporting host, model, discovery mode and task. A different editor cannot retire their evidence.

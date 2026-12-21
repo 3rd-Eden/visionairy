@@ -39,11 +39,13 @@ if (statSync('VISION.md', { throwIfNoEntry: false })?.isFile()) {
 const installed = [fileURLToPath(new URL('../../', import.meta.url)), join(homedir(), '.agents/skills')];
 const rows = [];
 let catalog = false;
+let walkthrough = false;
 for (const [name, trigger] of Object.entries(routes)) {
   const local = ['.agents/skills', '.claude/skills', '.codex/skills', 'skills']
     .map(root => root + '/' + name + '/SKILL.md').find(matches);
   if (!local && !installed.some(root => matches(join(root, name, 'SKILL.md')))) continue;
   if (!local) catalog = true;
+  if (name === 'walkthrough') walkthrough = true;
   const label = local ? '[' + name + '](' + local + ')' : '`' + name + '`';
   rows.push('| ' + label + ' | ' + trigger + ' |');
 
@@ -59,6 +61,13 @@ for (const [name, trigger] of Object.entries(routes)) {
       return false;
     }
   }
+}
+if (blocks.length || rows.length) {
+  let reply = 'Lead replies with the direct answer or what needs the user’s attention: open decisions, blockers and next actions. Put completed work, verification receipts and background in a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request.';
+  if (walkthrough) {
+    reply += ' When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.';
+  }
+  blocks.push(reply);
 }
 if (rows.length) {
   blocks.push('## Choose a skill');
