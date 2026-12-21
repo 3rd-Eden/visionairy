@@ -64,6 +64,16 @@ A broad review now [looks for avoidable work](references/experience.md#find-avoi
 
 This applies [Blackwell and Green’s work on notation](https://www.lri.fr/~mbl/ENS/FONDIHM/2013/papers/BlackwellGreen-CDsChapter.pdf) to the distance between the developer’s task and the code they must write. [Clarke and Becker](https://www.ppig.org/files/2003-PPIG-15th-clarke.pdf) examined the work developers have to do just to prepare an API call. The [handoff test](references/sessions.md#test-the-handoff-of-a-successful-result) checks both directions. Can someone express the requirement directly? Can another developer recover it from the result?
 
+## How much does a developer have to read?
+
+A release command prints “Done.” The editor sends three alerts. The log says the build is private until someone confirms it. Can the developer tell whether customers have the release?
+
+[Check the whole interaction](references/communication.md#what-needs-attention-now), from the first instruction to the next safe action. Include the guide, interface, terminal, notifications and assistant replies. Count visible words, interruptions and trips to the log separately. Try recovering from a failure and finding the evidence again.
+
+A developer reading in a second language might switch between the guide and a translation. Someone using a quiet mode might still get interrupted by editor alerts. Ask what helps them work. A count of messages alone cannot tell you whether anyone lost focus or understood the result.
+
+For the defaults an agent receives before it starts, see [Agent Setup](../agent-setup/README.md#what-needs-my-attention). To compare what agents generate, use [Writing Agent Evals](../writing-agent-evals/README.md).
+
 ## Worked example
 
 We built Dawn, a disposable Node package that reads a scene and previews its title and duration. A title card can last zero minutes. We used fresh Codex sessions with GPT-6.2 Astra, Node 24.9.0 and TypeScript 5.9.3. The participants had the installed package and its README. A separate reviewer checked their work. The three developer personas had separate tasks. A9 provided the assistant’s answer for B2. E3 tested a name prediction separately. These are simulations and direct measurements. No human took part.

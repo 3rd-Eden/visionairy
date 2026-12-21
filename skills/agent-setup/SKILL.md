@@ -23,9 +23,10 @@ Check the target root, applicable parent and package instructions, overrides and
 From that root run `node <agent-setup-dir>/scripts/setup.mjs --apply`, using the directory of this SKILL.md. Use `--plan` for a preview or chat-only request. Read back the file. For a different layout or a host without Node, use the [installation and scope rules](references/setup.md) to complete it in the editor.
 
 - If `VISION.md` exists, open with “Read [VISION.md](VISION.md) before you plan, change, review or explain work.” Keep ownership in that document. The request determines what to do now. Ask before changing scope. Omit a missing link.
+- Keep the [reply defaults](references/setup.md#keep-replies-focused-on-open-work) before the table. Preserve explicit preferences for progress and detail. Check that the file covers interruptions and requires a visible outcome. With the evidence closed, a reader must see each unresolved item and its consequence. A clean run needs no warning. Include the decision handoff only when `walkthrough` is available. Keep a request for this turn out of team instructions.
 - Under “Choose a skill”, direct agents to read the matching SKILL.md. Include one short request trigger per installed Visionairy skill. Verify project-relative links or use installed names for plugin paths. Distinguish setup from review and software tests from agent evaluations.
 
-Keep both defaults when one editor shows no gain. Never invent local evidence for them. Continue with project discovery.
+Keep these defaults when one editor shows no gain. Never invent local evidence for them. Continue with project discovery.
 
 Distinguish skills shipped with the project from those available only to you. Flag any route a fresh checkout cannot supply and recommend bundling that skill for the team. Do not install it.
 

@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const skills = join(import.meta.dirname, '../..');
+const attention = JSON.parse(await readFile(join(import.meta.dirname, 'attention.json')));
+const disclosure = JSON.parse(await readFile(join(import.meta.dirname, 'disclosure.json')));
 const source = join(skills, 'agent-setup/scripts/setup.mjs');
 
 async function project(t) {
@@ -43,15 +45,21 @@ test('the first file links the live vision and every shipped skill once', async 
   const text = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
   assert.equal(text, preview.stdout);
   assert.match(text, /^Read \[VISION.md\]\(VISION.md\) before/);
+  const instructions = text.split('\n\n## Choose a skill')[0].split('\n\n').at(-1);
+  const root = await readFile(join(skills, '../AGENTS.md'), 'utf8');
+  const fallback = await readFile(join(skills, 'agent-setup/references/setup.md'), 'utf8');
+  assert.match(instructions, /read and follow `walkthrough` before asking/);
+  assert.ok(root.includes('\n\n' + instructions + '\n\n## Choose a skill'));
+  assert.ok(fallback.includes('\n' + instructions + '\n```'));
   assert.doesNotMatch(text, /A project decision|\/Users\/|\$HOME|\.codex\/plugins/);
   for (const name of names) assert.equal(text.split('](' + '.agents/skills/' + name + '/SKILL.md)').length, 2, name);
   assert.equal(text.match(/\/SKILL.md\)/g).length, names.length);
   assert.match(text, /agent-setup\/SKILL.md\).*first AGENTS.md/);
   assert.match(text, /instruction-retro\/SKILL.md\).*existing/);
   assert.deepEqual((await readdir(cwd)).sort(), ['.agents', 'AGENTS.md', 'VISION.md']);
-  await writeFile(join(cwd, 'AGENTS.md'), text + 'Owner edit.\n');
+  await writeFile(join(cwd, 'AGENTS.md'), text + 'Send only the final result.\n');
   assert.notEqual(run('--apply').status, 0);
-  assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), text + 'Owner edit.\n');
+  assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), text + 'Send only the final result.\n');
 });
 
 test('partial install and plugin routes use only available names and portable links', async function subset(t) {
@@ -63,7 +71,9 @@ test('partial install and plugin routes use only available names and portable li
   assert.equal(output.status, 0, output.stderr);
   const text = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
   assert.match(text, /\[writing-code\]\(.agents\/skills\/writing-code\/SKILL.md\)/);
-  assert.doesNotMatch(text, /VISION.md|writing-tests|unrelated/);
+  assert.match(text, /^Put completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure/);
+  assert.deepEqual(text.split('\n').slice(1, 3), [attention.line, disclosure.line]);
+  assert.doesNotMatch(text, /VISION\.md|writing-tests|walkthrough|unrelated/);
   const remote = spawnSync(process.execPath, [join(folder, 'agent-setup/scripts/setup.mjs'), '--plan'], {
     cwd: root, env: { ...process.env, HOME: root }, encoding: 'utf8'
   });
@@ -87,7 +97,9 @@ test('missing inputs, overrides, old evidence and links do not invite an overwri
   await rm(join(cwd, 'AGENTS.md'));
   const result = run('--apply');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), /^Read \[VISION.md\]\(VISION.md\)[^\n]+\n$/);
+  const visionOnly = await readFile(join(cwd, 'AGENTS.md'), 'utf8');
+  assert.equal(visionOnly, attention.baseline + attention.line + '\n' + disclosure.line + '\n');
+  assert.doesNotMatch(visionOnly, /walkthrough|## Choose a skill/);
 });
 
 test('replay the full installation, add a measured rule once and retain the defaults', async function replay(t) {

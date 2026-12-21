@@ -52,6 +52,83 @@ routes. On a project that owned transmission, an agent implemented and
 tested the change in four tool calls with the link. Both runs without
 the link took five calls.
 
+## What needs my attention?
+
+You asked the agent to check a release. You look up from another task.
+Can you tell whether it can ship without reading the test log?
+
+<details>
+<summary>What passed and where to find the log</summary>
+
+The package manifest passed validation. The release report in
+`build/report.txt` lists the checks and their exit codes.
+
+</details>
+
+**Hold the release.** The archive is missing, so the restore check
+could not run. Supply `sample.zip` and rerun the release checks.
+
+That is how a reply can look in a viewer that supports
+`<details>` and `<summary>`. The evidence comes first, folded up.
+The decision stays visible at the bottom. In a plain terminal you
+get the decision without the HTML. Ask for the log when you want it.
+
+### What if the tests pass but the work is incomplete?
+
+“179 tests passed” can be true while three evaluations still need
+attention. Close the disclosure. Can you name each open case and
+tell what went wrong? A [previous reply](evals/hidden-cases.md)
+left even the count inside. Here is the part that should stay visible.
+
+> The replay passed 18 of 21 cases. Synthetic Developer Testing
+> missed `fit` and `counterexamples`. In `marketing`, the README
+> rewrite stopped for vision approval.
+
+When every check passes and nothing remains open, a short confirmation
+is enough. The [regression test](evals/README.md#check-the-closed-reply)
+checks both outcomes.
+
+### Why put this in AGENTS.md?
+
+The first interruption can happen before the agent opens a skill.
+A host that loads `AGENTS.md` at startup can supply the preference
+even when it shows only skill names. The [default](references/setup.md#keep-replies-focused-on-open-work)
+asks the agent to interrupt for decisions, blockers and risks that
+need action now. Some hosts require progress messages. In that case
+the agent can keep them short. For a design choice that needs you,
+[Walkthrough](../walkthrough/README.md) can show the consequence
+with an example when installed.
+
+### Why give people control?
+
+- **Language.** If English is your second language, every update can
+  mean switching from code to translation and back.
+- **Accessibility.** Dyslexia, difficulty focusing or visual fatigue
+  can make a wall of text hard to scan. You can ask for less reading
+  without explaining a disability or defending how well you read.
+- **Interruptions.** Each alert can pull you out of another task.
+  With several agents running, even short updates add up.
+- **Autonomy.** You can delegate the work and still choose when to
+  check the evidence. A failed or skipped check stays in view.
+- **Context.** Closing a disclosure saves screen space. Its contents
+  still use tokens. A link to an existing report avoids generating
+  the same material twice.
+
+Try either request for one task. Neither changes the team’s file.
+
+> Work quietly. Interrupt me only if you need a decision. When you
+> finish, give me one sentence and a link to the report.
+
+> Tell me when each migration finishes. Show the before and after
+> values for every field in the final reply.
+
+The [comparison](evals/defaults.md#how-much-did-the-agent-ask-us-to-read)
+counts messages, visible words and output tokens separately.
+[Synthetic Developer Testing](../synthetic-developer-testing/README.md#how-much-does-a-developer-have-to-read)
+checks the same question across guides, interfaces and tools.
+
+## Which project rules help?
+
 Start with the work a contributor does here. A customer asking how
 to use a package can expose a gap in its documentation. A contributor
 changing that package faces a different decision. Only the latter
@@ -94,8 +171,8 @@ tests still passed. Comparing the sample to the generator caught the error.
 
 ## What you keep
 
-- `AGENTS.md` contains the vision link when available, the skill table
-  and a separate section for project rules that helped. A maintainer
+- `AGENTS.md` contains the vision link when available, reply preferences,
+  the skill table and a separate section for project rules that helped. A maintainer
   should be able to tell when each rule applies, what to do and which
   failure it prevents. Test that wording before adding it.
 - For measured additions, `AGENTS.md.evals.json` records which environments

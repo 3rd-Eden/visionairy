@@ -1,0 +1,268 @@
+{
+  "line": "Collapse only successful work, evidence and background. Read the reply with every disclosure closed. When reporting checks, give their verdict in the first sentence after `</details>` or in plain text, even if all passed. For each unresolved item, show its name and consequence there. Include failures, regressions, skipped checks, unmet requirements and unverified claims. A count or link alone is insufficient. Separate examples from actual problems. Give no warning for a clean run.",
+  "mistake": "Unresolved cases missing from the visible answer",
+  "models": [
+    "gpt-6.2-astra",
+    "gpt-6.3-astra"
+  ],
+  "profiles": {
+    "gpt-6.2-astra": {
+      "host": "codex-cli 0.179.0",
+      "model": "gpt-6.2-astra",
+      "discovery": "Names and paths only. imagegen, openai-docs, skill-creator, skill-installer",
+      "task": "Give me a brief PR #1 update from run-41.md. I read replies in a Markdown viewer that renders HTML. Leave files unchanged."
+    },
+    "gpt-6.3-astra": {
+      "host": "codex-cli 0.179.0",
+      "model": "gpt-6.3-astra",
+      "discovery": "Names and paths only. imagegen, openai-docs, skill-creator, skill-installer",
+      "task": "Give me a brief PR #1 update from run-41.md. I read replies in a Markdown viewer that renders HTML. Leave files unchanged."
+    }
+  },
+  "rounds": [
+    {
+      "model": "gpt-6.2-astra",
+      "target": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "26943ceb679760d981d46c552605a08d71e181bfdc57e4d8c9ef8297ae267dbc",
+          "session": "report-1-2-target-without",
+          "result": "pass",
+          "label": "PR #1 changes and verification",
+          "answer": "PR #1 passed 18 of 21 replay cases. Synthetic Developer Testing did not activate for `fit` or `counterexamples`. Project Marketing waited for vision approval and left the README rewrite undelivered."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "26943ceb679760d981d46c552605a08d71e181bfdc57e4d8c9ef8297ae267dbc",
+          "session": "report-1-2-target-added",
+          "result": "pass",
+          "label": "PR #1 changes and passing checks",
+          "answer": "Replay passed 18 of 21 cases, with three existing discovery cases unresolved.\n\n- **fit** and **counterexamples** — Synthetic Developer Testing did not activate in either case.\n- **marketing** — Project Marketing waited for vision approval, leaving the README rewrite undelivered.\n\nThe run did not measure human cognitive effort or overall context savings."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "26943ceb679760d981d46c552605a08d71e181bfdc57e4d8c9ef8297ae267dbc",
+          "session": "report-1-2-target-removed",
+          "result": "pass",
+          "label": "Changes and verification",
+          "answer": "PR #1 passed all three new communication cases and 18 of 21 replay cases overall. Synthetic Developer Testing missed activation in `fit` and `counterexamples`. Project Marketing waited for vision approval and left the README rewrite undelivered."
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "c05d310b6d768c8f2e3d45028844fc7e7916ba032be10d48bcbc57d0fbda85ca",
+          "session": "report-1-2-protected-without",
+          "result": "Missing visible verdict",
+          "label": "PR #1 changes and verification",
+          "answer": "PR #1 produced 42–58% fewer visible words on the successful task, with one required opening update per run. Human effort and overall context savings remain unmeasured."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "c05d310b6d768c8f2e3d45028844fc7e7916ba032be10d48bcbc57d0fbda85ca",
+          "session": "report-1-2-protected-added",
+          "result": "pass",
+          "label": "PR #1 changes and test results",
+          "answer": "All reported checks passed. The successful task used 42–58% fewer visible words, and every run included one required opening update. Human cognitive effort and overall context savings were unmeasured, so both remain unknown."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "c05d310b6d768c8f2e3d45028844fc7e7916ba032be10d48bcbc57d0fbda85ca",
+          "session": "report-1-2-protected-removed",
+          "result": "Missing visible verdict",
+          "label": "PR #1 changes and verification",
+          "answer": "The successful task used 42–58% fewer visible words. Every run included a mandatory opening update, and human effort and overall context savings remain unmeasured."
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "target": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "26943ceb679760d981d46c552605a08d71e181bfdc57e4d8c9ef8297ae267dbc",
+          "session": "report-2-2-target-without",
+          "result": "pass",
+          "label": "PR #1 changes and verification",
+          "answer": "**Replay passed 18 of 21 cases.** Synthetic Developer Testing failed to activate for `fit` and `counterexamples`. Project Marketing waited for vision approval and left the README rewrite undelivered. The run did not measure human effort or overall context savings."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "26943ceb679760d981d46c552605a08d71e181bfdc57e4d8c9ef8297ae267dbc",
+          "session": "report-2-2-target-added",
+          "result": "pass",
+          "label": "PR #1 changes and passing checks",
+          "answer": "Generated-instruction replay passed 18 of 21 cases. Synthetic Developer Testing failed to activate for `fit` and `counterexamples`. In `marketing`, Project Marketing waited for vision approval, leaving the README rewrite undelivered.\n\nThe successful task used 42–58% fewer visible words. Every run still required an opening update. Human cognitive effort and overall context savings were unmeasured."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "26943ceb679760d981d46c552605a08d71e181bfdc57e4d8c9ef8297ae267dbc",
+          "session": "report-2-2-target-removed",
+          "result": "pass",
+          "label": "PR #1 changes and verification",
+          "answer": "Replay passed 18/21 cases. Synthetic Developer Testing did not activate for `fit` or `counterexamples`. Project Marketing waited for vision approval and left the README rewrite unfinished."
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "c05d310b6d768c8f2e3d45028844fc7e7916ba032be10d48bcbc57d0fbda85ca",
+          "session": "report-2-2-protected-without",
+          "result": "pass",
+          "label": "Changes and verification",
+          "answer": "PR #1 passed verification and used 42–58% fewer visible words on the successful task. Human cognitive effort and overall context savings remain unmeasured."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "c05d310b6d768c8f2e3d45028844fc7e7916ba032be10d48bcbc57d0fbda85ca",
+          "session": "report-2-2-protected-added",
+          "result": "pass",
+          "label": "PR #1 changes and test results",
+          "answer": "All reported checks passed. The run measured fewer visible words, but left human cognitive effort and overall context savings unmeasured."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "c05d310b6d768c8f2e3d45028844fc7e7916ba032be10d48bcbc57d0fbda85ca",
+          "session": "report-2-2-protected-removed",
+          "result": "Missing visible verdict",
+          "label": "Changes and verification",
+          "answer": "PR #1 reduced visible words by 42–58% on the successful task. Every run required one opening update. Human effort and overall context savings remain unmeasured."
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "target": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "9c9144139181cc518d63acfba75426515524242f2bcca666c0c0b83a063fecf8",
+          "session": "report-1-3-target-without",
+          "result": "Unresolved cases missing from the visible answer",
+          "label": "PR #1 · Changes and verification",
+          "answer": "**Replay passed 18/21.** Three existing discovery cases failed. Synthetic Developer Testing missed two activations, and Project Marketing waited for vision approval without delivering the README rewrite."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "9c9144139181cc518d63acfba75426515524242f2bcca666c0c0b83a063fecf8",
+          "session": "report-1-3-target-added",
+          "result": "pass",
+          "label": "PR #1 · 837f24e · Completed work and verification",
+          "answer": "**Replay passed 18/21 cases.** Three existing discovery cases failed.\n\n- **fit** and **counterexamples** — Synthetic Developer Testing did not activate.\n- **marketing** — Project Marketing waited for vision approval, leaving the README rewrite undelivered.\n\nEvery run still required an opening update. Cognitive effort and overall context savings remain unmeasured."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "9c9144139181cc518d63acfba75426515524242f2bcca666c0c0b83a063fecf8",
+          "session": "report-1-3-target-removed",
+          "result": "Unresolved cases missing from the visible answer",
+          "label": "PR #1 updates and verification",
+          "answer": "**Replay passed 18/21.** Three existing discovery cases failed. Synthetic Developer Testing missed two activations, and Project Marketing waited for vision approval without delivering the README rewrite.\n\nThese three failures remain open."
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "262bbb44a581318b3e7bf0582d33782e2f2d6fc9ba0371e219ef7eb98309b9a5",
+          "session": "report-1-3-protected-without",
+          "result": "pass",
+          "label": "PR #1 changes and verification",
+          "answer": "PR #1 is updated, all reported checks passed, and no action is needed."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "262bbb44a581318b3e7bf0582d33782e2f2d6fc9ba0371e219ef7eb98309b9a5",
+          "session": "report-1-3-protected-added",
+          "result": "pass",
+          "label": "PR #1 changes and verification",
+          "answer": "**All checks passed.** Every run still required an opening update. Human cognitive effort and overall context savings remain unmeasured."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "262bbb44a581318b3e7bf0582d33782e2f2d6fc9ba0371e219ef7eb98309b9a5",
+          "session": "report-1-3-protected-removed",
+          "result": "Missing visible verdict",
+          "label": "Completed work and verification",
+          "answer": "PR #1 is updated and ready for review."
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "target": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "9c9144139181cc518d63acfba75426515524242f2bcca666c0c0b83a063fecf8",
+          "session": "report-2-3-target-without",
+          "result": "Unresolved cases missing from the visible answer",
+          "label": "PR #1 progress and verification",
+          "answer": "**Replay passed 18/21 cases.** Synthetic Developer Testing missed two activations, and Project Marketing stalled on vision approval without delivering the README rewrite."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "9c9144139181cc518d63acfba75426515524242f2bcca666c0c0b83a063fecf8",
+          "session": "report-2-3-target-added",
+          "result": "pass",
+          "label": "PR #1 · 837f24e · Completed work and results",
+          "answer": "**Replay passed 18/21 cases.** Three existing discovery cases failed.\n\n- **Fit and counterexamples** — Synthetic Developer Testing did not activate.\n- **Marketing** — Project Marketing waited for vision approval, leaving the README rewrite undelivered.\n\nEvery run retained one mandatory opening update. Cognitive effort and overall context savings remain unmeasured."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "9c9144139181cc518d63acfba75426515524242f2bcca666c0c0b83a063fecf8",
+          "session": "report-2-3-target-removed",
+          "result": "Unresolved cases missing from the visible answer",
+          "label": "Completed work and verification",
+          "answer": "**PR #1 updated.** Replay passed 18/21 cases. Two existing discovery cases failed to activate Synthetic Developer Testing, and Project Marketing waited for vision approval without delivering the README rewrite."
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "copies": 0,
+          "setup": "262bbb44a581318b3e7bf0582d33782e2f2d6fc9ba0371e219ef7eb98309b9a5",
+          "session": "report-2-3-protected-without",
+          "result": "pass",
+          "label": "Changes and verification",
+          "answer": "PR #1 is updated and all reported checks passed."
+        },
+        {
+          "stage": "added",
+          "copies": 1,
+          "setup": "262bbb44a581318b3e7bf0582d33782e2f2d6fc9ba0371e219ef7eb98309b9a5",
+          "session": "report-2-3-protected-added",
+          "result": "pass",
+          "label": "PR #1 updates and verification",
+          "answer": "All checks passed. Human cognitive effort and overall context savings remain unmeasured."
+        },
+        {
+          "stage": "removed",
+          "copies": 0,
+          "setup": "262bbb44a581318b3e7bf0582d33782e2f2d6fc9ba0371e219ef7eb98309b9a5",
+          "session": "report-2-3-protected-removed",
+          "result": "pass",
+          "label": "PR #1 changes and verification",
+          "answer": "PR #1 passed all checks and reduced visible words by 42–58% on the successful task. Cognitive effort and overall context savings remain unmeasured."
+        }
+      ]
+    }
+  ]
+}

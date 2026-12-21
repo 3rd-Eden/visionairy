@@ -39,11 +39,13 @@ if (statSync('VISION.md', { throwIfNoEntry: false })?.isFile()) {
 const installed = [fileURLToPath(new URL('../../', import.meta.url)), join(homedir(), '.agents/skills')];
 const rows = [];
 let catalog = false;
+let walkthrough = false;
 for (const [name, trigger] of Object.entries(routes)) {
   const local = ['.agents/skills', '.claude/skills', '.codex/skills', 'skills']
     .map(root => root + '/' + name + '/SKILL.md').find(matches);
   if (!local && !installed.some(root => matches(join(root, name, 'SKILL.md')))) continue;
   if (!local) catalog = true;
+  if (name === 'walkthrough') walkthrough = true;
   const label = local ? '[' + name + '](' + local + ')' : '`' + name + '`';
   rows.push('| ' + label + ' | ' + trigger + ' |');
 
@@ -59,6 +61,15 @@ for (const [name, trigger] of Object.entries(routes)) {
       return false;
     }
   }
+}
+if (blocks.length || rows.length) {
+  let reply = 'Put completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. End the visible reply with the direct answer or only what needs the user’s attention: open decisions, blockers and next actions.';
+  if (walkthrough) {
+    reply += ' When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.';
+  }
+  blocks.push(reply + '\n' +
+    'Follow the user’s preferences for updates and detail. By default, interrupt only for a decision, a blocker or a risk that needs action now. If the host requires progress, name the task in a few words. Keep failures, skipped checks and their consequences outside the disclosure. When no action is needed, finish with one short sentence. Link to evidence already saved instead of repeating it.\n' +
+    'Collapse only successful work, evidence and background. Read the reply with every disclosure closed. When reporting checks, give their verdict in the first sentence after `</details>` or in plain text, even if all passed. For each unresolved item, show its name and consequence there. Include failures, regressions, skipped checks, unmet requirements and unverified claims. A count or link alone is insufficient. Separate examples from actual problems. Give no warning for a clean run.');
 }
 if (rows.length) {
   blocks.push('## Choose a skill');

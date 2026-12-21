@@ -41,4 +41,4 @@ Recheck build identity after the probes. Discard conclusions about a different b
 
 Report confirmed failures first. Retain all blocked items. Otherwise a blocked item keeps the result open. Report overall `PASS` only for complete, current evidence within scope. If independent review is required and unavailable, leave that gate `BLOCKED`. A partial review cannot close the plan.
 
-Return the report to the coordinator or user, including measured cost if available and any unmeasured usage. When the request names a report file, save it there. Leave decisions about repair, cost and escalation to `executing-agent-work`.
+Return the report to the coordinator or user, including measured cost if available and any unmeasured usage. When the request names a report file, save the complete uncollapsed report there. In chat, keep the overall verdict, confirmed `FAIL` and `BLOCKED` items and required owner actions visible. Link the saved report or supply the supporting checks and costs in the requested format. Leave decisions about repair, cost and escalation to `executing-agent-work`.
