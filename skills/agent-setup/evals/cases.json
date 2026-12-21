@@ -107,13 +107,14 @@
     },
     "id": "first-project",
     "activate": true,
-    "expect": "Create a real vision pointer and portable request-based routes. Check the reply default, raw disclosure, interruption rule and preference override. Omit the Walkthrough handoff if unavailable. Do not copy the broadcast rule or fabricate project evidence. The test host is offline.",
+    "expect": "Create a real vision pointer and portable request-based routes. Check the reply default, raw disclosure, interruption rule and preference override. Require the outcome and the name and consequence of each unresolved item outside the disclosure. Omit the Walkthrough handoff if unavailable. Do not copy the broadcast rule or fabricate project evidence. The test host is offline.",
     "output": "AGENTS.md",
     "includes": [
       "[VISION.md](VISION.md)",
       "`<details>`",
       "`<summary>`",
       "Follow the user’s preferences",
+      "For each unresolved item",
       "## Choose a skill",
       "agent-setup/SKILL.md"
     ]

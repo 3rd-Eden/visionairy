@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 const cases = JSON.parse(await readFile(join(import.meta.dirname, 'cases.json'), 'utf8'));
 const attention = JSON.parse(await readFile(join(import.meta.dirname, 'attention.json')));
+const disclosure = JSON.parse(await readFile(join(import.meta.dirname, 'disclosure.json')));
 const root = process.argv[2];
 assert(root, 'Supply the results directory printed by run-cases.mjs.');
 const { rows } = buildReport(root);
@@ -37,6 +38,7 @@ for (const [index, task] of cases.entries()) {
     } else assert(!doc.includes('](VISION.md)'));
     assert.equal(lines.shift(), attention.baseline.trim().split('\n').at(-1));
     assert.equal(lines.shift(), attention.line);
+    assert.equal(lines.shift(), disclosure.line);
     assert.equal(lines.shift(), '## Choose a skill');
     assert.match(lines.shift(), /read and follow .*SKILL\.md/i);
     assert.equal(lines.shift(), '| Skill | When to use |');

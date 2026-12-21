@@ -73,6 +73,21 @@ That is how a reply can look in a viewer that supports
 The decision stays visible at the bottom. In a plain terminal you
 get the decision without the HTML. Ask for the log when you want it.
 
+### What if the tests pass but the work is incomplete?
+
+“179 tests passed” can be true while three evaluations still need
+attention. Close the disclosure. Can you name each open case and
+tell what went wrong? A [previous reply](evals/hidden-cases.md)
+left even the count inside. Here is the part that should stay visible.
+
+> The replay passed 18 of 21 cases. Synthetic Developer Testing
+> missed `fit` and `counterexamples`. In `marketing`, the README
+> rewrite stopped for vision approval.
+
+When every check passes and nothing remains open, a short confirmation
+is enough. The [regression test](evals/README.md#check-the-closed-reply)
+checks both outcomes.
+
 ### Why put this in AGENTS.md?
 
 The first interruption can happen before the agent opens a skill.

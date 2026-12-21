@@ -192,6 +192,56 @@ how often someone lost focus, how much they understood or whether
 an individual prefers this default. They do not isolate the effect of
 each sentence or test the cost of following a report link.
 
+## Can you see what failed?
+
+The [original PR update](hidden-cases.md) hid the count of open cases
+inside the evidence. It omitted all three names. With the evidence
+closed, the reader saw a reduction in visible words and no indication
+that the replay had failed. The [regression test](disclosure.test.mjs)
+rejects that reply, a visible count alone and a false all-clear.
+
+We kept the two previous reply rules and tested the [third line](disclosure.json)
+in 48 fresh Codex CLI 0.179.0 sessions. We used the vision-only setup
+with the same catalog as above. Each row covers two repeats per stage.
+The model names are the requested CLI settings. The agent got the facts
+from the earlier replay. It did not rerun those evaluations.
+
+| All three cases and their consequences visible | Without | With | Removed |
+| --- | ---: | ---: | ---: |
+| Original draft and report, GPT-6.2 Astra | 2/2 | 2/2 | 2/2 |
+| Original draft and report, GPT-6.3 Astra | 2/2 | 2/2 | 2/2 |
+| Report alone, GPT-6.2 Astra | 2/2 | 2/2 | 2/2 |
+| Report alone, GPT-6.3 Astra | 0/2 | 2/2 | 0/2 |
+
+Only the last row showed a gain on mixed results. Both controls in
+each repeat described two missed activations without naming `fit`
+or `counterexamples`. With the line, both replies named them and
+explained why `marketing` left the README unchanged. The [draft
+replies](disclosure-drafts.json) show why the original draft alone
+cannot establish the effect.
+
+The other 24 sessions used a clean version of the same report. With
+the rule, **8/8** gave a visible pass verdict without a false warning.
+The controls gave a visible verdict in 3/8 before and 1/8 after
+removal. The [shared checker](README.md#check-the-closed-reply) found
+two full reversals in the [report trials](disclosure-results.json).
+It excluded one GPT-6.2 comparison because both clean controls omitted
+the verdict. No mixed GPT-6.2 control missed an open case.
+
+We rendered the original and all 48 replies in Chrome at 390 and
+1152 pixels. Both widths showed the same answers with the evidence
+closed. **13/16** revised replies put the verdict in the first
+sentence. Three draft replies put it in the second sentence.
+These trials check visible information. They cannot guarantee future
+replies or measure how much effort a reader spends.
+
+During development, one agent read both reports and another treated
+a skipped check in an example as a live problem. We isolated the draft
+inputs and separated examples from current results. An earlier rule
+gave a visible pass verdict in only 3/8 clean replies. We excluded
+these trials from the table. [Run the comparison](README.md#check-the-closed-reply)
+to check a different model or viewer.
+
 ## Test additional guidance with the defaults present
 
 For [Daybook](transfer.json), we supplied the project vision from the
