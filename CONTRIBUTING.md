@@ -52,6 +52,15 @@ Add the guide to the root table under the responsibility it serves. Each [animat
 
 Use Node.js 24. Run `npm ci` in the repository root to install `acp-evals@2.0.0` from npm. Run `npm test` to check the graders and the local ACP fixture offline.
 
+GitHub runs the offline tests and authoring checks on pull requests and
+pushes to main. The offline checks build the discovery fixtures without
+a sign-in. They cannot establish which skill a live agent will open.
+
+For changes to the skill router or the handoff between developer studies
+and README editing, run `npm run test:discovery` with a signed-in Codex
+ACP adapter. Inspect the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing)
+and include the activation, bypass and task results in the review.
+
 Run the authoring checks from the repository root.
 
 ```sh

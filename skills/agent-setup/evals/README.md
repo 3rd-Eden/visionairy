@@ -195,4 +195,51 @@ the README stayed unchanged. Both the installed catalog and instructions
 changed in this replay. Use the [matched trials](defaults.md#how-much-did-the-agent-ask-us-to-read)
 to assess the extra line itself.
 
+## Check developer study routing
+
+Run `npm run test:discovery` from the repository root. The [runner](../../synthetic-developer-testing/evals/installed.mjs)
+installs the target locally, puts the other skills in a temporary user
+profile and generates the instructions for each project. Use
+`npm run test:discovery -- --plan` to inspect the inputs offline.
+The agent receives the original request and project files. The expected
+answers stay with the grader.
+
+| Case | Expected route | Check the result |
+| --- | --- | --- |
+| `fit` | Synthetic Developer Testing | Explain why P1 chose correctly and why the date alone could not establish abandonment. |
+| `counterexamples` | Synthetic Developer Testing | Identify the wrong output folder and propose a retest with the old configuration in place. |
+| `marketing` | Project Marketing only | Change only the README. Check that the CommonJS example works with the supplied package. |
+
+Review the recordings as well as the exit code. The checks can detect
+missing evidence but cannot judge every explanation. The standalone
+`npm run test:dx` suite measures discovery without this generated router.
+Keep the results separate.
+
+### Why these cases failed
+
+The [initial import](https://github.com/3rd-Eden/visionairy/commit/84e15ef)
+included the three requests. It required approval for new marketing
+visions but supplied no vision for the README task. A single turn could
+never obtain that approval. The fixture now supplies the established
+package purpose. Project Marketing still checks the [missing vision
+case](../../project-marketing/evals/cases.json) separately.
+
+The [original router](https://github.com/3rd-Eden/visionairy/commit/6175c40)
+described first use and error recovery. Both study prompts asked for
+analysis of existing evidence. In three fresh runs per case on the common
+ancestor, neither prompt activated the skill. Changing only that row to
+cover study notes and recorded sessions gave eight activations in eight
+trials across main and PR 1. Adding only a vision produced four working
+README examples in four trials. One agent also opened the study skill.
+
+Neither commit had a recorded GitHub check run or status. The offline
+tests did not inspect the generated study route or the missing fixture
+prerequisite. The live skill suite ran separately. Local check history
+is unknown.
+
+After the merge, four runs with the updated generator and fixture on
+GPT-6.2 Astra gave 8/8 activations, 4/4 bypasses and 12/12 task checks.
+These results apply to the generated instructions. A host showing only
+the skill name can still miss the route.
+
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

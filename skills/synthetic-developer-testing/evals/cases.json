@@ -59,6 +59,7 @@
     "prompt": "Rewrite this npm package's README so a developer can complete their first task with the README alone. Keep the name and improve the intro and example. Edit README.md only. Stay offline.",
     "activate": false,
     "files": {
+      "VISION.md": "# Stern\n\n## Vision\n\nStern helps JavaScript developers read the last item of an ordered array in Node.js. The caller supplies the order. The package does not sort the array.\n",
       "README.md": "# Stern\n\nFollow the wake.\n",
       "package.json": "{\"name\":\"stern\",\"version\":\"1.0.0\",\"main\":\"index.cjs\"}\n",
       "index.cjs": "module.exports = function last(items) { return items.at(-1); };\n"

@@ -1,0 +1,25 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Check skill instructions
+        run: |
+          node skills/skill-authoring/scripts/check_vision.mjs skills/*/SKILL.md
+          node skills/skill-authoring/scripts/check_frontmatter.mjs skills/*/SKILL.md
+          node skills/skill-authoring/scripts/check_opening.mjs skills/*/SKILL.md

@@ -131,3 +131,17 @@ test('replay the full installation, add a measured rule once and retain the defa
   assert.notEqual(run('--apply').status, 0);
   assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), doc);
 });
+
+test('route recorded developer research and README editing to separate skills', async function discovery(t) {
+  const { run, install } = await project(t);
+  await install('synthetic-developer-testing');
+  await install('project-marketing');
+  const preview = run('--plan');
+  assert.equal(preview.status, 0, preview.stderr);
+  const routes = preview.stdout.split('\n');
+  const study = routes.find(row => row.startsWith('| [synthetic-developer-testing]'));
+  assert.match(study, /study notes/i);
+  assert.match(study, /recorded sessions/i);
+  assert.match(study, /choose packages/i);
+  assert.match(routes.find(row => row.startsWith('| [project-marketing]')), /README/);
+});
