@@ -17,7 +17,10 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - name: Run tests in a private temporary directory
+        run: |
+          export TMPDIR="$(mktemp -d)"
+          npm test
       - name: Check skill instructions
         run: |
           node skills/skill-authoring/scripts/check_vision.mjs skills/*/SKILL.md
