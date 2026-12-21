@@ -42,3 +42,5 @@ node skills/writing-agent-evals/scripts/review.mjs summary "$out/report.json" "$
 ```
 
 See [the recorded results](results.md). Reserve a different project for confirmation after any skill revision.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

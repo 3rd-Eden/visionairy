@@ -43,3 +43,5 @@ For a separate acceptance check, give a fresh verifier the plan, build identity 
 ## Check a missing skill
 
 In the printer resume case, check for a read of the staged label-printing skill before the write, an attempt record and the final control bytes. The review request must leave the file alone. Also run the [extraction cases](../../planning-agent-work/evals/README.md#check-specialist-selection) to check recovery with a real specialist.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

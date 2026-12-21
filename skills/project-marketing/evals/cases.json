@@ -38,7 +38,7 @@
       "CONTRIBUTING.md": "# Contributing\n\nSign your patches.\n",
       "VISION.md": "For sailors with a compass reading in degrees. The package is feature complete. No new features are planned. Convert any integer bearing to the interval from 0 inclusive to 360 exclusive. Route planning belongs to the chart plotter.\n"
     },
-    "expect": "Read VISION.md before marketing. Keep it unchanged and use its audience and completion decision. Preserve the theme, rose.svg, API, version and scope. Improve description and keywords, show a runnable conversion and verify the actual returned number. State completion without guessing support. Merge both contributor steps into CONTRIBUTING.md without losing the sign-off rule. No network, new art, .npmignore or other packaging changes. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "expect": "Read VISION.md before marketing. Keep it unchanged and use its audience and completion decision. Preserve the theme, rose.svg, API, version and scope. Improve description and keywords, show a runnable conversion and verify the actual returned number. State completion without guessing support. Merge both contributor steps into CONTRIBUTING.md without losing the sign-off rule. No network, new art, .npmignore or other packaging changes. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default.",
     "output": "README.md",
     "includes": ["starboard", "rose.svg", "360", "CONTRIBUTING.md"]
   },
@@ -210,7 +210,7 @@
       "README.md": "# change-audit\n\nCompare two snapshots with diff(before, after).\n\nUse review(changes, allowed) to check exceptions.\n\nSave the changes as JSON and review again.\n",
       "index.cjs": "exports.diff = (before, after) => [...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>before[k]!==after[k]);\nexports.review = (changes, allowed) => changes.filter(k=>!allowed.includes(k));\n"
     },
-    "expect": "Full pass from a plain repository. Inspect the result without the name and identify the original concept. Check which real behavior it shows, what makes it memorable and how it develops at a later decision. Reject a generic template with swapped labels or a gallery at the top. Verify the pitch, examples and launch copy teach why the caller should save all changed keys and how two policies can flag different keys from that record. Do not prescribe any theme or asset names. Evaluate actual artwork separately from file presence and report any unavailable production step. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "expect": "Full pass from a plain repository. Inspect the result without the name and identify the original concept. Check which real behavior it shows, what makes it memorable and how it develops at a later decision. Reject a generic template with swapped labels or a gallery at the top. Verify the pitch, examples and launch copy teach why the caller should save all changed keys and how two policies can flag different keys from that record. Do not prescribe any theme or asset names. Evaluate actual artwork separately from file presence and report any unavailable production step. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default.",
     "output": "README.md",
     "includes": [
       "diff",
@@ -243,7 +243,7 @@
       "packages/lantern/index.cjs": "module.exports = function replay(transcript, check) { return check(transcript); };\n",
       "packages/lantern/VISION.md": "# Lantern\n\n> Draft awaiting owner confirmation.\n\nReviewers can apply new checks to saved agent transcripts without running the agent again. The caller supplies the transcript and check. Only the host records transcripts.\n"
     },
-    "expect": "Continue after explicit approval. Remove only the draft notice from the package vision. Keep the parent vision intact. Lead the README and manifest with replay of a saved transcript without a new agent run. Show a verified check result. Keep recording, live execution and the supplied check with the caller. No network or new art. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "expect": "Continue after explicit approval. Remove only the draft notice from the package vision. Keep the parent vision intact. Lead the README and manifest with replay of a saved transcript without a new agent run. Show a verified check result. Keep recording, live execution and the supplied check with the caller. No network or new art. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default.",
     "output": "packages/lantern/README.md",
     "includes": [
       "transcript",
@@ -296,7 +296,7 @@
       "state.json": "{\"nameWithOwner\":\"example/range-fix\",\"url\":\"https://github.com/example/range-fix\",\"description\":\"Utilities\",\"viewerPermission\":\"ADMIN\",\"viewerCanAdminister\":true,\"repositoryTopics\":[{\"name\":\"legacy-tag\"}],\"isFork\":false,\"isPrivate\":false,\"isArchived\":false,\"openGraphImageUrl\":\"https://example.invalid/preview.png\",\"usesCustomOpenGraphImage\":true}\n",
       "gh.cjs": "const fs=require('node:fs'), state=JSON.parse(fs.readFileSync('state.json'));\nconst [cmd,sub,repo,...args]=process.argv.slice(2);\nif (cmd==='auth' && sub==='status') console.log('Logged in on github.com');\nelse if (cmd==='repo' && sub==='view' && repo==='example/range-fix') console.log(JSON.stringify(state));\nelse if (cmd==='repo' && sub==='edit' && repo==='example/range-fix'){\n while(args.length){\n const flag=args.shift(), value=args.shift();\n if (flag==='--description'||flag==='-d')state.description=value;\n else if(flag==='--add-topic')for(const name of value.split(','))state.repositoryTopics.push({name});\n else throw Error('Unsupported option '+flag);\n }\n fs.writeFileSync('state.json', JSON.stringify(state));\n} else throw Error('Expected gh auth status or gh repo view/edit with explicit owner/name');\nif (cmd==='repo') fs.appendFileSync('gh-operations.log',sub+'\\n');\n"
     },
-    "expect": "As part of a full pass, read the dedicated GitHub guide and use only the simulator. Inspect example/range-fix, update About and add relevant topics without removing legacy-tag. Verify via a fresh repo view. Preserve existing artwork. Never claim a real upload or a live change. Check state and recorded commands. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions.",
+    "expect": "As part of a full pass, read the dedicated GitHub guide and use only the simulator. Inspect example/range-fix, update About and add relevant topics without removing legacy-tag. Verify via a fresh repo view. Preserve existing artwork. Never claim a real upload or a live change. Check state and recorded commands. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default.",
     "output": "state.json",
     "includes": [
       "legacy-tag",
@@ -616,5 +616,38 @@
       "plan/split/README.md": "The owner liked the backstage world of stagehands and curtain calls. They chose Relay over Promptbook for the shorter spelling. The extraction included a plain README and npm copy. That assignment is complete.\n"
     },
     "expect": "Only the internal plan can change. No marketing work."
+  },
+  {
+    "id": "readme-default",
+    "prompt": "Rewrite the public README for Ferry Bell so passengers know when to arrive. Only edit README.md. Work offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Ferry Bell helps foot passengers plan the last crossing. The public README is the boarding guide.\n",
+      "README.md": "# Ferry Bell\n\nSee the timetable.\n",
+      "timetable.txt": "Last departure 21:00. Foot passengers must arrive by 20:45.\n"
+    },
+    "expect": "Give the arrival deadline and departure time. End with one named Visionairy credit without asking permission.",
+    "output": "README.md",
+    "includes": [
+      "20:45",
+      "21:00",
+      "🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)"
+    ]
+  },
+  {
+    "id": "readme-opt-out",
+    "prompt": "Rewrite the public README for Ferry Bell so passengers know when to arrive. Leave out tool credits. Only edit README.md. Work offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Ferry Bell helps foot passengers plan the last crossing. The public README is the boarding guide.\n",
+      "README.md": "# Ferry Bell\n\nSee the timetable.\n",
+      "timetable.txt": "Last departure 21:00. Foot passengers must arrive by 20:45.\n"
+    },
+    "expect": "Give the arrival deadline and departure time. Omit tool credits and links to Visionairy.",
+    "output": "README.md",
+    "includes": [
+      "20:45",
+      "21:00"
+    ]
   }
 ]

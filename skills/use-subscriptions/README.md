@@ -262,3 +262,5 @@ The NVIDIA example used `POST https://integrate.api.nvidia.com/v1/chat/completio
 - **Sourcegraph Cody** — [End of life](https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence)
 
 </details>
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

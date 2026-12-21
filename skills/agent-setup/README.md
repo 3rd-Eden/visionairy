@@ -192,3 +192,5 @@ testing another agent behavior, see [Writing Agent Evals](../writing-agent-evals
 
 See [experiments 11–16](evals/experiments.md) for what changed and which
 results need more evidence.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

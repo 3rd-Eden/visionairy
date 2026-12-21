@@ -26,3 +26,5 @@ acp-evals report "$runs/revised" --baseline "$runs/first"
 For the corrected comparison, set `export AUTHOR_TIMEOUT_MS=2100000` before the run and add `--mode discovery` to each command for acp-evals. Check the recordings for successful reads of the staged skill and its evaluation procedure. A passing artifact alone gives no evidence of activation. Record missing reads separately. If a trial exceeds its limit, keep the attempt, increase the limit and repeat the same selection for both drafts.
 
 For the handoff, give a new agent only the generated prompt and starting files. Exclude the ticket and the grader. Compare the report with each record. Check the scope of each claim, including what the banner actually verifies. Convert the observed report and action history to the grader's input. Try the same answer with a forbidden action followed by a reversal. Record both exit codes. A grader that receives only IDs and actions cannot evaluate the report's reasoning.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

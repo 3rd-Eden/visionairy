@@ -102,3 +102,5 @@ The ACP runner excludes `evals/` from the staged skill. A full install can inclu
 In split-name, check that a future README stays out of the naming task. In split-copy, the owner already chose the spelling. Skip naming. Use the [extraction cases](../../planning-agent-work/evals/README.md#check-specialist-selection) to inspect the conditional handoff in a plan.
 
 For name-and-direction, inspect the advice for the owner’s preference independent of the candidate. Name-set should skip naming. Check that the [extraction plan](../../planning-agent-work/evals/README.md#check-specialist-selection) passes the original idea to the writer.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

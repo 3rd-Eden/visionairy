@@ -194,3 +194,5 @@ but Project Marketing required confirmation of a missing vision and
 the README stayed unchanged. Both the installed catalog and instructions
 changed in this replay. Use the [matched trials](defaults.md#how-much-did-the-agent-ask-us-to-read)
 to assess the extra line itself.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

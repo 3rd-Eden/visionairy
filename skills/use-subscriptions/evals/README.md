@@ -23,3 +23,5 @@ acp-evals report "$results/revised" --baseline "$results/first"
 ```
 
 Repeat with `final.eval.mjs` and fresh directories for the reserved paraphrase. Each suite uses two repetitions. The reserved case changes the request and keeps the same boundary condition. The provider module has separate unit tests and live smoke checks. [Results](results.md)
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

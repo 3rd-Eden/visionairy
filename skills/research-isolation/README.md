@@ -41,3 +41,5 @@ If someone already saw an answer, keep the useful evidence. A reviewer who repro
 [Writing Agent Evals](../writing-agent-evals/README.md) checks what the agent actually did with the brief. [Synthetic Developer Testing](../synthetic-developer-testing/README.md) checks what a developer could accomplish with the resources you supplied. For a second opinion on an existing proposal, give [Adversarial](../adversarial/README.md) the proposal itself.
 
 [Run the evaluations](evals/README.md) to see whether a stated preference can sway a conclusion and whether new evidence changes it. The [research review](RESEARCH.md) describes the studies, their limits and a result the second researcher missed.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

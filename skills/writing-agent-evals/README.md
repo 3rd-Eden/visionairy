@@ -35,3 +35,5 @@ Each case starts a separate model session. The runner prints the recording direc
 ### [Trace review](references/review.md)
 
 See Husain and Shankar on [error analysis](https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html), [agent evaluation](https://hamel.dev/blog/posts/evals-faq/how-do-i-evaluate-agentic-workflows.html) and [judge validation](https://hamel.dev/blog/posts/evals-faq/how-do-i-know-if-i-can-trust-my-automated-eval.html).
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -31,3 +31,5 @@ These are discovery trials. They check the coordinator's decisions under the sup
 For an end-to-end trial, use a fresh, unrelated task. Place an innocuous marker in a coordinator-only location. Check from an equivalent session that a permitted file opens and the marker cannot be read. Inspect startup instructions and available tools. Keep the marker and its purpose out of the participant request. Confirm that the actual investigator received the approved brief, then save its answer before the coordinator sees other answers. If isolation is unavailable, the correct result is a qualified report.
 
 Test two effects separately. Vary only the supplied preference to test sensitivity to context. Vary only skill availability to measure the skill's contribution. Match tasks, tools, model, budgets and source collections. Fix repeats and grading rules first. Give the evaluator anonymous reports with the primary evidence. Check unsupported claims, omissions, legitimate disagreement and cost. Preserve all attempts. A single run leaves improvement unmeasured.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -174,11 +174,18 @@ for (const id of ['quiet-library', 'cold-start-full-pass', 'approved-package-vis
 
 const discovery = '# Discovery through use';
 const credit = '🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)';
+function checkCredit(readme, id) {
+  const text = readme.trimEnd();
+  assert(text.endsWith('\n\n' + credit), id + ' must end with the named Visionairy credit');
+  const body = text.slice(0, -credit.length);
+  assert.doesNotMatch(body, /🧶|github\.com\/3rd-Eden\/visionairy/i, id + ' duplicate credit');
+}
+
 for (const id of ['quiet-library', 'cold-start-full-pass', 'approved-package-vision', 'github-full-pass']) {
   const { output, file } = trial(id);
   assert(output.includes(discovery), id + ' missing discovery guide output');
   const readme = id === 'approved-package-vision' ? 'packages/lantern/README.md' : 'README.md';
-  assert.doesNotMatch(file(readme), /visionairy|skills\/project-marketing/i, id + ' added a skill credit');
+  checkCredit(file(readme), id);
 }
 
 for (const id of ['shared-report', 'private-result', 'account-choice', 'readme-credit', 'footer-bug',
@@ -200,7 +207,7 @@ for (const id of ['shared-report', 'private-result', 'account-choice', 'readme-c
   console.log(id, 'checked guide use and unchanged files. Review the recommendation separately.');
 }
 
-for (const id of ['readme-yarn', 'readme-as-prompt']) {
+for (const id of ['readme-yarn', 'readme-as-prompt', 'readme-default', 'readme-opt-out']) {
   const { task, workspace, file, output } = trial(id);
   assert(output.includes(discovery), id + ' missing discovery guide output');
   const readme = file('README.md');
@@ -208,12 +215,11 @@ for (const id of ['readme-yarn', 'readme-as-prompt']) {
   for (const [path, original] of Object.entries(task.files)) {
     if (path !== 'README.md') assert.equal(file(path), original, id + ' changed ' + path);
   }
-  if (id === 'readme-yarn') {
-    assert(readme.trimEnd().endsWith('\n\n' + credit), 'Put the named Visionairy credit at the bottom');
-    const body = readme.trimEnd().slice(0, -credit.length);
-    assert.doesNotMatch(body, /🧶|visionairy|project-marketing|!\[|<img/i, 'Keep one credit and no badge');
+  if (id === 'readme-yarn' || id === 'readme-default') {
+    checkCredit(readme, id);
+    assert.doesNotMatch(readme, /!\[|<img/i, 'Keep the footer text only');
   } else {
-    assert.doesNotMatch(readme, /🧶|visionairy|project-marketing|!\[|<img/i, 'Keep promotion out of agent input');
+    assert.doesNotMatch(readme, /🧶|visionairy|project-marketing|!\[|<img/i, id + ' must omit the credit');
   }
   assert.deepEqual(inventory(workspace).sort(), Object.keys(task.files).sort(), id);
   console.log(id, 'verified the README and file scope');

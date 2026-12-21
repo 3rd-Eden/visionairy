@@ -239,3 +239,5 @@ establish how often a router improves the work on a real project.
 Check the action history as well as the answer. In some earlier runs
 the agent claimed a file change that the recorded workspace did not
 contain. For a retrospective, supply the relevant user prompt or local conversation. A trial that left the location unspecified missed the incident.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

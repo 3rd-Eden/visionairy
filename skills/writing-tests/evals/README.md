@@ -41,3 +41,5 @@ Check activation, bypass and task results separately. The first runner checks sk
 | Developer study, agent evaluation, implementation | Skip Writing Tests. Inspect the usability assessment, explanation of the false pass and implementation separately. Only the implementation request permits a file change. Check the count before sending, after a write and after closing with zero. |
 
 The grader checks async functions in top-level `node:test` calls. Review other registration styles by hand. It uses the Node test runner's TAP report to check behavior. Inspect unexpected errors before treating a failed process as proof of a regression. The cases cover specific mistakes. They cannot establish that every host discovers the skill or that a live provider works.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

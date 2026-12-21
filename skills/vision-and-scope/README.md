@@ -66,3 +66,5 @@ When [Project Marketing](../project-marketing/README.md) requests a vision, the 
 Once the vision is ready, ask [Agent Setup](../agent-setup/README.md) to connect it to future sessions.
 
 > Set up AGENTS.md for this repo.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

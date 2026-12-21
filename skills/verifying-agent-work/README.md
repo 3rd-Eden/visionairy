@@ -44,3 +44,5 @@ A file can pass every test even when the worker skipped a required review. The v
 Use [Writing Tests](../writing-tests/README.md) to add a regression case, [Adversarial](../adversarial/README.md) to challenge a change or [Synthetic Developer Testing](../synthetic-developer-testing/README.md) to see where a new caller gets stuck.
 
 [Run the evaluations](evals/README.md) to check a correct release, a hidden side effect and a missing package.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

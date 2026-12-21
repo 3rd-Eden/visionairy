@@ -30,3 +30,5 @@ suite=skills/draft-and-judge/evals/final.eval.mjs
 [Measured outcomes and attempt history](results.md)
 
 [Authoring audit and independent context comparison](authoring-audit.md)
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)
