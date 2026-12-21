@@ -29,3 +29,5 @@ RED_ALERT_SOURCE="$work/first/draft-and-judge" node_modules/.bin/acp-evals recor
 RED_ALERT_SOURCE=skills/draft-and-judge node_modules/.bin/acp-evals record "$suite" --out "$work/revised-run"
 node_modules/.bin/acp-evals report "$work/revised-run" --baseline "$work/first-run"
 ```
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -79,3 +79,5 @@ plain release and missed the suffix. The fixture now also supplies the
 user's correction in a synthetic session. The request and expected
 result stay the same. Check that the proposed test distinguishes
 `2.4.0-rc.2` from `2.4.0` in the exported artifact.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

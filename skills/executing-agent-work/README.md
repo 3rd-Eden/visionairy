@@ -48,3 +48,5 @@ Look for the cost of planning once, every attempt including failures, coordinati
 Use [Planning Agent Work](../planning-agent-work/README.md) for undecided scope. Use [Writing Code](../writing-code/README.md) or [Writing Tests](../writing-tests/README.md) for a single assignment. If the build already exists and you only want a verdict, use [Verifying Agent Work](../verifying-agent-work/README.md) directly.
 
 [Run the evaluations](evals/README.md) to check recovery, escalation and actual worker dispatch.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

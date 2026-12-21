@@ -21,3 +21,5 @@ In each activation case, compare all files with the starting project. Only the r
 ## Check the attempt record
 
 The three printer builds have the same valid bytes. Check that the report separates product behavior from required use. A prior attempt leaves the current check blocked, a complete record of omission fails it and a current host load with the correct byte check passes. The design question needs no release verdict.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

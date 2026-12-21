@@ -20,3 +20,5 @@ node docs/animations/render.mjs
 To render only the two examples that share a layout, run `node docs/animations/render.mjs fresh-session verify`. The reference renders use macOS with Helvetica Neue and Menlo.
 
 Watch a full loop. Check the text on a narrow screen and inspect the still with reduced motion enabled. Keep the decision and its consequence in the surrounding prose so the reader can follow the example without playing the animation.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

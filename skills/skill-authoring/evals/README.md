@@ -146,3 +146,5 @@ node run.mjs consumer explicit "$run/consumer" --model "$MODEL" --harness codex 
 Repeat with the second model. Each run saves its prompt, ACP events, process status, elapsed time, and workspace. The runner applies the same checks to author outputs and runs the mutation grader for fresh consumer outputs. For discovery, inspect events for a body read or explicit activation. A correct answer alone gives no activation evidence. Existing account-level skills may remain visible. Record them and any unavailable usage metrics in the comparison.
 
 The acp-evals package handles trial setup and evidence capture for both skills and AGENTS.md. The [delivery case](delivery.eval.mjs) runs the eleven delivery checks with and without a repository instruction file. Run `npx acp-evals record skills/skill-authoring/evals/delivery.eval.mjs --out "$results/delivery"` from the repository root.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

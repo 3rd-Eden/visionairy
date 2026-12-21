@@ -43,3 +43,5 @@ For a separate local check, give the helper a new destination outside the projec
 ```sh
 node skills/walkthrough/scripts/preview.mjs /tmp/invite-example.html < skills/walkthrough/evals/invite.json
 ```
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

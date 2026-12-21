@@ -332,3 +332,5 @@ from this repository. The root npm manifest is for development tools.
 
 [Contributing](CONTRIBUTING.md) covers the test suite, how to reproduce
 the evaluations and where to find the failed attempts.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

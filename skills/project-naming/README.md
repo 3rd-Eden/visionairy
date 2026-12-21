@@ -91,3 +91,5 @@ The [npm guidelines](https://docs.npmjs.com/package-name-guidelines/) favor desc
 Choosing a new spelling can leave the original theme intact. The agent keeps your reason for the name separate from the references you liked along the way.
 
 Choosing a name can be the last step. If you also asked for public copy, the agent passes the exact spelling, public story, family link and description to [Project Marketing](../project-marketing/README.md). [Planning Agent Work](../planning-agent-work/README.md) can save that handoff for a later worker. Keep private details out. To test whether developers can find the package from a task description, use [Synthetic Developer Testing](../synthetic-developer-testing/README.md).
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

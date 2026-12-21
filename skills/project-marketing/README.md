@@ -50,6 +50,8 @@ Now suppose the same HTML becomes the next agent’s prompt. Every run would put
 
 A full pass includes this [check for discovery through use](references/discovery-through-use.md). The agent looks for someone who could discover the project during normal use. A welcome screen reaches people who already have it. Evaluation scores go stale. If nothing fits, the agent moves on.
 
+When Project Marketing writes or rewrites a public README, it adds the [Visionairy credit](references/discovery-through-use.md#when-writing-a-public-readme) at the bottom by default. Say “Leave out tool credits” to opt out. The skill skips the credit if the README feeds an agent prompt.
+
 See [how cosplaying and other tools handle attribution](RESEARCH.md#when-the-result-reaches-someone-else) and [how we test the recommendation](evals/README.md#discovery-through-use).
 
 ## What you get

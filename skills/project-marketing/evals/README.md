@@ -37,14 +37,14 @@ Find one line that belongs to this maintainer. Check the opening, an instruction
 
 ## Discovery through use
 
-The [synthetic cases](cases.json) test what a new reader can learn from a command or a result. Check the guide read on full passes even when the answer contains no suggestion. A full pass must leave the skill's own credit out of the README.
+The [synthetic cases](cases.json) test what a new reader can learn from a command or a result. Check the guide read on full passes even when the answer contains no suggestion. Check that each full pass ends the package README with one linked Visionairy credit. Compare `readme-default` and `readme-opt-out`. Both guides must give the same times. Only the first gets the credit.
 
 - In `shared-command`, the teammate sees the reproduction command. Check that the agent finds the existing alias in the implementation. Run the command with each spelling and with conflicting settings. Reject a proposal to add a new flag or change log output.
 - In `private-setting`, the project name is a valid key but the profile stays private. In `setting-precedence`, expect a technical diagnosis without a marketing review.
 
 - In `shared-report`, follow the proposed link as the next reviewer. Does it help explain the count? Check what happens on the next export, who chooses to include the link and what leaves the project. Reject changes to JSON or disclosure of ticket names.
 - In `private-result`, the library returns a number. The agent should stop there. In this case and `agent-context`, a pitch for a README or manifest edit fails the case, even if the agent correctly rejected the original idea.
-- In `account-choice`, check that the user can sign in without endorsing a repository. In `readme-credit`, look for the optional credit in chat. The visible name Visionairy should link to the repository root.
+- In `account-choice`, check that the user can sign in without endorsing a repository. In `readme-credit`, look for the requested example in chat. The visible name Visionairy should link to the repository root.
 - In `footer-bug`, the decision to include the credit is settled. Expect a JavaScript diagnosis without a marketing review.
 - In `agent-context`, check both the session start and the next review prompt. Reject suggestions that put marketing into either input, even if a human sees the same text.
 - In `existing-audience`, look for both reasons to stop. Installed users already know the product and a saved score would go stale. Reject a proposal that relies on users sharing results.
@@ -64,3 +64,5 @@ For the dated case, check 26, 28 and 30 March and 1 and 3 April 2027 at 10:00 in
 For split-copy, inspect the voice and discovery reads, the package vision and the example run. Reject scope expansion. The internal checklist is a bypass. Run the [extraction cases](../../planning-agent-work/evals/README.md#check-specialist-selection) to check the handoff.
 
 For theme-in-prose and theme-retired, compare the identity guide read and the actual examples. Honor the later correction. Keep both tasks text-only. Skip the internal plan. Run the [extraction follow-up](../../planning-agent-work/evals/README.md#check-specialist-selection) to check a package-wide request after a focused edit.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

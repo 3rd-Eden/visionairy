@@ -41,3 +41,5 @@ Check these sources when you update the local instructions.
 - [Grok Build](references/grok.md) — [Grok CLI](https://docs.grok.com/build/cli/reference) · [Headless mode](https://docs.grok.com/build/cli/headless-scripting)
 - [Model identity](references/model-identity.md) — [Status line fields](https://code.claude.com/docs/en/statusline) · [Model settings](https://code.claude.com/docs/en/model-config)
 - [OpenCode](references/opencode.md) — [OpenCode CLI](https://opencode.ai/docs/cli/)
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

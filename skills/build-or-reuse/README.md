@@ -49,3 +49,5 @@ Search the individual operations before leaving a gap open. Check the exact rele
 If we can’t find an adapter, we still have a missing adapter. How did that suddenly become our business logic?
 
 A registry match only identifies a candidate. Verify how its API behaves at the caller, including failures and cleanup. Record the evidence for each function in the audit.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

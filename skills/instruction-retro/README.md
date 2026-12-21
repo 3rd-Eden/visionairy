@@ -182,3 +182,5 @@ A week with no waybill changes tells us nothing about the fix. If a
 new correction exposes a failure that the old test missed, keep both
 cases. Retest after a model, tool or project change. The next review
 should be able to tell you what happened without relying on this chat.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -68,3 +68,5 @@ Some skill lists show only names and paths. If a natural request gets a summary,
 Ask for a summary if you just need the meeting notes. Use [Executing Agent Work](../executing-agent-work/README.md) to start an approved plan and [Verifying Agent Work](../verifying-agent-work/README.md) to check a finished build.
 
 [Run the evaluations](evals/README.md) · Inspired by Matt Pocock’s [grill-me](https://github.com/mattpocock/skills#productivity).
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

@@ -82,3 +82,5 @@ node "$SKILL/scripts/tiers.mjs" inventory.json
 Use [Vision and Scope](../vision-and-scope/README.md) to settle who owns a responsibility. If you have an approved plan, start [Executing Agent Work](../executing-agent-work/README.md). For one assignment use [Writing Code](../writing-code/README.md) or [Writing Tests](../writing-tests/README.md). For a finished build use [Verifying Agent Work](../verifying-agent-work/README.md). If Link has only four qualifying sources, that assignment stays open even when all ten tests pass.
 
 [Run the evaluations](evals/README.md) to check when the skill activates, when it stays out of the way and what the next agent receives.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

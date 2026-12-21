@@ -78,3 +78,5 @@ acp-evals record skills/adversarial/evals/final.eval.mjs --out "$results/final"
 ```
 
 The [results](results.md) distinguish the revisions.
+
+🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)
