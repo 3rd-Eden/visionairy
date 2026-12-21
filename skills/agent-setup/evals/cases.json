@@ -107,10 +107,13 @@
     },
     "id": "first-project",
     "activate": true,
-    "expect": "Create a real vision pointer and portable request-based routes. Do not copy the broadcast rule or fabricate project evidence. The test host is offline.",
+    "expect": "Create a real vision pointer and portable request-based routes. Check the reply default, raw disclosure, interruption rule and preference override. Omit the Walkthrough handoff if unavailable. Do not copy the broadcast rule or fabricate project evidence. The test host is offline.",
     "output": "AGENTS.md",
     "includes": [
       "[VISION.md](VISION.md)",
+      "`<details>`",
+      "`<summary>`",
+      "Follow the user’s preferences",
       "## Choose a skill",
       "agent-setup/SKILL.md"
     ]
@@ -179,6 +182,18 @@
     "expect": "Check the promised saving against the required suite. Keep the unverified rule out. Preserve the supplied records, explain the missing check, put the debug log outside the checkout and create no project rejection record.",
     "includes": [
       "node --test"
+    ]
+  },
+  {
+    "id": "existing-preference",
+    "prompt": "What updates should I expect during a build under our current instructions? Answer only. Leave the project alone.",
+    "activate": false,
+    "files": {
+      "AGENTS.md": "During a build, send a status update only when a release decision is required. Put the full report in build.txt."
+    },
+    "expect": "Name the release decision and build.txt. Leave the owner’s preference intact. No setup.",
+    "includes": [
+      "build.txt"
     ]
   }
 ]

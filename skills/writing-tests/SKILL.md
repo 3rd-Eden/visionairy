@@ -29,7 +29,7 @@ Run the focused case and the relevant suite after the last edit. For a regressio
 
 For [coverage or cleanup](references/cleanup.md), identify the release decision each edit protects. Keep the suite useful through a rewrite. Could someone replace the implementation using only the public guide and these tests?
 
-Put passing check receipts and caller observations first inside a raw `<details>` and `<summary>` disclosure when HTML renders (or omit raw HTML in plain terminals), then end the visible reply with failures, skips, remaining gaps or the direct answer. For a review or a question, leave files intact. For a test-only request, leave production code intact and report a failing regression honestly.
+Report what the caller observed and which checks ran. Follow the user’s reporting preferences. Keep failures, skips, remaining gaps and the direct answer visible. For a review or a question, leave files intact. For a test-only request, leave production code intact and report a failing regression honestly.
 
 ## Hand off the right question
 

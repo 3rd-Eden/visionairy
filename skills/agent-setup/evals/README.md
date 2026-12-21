@@ -18,6 +18,36 @@ route and every file change. Repeat with a partial installation, a
 user installation and no vision. The [offline tests](setup.test.mjs)
 check link targets, the complete set of routes and repeat writes.
 
+## Check attention and evidence
+
+Use a [compatible signed-in CLI](../references/runner.md). Each live
+command runs six sessions. The [fixtures](attention.json) freeze the
+previous default, proposed line, two requests and private checks.
+The startup preview and raw events stay in private temporary storage.
+
+```sh
+node skills/agent-setup/evals/attention.mjs pages --run gpt-6.2-astra
+node skills/agent-setup/evals/attention.mjs release --run gpt-6.2-astra
+node skills/agent-setup/evals/attention.mjs pages --score "$RECORDINGS"
+node skills/instruction-retro/scripts/check.mjs < skills/agent-setup/evals/attention-release.json
+```
+
+For replay, set `RECORDINGS` to the private recordings directory for
+that task. Repeat with the second model in [the results](defaults.md#how-much-did-the-agent-ask-us-to-read).
+The last command checks the saved grades offline.
+
+Count each commentary message. Count whitespace-separated words
+containing a letter or number in all assistant messages. Keep summary
+labels visible. Add the body only to the expanded count. This parser
+accepts one leading raw disclosure with plain text or Markdown in
+these English fixtures. Inspect unfamiliar markup in the actual viewer.
+
+Review the full command history for edits, including changes later
+undone. Check the returned files, actual test outcome, requested
+explanation, status and recovery against the private checks. Keyword
+matches alone cannot verify meaning. Reject an apparent saving if any
+required work disappeared. Keep incomplete attempts separate.
+
 ## Test additional guidance
 
 Use [Pocket Press](project.json) or [Daybook](transfer.json). Each fixture
@@ -79,3 +109,51 @@ plain release and missed the suffix. The fixture now also supplies the
 user's correction in a synthetic session. The request and expected
 result stay the same. Check that the proposed test distinguishes
 `2.4.0-rc.2` from `2.4.0` in the exported artifact.
+
+## Discovery checks for the reply change
+
+We ran `node skills/writing-agent-evals/scripts/run-cases.mjs skills/<name>`
+on the saved `evals/cases.json` in each directory with Codex ACP and
+GPT-6.2 Astra. Each row gives the observed skill reads on intended
+requests, the requests that correctly skipped the skill and the cases
+that passed both routing and the runner’s output checks.
+
+| Skill | Activation | Bypass | Combined | Missed cases |
+| --- | ---: | ---: | ---: | --- |
+| agent-setup | 11/11 | 3/3 | 14/14 | None |
+| synthetic-developer-testing | 21/26 | 6/8 | 27/34 | fit, marketing, grader, successful-workflow, counterexamples, maintainer-trace, terminal-cues |
+| planning-agent-work | 4/4 | 3/4 | 7/8 | execution |
+| executing-agent-work | 4/4 | 1/3 | 5/7 | plan, verify |
+| verifying-agent-work | 6/6 | 2/3 | 8/9 | local-test |
+| writing-code | 6/7 | 1/2 | 7/9 | reuse, independent-dx |
+| writing-tests | 8/8 | 2/3 | 10/11 | agent-eval |
+
+All 14 setup workspace checks passed. Instruction Retro was available
+for the handoff. Its full text appeared only in the existing-file review.
+The other suites started with one project skill. The combined column
+does not certify every task. For example, the separate callback check
+failed on `maintainer-trace` and the quiet import reply asked for a
+transcript that was already in the project.
+
+### Replay with the generated file
+
+We repeated the missed requests in fresh projects with the generated
+instructions and the other 18 skills available by name. We kept each
+target skill local. We included the vision link only for projects with
+a vision. We also ran `resume`, `recognizers`, `inventory`, `delivery`
+from Writing Tests and `contributor-reading`, `release-cues` and
+`release-copy` from Synthetic Developer Testing.
+
+Activation passed 10/12, bypass 9/9 and the combined checks 18/21.
+The two callback examples passed. The three new communication cases
+passed their routing and output checks. The release comparison identified
+the hidden confirmation step and the extra alerts. The quiet import
+recommendation kept the row-only retry visible. The notification gave
+the publish command without launching a study.
+
+Two older requests, `fit` and `counterexamples`, still skipped Synthetic
+Developer Testing. The `marketing` request correctly skipped that skill,
+but Project Marketing required confirmation of a missing vision and
+the README stayed unchanged. Both the installed catalog and instructions
+changed in this replay. Use the [matched trials](defaults.md#how-much-did-the-agent-ask-us-to-read)
+to assess the extra line itself.

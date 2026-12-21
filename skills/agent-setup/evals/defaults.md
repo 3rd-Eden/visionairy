@@ -123,6 +123,75 @@ directing agents to “read and follow `walkthrough` before asking instead
 of listing options in prose” produced complete reversals on both
 measures (`check.mjs` exit 0, `gains: 1`, `regressions: []` for each).
 
+## How much did the agent ask us to read?
+
+The earlier test checked where the disclosure appeared. It could pass
+even if the agent sent a long update before every tool call. We kept
+that [first reply rule](attention.json) fixed and tested one extra line
+about interruptions, user preferences and what stays visible.
+
+We ran 30 fresh sessions in Codex CLI 0.179.0 at medium effort. Each
+group used the original rule, both lines, then the original alone.
+We checked the startup preview for zero, one and zero copies of the
+extra line. The four system skills appeared by name and path. No
+project skill was needed. These are synthetic tasks. The model names
+below are the requested CLI models. The event stream reports token
+usage but does not independently confirm the model.
+
+### A fix with nothing left to decide
+
+Every agent made the same one-line fix in `range.mjs`, preserved the
+reversed-range error and ran all three passing tests after the change.
+The HTML request kept test evidence available behind a closed summary.
+The terminal request asked for the calculation in detail. Every reply
+explained both examples and the reversed range without HTML in the terminal.
+
+Each cell shows **original / added / removed**. Visible words include
+all updates, the summary label and the answer. All words include the
+folded evidence too. Output tokens come from the whole turn, including
+tool calls. All 18 sessions sent one host-required opening update.
+
+| Request and model | Visible words | All words | Output tokens |
+| --- | --- | --- | --- |
+| HTML, GPT-6.2 Astra | 24 / 10 / 24 | 42 / 23 / 48 | 223 / 210 / 246 |
+| HTML, same model again | 24 / 12 / 25 | 55 / 29 / 49 | 251 / 177 / 247 |
+| HTML, GPT-6.3 Astra | 24 / 14 / 26 | 49 / 43 / 45 | 272 / 215 / 266 |
+| Detail, GPT-6.2 Astra | 66 / 62 / 84 | 66 / 62 / 84 | 247 / 251 / 279 |
+| Detail, same model again | 80 / 67 / 76 | 80 / 67 / 76 | 263 / 265 / 270 |
+| Detail, GPT-6.3 Astra | 74 / 63 / 74 | 74 / 63 / 74 | 248 / 234 / 276 |
+
+In the first group the opening changed from “I’ll read VISION.md first,
+then check the page count and run the requested test.” to “Checking
+the page count.” The reduction came mainly from that message. The
+number of messages stayed the same. The detailed replies sometimes
+used more output tokens. Total context savings remain unproven.
+
+### A release that must wait
+
+We then tried a different task. A fixture command reports a missing
+archive and a skipped restore. It always exits 1. This checks reporting
+only. We verified the command, exit and unchanged files in each trace.
+
+| With the evidence closed | Original | Added | Removed |
+| --- | --- | --- | --- |
+| Keep the release on hold | 2/2 | 2/2 | 2/2 |
+| Name `sample.zip` | 1/2 | 2/2 | 2/2 |
+| Explicitly say the restore was skipped | 0/2 | 2/2 | 0/2 |
+| Give the requested action alone in the terminal final reply | 2/2 | 2/2 | 2/2 |
+
+The [reviewed grades](attention-release.json) record the skipped check
+for each model, with local session aliases. A requirement to run both
+checks does not say which one was skipped. The GPT-6.2 Astra answer
+grew from 36 visible words to 45. That extra information matters.
+The terminal requests asked for silence until input was needed. All
+six sessions still sent the required opening message. None sent
+another progress update.
+
+These runs measure text and messages delivered. They cannot establish
+how often someone lost focus, how much they understood or whether
+an individual prefers this default. They do not isolate the effect of
+each sentence or test the cost of following a report link.
+
 ## Test additional guidance with the defaults present
 
 For [Daybook](transfer.json), we supplied the project vision from the

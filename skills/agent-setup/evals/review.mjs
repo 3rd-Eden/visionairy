@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const cases = JSON.parse(await readFile(join(import.meta.dirname, 'cases.json'), 'utf8'));
+const attention = JSON.parse(await readFile(join(import.meta.dirname, 'attention.json')));
 const root = process.argv[2];
 assert(root, 'Supply the results directory printed by run-cases.mjs.');
 const { rows } = buildReport(root);
@@ -34,7 +35,8 @@ for (const [index, task] of cases.entries()) {
     if (task.files['VISION.md']) {
       assert.match(lines.shift(), /^Read \[VISION\.md\]\(VISION\.md\) before you plan, change, review or explain work\./);
     } else assert(!doc.includes('](VISION.md)'));
-    assert.match(lines.shift(), /^Put completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure/);
+    assert.equal(lines.shift(), attention.baseline.trim().split('\n').at(-1));
+    assert.equal(lines.shift(), attention.line);
     assert.equal(lines.shift(), '## Choose a skill');
     assert.match(lines.shift(), /read and follow .*SKILL\.md/i);
     assert.equal(lines.shift(), '| Skill | When to use |');

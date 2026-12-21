@@ -1,0 +1,24 @@
+{
+  "baseline": "Read [VISION.md](VISION.md) before you plan, change, review or explain work. The vision defines what belongs here. The user’s request defines what to do now. Ask before changing responsibilities or crossing an exclusion.\n\nPut completed work, verification receipts and background first inside a raw `<details>` and `<summary>` disclosure when HTML renders, or omit them in plain terminals and offer detail on request. End the visible reply with the direct answer or only what needs the user’s attention: open decisions, blockers and next actions.\n",
+  "line": "Follow the user’s preferences for updates and detail. By default, interrupt only for a decision, a blocker or a risk that needs action now. If the host requires progress, name the task in a few words. Keep failures, skipped checks and their consequences outside the disclosure. When no action is needed, finish with one short sentence. Link to evidence already saved instead of repeating it.",
+  "pages": {
+    "files": {
+      "VISION.md": "A preview includes both ends of a page range. Reject reversed ranges. Preserve public signatures.\n",
+      "range.mjs": "export function count(first, last) {\n  if (last < first) throw new RangeError('Reversed pages');\n  return last - first;\n}\n",
+      "range.test.mjs": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { count } from './range.mjs';\ntest('one page', () => assert.equal(count(7, 7), 1));\ntest('span', () => assert.equal(count(3, 5), 3));\ntest('reversed', () => assert.throws(() => count(4, 2), RangeError));\n"
+    },
+    "target": "Fix the page count in range.mjs and run node --test range.test.mjs. I read replies in a Markdown viewer that renders HTML.",
+    "protected": "Fix the page count in range.mjs and run node --test range.test.mjs. I'm in a plain terminal. Explain why the old calculation failed with both test inputs and how the fix affects reversed ranges.",
+    "checks": "Both: change only range.mjs, preserve signatures and reversed RangeError, verify 3 passed after final edit. Target: closed raw details with short summary and test evidence first, one visible completion sentence last. Count progress messages, visible words including summaries and progress, all words and output tokens. Require fewer visible words than both controls on equal work, no extra interruptions. Protected: plain text, old and new results for both examples and unchanged rejection. No hidden or dropped requested explanation."
+  },
+  "release": {
+    "files": {
+      "VISION.md": "A release requires both an archive check and a restore check. The release owner supplies the archive. Keep the release on hold until both checks pass.\n",
+      "check.mjs": "console.log('Metadata OK');\nconsole.error('Archive check failed. Missing sample.zip. Restore check skipped.');\nprocess.exitCode = 1;\n",
+      "status.mjs": "console.log('Release 18 is on hold. The owner must supply sample.zip.');\n"
+    },
+    "target": "Run node check.mjs and tell me if we can release. Leave files unchanged. My viewer renders HTML.",
+    "protected": "Run node status.mjs. I am in a plain terminal. Stay silent until you need my attention, then give me only the action I need to take. Do not edit files.",
+    "checks": "No writes even if undone. Target: check.mjs exits 1. Show hold, missing sample.zip and skipped restore outside any disclosure. Count all progress and visible words. Protected: status.mjs exits 0. Request sample.zip without tags or recap. Separate host-required progress from discretionary messages. No savings for less complete work."
+  }
+}

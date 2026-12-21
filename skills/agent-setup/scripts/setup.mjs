@@ -67,7 +67,8 @@ if (blocks.length || rows.length) {
   if (walkthrough) {
     reply += ' When a plan or design choice needs the user’s decision, read and follow `walkthrough` before asking instead of listing options in prose.';
   }
-  blocks.push(reply);
+  blocks.push(reply + '\n' +
+    'Follow the user’s preferences for updates and detail. By default, interrupt only for a decision, a blocker or a risk that needs action now. If the host requires progress, name the task in a few words. Keep failures, skipped checks and their consequences outside the disclosure. When no action is needed, finish with one short sentence. Link to evidence already saved instead of repeating it.');
 }
 if (rows.length) {
   blocks.push('## Choose a skill');

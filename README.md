@@ -201,6 +201,12 @@ who owns a responsibility, I want to update that decision in one place.
 and a table that tells agents which installed skill to read for each
 kind of request. This works even when an editor hides skill descriptions.
 
+The same file sets [when an agent should interrupt you](skills/agent-setup/README.md#what-needs-my-attention).
+If you read English as a second language, have dyslexia or need time
+to focus, you can ask for fewer updates without explaining why.
+Keep decisions and failed checks visible. Open the evidence when
+you need it.
+
 For each additional line, try the task without it, with it and after removal. Did even one
 agent make fewer mistakes or save work? Keep that gain for the people
 who use that setup. A teammate whose editor already shows every skill

@@ -1,6 +1,6 @@
 ---
 name: synthetic-developer-testing
-description: Assess developer experience (DX) through usability studies, developer personas, desk checks or session analysis. Use when the deliverable is a study plan, evidence of friction or recommendations. Skip requests to write or edit a README, even for first use. Assess discovery, guides, API familiarity, editor help, CLI feedback, error recovery, stack traces, customization, generated code and first contributions. Exclude implementation, brand appeal, consumer UX and general agent evals.
+description: Assess developer experience (DX) through usability studies, developer personas, desk checks or session analysis. Use when the deliverable is a study plan, evidence of friction or recommendations. Skip requests to write or edit a README, even for first use. Assess discovery, guides, API familiarity, editor help, CLI feedback, notifications, reading effort, error recovery, stack traces, customization, generated code and first contributions. Exclude implementation, brand appeal, consumer UX and general agent evals.
 when_to_use: >-
   Invoke for “Can users switch frameworks without relearning our API?”, “What makes our DX awkward?”, “Can developers use the README alone?”, “Can someone find our package without its name?” or “Could developers recover from this error?”
   Skip this skill for “Rewrite the README” (project-marketing), “Choose a name” (project-naming), “Implement a spinner” (writing-code) or “Why did our agent eval pass with a wrong answer?” (writing-agent-evals).
@@ -29,7 +29,7 @@ Use the relevant checks even if participants skipped a step. Keep focused tests 
 
 - For familiar APIs, [test prior knowledge](references/transfer.md) through a second action. Look for familiar syntax with a different effect.
 - For names and editor help, [test the call in context](references/api.md) and check completion in an installed consumer.
-- For docs, CLI feedback and errors, [check communication](references/communication.md). Read `../project-marketing/references/voice.md` privately when available.
+- For any user-facing communication, [check what the developer must read and when they get interrupted](references/communication.md). Follow the task across docs, UI, commands, notifications and assistant replies. Keep requested detail and recovery steps available. Read `../project-marketing/references/voice.md` privately when available.
 - For failures, [trace two paths](references/errors.md). Can the caller recover from the message and linked help? Can a maintainer identify the failing function in the shipped stack? Flag unnamed frames even when the public export is visible.
 - For adaptation, generated code or contributions, [find the right place to change behavior](references/changes.md). Can users customize without a fork? Can a newcomer scan the code, locate a rule and safely change it?
 
