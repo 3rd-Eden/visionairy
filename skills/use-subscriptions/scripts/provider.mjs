@@ -9,6 +9,7 @@ import { findExecutableOnPath, withWorker } from './worker.mjs';
 const included = new Set(['grok-4.7', 'grok-4.6', 'grok-4.5', 'composer-2.5']);
 const weekly = new Set(['Plus', 'Premium', 'Super', 'Ultra']);
 
+/** Match a weekly Grok allowance to covered models. */
 export function grokPool(usage, candidates) {
   const { plan, period, resetsAt, usedPercent, status, partialFailure, payAsYouGo } = usage;
   const pool = { route: 'grok-build', plan, period, resetsAt, overage: payAsYouGo?.mode };
@@ -19,6 +20,7 @@ export function grokPool(usage, candidates) {
   return { ...pool, models: candidates.filter(id => included.has(id)) };
 }
 
+/** Find models with known billing terms under a verified Copilot allowance. */
 export function copilotPool(snapshot, catalog) {
   const pool = { route: 'copilot', period: 'monthly', resetsAt: snapshot?.resetDate };
   if (
@@ -86,6 +88,7 @@ function personalAccount(command, status) {
   return user.isAuthenticated && teams?.length === 0 && user.userInfo?.userId;
 }
 
+/** Find the exact Cursor model ID with Fast disabled. */
 export function cursorId(ids, base) {
   return ids.find(
     id =>
@@ -128,6 +131,7 @@ async function grok(route) {
   };
 }
 
+/** Check usage and model coverage without sending an assignment. */
 export async function inspect(only) {
   const installed = new Set(discover().routes.map(r => r.route));
   // A matching Cursor account draws from the same pool. Inspect its ACP catalog on request.
@@ -166,6 +170,7 @@ function writable(path) {
   }
 }
 
+/** Allow reads, searches and edits confined to the assigned files. */
 export function permit({ kind, locations = [], rawInput, content = [] }, writes) {
   if (kind === 'read' || kind === 'search') return true;
   if (kind !== 'edit') return false;
@@ -191,19 +196,25 @@ async function configure(ctx, { sessionId, newSessionResponse }, { route, model 
   if (!standard(model) || !exact || !ids.includes(exact)) throw Error('Model unavailable in this ACP session.');
   const set = (configId, value) => ctx.request('session/set_config_option', { sessionId, configId, value });
   let result = await set('model', exact);
-  const checkSpeed = route === 'grok-build' || result.configOptions.some(c => c.id === 'fast');
+  const checkSpeed = result.configOptions.some(c => c.id === 'fast') ||
+    newSessionResponse.configOptions?.some(c => c.id === 'fast');
   if (checkSpeed) result = await set('fast', 'false');
   const current = id => result.configOptions.find(c => c.id === id)?.currentValue;
   if (current('model') !== exact || (checkSpeed && current('fast') !== 'false'))
     throw Error('Cannot confirm standard mode and model.');
+  return route === 'grok-build' && !checkSpeed;
 }
 
+/** Send one assignment after confirming the model, speed and current allowance. */
 export async function dispatch(selected, task, writes, reserve) {
   if (writes.some(path => !writable(path))) throw Error('Use workspace files with existing parent directories.');
   const allowed = writes.map(path => resolve(path));
   return withWorker(selected, call => permit(call, allowed), async (ctx, session, launch) => {
-    await configure(ctx, session, selected);
+    const needsFixedSpeed = await configure(ctx, session, selected);
+    if (needsFixedSpeed && selected.model !== 'grok-4.7') throw Error('Cannot verify speed for this model.');
     const [fresh] = await inspect(selected.route);
+    // Plus fixes Grok 4.7 at standard speed. Its ACP session can omit the Fast control.
+    if (needsFixedSpeed && fresh.plan !== 'Plus') throw Error('Cannot verify speed for this plan.');
     if (assess(fresh, reserve).reason || !fresh.models.includes(selected.model))
       throw Error('Quota or coverage changed.');
     const { stopReason } = await session.prompt([

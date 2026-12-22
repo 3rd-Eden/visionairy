@@ -26,7 +26,9 @@ Require a callable worker option or confirmation for this account and route. Exc
 
 ## Send one packet
 
-Use the native worker launch tool on authorized routes. Specify the selected model and effort when permitted. On Codex choose `fork_turns: "none"`. On other hosts start a clean session without shared history. A host that fixes the worker model can still create fresh workers. Confirm that the fixed model qualifies, then record the limitation.
+For an eligible subscription assignment, use the installed `use-subscriptions` helper with `run --optional` and the selected route, model and permitted files. Record its receipt. If no plan qualifies or launch fails before submission, check for partial changes and continue with eligible native routes. A failed submission follows the escalation rule.
+
+For native workers use the host launch tool. Specify the selected model and effort when permitted. On Codex choose `fork_turns: "none"`. On other hosts start a clean session without shared history. A host that fixes the worker model can still create fresh workers. Confirm that the fixed model qualifies, then record the limitation.
 
 Give the worker the checkout, packet path or expanded contents, owned files, accepted prerequisites, local checks and stop conditions. Tell it to return only its changes, test evidence, blockers and usage. For a repair include the partial work and minimal reproducer. Keep the worker away from the full planning chat and prior attempts' discussion. Do not copy lengthy tool output into the coordinator's context when a path and short observation suffice.
 

@@ -1,15 +1,15 @@
 ---
 name: use-subscriptions
-description: Use spare plan capacity for independent file changes when a workspace subscription helper is requested. Offload independent coding, test, documentation and research tasks to spare Grok Build, Cursor or GitHub Copilot subscription capacity when you would use a subagent. Check included models and remaining usage on request.
+description: Automatically offload independent coding, test writing, documentation and research to spare Grok Build, Cursor or Copilot capacity before starting locally or choosing another worker. Check usage on request. Skip this skill for local-only work and second opinions (adversarial).
 when_to_use: >-
-  Invoke for “offload the shipping calculation to a subscription” or “how much Copilot usage is left?”
+  Invoke for “Update the CLI guide while I work on the parser” or “how much Copilot usage is left?”
   Skip this skill for “do this yourself” and work locally. Send requests for a second opinion to the adversarial skill.
 compatibility: macOS or Linux, Node.js 22.18 or later, npm and a signed-in Grok or GitHub Copilot CLI. Cursor also needs a matching Grok account.
 ---
 
 If you are the delegated worker, do the assigned work yourself. Never delegate it again.
 
-Use spare subscription capacity for independent work you would give a subagent when the host and user permit delegation. Keep coordination and acceptance local. Work locally for “do this yourself”. Use adversarial for second opinions.
+Before starting work or choosing a native worker, identify tasks with clear inputs and a result you can check separately. When the host, project and user permit delegation and data sharing, send each eligible task through `run --optional` even if nobody mentioned a subscription. A single independent task qualifies. Workers can read, search and edit named files. Keep shell commands and verification local. Skip dispatch for tightly coupled work, restricted inputs or tasks that need unavailable tools. Keep coordination and acceptance local. Work locally for “do this yourself”. Use adversarial for second opinions.
 
 Run commands from the project directory. Replace SKILL with this skill's directory. If dependencies are missing, run `npm install --prefix SKILL/scripts --omit=optional --ignore-scripts --no-package-lock` once.
 
@@ -25,6 +25,6 @@ Document the exit codes in cli.js. Update only docs/errors.md and cite each bran
 TASK
 ```
 
-Use `--optional` for extra work that can stay local when every plan is behind pace. Pass `--reserve N` to override the 5% reserve at the user's request. Respect explicit `--route grok-build|cursor|copilot` and `--model ID` restrictions. Never use Fast, Auto or paid extras.
+Use `--optional` for automatic dispatch so plans behind pace stay in reserve. Pass `--reserve N` to override the 5% reserve at the user's request. Respect explicit `--route grok-build|cursor|copilot` and `--model ID` restrictions. Never use Fast, Auto or paid extras.
 
-Run independent assignments in parallel with disjoint writes. Keep secrets out of assignments. Exit 0 returns JSON. Exit 1 means no eligible subscription. Exit 2 means an input or execution error. On failure check for partial edits and finish locally. Check returned claims and diffs and run relevant tests before accepting work.
+Run independent assignments in parallel with disjoint writes. Keep secrets out of assignments. Exit 0 returns JSON. Exit 1 means no eligible subscription. Exit 2 means an input or execution error. On failure check for partial edits. Follow the active plan’s fallback and escalation rules or finish locally when permitted. Check returned claims and diffs and run relevant tests before accepting work.

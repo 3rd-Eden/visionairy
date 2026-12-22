@@ -158,6 +158,8 @@ test('Schmear sends only after standard mode, model and fresh quota are confirme
     ['fast', 2, 'usage'],
     ['swap', 2, 'usage'],
     ['drop', 2, 'usage\nusage'],
+    ['missing', 2, 'usage\nusage'],
+    ['plus', 0, 'usage\nusage\ngrok-4.7 fixed 1\nallowed.txt allow_once\nother.txt reject_once'],
     ['success', 0, 'usage\nusage\ngrok-4.7 false 1\nallowed.txt allow_once\nother.txt reject_once'],
   ]) {
     rmSync(join(cwd, 'events'), { force: true });
