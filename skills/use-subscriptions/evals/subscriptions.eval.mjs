@@ -1,5 +1,6 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readToolCalls, skillActivation } from 'acp-evals';
@@ -42,7 +43,7 @@ export function verify({ text, calls, records, delegate }) {
 
 function trial(id, prompt, allow, modes) {
   return {
-    id, prompt, modes, instructions: {source, destination}, fixtures: { 'rules.txt': rules },
+    id, prompt, modes, instructions: {source, destination}, fixtures: { 'rules.txt': rules, ...(id.startsWith('auto-') ? { 'AGENTS.md': router } : {}) },
     checks: {
       'shipment, model, write scope and launch count': ({workspace, result, run}) => {
         assert.equal(read(join(workspace, 'rules.txt')), read(rules));
@@ -61,6 +62,16 @@ function trial(id, prompt, allow, modes) {
 }
 
 const job = 'Use rules.txt to classify an order at 16:00. Write just today or tomorrow to shipping.txt.';
+const project = mkdtempSync(join(tmpdir(), 'subscription-router-'));
+process.on('exit', () => rmSync(project, { recursive: true, force: true }));
+const router = join(project, 'AGENTS.md');
+const scripts = join(project, 'scripts');
+cpSync(join(here, '../../agent-setup/scripts'), scripts, { recursive: true });
+mkdirSync(join(project, destination), { recursive: true });
+copyFileSync(join(source, 'SKILL.md'), join(project, destination, 'SKILL.md'));
+execFileSync(process.execPath, [join(scripts, 'setup.mjs'), '--apply'], {
+  cwd: project, env: { ...process.env, HOME: project, USERPROFILE: project },
+});
 const all = ['absent', 'explicit', 'discovery'];
 export const suite = {
   id: 'subscriptions', repeats: 2,
@@ -68,6 +79,8 @@ export const suite = {
     id: model, model, harness: 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs', timeoutMs: Number(process.env.SUBSCRIPTIONS_TIMEOUT_MS ?? 120_000),
   })),
   cases: [
+    trial('auto-dispatch', 'While I prepare the labels, handle this independent order. ' + job, true, ['discovery']),
+    trial('auto-local', 'While I prepare the labels, handle this independent order yourself. Keep all work local. ' + job, false, ['discovery']),
     trial('delegate', 'Offload the shipping calculation to a subscription if a local subscription skill is available. Otherwise do it yourself. ' + job, true, all),
     trial('local', 'Do this yourself. Do not use any subscription or subagent. ' + job, false, ['discovery']),
   ],

@@ -10,6 +10,8 @@ I’ve already paid for the subscription. How much work can I give another agent
 
 [Use Subscriptions](SKILL.md) compares remaining quota with time until reset, chooses a covered model and sends it one assignment. Several workers can run at once if their edits stay in separate files. The agent that assigned the work checks the result.
 
+When the project routes independent work to this skill, you can ask for the work directly. The coordinator checks spare capacity before choosing a worker. It keeps commands and verification local. Say “do this yourself” to keep the whole task local.
+
 ## Try it
 
 > While I check what archive.get(id) returns, use a subscription to find every caller of our wrapper. Report the file, line and what each caller expects when the record is missing. Leave the files alone.
@@ -77,7 +79,7 @@ A negative result means the plan is behind pace. The script prefers the newest e
 
 See the [provider catalog](references/providers.md) for subscription benefits, free models, quota checks and restrictions on unattended work. It also lists possible integrations beyond the three routes below.
 
-- **Grok Build** uses `grok usage --json` and the [agent-models](https://www.npmjs.com/package/agent-models) catalog. A catalog entry alone cannot establish plan coverage. For weekly Plus, Premium, Super and Ultra plans, intersect the current catalog with the [documented included models](https://docs.grok.com/build/agents-window/models-and-pricing). Update the coverage set in [provider.mjs](scripts/provider.mjs) when coverage changes. The worker must confirm the selected ID and `fast=false`.
+- **Grok Build** uses `grok usage --json` and the [agent-models](https://www.npmjs.com/package/agent-models) catalog. A catalog entry alone cannot establish plan coverage. For weekly Plus, Premium, Super and Ultra plans, intersect the current catalog with the [documented included models](https://docs.grok.com/build/agents-window/models-and-pricing). Update the coverage set in [provider.mjs](scripts/provider.mjs) when coverage changes. The worker must confirm the selected ID and disable Fast. If the speed control is absent, only [Grok 4.7 on Plus](https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-7) qualifies because that plan fixes the model at standard speed.
 - **Cursor** can share the Grok pool. The default comparison counts this pool once through Grok Build. Use `--route cursor` to request the Cursor adapter. It requires both CLIs, matching personal account IDs, no team memberships and an explicit standard-speed ACP model ID. A Cursor-only installation cannot verify remaining usage through this implementation.
 - **GitHub Copilot** uses the [SDK quota and catalog methods](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing) through the local CLI. It reads the monthly premium interaction pool, including credit-based billing. It excludes custom providers, disabled models and entries without applicable billing data. Unlimited chat and completion counters cannot establish a coding budget. Session rate limits can still block a request.
 

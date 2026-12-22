@@ -17,7 +17,7 @@ const routes = {
   'research-isolation': 'Run independent research or check a trial for bias.',
   adversarial: 'Get an independent review from another model.',
   'draft-and-judge': 'Have two providers draft independently and a third judge or combine their work.',
-  'use-subscriptions': 'Check subscription limits or allocate spare capacity.',
+  'use-subscriptions': 'Before starting independent work or choosing a worker, use spare subscription capacity when delegation is permitted. Also check usage on request.',
   'synthetic-developer-testing': 'Assess developer experience from study notes or recorded sessions, including how developers choose packages, use the project or recover from errors.',
   'project-marketing': 'Write a public README, package description or launch copy, or review the visual identity.',
   'agent-setup': 'Create the first AGENTS.md in a project.',
