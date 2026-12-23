@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3d4">
+  <title>The Hunt for the Flying Dutchman! · Visionairy</title>
+  <meta property="og:image" content="https://3rd-eden.github.io/visionairy/poster.jpg">
+  <meta property="og:image:alt" content="A ball of red yarn swings over the Flying Dutchman.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Hunt for the Flying Dutchman! · Visionairy">
+  <meta property="og:description" content="The test passed. So why did a search install a package? Can 19 agent skills keep the next crew out of trouble?">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Follow one decision from VISION.md to a working release. See how 19 Visionairy skills help coding agents pick up where the last session ended.">
+  <link rel="icon" href="art/vision-and-scope.webp">
+  <link rel="preload" href="fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cartoon.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star" viewBox="0 0 40 48">
+      <path d="M20 0C23 20 24 21 40 24C24 27 23 28 20 48C17 28 16 27 0 24C16 21 17 20 20 0Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#install">Skip to the story</a>
+  <button class="motion" type="button" aria-label="Pause motion" hidden>Ⅱ</button>
+  <main>
+    <section class="cover" id="cover">
+      <header class="wrap">
+    <a class="logo" href="#top">Visionairy<svg aria-hidden="true"><use href="#star"/></svg></a>
+    <nav aria-label="Main">
+      <a class="story-link" href="#chapters">Chapters</a>
+      <a href="https://github.com/3rd-Eden/visionairy#the-skills" data-index>All skills</a>
+
+      <a class="github" href="https://github.com/3rd-Eden/visionairy" aria-label="Visionairy on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.84c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span><svg class="external" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a class="button" href="#install">Install skills <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+
+      <div class="seascape" aria-hidden="true">
+        <img class="sky" src="comic/sky.webp" fetchpriority="high" alt="">
+        <div class="galleon"><img src="comic/dutchman.webp" alt=""></div>
+        <div class="rig"><div><img src="comic/swing.webp" fetchpriority="high" alt=""></div></div>
+        <div class="foam"><img src="comic/surf.webp" alt=""></div>
+      </div>
+      <div class="intro">
+        <h1><span>The hunt for the</span> <em>Flying</em> <em>Dutchman!</em></h1>
+        <p>One ghost ship. One rule the next coding agent must remember. 19 skills to pull it off.</p>
+        <div class="actions">
+          <a class="button" href="#install">Start the adventure <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="watch" href="trailer.mp4" data-trailer><i aria-hidden="true">▶</i> Watch trailer</a>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="opening">
+      <figure>
+        <img src="comic/captain.webp" width="1536" height="1024" alt="The pelican captain radios for help.">
+        <figcaption class="bubble">Mayday! Find the <strong>Flying Dutchman</strong> on npm. Just look it up. Don’t install it!</figcaption>
+        <span class="ring" aria-hidden="true">Brrring!</span>
+      </figure>
+      <div class="kit">
+        <p class="kicker">Prologue &nbsp; / &nbsp; A call from the Captain</p>
+        <h2>First, pack your skills.</h2>
+        <p>The Captain needs a package search tool. Our little crew changes coding agents at every watch. Install Visionairy so they can all check the same rule.</p>
+        <p class="fine">Use Git, npm, Node.js 22.20+ and a compatible agent. Review the skills first. They run with your agent’s permissions. From your project, run</p>
+        <div class="command">
+          <code>npx skills add 3rd-Eden/visionairy --skill '*'</code>
+          <button type="button" hidden>Copy</button>
+        </div>
+        <p class="fine">Choose your agents. The set includes skills in progress. Some need extra tools or provider access. <a href="https://github.com/3rd-Eden/visionairy#install-the-full-skill-set">Installation guide ↗</a></p>
+        <a class="button" href="#vision">Set sail <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <nav id="chapters" aria-label="Story chapters">
+      <h2>Chart your course</h2>
+      <svg class="yarn" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+        <path id="strand" d="M-5 75C76 15 137 95 220 79S305 26 313 47C320 73 265 98 273 64S368 86 420 75S509 43 555 67S649 106 700 75S819 44 854 82S944 87 995 68S1045 68 1035 86C1022 111 987 69 1023 60S1105 86 1190 77S1300 38 1345 63S1420 102 1450 79"/>
+        <use href="#strand" stroke="#f33219" stroke-width="5"/>
+        <use href="#strand" stroke="#ff9770" stroke-width="1.3" transform="translate(0 -1.35)"/>
+      </svg>
+      <div class="stops wrap">
+        <a href="#vision"><img src="art/vision-and-scope.webp" alt="">Vision</a>
+        <a href="#plan"><img src="art/planning-agent-work.webp" alt="">Plan</a>
+        <a href="#build"><img src="art/writing-code.webp" alt="">Build</a>
+        <a href="#verify"><img src="art/verifying-agent-work.webp" alt="">Verify</a>
+        <a href="#ship"><img src="art/project-marketing.webp" alt="">Ship</a>
+        <a href="#improve"><img src="art/writing-agent-evals.webp" alt="">Improve</a>
+      </div>
+    </nav>
+
+    <div class="book">
+      <nav class="bookmark" aria-label="Reading progress">
+        <div class="wrap">
+          <a href="#top" aria-label="Back to top"><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#vision">Vision</a>
+          <a href="#plan">Plan</a>
+          <a href="#build">Build</a>
+          <a href="#verify">Verify</a>
+          <a href="#ship">Ship</a>
+          <a href="#improve">Improve</a>
+          <a href="https://github.com/3rd-Eden/visionairy#the-skills" data-index>All skills</a>
+        </div>
+      </nav>
+      <section class="chapter" id="vision" aria-labelledby="vision-heading">
+        <div class="pin">
+          <div class="world">
+            <img class="scene" src="sets/vision.webp" width="1672" height="941" alt="A red ball of yarn spots a golden parcel through his spyglass." loading="lazy">
+            <img class="sheet" aria-hidden="true" src="cels/vision.webp" loading="lazy" alt="">
+            <canvas aria-hidden="true"></canvas>
+            <noscript><img class="still" src="comic/vision.webp" alt=""></noscript>
+          </div>
+          <h2 id="vision-heading"><span>01 / Vision</span>A needle in a haystack</h2>
+        </div>
+        <div class="track">
+          <article class="beat" id="vision-and-scope">
+            <div class="voice">
+              <p class="bubble">I ask the Captain what our search tool can do. “Find a package. Only my app can install it.” I put that rule in <strong>VISION.md</strong>.</p>
+              <details>
+              <summary>Vision and Scope</summary>
+              <p>“Help me write VISION.md. Which decisions belong to the library? Ask me about any gaps before you write.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/vision-and-scope">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="project-naming">
+            <div class="voice">
+              <p class="bubble">“Fetch” sounds like I’ll bring it aboard. I want a name that means “look.” I’ll check the spelling on npm, too.</p>
+              <details>
+              <summary>Project Naming</summary>
+              <p>“Find a name that suggests discovery. Check the exact spelling on npm and tell me what someone might mishear.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/project-naming">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="agent-setup">
+            <div class="voice">
+              <p class="bubble">New watch, new chat! I’ll point the crew to our rule and the skills to use in <strong>AGENTS.md</strong>.</p>
+              <details>
+              <summary>Agent Setup <small>In progress</small></summary>
+              <p>“Create our first AGENTS.md. Point agents to the vision and show them which installed skills to use for each task.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/agent-setup">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="chapter" id="plan" aria-labelledby="plan-heading">
+        <div class="pin">
+          <div class="world">
+            <img class="scene" src="sets/plan.webp" width="1672" height="941" alt="He reads his map and leaps across a rope bridge." loading="lazy">
+            <img class="sheet" aria-hidden="true" src="cels/plan.webp" loading="lazy" alt="">
+            <canvas aria-hidden="true"></canvas>
+            <noscript><img class="still" src="comic/plan.webp" alt=""></noscript>
+          </div>
+          <h2 id="plan-heading"><span>02 / Plan</span>X marks the package</h2>
+        </div>
+        <div class="track">
+          <article class="beat" id="build-or-reuse">
+            <div class="voice">
+              <p class="bubble">The registry already finds <strong>flying-dutchman</strong>. It’s just buried under other matches. I can reuse the search and fix the order.</p>
+              <details>
+              <summary>Build or Reuse</summary>
+              <p>“Check what the registry client already does with an exact match. Which part of the ranking rule do we need to own?”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/build-or-reuse">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="planning-agent-work">
+            <div class="voice">
+              <p class="bubble">Two jobs for the crew! Put the exact match first. Make sure a search leaves the project files alone.</p>
+              <details>
+              <summary>Planning Agent Work</summary>
+              <p>“Plan the ranking fix and its regression test. Give each worker the decision from VISION.md and a way to check the result.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/planning-agent-work">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="walkthrough">
+            <div class="voice">
+              <p class="bubble">Let’s walk the Captain through it. He types <strong>flying-dutchman</strong>. It’s first in the list. Still nothing in the hold.</p>
+              <details>
+              <summary>Walkthrough</summary>
+              <p>“Show me what the caller sees before and after the proposed fix. What happens when there’s no exact match?”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/walkthrough">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="chapter" id="build" aria-labelledby="build-heading">
+        <div class="pin">
+          <div class="world">
+            <img class="scene" src="sets/build.webp" width="1672" height="941" alt="The hero types on his laptop as his cart rattles through the warehouse." loading="lazy">
+            <img class="sheet" aria-hidden="true" src="cels/build.webp" loading="lazy" alt="">
+            <canvas aria-hidden="true"></canvas>
+            <noscript><img class="still" src="comic/build.webp" alt=""></noscript>
+          </div>
+          <h2 id="build-heading"><span>03 / Build</span>The express route</h2>
+        </div>
+        <div class="track">
+          <article class="beat" id="use-subscriptions">
+            <div class="voice">
+              <p class="bubble">The Captain says go! Which subscription has room for a helper? What can I share with them?</p>
+              <details>
+              <summary>Use Subscriptions <small>In progress</small></summary>
+              <p>“Which subscription has spare capacity for the test project? Check the limits and reset times. Wait before you start a worker.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/use-subscriptions">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="executing-agent-work">
+            <div class="voice">
+              <p class="bubble">My crewmate gets the test project ready while I fix the order. I’ll check our changes together.</p>
+              <details>
+              <summary>Executing Agent Work</summary>
+              <p>“Start the approved plan. Assign the ready tasks, check each result and put the changes together for review.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/executing-agent-work">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="writing-code">
+            <div class="voice">
+              <p class="bubble">First place! I’ll use this handy lookup for the details. Wait… where are the brakes?!</p>
+              <details>
+              <summary>Writing Code</summary>
+              <p>“Fix the ranking behind the existing search call. Keep the order of the other results and show what happens when nothing matches.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/writing-code">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="chapter" id="verify" aria-labelledby="verify-heading">
+        <div class="pin">
+          <div class="world">
+            <img class="scene" src="sets/verify.webp" width="1672" height="941" alt="A spring-loaded boxing glove punches the golden package straight into his laptop." loading="lazy">
+            <img class="sheet" aria-hidden="true" src="cels/verify.webp" loading="lazy" alt="">
+            <canvas aria-hidden="true"></canvas>
+            <noscript><img class="still" src="comic/verify.webp" alt=""></noscript>
+          </div>
+          <h2 id="verify-heading"><span>04 / Verify</span>Special delivery?!</h2>
+        </div>
+        <div class="track">
+          <article class="beat" id="writing-tests">
+            <div class="voice">
+              <p class="bubble">The test passed! So why is <strong>flying-dutchman</strong> in my <strong>package.json</strong>?! I’ll test what changed on disk, too.</p>
+              <details>
+              <summary>Writing Tests</summary>
+              <p>“Reproduce the file change through the public search call. Show that the new check catches it even when the ranking is right.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/writing-tests">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="adversarial">
+            <div class="voice">
+              <p class="bubble">Another model spotted the trap. I checked the code. My lookup installs packages! I’ll switch to a read-only call.</p>
+              <details>
+              <summary>Adversarial</summary>
+              <p>“Ask another model to challenge the fix. Which other files could search still change? Check each finding against the code.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/adversarial">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="verifying-agent-work">
+            <div class="voice">
+              <p class="bubble">Same search on the finished build. Right package first. File unchanged. And this time, the tests check both.</p>
+              <details>
+              <summary>Verifying Agent Work</summary>
+              <p>“Check the assembled build against the agreed plan. Which promises hold, which have tests and where is the evidence for required skill use?”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/verifying-agent-work">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="chapter" id="ship" aria-labelledby="ship-heading">
+        <div class="pin">
+          <div class="world">
+            <img class="scene" src="sets/ship.webp" width="1672" height="941" alt="The mascot tosses his map to the Captain on the pier and waves goodbye." loading="lazy">
+            <img class="sheet" aria-hidden="true" src="cels/ship.webp" loading="lazy" alt="">
+            <canvas aria-hidden="true"></canvas>
+            <noscript><img class="still" src="comic/ship.webp" alt=""></noscript>
+          </div>
+          <h2 id="ship-heading"><span>05 / Ship</span>A map for the Captain</h2>
+        </div>
+        <div class="track">
+          <article class="beat" id="project-marketing">
+            <div class="voice">
+              <p class="bubble">My README says “Get a package.” Now he’s waiting for a box! I’ll show the list that search returns.</p>
+              <details>
+              <summary>Project Marketing</summary>
+              <p>“Write the quick start around the verified search result. Show what comes back and who decides whether to install it.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/project-marketing">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="draft-and-judge">
+            <div class="voice">
+              <p class="bubble">Two providers write the example separately. A third checks both drafts against the result and keeps the clearest parts.</p>
+              <details>
+              <summary>Draft and Judge</summary>
+              <p>“Have two providers draft the opening independently. Ask a third to check both against the working example and combine the clearest parts.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/draft-and-judge">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="research-isolation">
+            <div class="voice">
+              <p class="bubble">A new reader is coming aboard. Same task, same starting point. Shh! Don’t tell them where the Captain got stuck.</p>
+              <details>
+              <summary>Research Isolation</summary>
+              <p>“Prepare a neutral task for the next trial. Check what each reader could see before they gave their first answer.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/research-isolation">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="synthetic-developer-testing">
+            <div class="voice">
+              <p class="bubble">I checked the notes. The first reader looked in the hold. This one found the ship in the list! Let’s ship it.</p>
+              <details>
+              <summary>Synthetic Developer Testing</summary>
+              <p>“Review both trial sessions. Where did the developers look for the result? What should we change and test again?”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/synthetic-developer-testing">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="chapter" id="improve" aria-labelledby="improve-heading">
+        <div class="pin">
+          <div class="world">
+            <img class="scene" src="sets/improve.webp" width="1672" height="941" alt="The Captain sails away. Under the moon, the mascot records what he learned." loading="lazy">
+            <img class="sheet" aria-hidden="true" src="cels/improve.webp" loading="lazy" alt="">
+            <canvas aria-hidden="true"></canvas>
+            <noscript><img class="still" src="comic/improve.webp" alt=""></noscript>
+          </div>
+          <h2 id="improve-heading"><span>06 / Improve</span>One last loose thread</h2>
+        </div>
+        <div class="track">
+          <article class="beat" id="instruction-retro">
+            <div class="voice">
+              <p class="bubble">The night crew nearly hit the same button! I’ll replay their task with and without a clearer instruction.</p>
+              <details>
+              <summary>Instruction Retro <small>In progress</small></summary>
+              <p>“Trace my correction to the original request. Try the task with and without the proposed instruction before you change AGENTS.md.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/instruction-retro">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="skill-authoring">
+            <div class="voice">
+              <p class="bubble">We keep missing surprise writes. I’ll teach our review skill to check what changed on disk.</p>
+              <details>
+              <summary>Skill Authoring</summary>
+              <p>“Update our review skill to check for unexpected writes. Keep the project’s ownership decisions in VISION.md.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/skill-authoring">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+          <article class="beat" id="writing-agent-evals">
+            <div class="voice">
+              <p class="bubble">Two fresh chats. One caught the file change. The other fixed a typo without starting a review. The ship’s still afloat!</p>
+              <details>
+              <summary>Writing Agent Evals</summary>
+              <p>“Write a review case and a similar request the skill should skip. Check skill selection separately from whether the agent found the file change.”</p>
+              <a href="https://github.com/3rd-Eden/visionairy/tree/main/skills/writing-agent-evals">Read the guide ↗</a>
+            </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="reader" hidden>
+        <button type="button" class="back" aria-label="Previous panel">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" class="next" aria-label="Next panel">→</button>
+      </div>
+    </div>
+    <section class="end" id="finish">
+      <div class="wrap">
+        <p class="kicker">The end &nbsp; / &nbsp; Your turn</p>
+        <h2>The next chat starts here.</h2>
+        <p>The Captain gave us one rule. A new agent found it in <strong>VISION.md</strong> and turned it into a test. Try that with a decision you keep repeating.</p>
+        <div class="command">
+          <code>npx skills add 3rd-Eden/visionairy --skill '*'</code>
+          <button type="button" hidden>Copy</button>
+        </div>
+        <p class="fine"><a href="#install">Setup and permissions</a> · <a href="https://github.com/3rd-Eden/visionairy#the-skills" data-index>Explore all 19 skills</a></p>
+        <h3>Give your agent this prompt</h3>
+        <blockquote>“Use vision-and-scope to read our README, API and tests. Where do they disagree about what we own? Ask me before you write VISION.md.”</blockquote>
+        <a class="button" href="#top">Back to the cover ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="logo" href="#top">Visionairy<svg aria-hidden="true"><use href="#star"/></svg></a>
+    <a href="https://github.com/3rd-Eden/visionairy/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/3rd-Eden/visionairy">GitHub ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog id="directory" aria-labelledby="index-title">
+    <form method="dialog">
+      <h2 id="index-title">All skills</h2>
+      <button aria-label="Close skill index">×</button>
+    </form>
+    <input autofocus type="search" aria-label="Find a skill" placeholder="Find a skill or task…">
+    <nav aria-label="Skills by chapter"></nav>
+    <p hidden>No skills match. Try another word.</p>
+  </dialog>
+  <dialog id="cinema" aria-label="Visionairy trailer">
+    <form method="dialog"><a href="#install">Install Visionairy ↓</a><button aria-label="Close trailer">×</button></form>
+    <video src="trailer.mp4" preload="none" controls playsinline aria-label="The Hunt for the Flying Dutchman. An animated comic with text and instrumental music."></video>
+  </dialog>
+</body>
+</html>

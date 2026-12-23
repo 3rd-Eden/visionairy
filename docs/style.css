@@ -1,0 +1,598 @@
+@font-face {
+  font-family: Lilita;
+  src: url(fonts/lilita-one.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Lobster;
+  src: url(fonts/lobster.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(fonts/dm-sans.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #0c1a2e;
+  --paper: #fff3d4;
+  --white: #fffaea;
+  --red: #e63118;
+  --gold: #ffbe18;
+  --line: #081b3936;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 18px/1.5 DM, system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure { margin: 0 }
+a, button { color: inherit; text-decoration: none; cursor: pointer }
+button, input { font: inherit }
+a, button, summary { touch-action: manipulation }
+:focus-visible { outline: 3px solid #1666b2; outline-offset: 5px }
+.symbols { position: absolute; width: 0; height: 0 }
+svg { width: 1.15em; height: 1.15em; display: block }
+img { display: block; height: auto; max-width: 100% }
+.skip { position: absolute; top: -100px; background: white; z-index: 5 }
+.skip:focus { top: 0 }
+.wrap { width: min(90%, 1240px); margin: 0 auto }
+header, header nav, .github, .button, footer {
+  display: flex;
+  align-items: center;
+}
+header, footer { justify-content: space-between }
+header { padding: 27px 0 }
+.logo {
+  position: relative;
+  font: 400 48px/1 Lobster, cursive;
+  transform: rotate(-5deg);
+  letter-spacing: -.045em;
+  text-shadow: 1px 2px var(--gold);
+}
+.logo::after, .story-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: .23em;
+  bottom: -.24em;
+  background: var(--red);
+  mask: url(underline.svg) center/100% 100% no-repeat;
+}
+.logo::after { transform: rotate(2deg); bottom: -.2em; width: 93% }
+.logo svg { position: absolute; fill: #ffae00; width: .44em; height: .53em; left: 99%; top: -.05em }
+header nav { gap: clamp(25px,3.3vw,54px); font-weight: 800; font-size: 17px }
+.story-link { position: relative }
+.story-link::after { height: 7px }
+.github, .button {
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-radius: 100px;
+  padding: 10px 20px;
+  gap: 10px;
+  box-shadow: 0 3px var(--ink);
+  transition: transform .18s, box-shadow .18s;
+  font-weight: 850;
+  color: var(--ink);
+}
+.github svg:first-child { width: 22px; height: 22px }
+.external { transform: rotate(-45deg); width: 17px }
+@font-face {
+  font-family: Bangers;
+  src: url(fonts/bangers.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Comic;
+  src: url(fonts/comic-neue.woff2);
+  font-display: swap;
+  font-weight: 700;
+}
+h1, h2 { font: 400 1em/1 Bangers, Impact, sans-serif; letter-spacing: .035em }
+.button {
+  display: inline-flex;
+  font-size: 18px;
+  padding: 14px 24px;
+  background: var(--gold);
+  gap: 16px;
+  box-shadow: 1px 4px var(--ink);
+}
+.down { transform: rotate(90deg) }
+.command {
+  margin: 18px 0 2px;
+  padding: 10px 12px 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 5px;
+}
+.command code { font-size: clamp(14px,1.11vw,17px); overflow-wrap: anywhere }
+.command button { background: var(--gold); font-weight: 800; padding: 8px 13px; border: 2px solid; border-radius: 8px; font-size: 15px }
+.command button:hover { background: #ffdf7b }
+#chapters { position: relative; overflow: clip; padding: 14px 0 24px }
+.stops {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  position: relative;
+  font-size: clamp(22px,1.86vw,28px);
+}
+.stops a { display: grid; justify-items: center; gap: 14px }
+.stops img { width: clamp(90px,7vw,100px); aspect-ratio: 1; transition: transform .23s }
+.yarn {
+  position: absolute;
+  width: max(100%, 1050px);
+  left: 50%;
+  transform: translateX(-50%);
+  height: clamp(100px,8vw,123px);
+  fill: none;
+}
+#strand { vector-effect: non-scaling-stroke }
+.yarn > path { stroke: var(--ink); stroke-width: 8px }
+@media (hover: hover) {
+  .stops a:hover img { transform: translateY(-7px) rotate(5deg) }
+  .stops a:hover, header nav a:not(.github):hover { color: #b42412 }
+  .github:hover, .button:hover { transform: translateY(-3px); box-shadow: 0 7px var(--ink) }
+}
+
+/* Chapters */
+.stops { font-family: Lilita, sans-serif; font-weight: 400 }
+footer { padding: 40px 0 50px; font-weight: 750; gap: 30px }
+footer .logo { margin-right: auto; font-size: 36px }
+dialog {
+  width: min(94%, 690px);
+  max-height: 85dvh;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 22px;
+  border: 3px solid;
+  box-shadow: 5px 6px;
+  padding: 28px;
+}
+dialog::backdrop { background: #071730a8 }
+body:has(dialog[open]) { overflow: hidden }
+dialog form, dialog nav a { display: flex; align-items: center; gap: 14px }
+dialog form { justify-content: space-between }
+dialog nav { max-height: 53dvh; overflow-y: auto; overscroll-behavior: contain; padding: 5px }
+dialog nav a:focus-visible { outline-offset: -2px }
+dialog h2 { font-size: 40px }
+dialog button { font-size: 34px; border: 0; background: none; line-height: 1 }
+dialog input {
+  padding: 10px 15px;
+  color: var(--ink);
+  background: white;
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid;
+  margin: 20px 0;
+}
+dialog nav a { padding: 10px; font-weight: 800; border-top: 1px solid var(--line) }
+dialog nav a[hidden] { display: none }
+dialog nav a:hover { background: #ffe9aa }
+dialog img { width: 47px; height: 47px }
+dialog span { text-transform: capitalize; margin-left: auto; font-size: 14px; color: #a72c11 }
+
+[hidden] {display: none !important}
+.cover {
+  position: relative;
+  height: max(660px,100svh);
+  overflow: clip;
+  isolation: isolate;
+  border-bottom: 5px solid;
+  --depart: 0;
+  --mast: clamp(78px,11svh,104px);
+}
+header.wrap {
+  width: 100%;
+  height: var(--mast);
+  padding: 0 5.2%;
+  background: #fff6db;
+  border-bottom: 3px solid;
+}
+header .button { padding: 9px 18px; font-size: 17px }
+header .logo { font-size: clamp(35px,3.3vw,54px) }
+.seascape, .intro {position:absolute; inset:var(--mast) 0 0}
+.seascape { overflow:hidden; z-index:-1; background: #ffdd90 }
+.sky, .galleon, .rig, .foam {
+  position:absolute;
+  translate:calc(var(--wind,0) * var(--travel,0px)) 0;
+  transition:translate .65s ease-out;
+}
+.galleon {--travel:12px}
+.rig {--travel:-14px}
+.foam {--travel:-26px}
+.seascape img {width:100%; pointer-events:none; user-select:none}
+.sky {
+  height:105%; bottom:0;
+  transform: translateY(calc(var(--depart) * 28%));
+}
+.galleon {
+  width: min(32vw,53svh);
+  right: -1%;
+  bottom:10%;
+  transform:translate(calc(var(--depart) * -60%),calc(var(--depart) * 20%));
+}
+.galleon img { animation: pitch 5.8s ease-in-out infinite alternate }
+.rig {
+  width: min(42vw,70svh);
+  left: 44%;
+  top: -3%;
+  transform-origin:91% 0;
+  transform: rotate(calc(var(--depart) * -65deg));
+}
+.rig > div {
+  position:relative;
+  transform-origin:91% 0;
+  animation: arrive 1.35s cubic-bezier(.19,.7,.27,1) both, swing 5.8s 1.35s ease-in-out infinite;
+}
+.foam { width:114%; left:-7%; bottom:-3%; height:39%; transform: translateY(calc(var(--depart) * 42%)) }
+.foam img {height:100%;animation: tide 6s ease-in-out infinite alternate}
+@keyframes swing {0%,100% {transform:rotate(0)} 50% {transform:rotate(-4deg)}}
+@keyframes arrive {0% {transform:rotate(-68deg)} 60% {transform:rotate(2deg)} 100% {transform:rotate(0)}}
+@keyframes pitch {from {transform:translateY(-2%) rotate(-5deg)} to {transform:translate(-5%,3%) rotate(4deg)}}
+@keyframes tide {from { transform:translate(-3%,4%) rotate(-1deg)} to {transform:translate(4%,-3%) rotate(1deg)}}
+.intro {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:0 0 7vh 6%;
+  pointer-events:none;
+  transform:translateY(calc(var(--depart) * -13%));
+}
+h1 {
+  text-align:center;
+  font-size:min(9.35vw,15.7svh);
+  line-height:.86;
+  letter-spacing:.01em;
+  transform: rotate(-6deg);
+  margin:0 0 .28em;
+  filter:drop-shadow(0 .035em 0 #ffe9a0);
+}
+h1 span {display:block; font-size:.325em; letter-spacing:.05em;margin-bottom:.16em}
+h1 em, .pin h2, .ring {
+  display:block;
+  font-style:normal;
+  color:#f43516;
+  paint-order:stroke fill;
+  -webkit-text-stroke:.075em var(--ink);
+  text-shadow: .027em .055em var(--ink), -.006em .05em var(--ink);
+}
+h1 em:first-of-type {font-size:1.28em}
+.intro p {
+  font-size:clamp(18px,1.56vw,29px);
+  font-weight:750;
+  max-width:min(36vw,22em);
+  line-height:1.32;
+  margin:.28em 0 1.12em;
+  text-wrap:balance;
+}
+.actions,.watch {display:flex;align-items:center;gap:clamp(14px,1.9vw,36px);pointer-events:auto}
+.actions .button {background: var(--ink);color:var(--white);box-shadow:0 3px #d33415;font-size:clamp(16px,1.36vw,25px)}
+.watch {gap:9px;font-size:clamp(16px,1.24vw,22px);font-weight:850}
+.watch i, .motion {
+  display:grid;
+  place-items:center;
+  width:2.5em;
+  height:2.5em;
+  font:800 16px/1 DM,sans-serif;
+  background:var(--white);
+  border:2.5px solid var(--ink);
+  border-radius:50%;
+  box-shadow:0 2px var(--ink);
+  padding-left:.12em;
+}
+.watch:hover i, .motion:hover {background:var(--gold)}
+.motion {position:fixed; z-index:6; bottom:20px; right:22px; color:var(--ink); padding:0}
+.opening {
+  display:grid;
+  grid-template-columns: 52% 48%;
+  align-items:stretch;
+  background:var(--paper);
+  border-bottom:4px solid;
+}
+.opening figure {position:relative; clip-path:polygon(0 0,100% 0,91% 100%,0 100%); background:var(--ink)}
+figure img {position:absolute; inset:0; width:100%;height:100%;object-fit:cover;object-position:30% center;clip-path:polygon(0 0,99.25% 0,90.25% 100%,0 100%)}
+.bubble {
+  position:relative;
+  border:4px solid;
+  border-radius: 47% 54% 46% 51% / 51% 49% 53% 48%;
+  box-shadow: 3px 4px var(--ink);
+  background: #fffdf2;
+  text-align:center;
+  text-wrap:balance;
+  padding:9% 9% 10%;
+  font:700 clamp(21px,1.9vw,38px)/1.15 Comic, sans-serif;
+}
+.bubble strong {color:#b6230f}
+.bubble::before {
+  content:"";
+  position:absolute;
+  bottom:10%;
+  left:-5%;
+  width:19%;
+  height:24%;
+  background:url(tail.svg) center/100% 100% no-repeat;
+}
+figcaption.bubble {
+  width:48%;
+  position:absolute;
+  right:6%;
+  top:6%;
+  transform:rotate(5deg);
+  padding:5%;
+  font-size:clamp(18px,1.7vw,35px);
+}
+.ring {position:absolute;font:400 clamp(36px,6.4vw,110px)/1 Bangers, sans-serif; color:var(--gold); letter-spacing:.035em}
+.ring {left:4%;bottom:8%; animation:ring .4s infinite alternate}
+@keyframes ring {from {transform:rotate(-10deg)} to{transform:rotate(-6deg) scale(1.05)}}
+.kit {padding:clamp(50px,7vw,152px) 9% clamp(40px,6vw,120px) 2%;align-self:center}
+.kicker {font-weight:900;letter-spacing:.11em;text-transform:uppercase;font-size:14px;color:#ab2811}
+.kit h2, .end h2 {font-size:clamp(52px,5.6vw,128px); margin:.18em 0 .25em;line-height:.98}
+.kit p:not(.fine,.kicker), .end p:not(.fine,.kicker) {font-size:clamp(18px,1.55vw,26px); text-wrap:pretty}
+.fine {font-size:16px;margin:16px 0 22px}
+.fine a,details a {text-decoration:underline;font-weight:800;text-underline-offset:3px}
+.command {background:var(--ink);color:white; box-shadow:3px 4px var(--red);max-width:750px}
+.command button {color:var(--ink)}
+#chapters {padding:48px 0 54px}
+#chapters h2 {font-size:clamp(32px,3.6vw,70px);text-align:center; transform:rotate(-3deg);margin:0 0 .8em}
+
+/* Each illustration stays on screen while the reader turns the dialogue. */
+.book {position:relative;background:var(--ink);--bar:54px}
+.bookmark {
+  position:sticky;
+  top:0;
+  background:var(--ink);
+  z-index:4;
+  color:var(--white);
+  height:var(--bar);
+  margin-bottom:calc(-1 * var(--bar));
+}
+.bookmark .wrap {display:flex;align-items:center;justify-content:space-between;height:100%}
+.bookmark a {font-weight:800;font-size:16px;padding:.5em 0}
+.up {transform:rotate(-90deg)}
+.bookmark a:is([aria-current],:hover) {color:var(--gold)}
+.bookmark::after {content:"";position:absolute;height:4px;bottom:0;left:0;background:#fa4024;width:100%;transform-origin:0;transform:scaleX(var(--read,0))}
+.chapter {position:relative}
+.pin {position:sticky;top:0;height:100svh;overflow:hidden;pointer-events:none}
+.world {position:absolute;inset:var(--bar) 0 0;overflow:hidden}
+.world img,.world canvas {position:absolute;inset:0;width:100%;height:100%}
+/* Keep the sprite sheet near the scene so native lazy loading can preload it. */
+.world .sheet {opacity:0;width:1px;height:1px}
+.world .still {object-fit:cover}
+#build .scene {max-width:none;width:max(100%,150svh)}
+#build .mirror {transform:scaleX(-1);translate:100% 0}
+#build .repeat {translate:200% 0}
+.pin h2 {
+  position:absolute;
+  top:calc(var(--bar) + 4svh);
+  left:4%;
+  font-size:min(5.1vw,8svh);
+  transform:rotate(-5deg);
+  color:var(--white);
+}
+.pin h2 span {display:block;color:var(--gold);font-size:.64em;letter-spacing:.08em}
+.track {position:relative;margin-top:-100svh;overflow:clip;pointer-events:none}
+.beat {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:var(--bar) 6vw 0;
+  min-height:100svh;
+}
+#plan .beat {justify-content:flex-start}
+.voice {
+  position:relative;
+  text-align:center;
+  width: min(41vw,78svh,840px);
+  pointer-events:auto;
+  transform: translateY(var(--shift,0px)) rotate(-3deg);
+  transition: scale .28s cubic-bezier(.15,1.58,.44,1), opacity .14s;
+}
+.crossing .voice:not(:focus-within), .voice.away:not(:has(:focus-visible)) {
+  scale:.6;
+  opacity:0;
+  pointer-events:none;
+  transition:scale .15s, opacity .1s;
+}
+#plan .voice {rotate:6deg}
+#plan .bubble::before {left:auto;right:-4%;scale:-1 1}
+.voice details {position:relative; margin:-4% auto 0; width:92%;font-size:clamp(16px,1.3vw,23px)}
+summary {
+  cursor:pointer;
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.5em;
+  font-weight:900;
+  background:var(--gold);
+  border:3px solid;
+  box-shadow:2px 3px var(--ink);
+  padding:.52em 1em;
+  list-style:none;
+  transform:rotate(2deg);
+  border-radius:1.75em;
+}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"+";font:800 1.45em/.85 DM}
+details[open] summary::after {content:"−"}
+summary:hover {background:#ffe17f}
+small {font-size:.73em}
+details[open] {background:var(--white);border:3px solid;padding:0 6% 4%;box-shadow:4px 5px var(--ink);border-radius:1.4em}
+details[open] summary {margin-top:-.7em}
+details p {margin:1em auto .6em}
+.reader {position:fixed;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--ink);border:2px solid var(--white);border-radius:50px;color:var(--white);z-index:3;font-size:15px;font-weight:850;font-variant-numeric:tabular-nums}
+.reader button {background:none;border:0;color:var(--gold);font:800 24px/1 DM;width:48px;height:44px}
+.reader button:hover {color:white}
+@media(min-aspect-ratio:11/10) and (min-width:741px) {
+  #ship .beat {align-items:flex-start;padding-top:calc(var(--bar) + 3vh);padding-right:14%}
+  #ship .voice:not(:has([open])) {width:min(39vw,72vh)}
+  #ship .voice:not(:has([open])) .bubble {font-size:min(1.8vw,3.2vh)}
+  #ship .voice:has([open]) {align-self:center}
+}
+.end {
+  background:linear-gradient(90deg, #fff3d4 0 43%, transparent 61%), url(comic/install.webp) right center/62% auto no-repeat;
+  padding: 6vw 0;
+  border-block:4px solid;
+}
+.end .wrap {padding-right:47%;box-sizing:content-box;width:43%;max-width:760px}
+.end blockquote {margin:.5em 0 1.25em; font:700 clamp(20px,1.72vw,32px)/1.2 Comic}
+#cinema {width:min(95vw,142svh);max-height:96svh;background:var(--ink);padding:0;border-radius:12px;color:var(--white);box-shadow:none}
+#cinema form {padding:4px 10px}
+#cinema a {font-weight:850;font-size:16px;padding:.3em .55em;color:var(--gold)}
+#cinema a:hover {text-decoration:underline}
+video {width:100%;display:block;aspect-ratio:16/9}
+@media (max-width:1080px) {
+  header nav {gap:20px}
+  .github,.button {padding:10px 16px}
+  .actions {gap:12px}
+  .actions .button {gap:8px;font-size:15px}
+  .intro p {max-width:40vw}
+  .watch {font-size:15px;gap:5px}
+  .voice {width:47vw}
+  .beat {padding-inline:4%}
+  .opening {grid-template-columns:48% 52%}
+  .end {background-size:auto,cover;background-position:center,16vw center}
+}
+@media (max-width:860px) {
+  .github {padding:8px}
+  .github span, .external {display:none}
+  header nav {font-size:15px}
+  .intro p {font-size:17px}
+  .command {flex-wrap:wrap;gap:6px}
+  footer {font-size:14px;gap:14px; flex-wrap:wrap}
+}
+@media (max-aspect-ratio: 11/10), (max-width:740px) {
+  .rig,.galleon,.foam {--travel:0px}
+  .cover {--mast:76px; height:max(740px,100svh)}
+  .intro {align-items:center; justify-content:flex-start; padding:4svh 0 0}
+  h1 {font-size:min(18.5vw,10svh);margin:0}
+  h1 span {font-size:.37em}
+  h1 em:first-of-type {font-size:1.14em}
+  .intro p {
+    position:absolute;
+    bottom:94px;
+    max-width:min(95%,26em);
+    color:white;
+    text-align:center;
+    text-shadow:1px 2px 1px var(--ink);
+    font-size:clamp(16px,2.4vw,23px);
+  }
+  .actions {position:absolute;bottom:42px}
+  .actions .button {background:var(--gold);color:var(--ink);box-shadow:1px 3px var(--ink)}
+  .watch {color:white;text-shadow:1px 2px var(--ink)}
+  .watch i {color:var(--ink);text-shadow:none}
+  .seascape::after {content:"";position:absolute;inset:auto 0 0;height:29%;background:linear-gradient(transparent,#082137 54%,#081d33)}
+  .sky {object-fit:cover;object-position:45% center;bottom:12%}
+  .rig {width:min(84vw,48svh);left:9%;top:auto;bottom:20%}
+  .rig > div::before {
+    content:"";position:absolute;bottom:99%;right:6%;width:4.7%;height:120%;
+    background:repeating-linear-gradient(145deg,#502b12 0 2px,#ffdb75 3px 9px,#ab671e 11px 13px);
+    transform:skewX(-11deg);transform-origin:0 100%;border:2px solid;
+  }
+  .galleon {width:min(55vw,34svh);bottom:19%;right:-6%}
+  .foam {height:29%;bottom:9%}
+  .opening {display:block}
+  .opening figure {height:min(78vw,65svh);clip-path:none;border-bottom:4px solid}
+  figure img {clip-path:none}
+  .kit {padding:45px 7%}
+  .stops img {width:12vw}
+  .stops {font-size:clamp(16px,3vw,22px)}
+  .yarn {height:12vw}
+  .book {--bar:48px}
+  .bookmark .wrap {width:95%}
+  .bookmark a {font-size:clamp(11px,2vw,16px)}
+  .bookmark a:first-child {display:none}
+  .world {bottom:30%}
+  .pin::after {content:"";position:absolute;inset:58% 0 0;background:linear-gradient(transparent,#091d33 28%);z-index:0}
+  .pin h2 {top:calc(var(--bar) + 2.8svh);font-size:min(8vw,5.6svh)}
+  .beat,#plan .beat {align-items:flex-end;justify-content:center;padding:0 0 90px}
+  .voice {width:min(90vw,540px)}
+  .voice .bubble {padding-top: max(22px,7%)}
+  .voice:has([open]) .bubble {display:none}
+  .voice details {font-size:clamp(15px,2.7vw,19px)}
+  .bubble {font-size:clamp(18px,3.8vw,25px);padding:7% 10% 8%}
+  .voice .bubble::before, #plan .voice .bubble::before {
+    inset:-32px auto auto 24%; width:53px; height:52px; scale:1 1; transform:rotate(95deg);
+  }
+  .world .scene {object-fit:cover;object-position:72% center}
+  #ship .scene {object-position:80% center}
+  #build .scene {object-fit:fill;width:160svh}
+  #plan .scene {object-position:60% center}
+  .end {padding:64vw 0 50px; background:linear-gradient(transparent 46vw,var(--paper) 66vw), url(comic/install.webp) top center/100% auto no-repeat}
+  .end .wrap {width:86%;padding:0}
+}
+@media (max-width:680px) {
+  .cover {--mast:66px; height:max(615px,100svh)}
+  header .logo {font-size:31px}
+  header .button {font-size:14px;gap:6px;padding:8px 11px}
+  header nav {gap:13px;font-size:14px}
+  .story-link,header [data-index] {display:none}
+  .github svg:first-child {width:19px;height:19px}
+  .motion {font-size:14px;bottom:12px;right:10px}
+  .intro {padding-top:4svh}
+  .rig {width:min(87vw,max(242px,43svh));left:0;bottom:max(163px,23%)}
+  .actions {gap:14px;bottom:46px}
+  .intro p {bottom:86px}
+  .actions .button,.watch {font-size:14px}
+  .watch i {font-size:12px}
+  .stops {grid-template-columns:repeat(3,1fr);row-gap:24px}
+  .stops img {width:20vw}
+  .yarn {height:20vw}
+  .stops a {gap:5px}
+  .kit h2,.end h2 {font-size:45px}
+  .kicker {letter-spacing:.04em}
+  .fine {font-size:15px}
+  .opening figcaption {width:53%;font-size:clamp(14px,4vw,18px)}
+  .bookmark a {font-size:clamp(10px,2.95vw,15px)}
+  .voice details {width:100%}
+  .bubble {border-width:3px}
+  .bubble strong {overflow-wrap:anywhere}
+  .reader {bottom:11px}
+  footer .logo {width:fit-content;font-size:27px}
+  footer a:last-child {display:none}
+  dialog {padding:14px;font-size:15px}
+  dialog nav a {gap:7px;padding:8px}
+  dialog img {width:34px;height:34px}
+  dialog span {font-size:12px}
+}
+@media (max-width:370px) {
+  header .logo {font-size:26px}
+  header .button {font-size:13px; white-space:nowrap}
+  .github {display:none}
+  .actions .button,.watch {font-size:13px}
+  .actions .button {padding:10px}
+  .actions {gap:8px}
+  .intro p {font-size:14px;bottom:78px}
+  .voice .bubble {font-size:16px;padding-inline:10%}
+  .voice details {font-size:14px}
+  .motion {font-size:13px;right:5px;bottom:6px}
+}
+@media (max-height:600px) and (min-width:741px) {
+  .book {--bar:38px}
+  .pin h2 {font-size:6.5vh}
+  .voice {width:50vw}
+  .voice .bubble {font-size:16px;padding-inline:10%}
+  .voice details {font-size:14px}
+  .motion {font-size:13px;right:5px;bottom:6px}
+  .voice:has([open]) .bubble {display:none}
+  .voice details {font-size:15px}
+}
+@media (max-height:680px) and (max-width:680px) {
+  .cover {height:max(562px,100svh);--mast:58px}
+  .intro {padding-top:2.5svh}
+  .actions {bottom:45px}
+  .intro p {font-size:14px;max-width:92%;bottom:78px}
+  .rig {width:min(76vw,41svh);left:7%;bottom:29%}
+  .foam {bottom:13%}
+  .galleon {bottom:24%}
+  .seascape::after {height:35%}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}
+.paused *, .paused *::after, .paused *::before {animation:none!important;transition:none!important}
