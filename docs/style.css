@@ -50,6 +50,7 @@ header { padding: 27px 0 }
   letter-spacing: -.045em;
   text-shadow: 1px 2px var(--gold);
 }
+.logo span { color: var(--red) }
 .logo::after, .story-link::after {
   content: "";
   position: absolute;
