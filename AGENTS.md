@@ -29,7 +29,7 @@ Read and follow the linked skill when the request matches its use.
 | [adversarial](skills/adversarial/SKILL.md) | Get a second opinion from another model. |
 | [draft-and-judge](skills/draft-and-judge/SKILL.md) | Have two providers draft independently and a third judge or combine their work. |
 | [use-subscriptions](skills/use-subscriptions/SKILL.md) | Before starting independent work or choosing a worker, use spare subscription capacity when delegation is permitted. Also check usage on request. |
-| [synthetic-developer-testing](skills/synthetic-developer-testing/SKILL.md) | Check whether developers can find, learn and use the project or recover from errors. |
+| [synthetic-developer-testing](skills/synthetic-developer-testing/SKILL.md) | Assess developer experience from study notes or recorded sessions, including how developers choose packages, use the project or recover from errors. |
 | [project-marketing](skills/project-marketing/SKILL.md) | Write a public README, package description or launch copy, or review the visual identity. |
 | [agent-setup](skills/agent-setup/SKILL.md) | Set up a project for agents and create its first AGENTS.md. |
 | [instruction-retro](skills/instruction-retro/SKILL.md) | Review existing instructions or learn from user corrections in a JSONL conversation. |
