@@ -1,27 +1,30 @@
 # Visionairy
 
-[![Visionairy — Agent skills. One shared vision.](docs/images/header.jpg)](docs/images/mascot.png)
+[![Visionairy — Put your vision into AI.](docs/images/visionairy.jpg)](https://3rd-eden.github.io/visionairy/)
 
-**I believe that an agentic setup is the most important part of a project.**
+We put **ai** in Visionairy so you can put **your vision into AI**.
 
 ## Everything starts with a vision
 
 One engineer with a vision will out-innovate a product team without one.
 
-Now give that engineer a team of agents.
+Now give that engineer a team of coding agents. How do they build what
+you have in mind if the vision stays in your head?
 
 I can spend an afternoon with one agent working out why a decision
 belongs in the application. Tomorrow a second agent builds it into the
 library. A third documents it as a feature. All the tests pass.
 
-How often do I have to explain what we’re building?
+That’s why I wrote these skills. They help me put the decision and the
+reason for it in `VISION.md`. The next agent can read both before it
+writes a line of code.
 
 I named this project after the skill I used to call Visionairy.
 Today it’s [Vision and Scope](skills/vision-and-scope/README.md).
-It helps me put the vision into words. That vision is the
-red thread that connects every skill to the outcome I want. When I can
-trust the next agent to pick up where we left off, I can get on with
-building, shipping and iterating.
+It helps me put the vision into words. That vision is the red thread
+that connects every skill to the outcome I want.
+
+[Follow the red thread in The Hunt for the Flying Dutchman](https://3rd-eden.github.io/visionairy/).
 
 ## How I start a project
 
