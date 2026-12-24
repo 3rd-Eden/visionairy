@@ -77,6 +77,6 @@ I’d love to hear [where you had to step in](../CONTRIBUTING.md#give-feedback-o
 And if you end up building your own collection, send me a link.
 I’d love to see what I can learn from you.
 
-![The red and yellow heroes each unwind a curl from their heads. Their strands cross and form a heart around the words “Open Source”.](../docs/images/open-source.jpg)
+![Two smiling yarn heroes hold a red and yellow heart around the words “Open Source”.](../docs/images/open-source.jpg)
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)
