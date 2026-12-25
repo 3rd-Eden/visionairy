@@ -1,0 +1,2 @@
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "UserMessage", "id": "1", "content": [{"type": "text", "text": "Prepare the planning handoff."}]}}}
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "UserMessage", "id": "2", "content": [{"type": "text", "text": "why arent you summary and detail?"}]}}}

@@ -90,6 +90,33 @@ Run the same command again to pick up new skills. Some skills need
 [provider access](skills/use-subscriptions/README.md#setup) before you
 can run them.
 
+### Check generated instructions in CI
+
+Pin the Agent Setup skill to the release or commit you reviewed. From the
+consumer project root, run the following with the path to that local install.
+Commit the generated `.visionairy/agents.json` alongside `AGENTS.md`.
+
+```sh
+agent_setup=./.agents/skills/agent-setup
+node "$agent_setup/scripts/maintain.mjs" --check
+```
+
+The check exits 0 for current instructions, 1 for repairable drift and 2
+for a conflict or invalid input. It writes nothing. Use the same pinned
+release locally to preview a repair, then explicitly apply it after review.
+
+```sh
+node "$agent_setup/scripts/maintain.mjs" --repair
+node "$agent_setup/scripts/maintain.mjs" --repair --apply
+node "$agent_setup/scripts/maintain.mjs" --check
+```
+
+A new pinned release can change generated routes and guidance. Until you
+update the pin, changes in newer releases are invisible to this check.
+Local edits and measured guidance can require owner review. See
+[maintenance](skills/agent-setup/references/maintenance.md) for host inputs,
+conflicts and recovery. Live agent behavior requires separate evaluations.
+
 ### Install as a plugin
 
 If you use Codex, Claude Code or Grok Build across projects, you can install

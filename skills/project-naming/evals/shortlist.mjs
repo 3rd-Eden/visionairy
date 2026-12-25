@@ -83,11 +83,11 @@ export function reveal(trials, votes) {
 /**
  * Count paired outcomes for each brief across repeats.
  * @param {Array<object>} lists Scored lists from reveal().
- * @returns {object} Outcome counts indexed by case ID.
+ * @returns {object} Outcome counts indexed by model and case ID.
  */
 export function compare(lists) {
   const counts = {};
-  for (const [id, group] of Map.groupBy(lists, list => list.case_id)) {
+  for (const [id, group] of Map.groupBy(lists, list => list.model ? list.model + '/' + list.case_id : list.case_id)) {
     const totals = { both: 0, skillOnly: 0, withoutOnly: 0, neither: 0, unresolved: 0 };
     for (const pair of Map.groupBy(group, list => list.repeat).values()) {
       const withSkill = pair.find(list => list.mode === 'discovery')?.kept;
@@ -122,7 +122,7 @@ export async function collect(recordings, comparison = suite, filter) {
     const result = evidence && join(recordings, evidence);
     const complete = status === 'completed' && result && row.graded && !row.grader_setup_errors && !row.failed &&
       read(join(result, 'run.json')).model_confirmed === row.model;
-    trials.push({ case_id, repeat, mode, prompt, status, evidence, options: complete ? suggestions(answer(result)) : null });
+    trials.push({ model: row.model, case_id, repeat, mode, prompt, status, evidence, options: complete ? suggestions(answer(result)) : null });
   }
 
   return trials;

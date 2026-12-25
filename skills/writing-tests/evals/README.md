@@ -1,5 +1,7 @@
 # Does the test catch the release we would reject?
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
 The [cases](cases.json) use small local projects. They adapt decisions from [Primus and Liferaft](../RESEARCH.md#primus-and-liferaft). The channel uses Node's message ports. The notebook and imports write real files. The service review prohibits network access and makes no live compatibility claim.
 
 ## Run the checks

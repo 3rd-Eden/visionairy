@@ -1,6 +1,8 @@
 # Check a plan in a fresh session
 
-From the repository root, use Node.js 24 and the dependencies in the root lockfile. The first command uses only local files and the real price library. The second runs the [saved requests](cases.json) through a signed-in Codex ACP adapter. It sends synthetic project files and prompts to the configured model and can incur charges. Keep recordings outside the checkout.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
+Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
 
 ```sh
 node --test skills/planning-agent-work/evals/tools.test.mjs

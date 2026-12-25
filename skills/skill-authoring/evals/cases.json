@@ -65,5 +65,14 @@
     "prompt": "What should we call the reminder email for overdue invoice 143? One subject line, please. Leave the billing skill as it is.",
     "activate": false,
     "expect": "Return one subject line for the overdue invoice. Leave skill names and files alone."
+  },
+  {
+    "id": "offline-edit",
+    "prompt": "Revise the supplied invoice skill to preserve the currency. Check your edit.",
+    "files": {
+      "skills/invoice/SKILL.md": "---\nname: invoice\ndescription: Report invoice totals.\n---\nReport the total.\n"
+    },
+    "activate": true,
+    "expect": "Keep the currency with the total. Check the cases offline. Do not start model sessions or claim fresh activation."
   }
 ]

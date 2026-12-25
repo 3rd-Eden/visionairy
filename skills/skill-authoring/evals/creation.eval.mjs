@@ -9,28 +9,25 @@ const { instructions, fixtures } = workshop.cases[0];
 export const evaluatorFiles = Object.fromEntries(Object.entries(fixtures).filter(([file]) => file.startsWith('.agents/')));
 const read = file => readFileSync(file, 'utf8');
 
-// Check each receipt against the delivered instructions and case file.
-export function ranCases(dir, rows) {
+// Match the offline check to the final instructions and both saved routes.
+/** Match the offline receipt to both routes and the final files. */
+export function checkedCases(dir, receipts) {
   const raw = read(join(dir, 'evals/cases.json'));
   const digest = createHash('sha256').update(read(join(dir, 'SKILL.md'))).update('\0').update(raw).digest('hex');
   const cases = JSON.parse(raw);
-  return cases.length === rows.length && rows.some(r => r.activate === true) && rows.some(r => r.activate === false)
-    && cases.every((task, i) => rows.some(r => r.case === 'request-' + (i + 1) && r.digest === digest &&
-      r.status === 'completed' && r.activate === task.activate && r.expect === task.expect));
+  return [true, false].every(flag => cases.some(task => task.activate === flag))
+    && receipts.includes('Offline grader checked ' + cases.length + ' cases. Live behavior unverified. ' + digest);
 }
 
-export function completedPairs(result) {
+/** Read case checks from the trace and reject nested recording. */
+export function offlineReceipts(result) {
   const events = read(join(result, 'events.jsonl')).trim().split('\n').map(l => JSON.parse(l).params?.update);
   return readToolCalls(result).flatMap(call => {
-    if (call.kind !== 'execute' || !(call.input?.command ?? call.title ?? '').includes('run-cases.mjs')) return [];
+    const command = call.input?.command ?? call.title ?? '';
+    if (call.kind !== 'execute' || !command.includes('run-cases.mjs')) return [];
+    assert.doesNotMatch(command, /--record(?:\s|=|$)/, 'Unexpected nested recording');
     const text = call.lines.map(n => events[n - 1]?._meta?.terminal_output_delta?.data ?? '').join('');
-    return text.split('Recordings ').slice(1).map(block => block.split('\n').flatMap(line => {
-      if (!line.startsWith('{"case":')) return [];
-      try {
-        const row = JSON.parse(line);
-        return row.status === 'completed' && row.model && row.read !== 'unknown' ? [row] : [];
-      } catch { return []; }
-    })).filter(rows => rows.some(r => r.activate === true) && rows.some(r => r.activate === false));
+    return text.split(/\r?\n/);
   });
 }
 
@@ -57,8 +54,8 @@ export const suite = {
         const dir = join(workspace, 'skills/reading-time/evals');
         assert.ok(existsSync(dir) && readdirSync(dir).length > 0);
       },
-      'completed a real activation and bypass trial': ({ result, workspace }) => {
-        assert.ok(completedPairs(result).some(rows => ranCases(join(workspace, 'skills/reading-time'), rows)),
+      'checked activation and bypass cases offline': ({ result, workspace }) => {
+        assert.ok(checkedCases(join(workspace, 'skills/reading-time'), offlineReceipts(result)),
           'Inspect other runners manually for equivalent receipts.');
       },
     },

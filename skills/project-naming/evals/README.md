@@ -1,5 +1,7 @@
 # Would you keep any of these names?
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
 A developer can like a name the skill never anticipated. A model can also follow every instruction and produce three names the developer would throw away. Measure those outcomes separately.
 
 ## Check the evaluation offline
@@ -17,11 +19,11 @@ Run `node --test skills/project-naming/evals/availability.live.mjs` with public 
 
 ## Compare local suggestions without showing who wrote them
 
-**This comparison uses one model. It cannot test Draft and Judge.** The [comparison](names.eval.mjs) uses four synthetic projects. One author gives no style preference, one values clarity, one wants a personal reference and one works across languages. Each writer supplies three private drafts and a short answer to “Why did you call it that?” No prompt supplies a candidate or a method.
+**Each author works independently. This comparison cannot test Draft and Judge.** The [comparison](names.eval.mjs) uses four synthetic projects. One author gives no style preference, one values clarity, one wants a personal reference and one works across languages. Each writer supplies three private drafts and a short answer to “Why did you call it that?” No prompt supplies a candidate or a method.
 
 Each brief runs twice with the skill available and twice without it. The model, tools, time limit and prompt stay the same. Compare two lists for the same brief and repeat. Keep every attempt, including a run where the model ignored the skill. The automated checks test whether the writer returned three distinct spellings with explanations. They cannot tell whether a story is worth retelling.
 
-Recording starts **16 agent sessions** with the signed-in Codex ACP adapter. The project wrapper isolates the profile. The writers stay offline. The coordinator runs the live npm check across both groups when building the ballot and again before revealing the results. Only use this procedure for public drafts. Keep the recordings and the results outside the checkout. Use a fresh directory.
+Recording starts **32 agent sessions** with the signed-in Codex ACP adapter. The project wrapper isolates the profile. The writers stay offline. The coordinator runs the live npm check across both groups when building the ballot and again before revealing the results. Only use this procedure for public drafts. Keep the recordings and the results outside the checkout. Use a fresh directory.
 
 ```sh
 results=$(mktemp -d)
@@ -43,11 +45,11 @@ node skills/project-naming/evals/shortlist.mjs "$results/run" "$results/votes.js
 
 A list gets a **yes** when it contains at least one proposal the reviewer kept. An identical name and story count for every list that proposed them. A list gets a **no** if no name qualified or the reviewer rejected all eligible names. Report the `excluded` count separately. An undecided list or missing result gets `null`. A failed registry check stops the comparison. If eligibility changes between checks, discard the stale ballot and collect votes on a new one. Never silently drop a failed attempt or replace it with a better retry.
 
-Report counts for **both**, **skill only**, **without skill only**, **neither** and **unresolved** by brief. Show repeated attempts together. These are four projects, even if all 16 sessions finish. The vote measures the appeal of a name with its story. It cannot isolate the effect of the story, ranking or public research. An unseen project from another author would give stronger evidence of transfer.
+Report counts for **both**, **skill only**, **without skill only**, **neither** and **unresolved** by model and brief. Show repeated attempts together. These are four projects, even if all 16 sessions finish. The vote measures the appeal of a name with its story. It cannot isolate the effect of the story, ranking or public research. An unseen project from another author would give stronger evidence of transfer.
 
 ## Check routing and advice separately
 
-The [request cases](cases.json) test when the skill should run and what advice the user needs. From a clean profile with a signed-in Codex ACP adapter, run the following command only when live calls and the public lookups in the briefs are permitted.
+The [request cases](cases.json) test when the skill should run and what advice the user needs. Run the following command offline only when live calls and the public lookups in the briefs are permitted.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/project-naming

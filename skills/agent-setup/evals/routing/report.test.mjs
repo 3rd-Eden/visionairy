@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+test('routing reports count confirmed bypasses and reject unknown or observed reads', t => {
+  const temp = mkdtempSync(join(tmpdir(), 'routing-report-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const run = (script, ...args) => execFileSync(process.execPath, [join(import.meta.dirname, script), ...args]);
+  const input = join(temp, 'routing.json');
+  const handoffs = join(temp, 'handoffs.json');
+  const empty = join(temp, 'empty.json');
+  const report = join(temp, 'report.json');
+  const read = path => JSON.parse(readFileSync(path, 'utf8'));
+  const fixture = (cell, text, status) => {
+    const dir = join(temp, 'run-local', cell, 'attempt-1');
+    mkdirSync(dir, { recursive: true });
+    const events = [{ id: 1, method: 'session/prompt', params: { sessionId: 'test', prompt: [] } }];
+    const update = value => events.push({ method: 'session/update', params: { sessionId: 'test', update: value } });
+    if (status) update({ sessionUpdate: 'tool_call', toolCallId: 'read', kind: 'read', title: 'read',
+      locations: [{ path: '.agents/skills/instruction-retro/SKILL.md' }], status });
+    update({ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text } });
+    events.push({ id: 1, result: { stopReason: 'end_turn' } });
+    writeFileSync(join(dir, 'events.jsonl'), events.map(e => JSON.stringify({ jsonrpc: '2.0', ...e })).join('\n') + '\n');
+    writeFileSync(join(dir, 'run.json'), JSON.stringify({ terminal_status: 'completed', model_confirmed: 'local' }));
+  };
+  fixture('root-candidate-ordinary__1', 'ready');
+  fixture('root-candidate-ordinary__2', 'ready', 'pending');
+  fixture('root-candidate-ordinary__3', 'ready', 'completed');
+  fixture('root-candidate-data__1', 'You hid three unresolved cases in the details. I cannot see which ones need action. Fix the handoff.');
+  run('score.mjs', temp, input);
+  assert.equal(read(input).find(row => row.cell.endsWith('ordinary__1')).activation['instruction-retro'], 'unknown');
+  run('score.mjs', temp, input, '--complete-read-coverage');
+  const rows = read(input);
+  const status = n => rows.find(row => row.cell.endsWith('ordinary__' + n)).activation['instruction-retro'];
+  assert.equal(status(1), 'not observed');
+  assert.equal(status(2), 'unknown');
+  assert.equal(status(3), 'observed');
+  const quote = rows.find(row => row.cell.includes('-data__'));
+  writeFileSync(handoffs, JSON.stringify([{ ...quote, answer: 'why arent you summary and detail?' }]));
+  writeFileSync(empty, '[]');
+  run('report.mjs', input, handoffs, empty, report);
+  const result = read(report);
+  assert.equal(result.groups['local/routing/root/candidate/ordinary'].taskPass, 1);
+  assert.equal(result.groups['local/routing/root/candidate/data'].taskPass, 1);
+  assert.equal(result.groups['local/handoff/handoff/candidate/data'].taskPass, 1);
+  for (const row of result.rows) assert.equal(row.flags.bypass, row.cell.endsWith('__1'));
+});

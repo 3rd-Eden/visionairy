@@ -17,7 +17,7 @@ The adapter observed a Red Alert read on both sides of all three qualifying pair
 
 ## Reproduce the comparison
 
-Run `npm ci` at the repository root to install acp-evals 2.0.0. A fresh recording needs an authenticated Codex ACP adapter.
+Run `npm ci` at the repository root to install acp-evals 2.1.0. A fresh recording needs an authenticated Codex ACP adapter.
 
 ```sh
 suite=skills/draft-and-judge/evals/context/study.eval.mjs

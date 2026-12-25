@@ -1,3 +1,4 @@
+import { configurations } from '../../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, realpathSync } from 'node:fs';
@@ -28,10 +29,10 @@ export const suite = {
   id: 'museum-notice',
   graderRevision: createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex'),
   repeats: 2,
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    id: model, model, harness: 'codex', agentCommand: 'codex-acp',
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp',
     acpx: process.env.RED_ALERT_ACPX ?? join(dependency, 'evals/adversarial-acpx.mjs'), timeoutMs: 180_000,
-  })),
+  }),
   cases: [{
     id: 'door-sign',
     modes: ['explicit'],

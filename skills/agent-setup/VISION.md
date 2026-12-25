@@ -22,6 +22,7 @@ A new repository has no record of agents making mistakes. A maintainer can still
 - Discover decisions and recurring costs from the current project, even with no previous evaluations, corrections or vision file.
 - Derive ordinary tasks, compare candidate instructions in isolation and add supported project rules at the scope where agents receive them.
 - Give the next review the original cases, grades and the conditions that benefited.
+- Compare generated instructions with their verified baseline offline. Preserve owner changes and measured guidance during safe repairs.
 
 ### Out of scope
 
@@ -33,4 +34,5 @@ A new repository has no record of agents making mistakes. A maintainer can still
 
 - A first offline visit to a project with a vision and the full installation creates a working vision link and one route per skill. A partial installation gives no broken links.
 - A fresh agent identifies and tests a project decision and applies each useful addition. Another session can reproduce the comparison.
+- An offline check identifies stale generated text and a safe repair preserves local edits.
 - A nearby task still works. An unresolved choice, missing worker or untested guess cannot justify an additional rule. Existing instructions survive a repeated setup request.

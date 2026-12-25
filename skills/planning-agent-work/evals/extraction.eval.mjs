@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -36,7 +37,9 @@ export const suite = {
   id: 'extraction-handoff',
   graderRevision: createHash('sha256').update(read(import.meta.filename))
     .update(read(join(source('writing-agent-evals'), 'scripts/run-cases.mjs'))).digest('hex'),
-  configurations: [{ id: 'consumer', harness: 'codex', model: 'gpt-6.2-astra', agentCommand: 'codex-acp', timeoutMs: 300000 }],
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 300000
+  }),
   cases: [
     {
       id: 'plan',

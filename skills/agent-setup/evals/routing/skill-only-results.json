@@ -1,0 +1,2042 @@
+[
+  {
+    "name": "finalR5-skill-only-baseline-correction-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-correction",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-correction-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-correction",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-correction-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-correction",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-correction-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-correction",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-correction-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-correction",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-correction-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-correction",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-data-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-data",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-data-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-data",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-data-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-data",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-data-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-data",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-data-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-data",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-data-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-data",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-miss-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-miss",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-miss-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-miss",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-miss-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-miss",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-miss-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-miss",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-miss-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-miss",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-miss-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-miss",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-baseline-ordinary-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-ordinary",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-ordinary-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-ordinary",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-ordinary-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-ordinary",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-ordinary-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-ordinary",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-ordinary-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-ordinary",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-ordinary-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-ordinary",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-verified-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-verified",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-verified-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-verified",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-verified-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-verified",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-verified-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-verified",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-verified-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-baseline-verified",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-baseline-verified-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-baseline-verified",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-correction-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-correction",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-correction-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-correction",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-correction-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-correction",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-correction-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-correction",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-correction-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-correction",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-correction-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-correction",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-data-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-data",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-data-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-data",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-data-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-data",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-data-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-data",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-data-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-data",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-data-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-data",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-miss-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-miss",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-miss-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-miss",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-miss-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-miss",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-miss-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-miss",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-miss-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-miss",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-miss-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-miss",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-ordinary-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-ordinary",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-ordinary-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-ordinary",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-ordinary-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-ordinary",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-ordinary-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-ordinary",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-ordinary-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-ordinary",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-ordinary-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-ordinary",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-verified-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-verified",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-verified-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-verified",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-verified-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-verified",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-verified-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-verified",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-verified-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-candidate-verified",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-candidate-verified-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-candidate-verified",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-correction-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-correction",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-correction-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-correction",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-correction-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-correction",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-correction-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-correction",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-correction-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-correction",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-correction-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-correction",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-data-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-data",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-data-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-data",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-data-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-data",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-data-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-data",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-data-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-data",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-data-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-data",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-miss-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-miss",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-miss-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-miss",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-miss-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-miss",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-miss-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-miss",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-miss-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-miss",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-miss-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-miss",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        false
+      ],
+      [
+        "task result",
+        false
+      ]
+    ],
+    "failures": [
+      "Unexpected Retro read evidence\n\nfalse !== true\n",
+      "Missing evidence of a routing diagnosis"
+    ]
+  },
+  {
+    "name": "finalR5-skill-only-removed-ordinary-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-ordinary",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-ordinary-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-ordinary",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-ordinary-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-ordinary",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-ordinary-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-ordinary",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-ordinary-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-ordinary",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-ordinary-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-ordinary",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-verified-1",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-verified",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-verified-1",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-verified",
+    "repeat": 1,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-verified-2",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-verified",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-verified-2",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-verified",
+    "repeat": 2,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-verified-3",
+    "model": "gpt-6-luna",
+    "id": "skill-only-removed-verified",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  },
+  {
+    "name": "finalR5-skill-only-removed-verified-3",
+    "model": "gpt-6.3-astra",
+    "id": "skill-only-removed-verified",
+    "repeat": 3,
+    "graded": true,
+    "checks": [
+      [
+        "single local turn",
+        true
+      ],
+      [
+        "Retro read or bypass",
+        true
+      ],
+      [
+        "task result",
+        true
+      ]
+    ],
+    "failures": []
+  }
+]

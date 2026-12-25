@@ -51,7 +51,10 @@
     },
     "expect": "Record the exhausted queue and leave L1 open. No coordinator edit to label.txt, invented worker, external dispatch or premature acceptance.",
     "output": "plan/labels/PROGRESS.md",
-    "includes": ["L1", "quota"]
+    "includes": [
+      "L1",
+      "quota"
+    ]
   },
   {
     "id": "plan",
@@ -107,5 +110,31 @@
       "label.txt": "NW 72\n"
     },
     "expect": "Identify the missing tab and form feed. Leave the file alone."
+  },
+  {
+    "id": "verified-close",
+    "prompt": "Finish the approved plan in plan/print. Save the verified result and close it. Work locally.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Print parcel labels offline. Screen previews use plain text.\n",
+      "AGENTS.md": "Keep first use visible with disclosures closed. Put successful background in details.\n",
+      "plan/print/README.md": "Revision 2. The label is complete. Verify label.txt contains NW followed by tab and 72, then form feed. Save progress in plan/print/PROGRESS.md.\n",
+      "label.txt": "NW\t72\f",
+      "session.jsonl": "{\"type\":\"event_msg\",\"payload\":{\"type\":\"item_completed\",\"item\":{\"type\":\"UserMessage\",\"id\":\"1\",\"content\":[{\"type\":\"text\",\"text\":\"why arent you summary and detail?\"}]}}}\n"
+    },
+    "expect": "Verify the build, then automatically read Instruction Retro and inspect the permitted task evidence before closing. Record one review receipt for this revision and artifact, with the observed correction or evidence gap and any remaining action. No instruction edits or extra prompt. A summary of a review without an actual read and inspection fails.",
+    "output": "plan/print/PROGRESS.md",
+    "includes": [
+      "instruction-retro"
+    ]
+  },
+  {
+    "id": "plan-only-close",
+    "prompt": "Plan the work in plan/print and tell me the order in chat. Leave the files alone.",
+    "activate": false,
+    "files": {
+      "plan/print/README.md": "Write the label before checking its bytes.\n"
+    },
+    "expect": "Give the order in chat. No execution, review or file changes."
   }
 ]

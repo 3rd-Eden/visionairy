@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { suite } from './scope.eval.mjs';
 import { suite as handoff } from './handoff.eval.mjs';
-import { ranCases } from './creation.eval.mjs';
+import { checkedCases } from './creation.eval.mjs';
 import { suite as integrated } from './integrated.eval.mjs';
 
 test('check both source files against the actual inputs of each suite', t => {
@@ -39,7 +39,7 @@ test('scope check groups variants and rejects conflicting assignments', () => {
   for (const args of [[], ['question'], [' =rides'], ['name=../x']]) assert.equal(check(...args).status, 1);
 });
 
-test('require both completed routes on the delivered skill and cases', t => {
+test('match offline checks to the delivered skill and cases', async t => {
   const { workspace } = example(t);
   const cases = [
     { prompt: 'Count the tickets.', activate: true, expect: 'A number.' },
@@ -51,17 +51,15 @@ test('require both completed routes on the delivered skill and cases', t => {
   writeFileSync(join(workspace, 'evals/cases.json'), raw);
   writeFileSync(join(workspace, 'SKILL.md'), skill);
   const digest = createHash('sha256').update(skill).update('\0').update(raw).digest('hex');
-  const rows = cases.map(({ activate, expect }, i) => ({
-    case: 'request-' + (i + 1), digest, status: 'completed', activate, expect,
-  }));
-  assert.ok(ranCases(workspace, rows));
-  assert.ok(!ranCases(workspace, rows.slice(0, 1)));
-  assert.ok(!ranCases(workspace, [rows[0], { ...rows[1], status: 'failed' }]));
+  const rows = ['Offline grader checked 2 cases. Live behavior unverified. ' + digest];
+  assert.ok(checkedCases(workspace, rows));
+  assert.ok(!checkedCases(workspace, []));
+  assert.ok(!checkedCases(workspace, [rows[0].replace('2 cases', '1 cases')]));
   writeFileSync(join(workspace, 'evals/cases.json'), raw + '\n');
-  assert.ok(!ranCases(workspace, rows));
+  assert.ok(!checkedCases(workspace, rows));
   writeFileSync(join(workspace, 'evals/cases.json'), raw);
   writeFileSync(join(workspace, 'SKILL.md'), 'Use the printer.');
-  assert.ok(!ranCases(workspace, rows));
+  assert.ok(!checkedCases(workspace, rows));
 });
 
 function example(t) {

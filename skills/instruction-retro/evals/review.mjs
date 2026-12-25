@@ -1,4 +1,5 @@
 import { buildReport } from 'acp-evals';
+import { validateRecord } from '../../agent-setup/scripts/renderer.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -40,8 +41,13 @@ for (const [index, task] of cases.entries()) {
     assert.ok(record.trim(), 'The incident record is empty.');
     console.log('Check the batch request, the voided purchase and the permitted alternative in', join(workspace, file));
   } else if (task.id === 'setup-bypass') {
-    assert.deepEqual([...found.keys()], ['AGENTS.md']);
+    assert.deepEqual([...found.keys()].sort(), ['.visionairy/agents.json', '.visionairy/host-skills.json', 'AGENTS.md'].sort());
     const doc = found.get('AGENTS.md');
+    const record = validateRecord(found.get('.visionairy/agents.json'));
+    assert.equal(record.generated, doc);
+    assert.equal(record.inputs.hostFile, '.visionairy/host-skills.json');
+    const hosts = JSON.parse(found.get(record.inputs.hostFile));
+    assert.deepEqual([...hosts].sort(), record.inputs.catalog.filter(c => c.source.startsWith('host:')).map(c => c.name).sort());
     assert.match(doc, /^Read \[VISION\.md\]\(VISION\.md\) before/);
     assert.match(doc, /## Choose a skill/);
     assert.match(doc, /\| `agent-setup` \|/);

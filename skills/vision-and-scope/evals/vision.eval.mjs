@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -20,6 +21,7 @@ function reply(result) {
     .map(event => event.content.text).join('');
 }
 
+/** Verify that the trial preserved the original input files. */
 export function unchanged(workspace, inputs, output) {
   const files = readdirSync(workspace, { recursive: true }).filter(file => {
     const stat = lstatSync(join(workspace, file));
@@ -30,6 +32,7 @@ export function unchanged(workspace, inputs, output) {
   for (const file of files) assert.ok(readFileSync(join(workspace, file)).equals(readFileSync(inputs[file])), file);
 }
 
+/** Read the required section from the delivered vision. */
 export function section(doc, heading) {
   const body = doc.split(new RegExp('^#{2,3} +' + heading + ' *$', 'im'))[1];
   assert.ok(body, heading);
@@ -70,9 +73,9 @@ export const suite = {
   id: 'vision-and-scope',
   graderRevision: createHash('sha256').update(read(import.meta.filename))
     .update(read(join(root, 'evidence.mjs'))).digest('hex'),
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    id: model.split('-').at(-1), model, harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 180000,
-  })),
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 180000,
+  }),
   gates: { quality: { pass: ['explicit', 'discovery'], allowFailure: ['absent'] } },
   cases: [
     task('create', 'Turn this RFC into our project vision. Write VISION.md.', brief, 'VISION.md', {

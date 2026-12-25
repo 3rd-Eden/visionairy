@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { suite as scope } from './scope.eval.mjs';
 import { evaluatorFiles } from './creation.eval.mjs';
-import { liveChecks, suite as transfer } from './transfer.eval.mjs';
+import { authorChecks, suite as transfer } from './transfer.eval.mjs';
 
-// Repeat the original scope decisions with a live evaluator installed.
+// Repeat the original scope decisions with the offline evaluator installed.
 export const suite = {
   ...scope, id: 'author-integrated',
   graderRevision: createHash('sha256').update(scope.graderRevision).update(transfer.graderRevision)
@@ -25,7 +25,7 @@ export const suite = {
             assert.equal(readFileSync(join(workspace, name), 'utf8'), readFileSync(original, 'utf8'));
           }
         },
-        ...liveChecks,
+        ...authorChecks,
       },
     };
   }),

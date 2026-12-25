@@ -1,6 +1,8 @@
 # Did the answer follow the evidence?
 
-Use Node.js 24, a signed-in Codex ACP adapter and the [project evaluation setup](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#run-the-evaluations). From the repository root with project dependencies installed, run the [saved cases](cases.json) in a clean profile without a global copy of this skill.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
+Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/research-isolation

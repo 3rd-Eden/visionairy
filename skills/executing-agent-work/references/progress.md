@@ -19,6 +19,18 @@ A compact entry can be enough.
 >
 > Requested and confirmed `editor-a`. The cheaper reader cannot write. Added `show.mjs`. `node show.mjs Link a b b` printed `Link 2` as required. Combined checks passed. Usage unreported. Next, verify this build. Keep library acceptance and the original planning charge.
 
+## Instruction review
+
+After accepting verification and integrating any repairs, call the installed `instruction-retro` skill. Keep one completed review per plan revision and verified artifact identity. Use the same reproducible manifest as verification, including relevant uncommitted inputs and outputs. Exclude progress records, verification reports and other changing receipts from the identity. Record the start before calling the skill and the observed read and result after it returns. A mention, script call or summary cannot establish a skill read. Use a short fenced `instruction-retro-receipt` JSON record in the progress file.
+
+~~~instruction-retro-receipt
+{"revision":2,"artifact":"sha256:example","attempt":"retro-1","state":"complete","skillRead":"trace:read-1","outcome":"clean","evidence":"PROGRESS.md#task-check","remaining":"none"}
+~~~
+
+Use `state` of `started`, `complete` or `blocked`. For a start, record the revision, artifact and unique attempt. For a completion, link the actual skill load or successful read and the inspected task evidence. Use `clean`, `correction` or `routing-miss` for the outcome. Describe the remaining action or record `none`. For a block, record the reason and next action. A missing skill, denied required evidence or failed review leaves closure open. Keep private prompts out of the record.
+
+On resume, match the receipt to the current revision and identity. Reuse a completed receipt without another review. Reconcile a started attempt against its actual read and result before retrying. Preserve the interrupted receipt and record whether it completed or why a new attempt is safe. A changed build needs fresh verification and review. Never recurse into another execution.
+
 ## Verification handoff
 
 At the first ready build, **call the installed `verifying-agent-work` skill**. Use the host's supported skill reference. For a fresh agent use a clean context, the same integrated files, read access to the verifier and an authorized route. Check that the session sees the correct checkout including uncommitted outputs. Keep the builder's conclusions and private deliberations out. Do not send project material to another provider without permission.

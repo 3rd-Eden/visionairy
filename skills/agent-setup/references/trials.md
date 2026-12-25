@@ -1,5 +1,7 @@
 # Test an additional project instruction
 
+Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
+
 Use Research Isolation to check access and Writing Agent Evals to grade the work. Save the candidate, its source, the two requests and their checks outside the workers' view before the first run. A worker gets only an ordinary task and an equivalent copy of the project. Keep the original sources available at all three stages. Verify the actual model, host, startup instructions, catalog and tool results. Record missing access and all attempts.
 
 ## Decide what to test
@@ -23,15 +25,14 @@ efficiency claim, a worker that skips a required test has changed the
 work. Test independent proposals separately so a useful action cannot
 carry an unrelated runtime version into the file.
 
-## Run now
+## Prepare a comparison
 
-Use an available isolated worker service, a project runner or six fresh host sessions. For each request, keep the same starting files, model settings, tools and permissions. Vary only the exact proposed line in the intended instructions. Give each session a clean profile, temporary files and writable workspace. Check the boundaries from inside a disposable session before sending project data.
+Use an available isolated worker service, a project runner or six fresh host sessions per model. For each request, keep the same starting files, model settings, tools and permissions. Vary only the exact proposed line in the intended instructions. Give each session a clean profile, temporary files and writable workspace. Check the boundaries from inside a disposable session before sending project data.
 
-For a small self-contained project with a signed-in Codex CLI, [compare.mjs](../scripts/compare.mjs) can run the six sessions. Read [the runner limits](runner.md) first. Use this plan for a project with a new setup file. List each linked skill and the support files the work requires. Omit the baseline field only if the project has no setup file. Store the plan privately outside the project.
+For a small self-contained project with a signed-in Codex CLI, [compare.mjs](../scripts/compare.mjs) can run twelve sessions. Read [the runner limits](runner.md) first. Use this plan for a project with a new setup file. List each linked skill and the support files the work requires. Omit the baseline field only if the project has no setup file. Store the plan privately outside the project.
 
 ```json
 {
-  "model": "actual model ID",
   "baseline": "AGENTS.md",
   "files": ["VISION.md", ".agents/skills/writing-code/SKILL.md", "source.mjs"],
   "line": "exact single proposed instruction",
@@ -41,7 +42,7 @@ For a small self-contained project with a signed-in Codex CLI, [compare.mjs](../
 }
 ```
 
-Preview with `node "$SKILL_DIR/scripts/compare.mjs" --plan < "$TMPDIR/plan.json"`. Run with `--run` in place of `--plan`. Inspect the returned evidence. If the host supplies an isolated service for this plan, use its command directly. A runner collects observations. You must still grade them.
+Preview with `node "$SKILL_DIR/scripts/compare.mjs" --plan < "$TMPDIR/plan.json"`. Only for requested live trials, replace `--plan` with `--record`. Inspect the returned evidence. If the host supplies an isolated service for this plan, use its command directly. A runner collects observations. You must still grade them.
 
 ## Decide and apply
 

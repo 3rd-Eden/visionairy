@@ -152,9 +152,11 @@ function reconcile(path, data, result, retire, transaction) {
       entry = { line, supporters: [] };
       log.entries.push(entry);
       const eol = before?.includes('\r\n') ? '\r\n' : '\n';
-      const separator = before && (!before.endsWith('\n') || /\|\r?\n$/.test(before)) ? eol : '';
-      const router = before?.split(/^## /m).at(-1);
-      const heading = router?.startsWith('Choose a skill' + eol) && /\|\s*$/.test(router) ? '## Project rules' + eol + eol : '';
+      const last = before?.split(/^## /m).at(-1);
+      const table = last?.startsWith('Choose a skill' + eol) && /\|\s*$/.test(last);
+      const handoff = last?.startsWith('Handoffs and corrections' + eol);
+      const separator = before && (!before.endsWith('\n') || /\|\r?\n$/.test(before) || handoff) ? eol : '';
+      const heading = table || handoff ? '## Project rules' + eol + eol : '';
       if (!resume) after = (before ?? '') + separator + heading + line + eol;
       effect = resume ? 'recovered' : before === undefined ? 'created' : 'appended';
     }

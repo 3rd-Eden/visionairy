@@ -6,20 +6,6 @@ import { checkExample, finalReply } from './examples.mjs';
 const skill = resolve(import.meta.dirname, '..');
 const cases = JSON.parse(readFileSync(join(skill, 'evals/cases.json'), 'utf8'));
 
-/** Run the standard discovery suite once and reuse its full replies. */
-function record() {
-  const runner = resolve(skill, '../writing-agent-evals/scripts/run-cases.mjs');
-  const result = spawnSync(process.execPath, [runner, skill], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
-  if (result.error) throw result.error;
-
-  process.stdout.write(result.stdout);
-  if (result.status !== 0) process.exitCode = result.status || 1;
-
-  const path = result.stdout.match(/^Recordings (.+)$/m)?.[1];
-  if (!path) throw new Error('Missing recording directory.');
-  return path;
-}
-
 function readAnswer(root, id) {
   const task = cases.find(function byId(entry) { return entry.id === id; });
   const matches = globSync('run-*/request-*__*/attempt-*/prompt.txt', { cwd: root }).filter(function matchesPrompt(file) {
@@ -37,16 +23,18 @@ function readAnswer(root, id) {
   }));
 }
 
-const [recordings, ...extra] = process.argv.slice(2);
-if (extra.length) throw new Error('Supply one results directory or omit it to run the suite.');
-const root = recordings || record();
-
-for (const id of ['contributor-reading', 'maintainer-trace']) {
-  try {
-    checkExample(id, readAnswer(root, id));
-    console.log('PASS', id, 'example');
-  } catch (error) {
-    console.error('FAIL', id, error.message);
-    process.exitCode = process.exitCode || 1;
+const args = process.argv.slice(2);
+if (args.length === 1 && !args[0].startsWith('-')) args.unshift('--recordings');
+const runner = resolve(skill, '../writing-agent-evals/scripts/run-cases.mjs');
+const result = spawnSync(process.execPath, [runner, skill, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+if (result.error) throw result.error;
+process.stdout.write(result.stdout);
+process.exitCode = result.status ?? 1;
+if (result.status === 0) {
+  for (const [, root] of result.stdout.matchAll(/^Recordings (.+)$/gm)) {
+    for (const id of ['contributor-reading', 'maintainer-trace']) {
+      checkExample(id, readAnswer(root, id));
+      console.log('PASS', id, 'example');
+    }
   }
 }

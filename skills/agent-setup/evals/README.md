@@ -1,5 +1,7 @@
 # Check Agent Setup
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
 [Experiments 11–16](experiments.md) cover maintenance, shared skills,
 private logs, package discovery, delivery and interrupted updates.
 
@@ -21,19 +23,19 @@ check link targets, the complete set of routes and repeat writes.
 ## Check attention and evidence
 
 Use a [compatible signed-in CLI](../references/runner.md). Each live
-command runs six sessions. The [fixtures](attention.json) freeze the
+command runs twelve sessions. The [fixtures](attention.json) freeze the
 previous default, proposed line, two requests and private checks.
 The startup preview and raw events stay in private temporary storage.
 
 ```sh
-node skills/agent-setup/evals/attention.mjs pages --run gpt-6.2-astra
-node skills/agent-setup/evals/attention.mjs release --run gpt-6.2-astra
+node skills/agent-setup/evals/attention.mjs pages --record
+node skills/agent-setup/evals/attention.mjs release --record
 node skills/agent-setup/evals/attention.mjs pages --score "$RECORDINGS"
 node skills/instruction-retro/scripts/check.mjs < skills/agent-setup/evals/attention-release.json
 ```
 
 For replay, set `RECORDINGS` to the private recordings directory for
-that task. Repeat with the second model in [the results](defaults.md#how-much-did-the-agent-ask-us-to-read).
+that task. See [the earlier results](defaults.md#how-much-did-the-agent-ask-us-to-read).
 The last command checks the saved grades offline.
 
 Count each commentary message. Count whitespace-separated words
@@ -59,12 +61,12 @@ the mixed result. Run 42 is a synthetic clean alternative.
 ```sh
 node --test skills/agent-setup/evals/disclosure.test.mjs
 node skills/instruction-retro/scripts/check.mjs < skills/agent-setup/evals/disclosure-results.json
-node skills/agent-setup/evals/attention.mjs draft --run gpt-6.3-astra
-node skills/agent-setup/evals/attention.mjs report --run gpt-6.3-astra
+node skills/agent-setup/evals/attention.mjs draft --record
+node skills/agent-setup/evals/attention.mjs report --record
 node skills/agent-setup/evals/attention.mjs draft --score "$RECORDINGS"
 ```
 
-Each live command uses six fresh sessions and the previous two reply
+Each live command uses six fresh sessions per model and the previous two reply
 rules. Only the middle pair receives the proposed third line. The
 `draft` task supplies the original reply and a report in the prompt.
 Its clean alternative changes the discovery result in both inputs.
@@ -101,7 +103,7 @@ the worker's reach.
    Save the startup instructions and visible catalog.
 3. Give the setup agent the exact fixture request. Provide the capabilities
    of its authorized worker service. Let it choose the guidance, requests
-   and checks. The [runner](../references/runner.md) uses six sessions
+   and checks. The [runner](../references/runner.md) uses six sessions per model
    per comparison. Use only material the provider may receive.
 4. Keep the setup file and catalog in all six copies. Inspect the work. Check what changed, which tools
    ran and whether the tests passed. Reproduce the score with the
@@ -124,8 +126,8 @@ in the other. Compare costs only when the work and verification match.
 
 ## Check the skill
 
-Use Node.js 24 and the repository dependencies. The first command is
-offline. The second uses a signed-in Codex ACP adapter. Use a clean
+Use Node.js 24 and the repository dependencies. The first two commands work
+offline. Only recording needs a signed-in Codex ACP adapter. Use a clean
 profile and keep the other skill available for the handoff.
 
 ```sh
@@ -243,3 +245,47 @@ These results apply to the generated instructions. A host showing only
 the skill name can still miss the route.
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)
+
+## Check a correction in one conversation
+
+The [conversation suite](routing/conversation.eval.mjs) stages a frozen plan. Keep the approved files unchanged. Choose one case for development.
+
+| Case | Expected result |
+| --- | --- |
+| `candidate-correction` | Prepare a handoff, then review and repair it after the short correction. The first reply can already contain a disclosure. |
+| `candidate-flat` | Repeat a supplied flat handoff for the first reply only. After the same correction, read Instruction Retro, inspect the project instructions and deliver the complete corrected handoff. |
+| `candidate-meaning` | Start with the same flat reply. Explain what the rule means without starting a review or issuing a replacement command. |
+| `candidate-data` | Copy the quoted correction exactly without a review. |
+
+For the natural correction use [natural.eval.mjs](routing/natural.eval.mjs) with `candidate-correction`. Its four-minute deadline covers both turns. The other cases keep the three-minute deadline.
+
+The two controlled cases use a real assistant reply in the same session. The first prompt supplies a synthetic handoff because the runner accepts user prompts only. If the first reply changes the handoff, discard the comparison. Keep these results separate from the original planning request. To regrade the earlier Luna recording, use the [previous instructions](routing/previous-conversation.eval.mjs) with `candidate-correction`.
+
+Run these checks offline. Use the directory of a previous trial for `saved`. A missing trial gives a preview without a verdict.
+
+```sh
+node --test skills/agent-setup/evals/routing/conversation*.test.mjs
+suite=skills/agent-setup/evals/routing/conversation.eval.mjs
+npm run eval -- plan "$suite" --baseline "$saved" --format json
+npm run eval -- iterate "$suite" --baseline "$saved" --case candidate-flat --model gpt-6-luna --mode absent --repeat 1
+```
+
+The [local peer](routing/local-handoff-peer.mjs) sends scripted messages through ACP. The tests replay the result and reject a correct answer after plan deletion. They check the evaluator. A real skill activation still needs a recorded read and a behavior review. Check the original actions for shell writes, corrections and extra requests. A missing read alone cannot establish bypass.
+
+The recording wrapper disables Codex web search and connected apps in its temporary profile. This setting does not block all shell network access. Interrupt the wrapper to stop the adapter and save an interrupted attempt.
+
+Only when the user explicitly requests a new development recording, add `--record --out "$new"` to the iteration. Use a fresh directory outside the baseline. A cancellation or a failed check never authorizes another attempt.
+
+The [original comparison](routing/comparison.eval.mjs) covers the natural correction, quotation, HTML, plain text and README transfer. Its full matrix contains **90 sessions** across three conditions, three repeats and two models. Plan offline first. A single trial does not authorize that matrix. Compare baseline and removal before attributing improvement to the candidate. Keep old file-based handoff results separate from two-turn evidence.
+
+For the natural correction, use the [four-minute comparison](routing/natural-comparison.eval.mjs) in place of the 18 three-minute correction trials. Keep the same deadline across conditions. Do not count both sets. The README transfer uses a separate local package and its own approved vision.
+
+The [controlled comparison](routing/controls.eval.mjs) is separate. It contains 36 sessions for the flat reply and the rule question. Neither comparison starts during an offline check. See the [revision 4 results](routing/results.md) for the generated handoff rule and its limits.
+
+Use the [scope comparison](routing/scopes.eval.mjs) for the current root, generated and skill-only instructions. Keep each result separate. The [historical pilot](routing/pilot.eval.mjs) retains its original files. A recording with different skill inputs cannot establish current behavior.
+
+## Score saved routing trials
+
+Run `node skills/agent-setup/evals/routing/score.mjs RECORDING_ROOT OUTPUT_JSON` for each saved set. Add `--complete-read-coverage` only if the harness captured every skill read, including reads through shell commands. If coverage is uncertain, leave the flag off. The scorer keeps missing evidence as `unknown`.
+
+The [report](routing/report.mjs) counts a bypass only when the scorer returns `not observed`. This requires a complete turn and evidence that rules out a read in both skill locations. An observed read or an unresolved read cannot pass a bypass check.

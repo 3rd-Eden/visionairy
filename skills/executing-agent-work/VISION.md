@@ -31,4 +31,5 @@ A progress log can describe a different revision. Restarting from it can overwri
 ## Success criteria
 
 - After an interruption the coordinator can distinguish accepted work from stale results and resume at the next ready assignment.
+- The coordinator completes one instruction review for each verified result and can resume without repeating it.
 - The final report identifies the verified build, unresolved requirements and any gaps in cost or verification evidence.

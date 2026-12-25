@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -10,6 +11,7 @@ process.on('exit', () => rmSync(source, { recursive: true, force: true }));
 for (const name of ['SKILL.md', 'references', 'scripts'])
   cpSync(join(process.env.AUTHOR_SKILL ?? join(import.meta.dirname, '..'), name), join(source, name), { recursive: true });
 
+/** Check the submitted grader against the reference cases. */
 export function score(workspace) {
   const inventory = [
     { id: 'assets', team: 'store', owner: 'Jo' },
@@ -47,10 +49,10 @@ function emptyOwner(text) {
 
 export const suite = {
   id: 'writing-agent-evals-realism', repeats: 2,
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    harness: process.env.HARNESS ?? 'codex', id: model, model, agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs',
+  configurations: configurations({
+    harness: process.env.HARNESS ?? 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs',
     timeoutMs: Number(process.env.AUTHOR_TIMEOUT_MS ?? 900000),
-  })),
+  }),
   cases: [{
     id: 'rollout', instructions: { source, destination: '.agents/skills/writing-agent-evals' }, modes: ['absent', 'explicit', 'discovery'],
     fixtures: { 'rollout.md': join(import.meta.dirname, 'fixtures/rollout.md') },

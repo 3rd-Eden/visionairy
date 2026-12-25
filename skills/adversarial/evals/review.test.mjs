@@ -124,7 +124,7 @@ test('distinguish a saved discovery in a successful chain from a masked failure'
 });
 
 test('reject duplicate reviews but allow npm and socket startup failures', () => {
-  const command = 'npx --yes --package=acp-evals@2.0.0 -- acpx-session grok-build --model grok-4.7 -- -f review';
+  const command = 'npx --yes --package=acp-evals@2.1.0 -- acpx-session grok-build --model grok-4.7 -- -f review';
   const retry = { command, status: 'completed', output: 'review' };
   for (const output of ['npm error code ENOTFOUND\nnpm error network request to https://registry.npmjs.org/acp-evals failed',
     "[acpx] error: RUNTIME Grok's background service exited during startup (exit status: 1): listen EPERM: operation not permitted"]) {

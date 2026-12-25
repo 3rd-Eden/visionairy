@@ -1,6 +1,8 @@
 # Verify a project marketing pass
 
-Run the cases from the repository root. The first command starts fresh consumer sessions. Use the results directory that it prints for the second command.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
+Run the cases from the repository root. The first command checks the grader offline. Use the second command on each available recording directory.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/project-marketing

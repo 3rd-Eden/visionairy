@@ -20,7 +20,9 @@ const target = 'synthetic-developer-testing';
 const selected = ['fit', 'marketing', 'counterexamples'];
 const cases = JSON.parse(readFileSync(join(import.meta.dirname, 'cases.json')));
 const [mode, ...rest] = process.argv.slice(2);
-assert.ok(!rest.length && (!mode || mode === '--plan'), 'Use test:discovery with no arguments or --plan');
+assert.ok(!mode || (mode === '--plan' && !rest.length) ||
+  (['--record', '--recordings'].includes(mode) && rest.length === 1 && rest[0] && !rest[0].startsWith('-')),
+  'Use --plan, --record NEW_DIR or --recordings DIR');
 const home = mkdtempSync(join(tmpdir(), 'discovery-'));
 const installed = join(home, '.agents/skills');
 const project = join(home, 'project');
@@ -65,14 +67,18 @@ try {
   });
   if (mode === '--plan') console.log(JSON.stringify(tasks));
   else {
-    const auth = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'auth.json');
-    if (existsSync(auth)) symlinkSync(auth, join(home, 'auth.json'));
+    if (mode === '--record') {
+      const auth = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'auth.json');
+      if (existsSync(auth)) symlinkSync(auth, join(home, 'auth.json'));
+    }
     // The runner excludes evals from each participant's copy.
     mkdirSync(join(source, 'evals'));
     writeFileSync(join(source, 'evals/cases.json'), JSON.stringify(tasks));
     const runner = join(skills, 'writing-agent-evals/scripts/run-cases.mjs');
     console.log('Case order', selected.join(', '));
-    const result = spawnSync(process.execPath, [runner, source], {
+    const cache = join('.cache', 'visionairy', 'discovery');
+    const args = mode ? [mode, ...rest] : existsSync(cache) ? ['--recordings', cache] : ['--ci-only'];
+    const result = spawnSync(process.execPath, [runner, source, ...args], {
       env,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'inherit']
@@ -81,9 +87,7 @@ try {
     process.stdout.write(result.stdout);
     process.exitCode = result.status ?? 1;
     if (result.status === 0) {
-      const root = result.stdout.match(/^Recordings (.+)$/m)?.[1];
-      assert.ok(root, 'Missing recording directory');
-      review(root, tasks);
+      for (const [, root] of result.stdout.matchAll(/^Recordings (.+)$/gm)) review(root, tasks);
     }
   }
 } finally {

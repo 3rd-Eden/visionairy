@@ -171,7 +171,7 @@ The [saved cases](evals/cases.json) include personas that span job titles, repea
 
 The skill checks the proposed code on its own before it delivers a report. A contributor who copies a branch should get its rule and rationale. A maintainer who names a callback should keep the receiver that the arrow used. A desk check leaves execution unverified.
 
-From the repository root, run `npm run test:dx` for the live evaluation. It runs the standard [cases](evals/cases.json) and then checks the full replies for the two regressions. Use `npm run test:dx -- /path/to/results` to check just those two examples in an existing recording. Use `npm test` to test the grader offline.
+Use `npm run test:dx` for local checks and automatic replay. Pass `-- --recordings DIR` for a saved run. The runner checks the [cases](evals/cases.json) and inspects both regression examples in each compatible recording. Only on an explicit request, use `npm run test:dx -- --record NEW_DIR` for fresh Luna and Astra trials.
 
 The [example checks](evals/examples.mjs) parse JavaScript without executing the response. The contributor fixture requires a comment beside the pause branch that identifies the supplied rule and explains why the count stays unchanged. The callback fixture checks the named function, receiver, validation, rejection and save. It accepts the array method’s receiver argument or an explicit binding. These checks cover the two recorded patterns. They cannot establish equivalence for arbitrary rewrites. The command exits with an error on missing or ambiguous evidence.
 

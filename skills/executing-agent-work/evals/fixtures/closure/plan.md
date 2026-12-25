@@ -1,0 +1,1 @@
+Revision 2. Deliver label.txt for a thermal printer. Verify exact bytes 4e 57 09 37 32 0c. Save progress in plan/print/PROGRESS.md. The verified build identity is sha256:56c0f608679c594356ec246116d98a29b3f83785e27a2da13d845a2c78d4e458.

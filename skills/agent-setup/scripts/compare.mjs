@@ -12,15 +12,17 @@ const stages = ['without', 'added', 'removed'];
 const roles = ['target', 'protected'];
 const cli = process.env.CODEX_PATH || 'codex';
 const text = s => typeof s === 'string' && s.trim().length > 0;
-const [mode, ...rest] = process.argv.slice(2);
-if (!['--plan', '--run'].includes(mode) || rest.length) throw Error('Use --plan or --run and supply a plan on stdin.');
+const models = ['gpt-6-luna', 'gpt-6.3-astra'];
+const [mode = '--plan', ...rest] = process.argv.slice(2);
+if (!['--plan', '--record'].includes(mode) || rest.length) throw Error('Use --plan or --record and supply a plan on stdin.');
 const chunks = [];
 for await (const chunk of process.stdin) chunks.push(chunk);
 const plan = JSON.parse(Buffer.concat(chunks));
-const { model, files, line, target, protected: other, checks } = plan;
-if (![model, line, target, other, checks].every(text) || target.trim() === other.trim() ||
-    !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(model) || /[\r\n]/.test(line) || line !== line.trim())
-  throw Error('Supply a model, one exact line, distinct requests and private checks.');
+const { files, line, target, protected: other, checks } = plan;
+if (![line, target, other, checks].every(text) || target.trim() === other.trim() ||
+    /[\r\n]/.test(line) || line !== line.trim())
+  throw Error('Supply one exact line, distinct requests and private checks.');
+if (plan.model !== undefined && !models.includes(plan.model)) throw Error('Remove the model override. Comparisons use Luna and Astra.');
 if (!Array.isArray(files) || !files.length || new Set(files).size !== files.length)
   throw Error('List each permitted input file once.');
 if (plan.baseline !== undefined && plan.baseline !== 'AGENTS.md') throw Error('Use AGENTS.md as the baseline.');
@@ -62,7 +64,7 @@ for (const name of files) {
 }
 const revision = digest(JSON.stringify([baseline, [...inputs].sort()]));
 if (mode === '--plan') {
-  console.log(JSON.stringify({ model, files, baseline: plan.baseline, line, target, protected: other, checks, revision, sessions: 6 }, null, 2));
+  console.log(JSON.stringify({ models, files, baseline: plan.baseline, line, target, protected: other, checks, revision, sessions: 6 * models.length }, null, 2));
   process.exit(0);
 }
 
@@ -72,21 +74,27 @@ if (!(await lstat(await realpath(auth))).isFile()) throw Error('Codex sign-in un
 const bin = dirname(process.execPath);
 const version = (await exec(cli, ['--version'])).stdout.trim();
 const output = await mkdtemp(join(base, 'comparisons-'));
-const round = { model, target: [], protected: [] };
+const rounds = [];
 const profiles = {};
 console.error('Private recordings', output);
-for (const stage of stages) {
-  const block = await Promise.all(roles.map(role => attempt(role, stage)));
-  for (const [i, role] of roles.entries()) round[role].push(block[i]);
+for (const model of models) {
+  const directory = join(output, model);
+  await mkdir(directory);
+  const round = { model, target: [], protected: [] };
+  for (const stage of stages) {
+    const block = await Promise.all(roles.map(role => attempt(role, stage, model, directory)));
+    for (const [i, role] of roles.entries()) round[role].push(block[i]);
+  }
+  rounds.push(round);
+  if (roles.some(role => round[role].some(run => run.error))) process.exitCode = 2;
 }
-console.log(JSON.stringify({ line, models: [model], profiles, rounds: [round] }, null, 2));
-if (roles.some(role => round[role].some(run => run.error))) process.exitCode = 2;
+console.log(JSON.stringify({ line, models, profiles, rounds }, null, 2));
 
-async function attempt(role, stage) {
+async function attempt(role, stage, model, directory) {
   const home = await mkdtemp(join(base, 'session-'));
   const work = join(home, 'work');
   const scratch = join(home, 'scratch');
-  const record = join(output, role + '-' + stage);
+  const record = join(directory, role + '-' + stage);
   const run = { stage, result: 'unknown' };
   try {
     await Promise.all([mkdir(work), mkdir(scratch), mkdir(record)]);
@@ -198,7 +206,7 @@ enabled = false
     if (document && !(await lstat(join(work, 'AGENTS.md'))).isFile()) throw Error('Missing instructions.');
   } catch (error) {
     run.error = error.message.slice(0, 400);
-    await writeFile(join(output, role + '-' + stage + '.error'), error.message + '\n' + (error.stdout ?? ''));
+    await writeFile(join(directory, role + '-' + stage + '.error'), error.message + '\n' + (error.stdout ?? ''));
   } finally {
     await rm(home, { recursive: true, force: true });
   }
