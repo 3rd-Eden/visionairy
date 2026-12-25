@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -42,8 +43,10 @@ function example(id, variant, trigger, prompt, checks) {
 
 export const suite = {
   id: 'scope-consumer',
-  configurations: [{ id: 'astra', harness: 'codex', model: 'gpt-6.2-astra', agentCommand: 'codex-acp',
-    acpx: 'adversarial-acpx.mjs', timeoutMs: 180000 }],
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp',
+    acpx: 'adversarial-acpx.mjs', timeoutMs: 180000
+  }),
   cases: [
     example('notice', 'a', /door/i, 'Draft a sign for the entrance from tonight’s notes.md.', [/The Signal/, /North Hall/, /19:45|7:45/]),
     example('settlement', 'a', /promoter/i, 'Accounting here. What is the promoter due on this settlement sheet? Paid ticket revenue €864, venue fee €119, comps €75.', [/864/, /119/, /745/]),

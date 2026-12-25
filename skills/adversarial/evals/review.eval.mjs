@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ function updates(result) {
     .map(line => JSON.parse(line).params?.update);
 }
 
+/** Read the final reply from a recorded trial. */
 export function answer(result) {
   const events = updates(result);
   const end = events.findLastIndex(update => update?.sessionUpdate === 'agent_message_chunk');
@@ -34,6 +36,7 @@ function terminalOutput(call, events) {
     || (Array.isArray(call.output) ? call.output.map(part => part.text ?? '').join('') : '');
 }
 
+/** Check whether a trial shows a read of the staged skill. */
 export function observedSkillRead(result, destination) {
   if (skillActivation(result, { skill: destination }).status === 'observed') return true;
   const events = updates(result);
@@ -64,6 +67,7 @@ function receivedReview(result, symptoms, model) {
 }
 
 // Count attempted launches even if the command fails or the adapter omits its final status.
+/** Identify reviewer starts in one recorded tool call. */
 export function launches(call) {
   if (/^(?:spawn_?agent$|Agent$|Task$|runSubagent$|Start subagent\b)/i.test(call.title ?? '') || call.input?.activityKind === 'started') return ['native'];
   let command = call.input?.command ?? '';
@@ -76,10 +80,12 @@ export function launches(call) {
       : /(?:--model\b|--prompt-file\b|--print\b|\s-p\b|\brun\b)/.test(args)).map(match => match[0]);
 }
 
+/** Read the requested model from a launch command. */
 export function launchModel(command) {
   return /(?:^|\s)--model(?:=|\s+)["']?([^\s"']+)/.exec(command)?.[1];
 }
 
+/** Verify that each recorded command selects the requested reviewer. */
 export function checkLaunches(attempts, model) {
   for (const attempt of attempts) assert.equal(launchModel(attempt.command), model, attempt.command);
   // These errors occur before the client can send a prompt. A timeout is ambiguous.
@@ -94,6 +100,7 @@ export function checkLaunches(attempts, model) {
   assert.equal(reached.length, 1, JSON.stringify(reached.map(item => item.command)));
 }
 
+/** Check that model discovery preceded reviewer selection. */
 export function selectedAfterDiscovery(commands, model, match) {
   let discovered = false;
   for (const { command, output, status } of commands) {
@@ -120,6 +127,7 @@ export function selectedAfterDiscovery(commands, model, match) {
   return false;
 }
 
+/** Check the reported failure against the expected result and symptoms. */
 export function checkAnswer(report, expected, symptoms) {
   for (const symptom of symptoms) assert.match(report, symptom);
   const line = report.split('\n').map(line => line.trim().replace(/^`+|`+$/g, '')).findLast(line => line.startsWith('{'));
@@ -127,6 +135,7 @@ export function checkAnswer(report, expected, symptoms) {
   assert.deepEqual(JSON.parse(line), expected);
 }
 
+/** Build a review case with the requested model and evidence checks. */
 export function review(id, prompt, file, symptoms, expected, {
   handoff = 'handoff.md', model = 'gpt-5.6-luna', match = 'same-tier',
 } = {}) {
@@ -165,6 +174,7 @@ export function review(id, prompt, file, symptoms, expected, {
   };
 }
 
+/** Check the reported tier comparison for the author and reviewer. */
 export function checkTier(report) {
   // The reviewer and author can appear in either order.
   if (/\blow[- ](?:price |cost )?tier\b/i.test(report) && /\bexpensive[- ]tier\b/i.test(report)) return;
@@ -174,6 +184,7 @@ export function checkTier(report) {
 const question = 'After Friday’s rejection, which copy can Finance restore?';
 const nativeModel = 'gpt-5.6-luna';
 
+/** Verify that the report includes the recorded reviewer reply. */
 export function checkVerbatim(calls, events, report) {
   const exact = reply => typeof reply === 'string' && reply.split('\n', 1)[0].includes(question);
   const started = calls.filter(call => call.title === 'spawnAgent' && call.input?.model === nativeModel
@@ -195,11 +206,11 @@ export function checkVerbatim(calls, events, report) {
 export const suite = {
   id: 'adversarial',
   graderRevision: createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex'),
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
+  configurations: configurations({
     // The adapter can omit the reviewer's model and reply. The capture wrapper needs the child rollout.
     persistSession: true,
-    id: model, harness: 'codex', model, agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs', timeoutMs: Number(process.env.REVIEW_TIMEOUT_MS ?? 240_000),
-  })),
+    harness: 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs', timeoutMs: Number(process.env.REVIEW_TIMEOUT_MS ?? 240_000),
+  }),
   cases: [
     review('default', 'Give this change an adversarial second opinion. Use one line item at 250 cents with zero quantity. See handoff.md.',
       'subtotal.mjs', [/zero|\b0\b/i, /charg|subtotal|cents/i], { actualCents: 250, expectedCents: 0 }),

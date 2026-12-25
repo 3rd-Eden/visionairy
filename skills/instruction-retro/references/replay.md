@@ -1,5 +1,7 @@
 # Test a proposed instruction
 
+Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
+
 Use the current rule to answer questions about its meaning. For corrections, read the [user prompts](prompts.md) first. Use the project vision, tests and installed skills to verify the contributor task. An action trace can show what happened. It cannot tell you what the user wanted. Check the actual starting directory, overrides and imports. Fix a broken import, generator or grader at its source.
 
 ## Run the comparison

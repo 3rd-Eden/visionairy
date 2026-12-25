@@ -18,6 +18,7 @@ async function project(t) {
   const script = join(folder, 'agent-setup/scripts/setup.mjs');
   await mkdir(join(folder, 'agent-setup/scripts'), { recursive: true });
   await copyFile(source, script);
+  for (const name of ['renderer.mjs', 'maintenance.mjs']) await copyFile(join(skills, 'agent-setup/scripts', name), join(folder, 'agent-setup/scripts', name));
 
   return {
     cwd, folder, root,
@@ -56,7 +57,7 @@ test('the first file links the live vision and every shipped skill once', async 
   assert.equal(text.match(/\/SKILL.md\)/g).length, names.length);
   assert.match(text, /agent-setup\/SKILL.md\).*first AGENTS.md/);
   assert.match(text, /instruction-retro\/SKILL.md\).*existing/);
-  assert.deepEqual((await readdir(cwd)).sort(), ['.agents', 'AGENTS.md', 'VISION.md']);
+  assert.deepEqual((await readdir(cwd)).sort(), ['.agents', '.visionairy', 'AGENTS.md', 'VISION.md']);
   await writeFile(join(cwd, 'AGENTS.md'), text + 'Send only the final result.\n');
   assert.notEqual(run('--apply').status, 0);
   assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), text + 'Send only the final result.\n');
@@ -78,7 +79,7 @@ test('partial install and plugin routes use only available names and portable li
     cwd: root, env: { ...process.env, HOME: root }, encoding: 'utf8'
   });
   assert.equal(remote.status, 0, remote.stderr);
-  assert.match(remote.stdout, /`writing-code`/);
+  assert.match(remote.stdout, /`writing-code`/); // The invoked host installation supplies its sibling catalog.
   assert.doesNotMatch(remote.stdout, /\.agents\/|unrelated|\/private\//);
 });
 

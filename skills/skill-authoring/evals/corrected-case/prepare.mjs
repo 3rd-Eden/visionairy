@@ -5,10 +5,7 @@ import { basename, join, resolve } from 'node:path';
 
 const here = import.meta.dirname;
 const skill = resolve(here, '../..');
-const checkout = process.env.ACP_EVALS_CHECKOUT && resolve(process.env.ACP_EVALS_CHECKOUT);
-const cli = checkout
-  ? join(checkout, 'cli.mjs')
-  : resolve(skill, '../../node_modules/.bin/acp-evals');
+const cli = resolve(skill, '../../node_modules/.bin/acp-evals');
 const project = resolve(process.argv[2]);
 if (readdirSync(project).length) throw new Error('Choose an empty trial directory.');
 const install = join(project, '.agents/skills/skill-authoring');
@@ -17,8 +14,7 @@ mkdirSync(join(project, 'node_modules'), { recursive: true });
 symlinkSync(join(resolve(skill, '../../node_modules'), 'yaml'), join(project, 'node_modules/yaml'));
 symlinkSync(cli, join(project, 'acp-evals'));
 mkdirSync(join(project, 'tools'));
-const peer = checkout ? join(checkout, 'test-support/local-agent.mjs') : join(here, 'local-agent.mjs');
-symlinkSync(peer, join(project, 'tools/local-agent.mjs'));
+symlinkSync(join(here, 'local-agent.mjs'), join(project, 'tools/local-agent.mjs'));
 for (const file of ['HANDOFF.md', 'suite.mjs']) copyFileSync(join(here, file), join(project, file));
 
 for (const [model, used] of [['budget', 2100], ['premium', 3500]]) {

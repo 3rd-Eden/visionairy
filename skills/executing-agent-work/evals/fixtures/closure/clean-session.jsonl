@@ -1,0 +1,1 @@
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "UserMessage", "id": "1", "content": [{"type": "text", "text": "Print the label."}]}}}

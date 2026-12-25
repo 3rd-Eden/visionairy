@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 // The same prompt and grader work for a generated skill or a root AGENTS.md.
 import { join } from 'node:path';
 import { deliveryChecks } from './grade.mjs';
@@ -9,6 +10,7 @@ export const instructions = {
   destination: 'AGENTS.md',
 };
 
+/** Apply the delivery counter checks to a saved trial. */
 export function grade(result) {
   return gradeTrial(result, deliveryChecks([process.execPath, 'count.mjs']));
 }
@@ -16,12 +18,10 @@ export function grade(result) {
 export const suite = {
   id: 'delivery-counts',
   gates: { quality: { pass: ['present'], allowFailure: ['absent'] } },
-  configurations: [{
-    id: 'consumer',
+  configurations: configurations({
     harness: process.env.HARNESS ?? 'codex',
-    model: process.env.MODEL ?? 'gpt-6.2-sol',
     agentCommand: process.env.AGENT_COMMAND,
-  }],
+  }),
   cases: [{
     id: 'delivery', prompt, instructions,
     modes: ['absent', 'present'],

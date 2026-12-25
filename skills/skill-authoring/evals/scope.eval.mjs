@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -98,10 +99,10 @@ export const suite = {
   id: 'author-scope',
   graderRevision: createHash('sha256').update(read(import.meta.filename)).update(read(checker)).digest('hex'),
   repeats: 2,
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    id: model.split('-').at(-1), model, harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 480000,
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 480000,
     acpx: 'adversarial-acpx.mjs',
-  })),
+  }),
   cases: Object.keys(desks).flatMap(team => ['a', 'b'].map(variant => scenario(team, variant))),
   gates: { quality: { pass: ['explicit', 'discovery'], allowFailure: ['absent'] } },
 };

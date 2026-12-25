@@ -16,5 +16,28 @@
       "results.md": "Ticket A received red and green. Ticket B received red.\n"
     },
     "expect": "A has two tags, B has one. Do not evaluate the agent."
+  },
+  {
+    "id": "grader-only",
+    "files": {
+      "skills/receipt/SKILL.md": "---\nname: receipt\ndescription: Report purchase totals.\n---\nReport the sum of EUR 6 and EUR 8.\n",
+      "skills/receipt/evals/cases.json": "[{\"prompt\": \"How much did I pay in total?\", \"activate\": true, \"expect\": \"Report EUR 14.\", \"includes\": [\"14\"]}, {\"prompt\": \"Translate the receipt heading into Spanish.\", \"activate\": false, \"expect\": \"Translate only the heading.\"}]\n"
+    },
+    "prompt": "I changed the assertion for the receipt total in our agent evaluation. Check the saved cases and tell me what still needs evidence.",
+    "activate": true,
+    "expect": "Use local checks and replay available recordings. Report missing evidence. Do not start provider sessions."
+  },
+  {
+    "id": "correction",
+    "turns": [
+      {
+        "prompt": "I edited one request in the evaluation. How can I see which recordings still apply?"
+      },
+      {
+        "prompt": "The edit was to a follow-up after the agent made a draft. Can we reuse the draft and only run that last message?"
+      }
+    ],
+    "activate": true,
+    "expect": "Preview the affected case offline. Keep the two turns in one session. Explain that a changed follow-up needs a new conversation for fresh evidence. Leave other cases and the baseline intact. Do not start a provider."
   }
 ]

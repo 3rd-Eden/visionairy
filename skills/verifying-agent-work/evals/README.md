@@ -1,6 +1,8 @@
 # Check post-build verification
 
-Use Node.js 24, the root dependencies and a signed-in Codex ACP adapter. Run from the repository root. The evaluator sends [synthetic requests and projects](cases.json) to the configured model. Calls can incur charges. Keep recordings outside the checkout.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
+Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/verifying-agent-work

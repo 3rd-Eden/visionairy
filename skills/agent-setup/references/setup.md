@@ -6,6 +6,10 @@ instructions before making an edit. On an existing setup use
 supporting evidence. A routine review cannot remove a vision link or a
 route because the current editor already handled the task.
 
+## Check the handoff
+
+Template revision 4 adds a separate handoff section when the catalog contains both `planning-agent-work` and `instruction-retro`. Use the generated path or installed skill name. Before reading a plan, load the execution skill and keep raw session logs closed. For a completed trial, compare the recorded skill reads with the applicable routes. If the agent skipped a required skill, use Instruction Retro to check whether the route was current. Close the disclosure and check that the planning verdict, plan link, exact command and unresolved work remain visible. In plain text omit routine evidence. An owner section with the same heading needs manual review. See the [comparison](../evals/routing/results.md).
+
 ## Point to the live decision
 
 Use this opening when the project has a vision.
@@ -35,7 +39,7 @@ Collapse only successful work, evidence and background. Read the reply with ever
 
 ## Route by task
 
-Read the installed names and paths. Use the [shipped trigger table](../scripts/setup.mjs)
+Read the installed names and paths. Use the [shipped trigger table](../scripts/renderer.mjs)
 for the Visionairy skills that are present. The helper checks project
 installations and its own siblings. Check the host list for skills in
 another location. If necessary, complete the table in the editor.
@@ -70,4 +74,4 @@ descriptions in one editor as evidence about that editor alone.
 Compare the final file to the preview and verify its links. Keep the
 vision and the router intact when appending other guidance. Reopen the
 result from the contributor's starting directory and check what a new
-session receives. If a setup already exists, report gaps for review.
+session receives. For a verified generated file, use [the maintenance check](maintenance.md). Use Instruction Retro for a review of owner guidance.

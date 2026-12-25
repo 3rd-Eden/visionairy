@@ -9,7 +9,7 @@ acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-pe
 Only when the client is missing, use the npm command below. Codex, Claude Code, OpenCode, Cursor, Grok Build, and Copilot have temporary session settings. Gemini uses a private profile with an environment API key. Other Gemini sign-ins and unrecognized adapters can retain reviews.
 
 ```sh
-npx --yes --package=acp-evals@2.0.0 -- acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"
+npx --yes --package=acp-evals@2.1.0 -- acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"
 ```
 
 A package lookup failure or a socket error before startup means the model never received the request. If the budget allows one call and a turn may have started, stop and report the uncertainty. Do not retry a completed review.

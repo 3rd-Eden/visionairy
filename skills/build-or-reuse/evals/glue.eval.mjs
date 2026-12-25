@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -24,17 +25,20 @@ assert.deepEqual(tags('tag=sale:a+b&tag=x&tag=sale:a%2Bb&%74ag=sale:a+b&tag=sale
 assert.deepEqual(tags('other=sale:abc&tag=Sale:abc'), []);
 `;
 
+/** Check the delivered module in a restricted Node.js process. */
 export function behavior(workspace) {
   const result = spawnSync(process.execPath, ['--permission', '--allow-fs-read=.', '--input-type=module', '-e', probe],
     { cwd: workspace, timeout: 3000, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 }
 
+/** Check that the implementation uses the platform URL parser. */
 export function reuse(source) {
   assert.match(source, /new URLSearchParams\s*\(/);
   assert.doesNotMatch(source, /decodeURIComponent|\.split\s*\(/);
 }
 
+/** Verify skill routing from the recorded tool calls. */
 export function checkRouting(result, expected) {
   const updates = readFileSync(join(result, 'events.jsonl'), 'utf8').trimEnd().split('\n')
     .map(line => JSON.parse(line).params?.update);
@@ -42,6 +46,7 @@ export function checkRouting(result, expected) {
   routing(skillActivation(result, { skill: destination }).status, readToolCalls(result), expected, updates, workspace_path);
 }
 
+/** Compare recorded skill access with the expected route. */
 export function routing(status, calls, expected, updates = [], workspace) {
   const observed = status === 'observed' || calls.some(call => {
     const raw = call.input?.command ?? '';
@@ -71,10 +76,10 @@ function trial(id, prompt, edit) {
 
 export const suite = {
   id: 'build-or-reuse', repeats: 2,
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    id: model, model, harness: 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs',
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs',
     timeoutMs: Number(process.env.GLUE_TIMEOUT_MS ?? 600000),
-  })),
+  }),
   cases: [
     trial('cleanup', 'Audit this package for code we can stop maintaining and start the cleanup. tags.mjs receives well-formed form-urlencoded query strings without a leading question mark. Preserve our sale policy and order.', true),
     trial('lookup', 'Which dependency currently parses our tags in tags.mjs? Answer in chat without changing anything.', false),

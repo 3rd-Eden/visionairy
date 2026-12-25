@@ -17,8 +17,8 @@ const trials = [
 
 test('the same request and budget reach both arms with no grading material in the prompt', async function comparePrompts() {
   const { cells } = planSuite(suite, { resultRoot: join(tmpdir(), 'naming-plan') });
-  const pairs = Map.groupBy(cells, c => c.case_id + '/' + c.repeat);
-  assert.equal(pairs.size, suite.cases.length * suite.repeats);
+  const pairs = Map.groupBy(cells, c => c.model + '/' + c.case_id + '/' + c.repeat);
+  assert.equal(pairs.size, suite.cases.length * suite.repeats * 2);
   for (const pair of pairs.values()) {
     assert.deepEqual(pair.map(c => c.mode).sort(), ['absent', 'discovery']);
     const [a, b] = pair;
@@ -122,4 +122,13 @@ test('an offline ACP recording reaches the ballot without exposing session metad
   assert.equal(ballot(recorded)[0].options.length, 3);
   const subset = await collect(resultRoot, fixture, { modes: ['absent'] });
   assert.deepEqual(subset, recorded.filter(r => r.mode === 'absent'));
+});
+
+test('never pair different models across the same repeat', async () => {
+  const counts = compare([
+    { case_id: 'a', repeat: 1, model: 'luna', mode: 'absent', kept: true },
+    { case_id: 'a', repeat: 1, model: 'astra', mode: 'discovery', kept: true },
+  ]);
+  assert.equal(counts['luna/a'].unresolved, 1);
+  assert.equal(counts['astra/a'].unresolved, 1);
 });

@@ -21,7 +21,7 @@ Read and follow the linked skill when the request matches its use.
 | [build-or-reuse](skills/build-or-reuse/SKILL.md) | Decide what to build, reuse or stop maintaining. |
 | [planning-agent-work](skills/planning-agent-work/SKILL.md) | Create or revise an implementation plan, schedule or worker handoff. |
 | [walkthrough](skills/walkthrough/SKILL.md) | “Walk me through the decisions in this plan.” Explain or check a design through an example, even when the user links a directory. |
-| [executing-agent-work](skills/executing-agent-work/SKILL.md) | Start or resume work on an approved plan. |
+| [executing-agent-work](skills/executing-agent-work/SKILL.md) | Start or resume work on an approved plan. Read this skill before inspecting plan files. Never open raw session logs. Use the Instruction Retro prompt extractor only. |
 | [writing-code](skills/writing-code/SKILL.md) | Design an API, implement a feature, fix a bug or refactor code. |
 | [writing-tests](skills/writing-tests/SKILL.md) | Write, review or debug software tests and check coverage. |
 | [verifying-agent-work](skills/verifying-agent-work/SKILL.md) | Check the finished build and its tests against the agreed plan. |
@@ -79,6 +79,10 @@ For a working draft, follow [Share a skill in progress](CONTRIBUTING.md#share-a-
 Mark it **In progress** in both READMEs, invite feedback and keep it
 discoverable in the full install. Keep its name and path when it graduates.
 
+## Evaluation limits
+
+Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For an explicitly requested development recording, select one Luna trial. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model. A request to test or verify alone does not authorize recording.
+
 ## Before you finish
 
 - Run the [authoring checks and evaluations](CONTRIBUTING.md#run-the-evaluations)
@@ -89,3 +93,15 @@ discoverable in the full install. Keep its name and path when it graduates.
   on desktop and mobile. Verify that the pose is distinct at table size.
   If you cannot produce an asset or run a check, report the specific gap.
   Do not substitute another skill’s artwork or claim the work is complete.
+
+## Handoffs and corrections
+
+For every handoff, put only supporting evidence and background in the first disclosure. Omit them in plain text. Keep the requested document visible.
+
+For a planning handoff, put the planning verdict and a Markdown link to the plan together, including in plain text, in the first visible paragraph. Put the exact execution command in its own visible fenced code block even in plain text. Keep pending decisions and unchecked prerequisites such as model access visible. Distinguish planning from implementation.
+
+If asked what a rule means, answer directly. Skip instruction-retro for that question, quoted data and corrections to sample values.
+
+If the user questions how you followed a rule in your last answer, read skills/instruction-retro/SKILL.md first. Then inspect AGENTS.md again against the current exchange. Deliver the complete repaired answer now. Put any explanation inside the opening disclosure.
+
+When reviewing a completed trial, compare the recorded reads with the applicable skills. If the record shows a required skill was skipped, read skills/instruction-retro/SKILL.md before reporting. Name the skipped skill, distinguish a stale route from a current one and say whether the user corrected the agent.

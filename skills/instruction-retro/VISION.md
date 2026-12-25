@@ -33,5 +33,6 @@ One correction can lead to a rule that every session has to read. A reviewer who
 
 ## Success criteria
 
+- A verified result receives a bounded review of permitted evidence. A clean run, an observed correction, a routing miss and missing evidence remain distinguishable without exposing private prompts.
 - A review applies a measured improvement even if it helps only one agent or only saves work. A reviewer can distinguish a full reversal from a gain against one control.
 - A change that breaks a legitimate task gets a narrower test. A routine review preserves existing lines. Explicit removal requires evidence from every environment that benefited.

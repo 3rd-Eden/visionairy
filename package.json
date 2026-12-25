@@ -52,7 +52,7 @@
     "url": "git+https://github.com/3rd-Eden/visionairy.git"
   },
   "scripts": {
-    "test": "node --test 'skills/*/evals/**/*.test.mjs' scripts/marketplaces.test.mjs",
+    "test": "node --test 'skills/*/evals/**/*.test.mjs' scripts/marketplaces.test.mjs scripts/maintenance.test.mjs",
     "test:discovery": "node skills/synthetic-developer-testing/evals/installed.mjs",
     "test:dx": "node skills/synthetic-developer-testing/evals/run.mjs",
     "eval": "node scripts/eval.mjs"
@@ -61,10 +61,11 @@
     "@agentclientprotocol/sdk": "1.9.0",
     "@biomejs/biome": "2.6.11",
     "acorn": "8.15.0",
-    "acp-evals": "2.0.0",
+    "acp-evals": "2.1.0",
     "agent-models": "0.4.0",
     "agent-packages": "0.1.0",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "marked": "18.4.1"
   },
   "workspaces": [
     "skills/skill-authoring/scripts",

@@ -6,7 +6,7 @@ when_to_use: >-
   Skip for “Review our existing AGENTS.md after this correction” (instruction-retro). Answer questions about a rule directly.
 ---
 
-**Create the first `AGENTS.md` with a link to the project vision and a skill router by default.** Do this even offline, without earlier evaluations or corrections. Respect requests for a proposal only. For existing instructions, preserve them and use `instruction-retro` for review.
+**Create the first `AGENTS.md` with a link to the project vision and a skill router by default.** Do this even offline, without earlier evaluations or corrections. Respect requests for a proposal only. For existing instructions, preserve them and use `instruction-retro` for review. For stale generated text, use the [offline maintenance procedure](references/maintenance.md).
 
 Before opening project files, list names only. Keep PRs, review notes, comments and commit history closed, even for an owner account. Do not run `git log` or query GitHub. Read only project sources, instructions, checks and evaluation results. Open a review document only when the user explicitly supplies it as a graded comparison.
 
@@ -20,9 +20,10 @@ Keep unsuccessful proposals and their reasons in the reply or private log. Never
 
 Check the target root, applicable parent and package instructions, overrides and imports. Read the project’s `VISION.md` if present. Inspect the actual installed skills, including names and paths when the host hides descriptions. Ignore personal tools and example projects.
 
-From that root run `node <agent-setup-dir>/scripts/setup.mjs --apply`, using the directory of this SKILL.md. Use `--plan` for a preview or chat-only request. Read back the file. For a different layout or a host without Node, use the [installation and scope rules](references/setup.md) to complete it in the editor.
+From that root run `node <agent-setup-dir>/scripts/setup.mjs --apply`, using the directory of this SKILL.md. Use `--plan` for a preview or chat-only request. Read back the file and its generated baseline in `.visionairy/agents.json`. Use the separate maintenance command for a verified baseline. For a different layout or a host without Node, use the [installation and scope rules](references/setup.md) to complete it in the editor.
 
 - If `VISION.md` exists, open with “Read [VISION.md](VISION.md) before you plan, change, review or explain work.” Keep ownership in that document. The request determines what to do now. Ask before changing scope. Omit a missing link.
+- Keep the generated handoff section when both Planning Agent Work and Instruction Retro are available. Check the installed Retro path. Preserve the plan link, command and open issues outside disclosures.
 - Keep the [reply defaults](references/setup.md#keep-replies-focused-on-open-work) before the table. Preserve explicit preferences for progress and detail. Check that the file covers interruptions and requires a visible outcome. With the evidence closed, a reader must see each unresolved item and its consequence. A clean run needs no warning. Include the decision handoff only when `walkthrough` is available. Keep a request for this turn out of team instructions.
 - Under “Choose a skill”, direct agents to read the matching SKILL.md. Include one short request trigger per installed Visionairy skill. Verify project-relative links or use installed names for plugin paths. Distinguish setup from review and software tests from agent evaluations.
 
@@ -49,7 +50,7 @@ For each new rule, state when it applies, what to do and the failure it prevents
 
 Before counting a saving, match each required check to its successful execution in all three sessions. A substitute assertion or a later rerun cannot pay for a skipped project check.
 
-Run the comparisons yourself within the user’s access limits. Write an ordinary contributor task and a nearby legitimate alternative for each candidate. Keep the deciding rule out of both requests. Before running, record the required results, checks, prohibited actions and any limits privately. Measure both tool calls and input plus output tokens on equally verified work, even if the task already passes. Start with the clearest consequence. Use the [trial procedure](references/trials.md) now. Keep the defaults, installed skills and other guidance fixed. Collect all comparisons before applying additions. Use fresh copies without the candidate, with just that addition and after withdrawal. Use verified existing comparisons when supplied.
+Review existing comparisons offline first. Only record new comparisons when the user explicitly requests live trials. Use the same tasks on GPT-6 Luna and GPT-6.3 Astra. Otherwise leave unsupported rules out and supply the unrun checks. Write an ordinary contributor task and a nearby legitimate alternative for each candidate. Keep the deciding rule out of both requests. Before running, record the required results, checks, prohibited actions and any limits privately. Measure both tool calls and input plus output tokens on equally verified work, even if the task already passes. Start with the clearest consequence. Use the [trial procedure](references/trials.md) now. Keep the defaults, installed skills and other guidance fixed. Collect all comparisons before applying additions. Use fresh copies without the candidate, with just that addition and after withdrawal. Use verified existing comparisons when supplied.
 
 Apply each line that improves correctness, execution, activation or the cost of equally verified work for even one agent against either control. Report full reversals separately. If a valid task breaks, narrow the line and retest. When permitted, use Adversarial with a different provider such as Grok to look for missing checks or a regression. A preference cannot erase a measured gain.
 

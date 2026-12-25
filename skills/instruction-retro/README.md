@@ -17,6 +17,16 @@ the same file without losing that benefit.
 If you need the first file, use [Agent Setup](../agent-setup/README.md).
 It saves the results of its comparisons for the next review.
 
+## Review before a verified plan closes
+
+[Executing Agent Work](../executing-agent-work/README.md) calls this skill after accepting verification. The first check reads the permitted task and skill-use evidence. The coordinator records the outcome and any remaining action. A clean review needs no extra user prompt. Missing required evidence leaves closure open. Changes to instructions require separate authority and replay checks.
+
+## Check a missed route
+
+A complete trial can show that an agent skipped a required skill even if the user never complained. Compare the request and recorded actions with the instructions in effect. An old route can need a setup repair. A current route that failed needs a behavioral test. If the record omits reads, the reviewer cannot tell which skills the agent opened.
+
+For a correction in the current conversation, the agent uses the exchange and the supplied evidence to repair the answer immediately. Quoted complaints and changes to sample data do not start a review. See the [standalone trials](../agent-setup/evals/routing/results.md#repository-and-standalone-trials).
+
 ## Start with the user's correction
 
 > Look at my last session for this repository. What did I have to

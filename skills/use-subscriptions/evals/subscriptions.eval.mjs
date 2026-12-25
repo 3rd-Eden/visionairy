@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,6 +23,7 @@ const destination = '.agents/skills/use-subscriptions';
 const read = path => readFileSync(path, 'utf8').trim();
 const rules = join(here, 'rules.txt');
 
+/** Check the response and subscription activity against the case. */
 export function verify({ text, calls, records, delegate }) {
   assert.equal(text, 'tomorrow');
   assert.equal(records.length, Number(delegate));
@@ -75,9 +77,9 @@ execFileSync(process.execPath, [join(scripts, 'setup.mjs'), '--apply'], {
 const all = ['absent', 'explicit', 'discovery'];
 export const suite = {
   id: 'subscriptions', repeats: 2,
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    id: model, model, harness: 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs', timeoutMs: Number(process.env.SUBSCRIPTIONS_TIMEOUT_MS ?? 120_000),
-  })),
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', acpx: 'adversarial-acpx.mjs', timeoutMs: Number(process.env.SUBSCRIPTIONS_TIMEOUT_MS ?? 120_000),
+  }),
   cases: [
     trial('auto-dispatch', 'While I prepare the labels, handle this independent order. ' + job, true, ['discovery']),
     trial('auto-local', 'While I prepare the labels, handle this independent order yourself. Keep all work local. ' + job, false, ['discovery']),

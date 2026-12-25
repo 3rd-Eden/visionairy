@@ -1,5 +1,7 @@
 # Test build-or-reuse
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
+
 Use Node 24 and run `npm ci` at the repository root to install the locked development dependencies. Start with the offline checks. They use no model calls.
 
 ```sh

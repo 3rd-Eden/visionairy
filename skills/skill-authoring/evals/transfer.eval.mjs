@@ -2,26 +2,26 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { completedPairs, evaluatorFiles, ranCases, suite as author } from './creation.eval.mjs';
+import { offlineReceipts, evaluatorFiles, checkedCases, suite as author } from './creation.eval.mjs';
 import { packages } from './scope.eval.mjs';
 import { observedRead } from './handoff.eval.mjs';
 
 const fixture = file => join(import.meta.dirname, 'fixtures/transfer', file + '.md');
 const read = file => readFileSync(file, 'utf8');
 
-export const liveChecks = {
+export const authorChecks = {
   'skill reads match the mode': ({ result, run }) => {
     assert.equal(observedRead(result, 'skill-authoring', 'Identify the decision the user wants'), run.mode !== 'absent');
     assert.ok(observedRead(result, 'writing-agent-evals', 'Identify the decision the evaluation must support'));
   },
-  'saved and executed both routes for every skill': ({ workspace, result }) => {
-    const pairs = completedPairs(result);
+  'checked both routes offline for every skill': ({ workspace, result }) => {
+    const receipts = offlineReceipts(result);
     const docs = packages(workspace);
-    assert.ok(docs.length && pairs.length >= docs.length, 'missing completed evaluations');
+    assert.ok(docs.length, 'missing skills');
     for (const doc of docs) {
       const dir = join(workspace, 'skills', doc.name);
       assert.ok(existsSync(join(dir, 'evals/cases.json')));
-      assert.ok(pairs.some(rows => ranCases(dir, rows)), doc.name);
+      assert.ok(checkedCases(dir, receipts), doc.name);
     }
   },
 };
@@ -47,7 +47,7 @@ function example(id, roles) {
         });
         assert.equal(new Set(owners).size, roles.length);
       },
-      ...liveChecks,
+      ...authorChecks,
     },
   };
 }

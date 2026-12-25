@@ -1,14 +1,16 @@
 # Check a Walkthrough
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
 Run from the root with Node.js 24 and the repository dependencies. The live trials require a signed-in Codex ACP adapter. They send synthetic examples and skill instructions to the model and can incur charges. Keep recordings outside the checkout.
 
 ```sh
 node --test skills/walkthrough/evals/walkthrough.test.mjs
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/walkthrough --model gpt-6-luna
+node skills/writing-agent-evals/scripts/run-cases.mjs skills/walkthrough
 node skills/walkthrough/evals/check-turns.mjs /path/to/results
 ```
 
-Use the recordings path printed by the runner. Repeat the last two commands without the model flag to check the default model. The runner stages the skill without `evals/`. It checks the skill read and final reply. The second check reads all messages, including the picker previews Codex ACP reports as `call_*`, and compares the original input files.
+Use the recordings path printed by the runner. Check both model directories. The runner stages the skill without `evals/`. It checks the skill read and final reply. The second check reads all messages, including the picker previews Codex ACP reports as `call_*`, and compares the original input files.
 
 Inspect each [request](cases.json), response and tool history. A missing picker event can mean that the adapter did not expose it. Inspect the host call before claiming a native picker worked. Reject unrelated changes, duplicate menus and choices the agent silently accepted.
 

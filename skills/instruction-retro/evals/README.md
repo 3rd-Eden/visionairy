@@ -1,5 +1,7 @@
 # Check Instruction Retro
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
 The [name comparison](naming.md) checks whether the review skill opens during first setup.
 
 ## Check a recorded comparison
@@ -169,8 +171,8 @@ installed, run the offline tests.
 node --test skills/instruction-retro/evals/*.test.mjs
 ```
 
-The next command uses signed-in Codex and `codex-acp`. It sends the
-synthetic tasks to the selected model. Use a fresh profile without a
+The next command works offline. Only recording sends the
+synthetic tasks to Codex through `codex-acp`. Use a fresh profile without a
 second copy of the skill.
 
 ```sh

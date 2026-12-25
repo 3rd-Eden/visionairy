@@ -1,5 +1,7 @@
 # Run a usability session
 
+Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
+
 Use the [developer personas](personas.md) selected for the study. A participant can be a person, a model simulating a developer or a coding agent acting for itself. Record which one. Keep the study designer, participant and independent evaluator separate.
 
 ## Prepare two packets
@@ -38,6 +40,6 @@ Ask the teammate what the artifact will do. Save the prediction before running i
 
 ## Reuse a project runner
 
-No runner is required. With an existing acp-evals 2.0.0 suite, use plain tasks with `modes: ['absent']`. Map one draft per opaque case ID to `README.md` in `fixtures`. Omit skill instructions. Keep checks in the evaluator. Do not stage this skill with participants.
+No runner is required. With an existing acp-evals 2.1.0 suite, use plain tasks with `modes: ['absent']`. Map one draft per opaque case ID to `README.md` in `fixtures`. Omit skill instructions. Keep checks in the evaluator. Do not stage this skill with participants.
 
-In this repository use the root `npm run eval --` wrapper for `plan`, `record` into a fresh output directory and `replay`. Check the plan and active model. The wrapper isolates the Codex profile. Verify workspace and tool access separately. Inspect `events.jsonl`, `run.json`, the prompt and the final workspace. Match the case IDs with the private key after review. Replay checks old evidence. Record new sessions for new drafts. For suite construction, trace analysis or judge validation, use writing-agent-evals.
+In this repository use the root `npm run eval --` wrapper for `plan`, `record` into a fresh output directory and `replay`. Check the plan and active model. The wrapper isolates the Codex profile. Verify workspace and tool access separately. Inspect `events.jsonl`, `run.json`, the prompt and the final workspace. Match the case IDs with the private key after review. Replay checks old evidence. Report new drafts as untested until a live comparison is requested. For suite construction, trace analysis or judge validation, use writing-agent-evals.

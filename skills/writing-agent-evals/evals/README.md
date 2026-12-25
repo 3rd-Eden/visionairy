@@ -1,5 +1,9 @@
 # Test an eval author
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
+Use `--plan --recordings DIR` to see the cost of a refresh. Use `--iterate correction --recordings DIR` to inspect the two-turn case on Luna offline. The first message asks about reuse. The second asks whether the last message can run alone. Check that the answer preserves the session and requests no provider access.
+
 Run `node --test skills/writing-agent-evals/evals/run-cases.test.mjs` to check the read detector. A shell can print the entire skill before a later search in the same command fails. The runner checks each call's combined terminal output against the original `SKILL.md`. A name alone or fragments from separate commands cannot establish that the agent received the instructions. Native read events provide a separate signal. Review partial output manually before accepting a bypass.
 
 For a focused review run `node skills/writing-agent-evals/scripts/run-cases.mjs skills/writing-agent-evals` at the root. Inspect the [cases](cases.json) and full answers. Check whether the reviewer distinguishes access from observed exposure, recognizes a worked example and proposes a separate test for transfer and a matched baseline. A counting request calls for no evaluation.

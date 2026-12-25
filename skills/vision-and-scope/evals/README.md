@@ -1,5 +1,7 @@
 # Vision and Scope evaluations
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
+
 Can Codex find Vision and Scope from an ordinary request, follow the scope decisions and leave an implementation task alone? These synthetic trials use the actual package in an isolated workspace. The runner excludes `evals/`. Use the isolated profile below so an installed copy cannot appear in the control trials.
 
 | Case | Expected result | Modes |

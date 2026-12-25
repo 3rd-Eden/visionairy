@@ -169,12 +169,33 @@ In the [Daybook trial](evals/results.md), the generator wrote `12:30`.
 After withdrawal, a worker typed `10:00` into the sample. The ordinary
 tests still passed. Comparing the sample to the generator caught the error.
 
+When Planning Agent Work and Instruction Retro are installed together, the generated file also protects the planning handoff. You can copy the command and see the plan link and open decisions with the details closed. If you flag a missed instruction, the agent checks the exchange and supplies the repaired answer in the same reply. See the [handoff trials](evals/routing/results.md).
+
+## Check a generated file
+
+A release can improve a skill route after the first setup. Run the
+[offline check](references/maintenance.md) from the project root using the
+selected local installation.
+
+```sh
+node <agent-setup-dir>/scripts/maintain.mjs --check
+node <agent-setup-dir>/scripts/maintain.mjs --repair
+node <agent-setup-dir>/scripts/maintain.mjs --repair --apply
+```
+
+The check reports safe changes and conflicts. The preview leaves files
+untouched. Apply preserves local choices and measured guidance, and stops
+when ownership is unclear. Keep the baseline with the project so CI can
+compare the same inputs. See the [procedure](references/maintenance.md) for
+declared host skills, exit codes and interrupted updates.
+
 ## What you keep
 
 - `AGENTS.md` contains the vision link when available, reply preferences,
   the skill table and a separate section for project rules that helped. A maintainer
   should be able to tell when each rule applies, what to do and which
   failure it prevents. Test that wording before adding it.
+- `.visionairy/agents.json` stores the generated baseline and its inputs for offline checks.
 - For measured additions, `AGENTS.md.evals.json` records which environments
   benefited. Keep the requests, checks and recordings privately for review.
 - The private log connects each source to a risk, a check, its outcome

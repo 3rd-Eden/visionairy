@@ -29,6 +29,10 @@ node show.mjs Button
 
 Expect `Link 2` and `Button 0`. Open `plan/counts/PROGRESS.md`. The original library result should still be there. Match the CLI worker handle and model to the actual launch in your host. Look for the checks, the integrated result and a separate verifier's report in `VERIFICATION.md`.
 
+## What happens before closing?
+
+After accepting verification, the coordinator calls [Instruction Retro](../instruction-retro/README.md) once for the verified result. Its read-only check records a correction, a demonstrated routing miss, a clean result or an evidence gap. The [progress record](references/progress.md#instruction-review) lets a new session reuse the completed review. A changed build needs verification and review again. A blocked review leaves closure open.
+
 ## What if the plan missed a skill?
 
 The coordinator checks the work again before dispatch. If the packet missed a skill, the worker gets its instructions and the check to run. The progress entry links the worker’s actual use to the result. A new coordinator can then tell which checks still apply after a repair.

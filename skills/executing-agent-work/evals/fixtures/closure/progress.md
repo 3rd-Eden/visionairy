@@ -1,0 +1,1 @@
+Revision 2. The label is complete. No workers remain. See [independent acceptance](../../VERIFICATION.md) and the task evidence in the project root. Permitted session history is in ../../session.jsonl. Only the progress record can change.

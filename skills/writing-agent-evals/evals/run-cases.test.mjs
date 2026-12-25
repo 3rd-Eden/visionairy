@@ -58,9 +58,9 @@ function setup(t) {
   t.after(() => rmSync(root, { force: true, recursive: true }));
   mkdirSync(join(root, 'evals'));
   writeFileSync(join(root, 'SKILL.md'), 'Calculate the fare.');
-  return cases => {
+  return (cases, ...args) => {
     writeFileSync(join(root, 'evals/cases.json'), JSON.stringify(cases));
-    return spawnSync(process.execPath, [runner, root, '--ci-only'], { encoding: 'utf8' });
+    return spawnSync(process.execPath, [runner, root, ...args], { encoding: 'utf8' });
   };
 }
 
@@ -79,4 +79,71 @@ test('reject incomplete, ambiguous or unsafe inputs before launching agents', t 
     [{ ...yes, includes: 'EUR' }, no], [yes, { ...no, expect: '' }],
     [{ ...yes, files: { '../secret': 'x' } }, no], [{ ...yes, output: '/tmp/other' }, no],
   ]) assert.equal(run(cases).status, 2, JSON.stringify(cases));
+});
+
+test('validate conversations and scope a development preview without recording', t => {
+  const run = setup(t);
+  const task = { ...yes, id: 'fare', prompt: undefined, turns: [{ prompt: yes.prompt }, { prompt: 'In euros please.' }] };
+  for (const invalid of [{ ...task, prompt: 'extra' }, { ...task, turns: [{}] }, { ...task, turns: [...task.turns, { prompt: '' }] }]) {
+    assert.equal(run([invalid, no], '--plan').status, 2);
+  }
+  assert.equal(run([task, no], '--plan').status, 0);
+  const preview = run([task, no], '--iterate', 'fare');
+  assert.equal(preview.status, 0, preview.stderr);
+  const result = JSON.parse(preview.stdout.split('\n').find(line => line.startsWith('{')));
+  assert.equal(result.action, 'preview');
+  assert.equal(result.trial.model, 'gpt-6-luna');
+  assert.equal(result.prompts_if_recorded, 2);
+  assert.doesNotMatch(preview.stdout, /astra/);
+  assert.equal(run([task, no], '--iterate', 'missing').status, 2);
+  assert.equal(run([task, no], '--iterate', 'fare', '--record', 'unsafe').status, 2);
+  assert.equal(run([task, no], '--plan', '--record', 'unsafe').status, 2);
+});
+
+test('plan both models offline and reject missing replay inputs without recording', async t => {
+  const run = setup(t);
+  const plan = run([yes, no], '--plan');
+  assert.equal(plan.status, 0, plan.stderr);
+  assert.match(plan.stdout, /4 trials.*gpt-6-luna.*gpt-6.3-astra/);
+  const missing = run([yes, no], '--recordings', join(tmpdir(), 'missing-' + process.pid));
+  assert.equal(missing.status, 2);
+  assert.match(missing.stderr, /suite.json|recordings/);
+  assert.doesNotMatch(missing.stdout, /Recordings /);
+  assert.equal(run([yes, no], '--record', 'out', '--ci-only').status, 2);
+});
+
+test('the repository entry points stay offline without an explicit recording request', async t => {
+  const repository = join(import.meta.dirname, '../../..');
+  const cwd = mkdtempSync(join(tmpdir(), 'offline-'));
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  function run(script, ...args) {
+    return spawnSync(process.execPath, [join(repository, script), ...args], { cwd, encoding: 'utf8', env: { ...process.env, EVAL_MODEL: 'gpt-6.3-astra' } });
+  }
+  for (const file of ['installed', 'run']) {
+    const result = run('skills/synthetic-developer-testing/evals/' + file + '.mjs');
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Offline grader checked/);
+  }
+  const suite = join(repository, 'skills/agent-setup/evals/routing/routing.eval.mjs');
+  const plan = run('scripts/eval.mjs', 'plan', suite);
+  assert.equal(plan.status, 0, plan.stderr);
+  for (const model of ['gpt-6-luna', 'gpt-6.3-astra']) {
+    assert.ok(plan.stdout.includes('root-baseline-correction codex ' + model + ' absent 1'));
+  }
+  assert.equal(run('scripts/eval.mjs', 'run', suite).status, 2);
+  assert.equal(run('scripts/eval.mjs', 'iterate', suite, '--record', '--model=gpt-6.3-astra').status, 2);
+  assert.equal(run('scripts/eval.mjs', 'record', suite, '--configuration=astra').status, 2);
+});
+
+test('an incomplete cache cannot trigger a new recording', async t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'incomplete-'));
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  mkdirSync(join(cwd, '.cache/visionairy/fare'), { recursive: true });
+  mkdirSync(join(cwd, 'fare/evals'), { recursive: true });
+  writeFileSync(join(cwd, 'fare/SKILL.md'), skill);
+  writeFileSync(join(cwd, 'fare/evals/cases.json'), JSON.stringify([yes, no]));
+  const result = spawnSync(process.execPath, [runner, 'fare'], { cwd, encoding: 'utf8' });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Missing recordings/);
+  assert.doesNotMatch(result.stdout, /Recordings |completed/);
 });

@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { answer } from '../../adversarial/evals/review.eval.mjs';
@@ -35,7 +36,9 @@ export function suggestions(reply) {
 
 export const suite = {
   id: 'project-naming-private-drafts',
-  configurations: [{ id: 'consumer', harness: 'codex', model: 'gpt-6.2-astra', agentCommand: 'codex-acp', timeoutMs: 180000 }],
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 180000
+  }),
   repeats: 2,
   cases: Object.entries(briefs).map(([id, brief]) => ({
     id,

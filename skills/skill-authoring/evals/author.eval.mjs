@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -54,13 +55,11 @@ export const suite = {
     .update(readFileSync(join(source, 'scripts', 'check_opening.mjs')))
     .update(readFileSync(join(source, 'scripts', 'check_frontmatter.mjs')))
     .digest('hex'),
-  configurations: [{
-    id: 'author-model',
+  configurations: configurations({
     harness: process.env.HARNESS ?? 'codex',
-    model: process.env.MODEL ?? 'gpt-6.2-sol',
     agentCommand: process.env.AGENT_COMMAND,
     timeoutMs: 480_000,
-  }],
+  }),
   cases: [authorCase],
   gates: { quality: { pass: ['explicit', 'discovery'], allowFailure: ['absent'] } },
 };

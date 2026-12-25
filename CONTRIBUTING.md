@@ -50,16 +50,25 @@ Add the guide to the root table under the responsibility it serves. Each [animat
 
 ## Run the evaluations
 
-Use Node.js 24. Run `npm ci` in the repository root to install `acp-evals@2.0.0` from npm. Run `npm test` to check the graders and the local ACP fixture offline.
+Use Node.js 24. Run `npm ci` in the repository root to install `acp-evals@2.1.0` from npm. Run `npm test` to check the graders and the local ACP fixture offline.
 
 GitHub runs the offline tests and authoring checks on pull requests and
 pushes to main. The offline checks build the discovery fixtures without
 a sign-in. They cannot establish which skill a live agent will open.
 
-For changes to the skill router or the handoff between developer studies
-and README editing, run `npm run test:discovery` with a signed-in Codex
-ACP adapter. Inspect the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing)
-and include the activation, bypass and task results in the review.
+The offline suite also runs the installed maintenance command in temporary
+projects. It checks drift, conflicts, repair and read-only checks without
+requiring this repository's hand-maintained instructions to be generated.
+See the [consumer CI example](README.md#check-generated-instructions-in-ci).
+Live behavioral evaluations remain separate.
+
+Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
+
+For router or developer study changes use `npm run test:discovery` and
+`npm run test:dx`. Both check fixtures offline and replay their own cache
+when available. Use `-- --recordings DIR` to replay a specific run.
+Inspect the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing).
+For a skill with saved cases, use the [case runner](skills/writing-agent-evals/README.md#run-saved-cases).
 
 Run the authoring checks from the repository root.
 
@@ -71,15 +80,31 @@ node skills/skill-authoring/scripts/check_opening.mjs skills/*/SKILL.md
 
 The vision check finds missing files, missing sections and repeated text across skills. Read the visions together to check ownership. Can you tell which skill handles the request and which one should stay out?
 
-Use `npm run eval --` to put the capture adapter on PATH. For Codex recordings, this command uses a temporary home and links your existing Codex sign-in file. This keeps personal skills and plugins out of the control trials. The command removes the temporary profile when it exits. Running `acp-evals` directly bypasses this isolation. The following example requires a signed-in Codex ACP adapter for the recording step. Use a new directory for each run.
+The repository wrapper previews one trial offline. Use the [case runner](skills/writing-agent-evals/README.md#run-saved-cases) for a development trial. Only an explicit request to record authorizes one Luna trial. Keep acceptance trials paired.
+
+Inspect the plan offline. Set `saved` to a compatible recording directory.
+Replay verifies the inputs and checks the current assertions in a copy.
 
 ```sh
 suite=skills/build-or-reuse/evals/glue.eval.mjs
-results=$(mktemp -d)
 npm run eval -- plan "$suite"
-npm run eval -- record "$suite" --out "$results/run"
-npm run eval -- replay "$suite" --recordings "$results/run"
+npm run eval -- replay "$suite" --recordings "$saved"
 ```
+
+### Record only on explicit request
+
+Check the selected trials, repeats and model access. Use case or mode
+filters to limit both models together. Choose a new private directory.
+
+```sh
+npm run eval -- record "$suite" --out "$new"
+```
+
+The wrapper uses a temporary Codex profile with the current sign-in for
+recording. Direct ACP commands bypass that isolation. For the two npm test
+scripts above, append `-- --record NEW_DIR` only for requested live work.
+The default replay directories are `.cache/visionairy/discovery` and
+`.cache/visionairy/synthetic-developer-testing` respectively.
 
 See each skill's `evals/README.md` for its fixtures and model settings. The [routing tests](skills/skill-authoring/evals/README.md) require the output of an authoring trial.
 

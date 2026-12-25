@@ -1,5 +1,7 @@
 # Subscription trials
 
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
+
 Run `npm ci` at the repository root and install the [script dependencies](../README.md#setup). The offline tests include invalid readings, paid catalog entries, provider restrictions, a hidden Fast setting, a model substitution, path checks and wrong grader inputs.
 
 ```sh

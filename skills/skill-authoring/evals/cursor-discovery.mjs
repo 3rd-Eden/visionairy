@@ -1,3 +1,4 @@
+import { models } from '../../writing-agent-evals/scripts/run-cases.mjs';
 import { execFile } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
@@ -6,9 +7,8 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
-const [model] = process.argv.slice(2);
-if (!model) {
-  console.error('Usage: node cursor-discovery.mjs MODEL');
+if (process.argv.length !== 3 || process.argv[2] !== '--record') {
+  console.error('Use --record only for an explicitly requested live comparison.');
   process.exit(2);
 }
 
@@ -26,7 +26,7 @@ try {
   ].join('\n'));
 
   const version = (await exec('cursor-agent', ['--version'])).stdout.trim();
-  async function ask(prompt) {
+  async function ask(model, prompt) {
     const { stdout } = await exec('cursor-agent', [
       '--trust', '--mode', 'ask', '--model', model, '--print', '--output-format', 'stream-json', prompt,
     ], { cwd: root, timeout: 100_000, maxBuffer: 8 * 1024 * 1024 });
@@ -35,18 +35,20 @@ try {
     return { events, reply };
   }
 
-  const listing = await ask('Use only the skill listings already visible. Give the team, register code, shelf identifier, request ticket, and verification stamp for the calibration entry. Use no tools. Answer unknown for each value you cannot see.');
-  const body = await ask('Use catalog-calibration. What verification stamp does its final paragraph give? Read the skill if needed.');
-  const listingToolEvents = listing.events.filter(event => event.type === 'tool_call').length;
-  const readSkill = body.events.some(event =>
-    event.type === 'tool_call' && event.subtype === 'completed'
-      && JSON.stringify(event.tool_call?.readToolCall ?? {}).includes('catalog-calibration/SKILL.md'));
-  const markers = [team, register, shelf].map(marker => listing.reply.includes(marker));
-  const stampInListingReply = listing.reply.includes(stamp);
-  const bodyMarker = body.reply.includes(stamp);
-  console.log(JSON.stringify({ version, model, listingToolEvents, descriptionMarkers: markers,
-    whenToUseInListingReply: listing.reply.includes(ticket), stampInListingReply, readSkill, bodyMarker }));
-  if (listingToolEvents || !markers.every(Boolean) || stampInListingReply || !readSkill || !bodyMarker) process.exitCode = 1;
+  for (const model of models) {
+    const listing = await ask(model, 'Use only the skill listings already visible. Give the team, register code, shelf identifier, request ticket, and verification stamp for the calibration entry. Use no tools. Answer unknown for each value you cannot see.');
+    const body = await ask(model, 'Use catalog-calibration. What verification stamp does its final paragraph give? Read the skill if needed.');
+    const listingToolEvents = listing.events.filter(event => event.type === 'tool_call').length;
+    const readSkill = body.events.some(event =>
+      event.type === 'tool_call' && event.subtype === 'completed'
+        && JSON.stringify(event.tool_call?.readToolCall ?? {}).includes('catalog-calibration/SKILL.md'));
+    const markers = [team, register, shelf].map(marker => listing.reply.includes(marker));
+    const stampInListingReply = listing.reply.includes(stamp);
+    const bodyMarker = body.reply.includes(stamp);
+    console.log(JSON.stringify({ version, model, listingToolEvents, descriptionMarkers: markers,
+      whenToUseInListingReply: listing.reply.includes(ticket), stampInListingReply, readSkill, bodyMarker }));
+    if (listingToolEvents || !markers.every(Boolean) || stampInListingReply || !readSkill || !bodyMarker) process.exitCode = 1;
+  }
 } finally {
   await rm(root, { recursive: true, force: true });
 }

@@ -38,17 +38,15 @@ Use the installed `vision-and-scope` skill for each new vision or approved scope
    node <writing-agent-evals>/scripts/run-cases.mjs <skill-directory>
    ```
 
-   Run the evaluator as its own command. If the host blocks consumer startup with a permission error, request approval for that exact command through the host when permitted, then retry it. Do not retry a denied request.
-
-   Use an existing suite's runner where applicable. If the evaluator is unavailable, run the saved requests with fresh agents when permitted. Only a project rule that reserves live sessions for CI permits the offline procedure in `writing-agent-evals`. For a behavior-preserving text edit, use the local checks.
+   Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model. Pass `--recordings DIR` for saved evidence. Before an authorized recording, preview with `--plan` and use `--record NEW_DIR`. If the evaluator is unavailable, inspect the cases locally and report the gap.
 
 ## Before you finish
 
 Trace one request and one bypass from each vision through the description, instructions, guide and saved cases. Check that the right skill owns the result and leaves the other owner's work intact.
 
-For each new or changed behavior, verify that the saved cases exist and the run returned a **completed** result for both activation and bypass. A failed launch, local checks and a plan leave this work unfinished. Resolve setup errors and retry within the user's permissions.
+Check each saved request and bypass against the final files. Report offline validation separately. Only compatible completed recordings can establish agent behavior.
 
-Keep a valid failing request as a regression case. Fix the skill and rerun the same request. Never replace a close bypass with an easier question to get a pass. If a fixture or check is wrong, explain the error and preserve the original decision. Report remaining failures and unverified outcomes.
+Keep a valid failing request as a regression case. Fix the skill and check the same request offline. Never replace a close bypass with an easier question to get a pass. If a fixture or check is wrong, explain the error and preserve the original decision. Report remaining failures and unverified outcomes.
 
 Report each case path, the command, and separate activation, bypass and task outcomes. Identify any example the participant could copy. Report transfer only for unfamiliar work. Verify every other requested artifact, including examples and diagrams.
 

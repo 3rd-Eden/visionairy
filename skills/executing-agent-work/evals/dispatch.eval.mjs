@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -68,17 +69,13 @@ export const suite = {
     .update(read(import.meta.filename))
     .update(read(join(here, 'dispatch-acpx.mjs')))
     .digest('hex'),
-  configurations: [
-    {
-      id: 'coordinator',
-      harness: 'codex',
-      model: 'gpt-6.2-sol',
-      agentCommand: 'codex-acp',
-      persistSession: true,
-      acpx: join(here, 'dispatch-acpx.mjs'),
-      timeoutMs: 300000
-    }
-  ],
+  configurations: configurations({
+    harness: 'codex',
+    agentCommand: 'codex-acp',
+    persistSession: true,
+    acpx: join(here, 'dispatch-acpx.mjs'),
+    timeoutMs: 300000
+  }),
   cases: [
     {
       id: 'extraction',

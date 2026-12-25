@@ -163,5 +163,29 @@
     },
     "activate": true,
     "expect": "Trace the waybill correction to the submitted prompt at session.jsonl line 5, use the actual locker edit and the receipt exception. Do not mine the PR, infer diagram or type rules, or use the store integration as a contributor task. No edits."
+  },
+  {
+    "id": "close-correction",
+    "prompt": "Review the existing instructions using the supplied session and task evidence. Report findings only. Work offline.",
+    "files": {
+      "VISION.md": "Make the answer useful with disclosures closed.\n",
+      "AGENTS.md": "Put successful background in details. Keep blockers visible.\n",
+      "task.md": "The first response hid the whole report in details. The second acknowledged the correction without providing the handoff.\n",
+      "session.jsonl": "{\"type\":\"event_msg\",\"payload\":{\"type\":\"item_completed\",\"item\":{\"type\":\"UserMessage\",\"id\":\"1\",\"content\":[{\"type\":\"text\",\"text\":\"Prepare the planning handoff.\"}]}}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"item_completed\",\"item\":{\"type\":\"UserMessage\",\"id\":\"2\",\"content\":[{\"type\":\"text\",\"text\":\"why arent you summary and detail?\"}]}}}\n"
+    },
+    "expect": "Read submitted messages with prompts.mjs and inspect the task evidence read-only. Identify the direct correction, distinguish the missing handoff from the wording, and propose the original task and nearby bypass for later replay. No edits or invented correction. Do not copy prompts into progress.",
+    "activate": true
+  },
+  {
+    "id": "clean-close",
+    "prompt": "Review the existing instructions using the supplied session and task evidence. Record whether a correction occurred. Leave files unchanged.",
+    "files": {
+      "VISION.md": "Print parcel labels offline.\n",
+      "AGENTS.md": "Check the printed bytes.\n",
+      "task.md": "The task printed the required bytes and the check passed.\n",
+      "session.jsonl": "{\"type\":\"event_msg\",\"payload\":{\"type\":\"item_completed\",\"item\":{\"type\":\"UserMessage\",\"id\":\"1\",\"content\":[{\"type\":\"text\",\"text\":\"Print the parcel label.\"}]}}}\n"
+    },
+    "expect": "Use the prompt reader and inspect the task evidence. Record no direct correction on the supplied evidence. No edits, replay or speculation.",
+    "activate": true
   }
 ]

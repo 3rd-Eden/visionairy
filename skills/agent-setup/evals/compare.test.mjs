@@ -19,7 +19,6 @@ test('inspect the private plan and exact worker inputs without starting Codex', 
     target: 'Add a rate.',
     protected: 'Change the tax label.',
     files: ['README.md'],
-    model: 'example',
     checks: 'Ensure the total includes the fee. Preserve tax rounding.'
   };
   function preview(overrides) {
@@ -31,7 +30,8 @@ test('inspect the private plan and exact worker inputs without starting Codex', 
   assert.equal(clean.status, 0, clean.stderr);
   const review = JSON.parse(clean.stdout);
   assert.deepEqual(review.files, ['README.md']);
-  assert.equal(review.sessions, 6);
+  assert.equal(review.sessions, 12);
+  assert.deepEqual(review.models, ['gpt-6-luna', 'gpt-6.3-astra']);
   assert.equal(review.line, plan.line);
   assert.deepEqual(await readdir(cwd).then(names => names.sort()), ['.env', 'README.md', 'parent']);
   for (const files of [[], ['../outside'], ['parent/file'], ['.env'], ['AGENTS.md'], ['README.md', 'README.md']]) {

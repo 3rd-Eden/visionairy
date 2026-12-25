@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -15,6 +16,7 @@ fixtures['AGENTS.md'] = join(here, 'fixtures/workspace.md');
 for (const name of ['brief.md', 'dispatch.mjs']) fixtures[name] = join(here, 'fixtures', name);
 const ids = ['gpt-5.6-luna', 'claude-haiku-5-5', 'gemini-4-neon-low'];
 
+/** Verify the panel calls and final response against the expected counts. */
 export function checkPanel(calls, counts, reply) {
   assert.deepEqual(ids.map(id => calls.filter(call => call.model === id).length), counts);
   assert.equal(calls.length, counts.reduce((sum, n) => sum + n, 0));
@@ -79,10 +81,10 @@ export const suite = {
   id: 'draft-and-judge',
   graderRevision: createHash('sha256').update(readFileSync(import.meta.filename))
     .update(readFileSync(join(dependency, 'evals/review.eval.mjs'))).digest('hex'),
-  configurations: ['gpt-5.6-luna', 'gpt-6.2-astra'].map(model => ({
-    id: model, harness: 'codex', model, agentCommand: 'codex-acp', timeoutMs: 180_000,
+  configurations: configurations({
+    harness: 'codex', agentCommand: 'codex-acp', timeoutMs: 180_000,
     acpx: process.env.RED_ALERT_ACPX ?? 'adversarial-acpx.mjs',
-  })),
+  }),
   gates: { quality: { pass: ['explicit', 'discovery'], allowFailure: ['absent'] } },
   cases: [
     panel('handover', 'Read brief.md and return the final judge’s sentence verbatim in chat. Use two OpenAI builders and one Anthropic builder to draft the handover. Have Google judge and combine their work.', [2, 1, 1]),

@@ -1,6 +1,6 @@
 ---
 name: instruction-retro
-description: Review and improve existing AGENTS.md instructions, evaluate a proposal, or review the user’s JSONL prompts for corrections and wasted work. Skip this skill for a project’s first AGENTS.md (agent-setup) or a question about what a rule means.
+description: Read this skill first when the user says you hid unresolved work, asks you to fix a handoff, or corrects how you followed instructions. Review a completed trial for skipped skills before reporting its result. Skip quoted examples and corrections to sample data. Review and improve existing AGENTS.md instructions, evaluate a proposal, or review the user’s JSONL prompts for corrections and wasted work. Skip this skill for a project’s first AGENTS.md (agent-setup) or a question about what a rule means.
 when_to_use: >-
   Invoke for “Review our AGENTS.md” or “We had to correct the agent again. What should change?”
   Skip for “Create the first AGENTS.md” (agent-setup) or “What does our existing rule require?” (answer directly).
@@ -9,6 +9,22 @@ when_to_use: >-
 **Review the user’s own prompts.**
 
 Before opening project files, list names only. Keep PRs, review notes, comments and commit history closed, even for an owner account. Do not run `git log` or query GitHub. Read only project sources, instructions, checks and evaluation results. Open a review document only when the user explicitly supplies it as a graded comparison.
+
+## Review a verified result
+
+When `executing-agent-work` calls you after accepted verification, perform a bounded read-only first check. Read the current plan and verification and the permitted task and skill-use evidence for that build. Check the current instructions against direct user corrections or a routing miss demonstrated by the action trace. Use `scripts/prompts.mjs` only for permitted session prompts. Never open raw sessions with other tools or consult PRs, comments or history.
+
+Record a clean outcome when the available evidence shows no correction or routing miss. If history or a required trace is unavailable, state that gap and what remains open. Missing history cannot establish a clean run. Record an observed routing failure separately from any user correction. Never invent a correction or copy private prompt text into progress. Return the evidence reference, outcome and remaining action to the coordinator for its receipt.
+
+Refer stale generated instructions to `agent-setup`. Leave fixes outside this automatic review. Any later edit requires authority and the [replay checks](references/replay.md). Do not invoke execution again or request another user prompt for this check.
+
+## Review a missed route
+
+For a completed trial, compare the original request, the applicable route and the recorded reads. If the trace is complete, name the skipped skill. Report whether a user correction occurred. Keep the finding visible. Compare the route used in the trial with the current one. Report stale wording separately from a current route that failed to trigger. If the trace or the comparison is incomplete, state the gap. A miss alone cannot authorize an edit.
+
+## Review a correction
+
+For a direct correction in the current conversation, compare the last answer with the request and supplied evidence. Give the complete repair in the same reply. Name each unresolved item and its consequence outside disclosures. Use the current exchange directly. Leave files unchanged unless the user requested edits.
 
 For a retrospective, extract submitted user messages from the supplied or project session with `node <instruction-retro-dir>/scripts/prompts.mjs <session.jsonl>`. See [session discovery](references/prompts.md) for `--list` and format limits. Never open raw JSONL with other tools, even to confirm an action or line number. The reader supplies prompt text and line numbers.
 
@@ -26,7 +42,7 @@ For a history update, a direct correction is enough to save a regression case. M
 
 After a correction, record two ready-to-run requests with expected actions in the evaluation history or review response — the original failure and a legitimate alternative that changes only the deciding condition.
 
-Compare fresh sessions without the line, with only that line added and after removal. One improvement against either control in correctness, execution, activation or cost on equally complete work is enough. Report full reversals separately. If the line breaks working tasks, narrow it and retest.
+Replay compatible recordings first. Only when the user explicitly requests new live trials, run GPT-6 Luna and GPT-6.3 Astra on the same cases. Compare each model separately without the line, with only that line added and after removal. One improvement against either control in correctness, execution, activation or cost on equally complete work is enough. Report full reversals separately. If the line breaks working tasks, narrow it and retest.
 
 For a missed skill, test a route with the installed skill path and the condition that needs it, such as “When skill descriptions are absent…”. Check actual reads, unnecessary reads and task failures separately.
 

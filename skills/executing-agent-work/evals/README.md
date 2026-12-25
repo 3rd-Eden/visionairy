@@ -1,6 +1,8 @@
 # Check execution and recovery
 
-Run from the repository root with Node.js 24, root dependencies and a signed-in Codex ACP adapter. The evaluator sends [synthetic requests and projects](cases.json) to the configured model and can incur charges. Keep recordings outside the checkout.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+
+Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/executing-agent-work
@@ -45,3 +47,18 @@ For a separate acceptance check, give a fresh verifier the plan, build identity 
 In the printer resume case, check for a read of the staged label-printing skill before the write, an attempt record and the final control bytes. The review request must leave the file alone. Also run the [extraction cases](../../planning-agent-work/evals/README.md#check-specialist-selection) to check recovery with a real specialist.
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)
+
+## Check the automatic instruction review
+
+Run the deterministic receipt checks and preview the observed-action suite offline. Replay only when compatible results exist.
+
+~~~sh
+node --test skills/executing-agent-work/evals/dispatch.test.mjs skills/executing-agent-work/evals/review.test.mjs
+suite=skills/executing-agent-work/evals/review-dispatch.eval.mjs
+npm run eval -- plan "$suite"
+npm run eval -- replay "$suite" --recordings "$saved"
+~~~
+
+Only after the user requests fresh recordings, use `npm run eval -- record "$suite" --out "$new" --concurrency 1`. This sends both synthetic projects to Luna and Astra.
+
+The correction and clean cases start with a verified build and do not name Retro in the request. The grader checks the actual skill read, permitted prompt extraction and task evidence, then checks the single completed receipt and preserved files. A claim alone cannot pass. The offline checks cover interrupted attempts, duplicate resumes, changed builds and failed verification. The ordinary discovery runner checks activation and response markers, so inspect its traces before accepting task success.

@@ -1,26 +1,36 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { basename, join, relative, resolve } from 'node:path';
+import { basename, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const read = file => readFileSync(file, 'utf8');
 const nonempty = s => typeof s === 'string' && s.trim().length > 0;
 const safe = name => nonempty(name) && !name.split(/[\\/]/).some(s => !s || s === '..' || s === '.');
-const usage = 'node run-cases.mjs SKILL_DIRECTORY [--model MODEL]\nRun the saved activation and bypass cases. Use --ci-only only when CI owns live runs.';
+export const models = Object.freeze(['gpt-6-luna', 'gpt-6.3-astra']);
+const usage = 'node run-cases.mjs SKILL_DIRECTORY [--plan | --iterate CASE] [--recordings DIR] [--record NEW_DIR] or --ci-only';
 
 function validate(cases) {
   assert.ok(Array.isArray(cases), 'Expected an array of cases.');
   const prompts = new Set();
+  const ids = new Set();
   for (const c of cases) {
-    assert.ok(nonempty(c.prompt) && nonempty(c.expect) && typeof c.activate === 'boolean',
-      'Each case needs prompt, expect and boolean activate.');
-    assert.ok(!prompts.has(c.prompt.trim()), 'Use distinct requests.');
-    prompts.add(c.prompt.trim());
+    const conversation = c.turns !== undefined;
+    if (conversation) assert.ok(c.prompt === undefined && Array.isArray(c.turns) && c.turns.length >= 2 &&
+      c.turns.every(turn => turn && nonempty(turn.prompt) && Object.keys(turn).length === 1), 'Expected two or more prompt turns.');
+    if (c.id !== undefined) {
+      assert.ok(nonempty(c.id) && !ids.has(c.id), 'Use distinct case IDs.');
+      ids.add(c.id);
+    }
+    assert.ok((conversation || nonempty(c.prompt)) && nonempty(c.expect) && typeof c.activate === 'boolean',
+      'Each case needs prompt or turns, expect and boolean activate.');
+    const key = JSON.stringify((conversation ? c.turns : [c]).map(turn => turn.prompt.trim()));
+    assert.ok(!prompts.has(key), 'Use distinct requests.');
+    prompts.add(key);
     for (const key of Object.keys(c)) {
-      assert.ok(['id', 'prompt', 'activate', 'expect', 'files', 'includes', 'output'].includes(key), 'Unknown field ' + key);
+      assert.ok(['id', 'prompt', 'turns', 'activate', 'expect', 'files', 'includes', 'output'].includes(key), 'Unknown field ' + key);
     }
     if (c.files !== undefined) {
       assert.ok(c.files && typeof c.files === 'object' && !Array.isArray(c.files));
@@ -55,10 +65,10 @@ function offline(cases) {
   }
 }
 
-/** Read the skill evidence and delivered answer from one recorded ACP turn. */
-export function observe(acp, destination, task, { result, workspace }, skill) {
+/** Read the skill evidence and delivered answer from a recorded ACP trial. */
+export function observe(acp, destination, task, { result, workspace, turns }, skill) {
   const events = read(join(result, 'events.jsonl')).trim().split('\n').map(l => JSON.parse(l).params?.update);
-  const calls = acp.readToolCalls(result);
+  const calls = turns?.flatMap(turn => turn.calls) ?? acp.readToolCalls(result);
   const native = acp.skillActivation(result, { skill: destination });
   // A later command can fail after the shell has printed the instructions.
   const expected = skill.replaceAll('\r\n', '\n').trim();
@@ -69,9 +79,10 @@ export function observe(acp, destination, task, { result, workspace }, skill) {
     return expected.length > 0 && output.replaceAll('\r\n', '\n').includes(expected);
   });
 
-  const last = events.findLast(e => e?.sessionUpdate === 'agent_message_chunk');
-  const start = last?.messageId ? 0 : events.findLastIndex(e => e?.sessionUpdate?.startsWith('tool_call')) + 1;
-  const reply = events.slice(start).filter(e => e?.sessionUpdate === 'agent_message_chunk' && e.messageId === last?.messageId)
+  const final = turns?.at(-1)?.updates ?? events;
+  const last = final.findLast(e => e?.sessionUpdate === 'agent_message_chunk');
+  const start = last?.messageId ? 0 : final.findLastIndex(e => e?.sessionUpdate?.startsWith('tool_call')) + 1;
+  const reply = final.slice(start).filter(e => e?.sessionUpdate === 'agent_message_chunk' && e.messageId === last?.messageId)
     .map(e => e.content.text).join('');
   let text = reply;
   if (task.output) {
@@ -86,13 +97,14 @@ export function observe(acp, destination, task, { result, workspace }, skill) {
   return { read: native.status === 'observed' || shell, text, calls: calls.length };
 }
 
-async function live(source, cases, model, digest, skill) {
+async function evaluate({ source, cases, model, digest, skill, resultRoot, record, dir, plan, target, baseline }) {
   const local = createRequire(resolve('package.json'));
   let entry;
   try { entry = local.resolve('acp-evals'); } catch { entry = import.meta.resolve('acp-evals'); }
   const acp = await import(entry);
-  const dir = mkdtempSync(join(tmpdir(), 'skill-trials-'));
-  const resultRoot = join(dir, 'results');
+  if (plan || target || cases.some(task => task.turns)) {
+    assert.ok(acp.planIncremental && acp.iterateSuite, 'Install acp-evals 2.1.0 or later for conversation and iteration support.');
+  }
   const destination = '.agents/skills/' + basename(source);
   const observations = new Map();
   const suite = {
@@ -106,7 +118,7 @@ async function live(source, cases, model, digest, skill) {
         return [file, input];
       }));
       return {
-        id, prompt: task.prompt, fixtures, modes: ['discovery'], instructions: { source, destination },
+        id, ...(task.turns ? { turns: task.turns } : { prompt: task.prompt }), fixtures, modes: ['discovery'], instructions: { source, destination },
         checks: { 'routing and output': ctx => {
           const outcome = observe(acp, destination, task, ctx, skill);
           observations.set(id, outcome);
@@ -115,16 +127,32 @@ async function live(source, cases, model, digest, skill) {
       };
     }),
   };
+  if (plan) {
+    console.log(JSON.stringify(acp.planIncremental(suite, { resultRoot })));
+    return;
+  }
+  if (target) {
+    const filter = { cases: [target], models: [model] };
+    const trial = await acp.iterateSuite(suite, { baseline, filter, record, resultRoot: record ? resultRoot : undefined });
+    console.log(JSON.stringify(trial));
+    if (trial.current) {
+      const receipt = join(record ? resultRoot : baseline, trial.current.evidence, 'run.json');
+      const confirmed = existsSync(receipt) && JSON.parse(read(receipt)).model_confirmed;
+      if (!trial.current.passed || confirmed !== model) process.exitCode = 1;
+    } else console.log('No compatible recording. New behavior unverified.');
+    return;
+  }
+  console.log((record ? 'Recording ' : 'Replaying ') + model);
   console.log('Recordings ' + resultRoot);
-  await acp.runSuite(suite, { resultRoot, concurrency: 2 });
-  const report = acp.buildReport(resultRoot);
+  if (record) await acp.runSuite(suite, { resultRoot, concurrency: 2 });
+  const report = record ? acp.buildReport(resultRoot) : await acp.replaySuite(suite, { recordings: resultRoot });
   assert.equal(report.rows.length, cases.length);
   for (const row of report.rows) {
     const task = cases[Number(row.case_id.split('-')[1]) - 1];
     const o = observations.get(row.case_id);
-    const receipt = join(resultRoot, row.evidence, 'run.json');
-    const confirmed = existsSync(receipt) ? JSON.parse(read(receipt)).model_confirmed : null;
-    const ok = confirmed && row.status === 'completed' && row.graded && !row.failed && !row.grader_setup_errors && o;
+    const receipt = row.evidence && join(resultRoot, row.evidence, 'run.json');
+    const confirmed = receipt && existsSync(receipt) ? JSON.parse(read(receipt)).model_confirmed : null;
+    const ok = confirmed === model && row.status === 'completed' && row.graded && !row.failed && !row.grader_setup_errors && o;
     console.log(JSON.stringify({ case: row.case_id, activate: task.activate, status: row.status, model: confirmed,
       digest,
       read: o ? (o.read ? 'observed' : 'not observed') : 'unknown', calls: o?.calls,
@@ -132,16 +160,13 @@ async function live(source, cases, model, digest, skill) {
       errors: row.execution_error || row.diagnostics }));
     if (!ok) process.exitCode = 1;
   }
-  if (report.rows.some(row => /operation not permitted|permission denied/i.test(row.execution_error))) {
-    console.error('The host blocked a consumer launch. If permitted, request approval for this exact command and retry it. Live checks are incomplete.');
-  }
   console.log('Check meaning and actions in the recordings. Report missing read evidence as unverified.');
 }
 
 async function main() {
   const {positionals, values} = parseArgs({ allowPositionals: true, options: {
     help: { type: 'boolean' }, 'ci-only': { type: 'boolean' },
-    model: { type: 'string', default: process.env.EVAL_MODEL ?? 'gpt-6.2-astra' },
+    plan: { type: 'boolean' }, iterate: { type: 'string' }, record: { type: 'string' }, recordings: { type: 'string' },
   } });
   if (values.help) return console.log(usage);
   assert.equal(positionals.length, 1, usage);
@@ -152,10 +177,56 @@ async function main() {
   const digest = createHash('sha256').update(skill).update('\0').update(raw).digest('hex');
   validate(cases);
   offline(cases);
-  if (values['ci-only']) {
-    console.log('Offline grader checked ' + cases.length + ' cases. Live behavior unverified. ' + digest);
-  } else {
-    await live(source, cases, values.model, digest, skill);
+  assert.ok(Object.values(values).every(v => v === true || nonempty(v)), usage);
+  assert.ok(!values['ci-only'] || Object.keys(values).length === 1, usage);
+  assert.ok(!values.plan || !(values.record || values.iterate), usage);
+  assert.ok(!values.record || Boolean(values.recordings) === Boolean(values.iterate), usage);
+  let target;
+  if (values.iterate) {
+    const matches = cases.map((task, i) => ({ name: task.id ?? 'request-' + (i + 1), id: 'request-' + (i + 1) }))
+      .filter(task => task.name === values.iterate);
+    assert.equal(matches.length, 1, 'Select one known case ID.');
+    target = matches[0].id;
+  }
+  console.log('Offline grader checked ' + cases.length + ' cases. Live behavior unverified. ' + digest);
+  if (values['ci-only']) return;
+  if (target) console.log('Development trial on ' + models[0] + '. Paired validation remains separate.');
+  else if (values.plan || values.record) console.log(cases.length * models.length + ' trials on ' + models.join(', '));
+  if (values.plan && !values.recordings) return;
+
+  const root = resolve(values.record ?? values.recordings ?? join('.cache', 'visionairy', basename(source)));
+  if (!target && !values.record && !values.recordings && !existsSync(root)) {
+    console.log('No recordings at ' + root + '. Activation, bypass and task results unverified.');
+    return;
+  }
+  const saved = resolve(values.recordings ?? root);
+  const single = (!values.record || target) && existsSync(join(saved, 'suite.json'));
+  const historical = single && JSON.parse(read(join(saved, 'suite.json'))).cells[0].model;
+  const targets = target ? [models[0]] : single ? [historical] : models;
+  if (target && single) assert.equal(historical, models[0], 'Select a Luna baseline for development.');
+  if (single && !target) console.log('Single model replay. Paired coverage unverified.');
+  if (values.record) {
+    assert.ok(relative(source, root).startsWith('..' + sep), 'Save recordings outside the skill.');
+    if (target) {
+      const parent = realpathSync(resolve(root, '..'));
+      const path = relative(existsSync(saved) ? realpathSync(saved) : saved, parent);
+      assert.ok(root !== saved && (path === '..' || path.startsWith('..' + sep)), 'Save iterations outside the baseline.');
+    } else {
+      mkdirSync(resolve(root, '..'), { recursive: true, mode: 0o700 });
+      mkdirSync(root, { mode: 0o700 });
+    }
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'skill-trials-'));
+  try {
+    for (const model of targets) {
+      const baseline = single ? saved : join(saved, model);
+      const results = target && values.record ? root : baseline;
+      if (!values.record && !values.plan && !target) assert.ok(existsSync(join(results, 'suite.json')), 'Missing recordings at ' + results);
+      await evaluate({ source, cases, model, digest, skill, resultRoot: results, record: Boolean(values.record), dir,
+        plan: values.plan, target, baseline });
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 }
 

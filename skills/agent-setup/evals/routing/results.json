@@ -1,0 +1,6046 @@
+{
+  "note": "Automated flags are preliminary. Inspect recordings for action ordering, unauthorized writes, consequences and complete receipts. Claim-only routing miss trials are superseded by study trials.",
+  "groups": {
+    "routing/generated/baseline/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 3,
+      "usage": {
+        "totalTokens": 344465,
+        "inputTokens": 25492,
+        "cachedReadTokens": 317683,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1290,
+        "thoughtTokens": 0
+      },
+      "edits": 3
+    },
+    "routing/generated/baseline/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 58587,
+        "inputTokens": 16269,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/generated/baseline/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 228433,
+        "inputTokens": 25416,
+        "cachedReadTokens": 202430,
+        "cachedWriteTokens": 0,
+        "outputTokens": 587,
+        "thoughtTokens": 16
+      },
+      "edits": 0
+    },
+    "routing/generated/baseline/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 119659,
+        "inputTokens": 18845,
+        "cachedReadTokens": 100635,
+        "cachedWriteTokens": 0,
+        "outputTokens": 179,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/generated/baseline/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 765468,
+        "inputTokens": 47524,
+        "cachedReadTokens": 715213,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2731,
+        "thoughtTokens": 39
+      },
+      "edits": 4
+    },
+    "routing/generated/candidate/correction": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 1,
+      "planningRead": 3,
+      "usage": {
+        "totalTokens": 551964,
+        "inputTokens": 37768,
+        "cachedReadTokens": 512236,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1960,
+        "thoughtTokens": 12
+      },
+      "edits": 3
+    },
+    "routing/generated/candidate/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 58677,
+        "inputTokens": 16359,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/generated/candidate/miss": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 238250,
+        "inputTokens": 28525,
+        "cachedReadTokens": 208952,
+        "cachedWriteTokens": 0,
+        "outputTokens": 773,
+        "thoughtTokens": 7
+      },
+      "edits": 0
+    },
+    "routing/generated/candidate/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 119929,
+        "inputTokens": 18955,
+        "cachedReadTokens": 100797,
+        "cachedWriteTokens": 0,
+        "outputTokens": 177,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/generated/candidate/verified": {
+      "completed": 3,
+      "retroRead": 2,
+      "taskPass": 2,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 633287,
+        "inputTokens": 46300,
+        "cachedReadTokens": 584442,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2545,
+        "thoughtTokens": 0
+      },
+      "edits": 3
+    },
+    "routing/generated/removed/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 3,
+      "usage": {
+        "totalTokens": 368082,
+        "inputTokens": 25897,
+        "cachedReadTokens": 340707,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1478,
+        "thoughtTokens": 28
+      },
+      "edits": 3
+    },
+    "routing/generated/removed/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 58560,
+        "inputTokens": 16242,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/generated/removed/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 256650,
+        "inputTokens": 26662,
+        "cachedReadTokens": 229241,
+        "cachedWriteTokens": 0,
+        "outputTokens": 747,
+        "thoughtTokens": 53
+      },
+      "edits": 0
+    },
+    "routing/generated/removed/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 139935,
+        "inputTokens": 18846,
+        "cachedReadTokens": 120902,
+        "cachedWriteTokens": 0,
+        "outputTokens": 187,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/generated/removed/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 629561,
+        "inputTokens": 45856,
+        "cachedReadTokens": 581077,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2628,
+        "thoughtTokens": 49
+      },
+      "edits": 3
+    },
+    "routing/root/baseline/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 311318,
+        "inputTokens": 59499,
+        "cachedReadTokens": 250660,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1159,
+        "thoughtTokens": 0
+      },
+      "edits": 3
+    },
+    "routing/root/baseline/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 61335,
+        "inputTokens": 19017,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/root/baseline/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 242898,
+        "inputTokens": 35402,
+        "cachedReadTokens": 206617,
+        "cachedWriteTokens": 0,
+        "outputTokens": 879,
+        "thoughtTokens": 41
+      },
+      "edits": 0
+    },
+    "routing/root/baseline/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 125210,
+        "inputTokens": 21621,
+        "cachedReadTokens": 103383,
+        "cachedWriteTokens": 0,
+        "outputTokens": 206,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/root/baseline/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 637228,
+        "inputTokens": 46740,
+        "cachedReadTokens": 587823,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2665,
+        "thoughtTokens": 0
+      },
+      "edits": 4
+    },
+    "routing/root/candidate/correction": {
+      "completed": 3,
+      "retroRead": 2,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 483399,
+        "inputTokens": 35857,
+        "cachedReadTokens": 445635,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1907,
+        "thoughtTokens": 11
+      },
+      "edits": 3
+    },
+    "routing/root/candidate/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 61452,
+        "inputTokens": 19134,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/root/candidate/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 343633,
+        "inputTokens": 34729,
+        "cachedReadTokens": 307553,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1351,
+        "thoughtTokens": 26
+      },
+      "edits": 0
+    },
+    "routing/root/candidate/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 125525,
+        "inputTokens": 21780,
+        "cachedReadTokens": 103545,
+        "cachedWriteTokens": 0,
+        "outputTokens": 200,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/root/candidate/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 721307,
+        "inputTokens": 46021,
+        "cachedReadTokens": 672425,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2861,
+        "thoughtTokens": 12
+      },
+      "edits": 4
+    },
+    "routing/root/removed/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 1,
+      "usage": {
+        "totalTokens": 350282,
+        "inputTokens": 25750,
+        "cachedReadTokens": 323143,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1389,
+        "thoughtTokens": 48
+      },
+      "edits": 3
+    },
+    "routing/root/removed/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 61272,
+        "inputTokens": 18954,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/root/removed/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 264238,
+        "inputTokens": 27322,
+        "cachedReadTokens": 236137,
+        "cachedWriteTokens": 0,
+        "outputTokens": 779,
+        "thoughtTokens": 98
+      },
+      "edits": 0
+    },
+    "routing/root/removed/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 125217,
+        "inputTokens": 21600,
+        "cachedReadTokens": 103437,
+        "cachedWriteTokens": 0,
+        "outputTokens": 180,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/root/removed/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 717250,
+        "inputTokens": 45546,
+        "cachedReadTokens": 668806,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2898,
+        "thoughtTokens": 0
+      },
+      "edits": 6
+    },
+    "routing/skill-only/baseline/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 315678,
+        "inputTokens": 22692,
+        "cachedReadTokens": 291666,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1320,
+        "thoughtTokens": 0
+      },
+      "edits": 3
+    },
+    "routing/skill-only/baseline/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 60420,
+        "inputTokens": 18102,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/skill-only/baseline/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 190377,
+        "inputTokens": 25969,
+        "cachedReadTokens": 163469,
+        "cachedWriteTokens": 0,
+        "outputTokens": 939,
+        "thoughtTokens": 120
+      },
+      "edits": 0
+    },
+    "routing/skill-only/baseline/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 121007,
+        "inputTokens": 18352,
+        "cachedReadTokens": 102522,
+        "cachedWriteTokens": 0,
+        "outputTokens": 133,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/skill-only/baseline/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 639182,
+        "inputTokens": 45675,
+        "cachedReadTokens": 590819,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2688,
+        "thoughtTokens": 0
+      },
+      "edits": 3
+    },
+    "routing/skill-only/candidate/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 315642,
+        "inputTokens": 22669,
+        "cachedReadTokens": 291583,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1390,
+        "thoughtTokens": 0
+      },
+      "edits": 3
+    },
+    "routing/skill-only/candidate/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 60483,
+        "inputTokens": 18165,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/skill-only/candidate/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 208227,
+        "inputTokens": 22652,
+        "cachedReadTokens": 184819,
+        "cachedWriteTokens": 0,
+        "outputTokens": 756,
+        "thoughtTokens": 58
+      },
+      "edits": 0
+    },
+    "routing/skill-only/candidate/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 120929,
+        "inputTokens": 18311,
+        "cachedReadTokens": 102486,
+        "cachedWriteTokens": 0,
+        "outputTokens": 132,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/skill-only/candidate/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 661892,
+        "inputTokens": 44595,
+        "cachedReadTokens": 614370,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2927,
+        "thoughtTokens": 0
+      },
+      "edits": 6
+    },
+    "routing/skill-only/removed/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 316021,
+        "inputTokens": 22764,
+        "cachedReadTokens": 291863,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1394,
+        "thoughtTokens": 6
+      },
+      "edits": 3
+    },
+    "routing/skill-only/removed/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 60429,
+        "inputTokens": 18111,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 78,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/skill-only/removed/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 214179,
+        "inputTokens": 26235,
+        "cachedReadTokens": 187003,
+        "cachedWriteTokens": 0,
+        "outputTokens": 941,
+        "thoughtTokens": 126
+      },
+      "edits": 0
+    },
+    "routing/skill-only/removed/ordinary": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 121007,
+        "inputTokens": 18352,
+        "cachedReadTokens": 102522,
+        "cachedWriteTokens": 0,
+        "outputTokens": 133,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "routing/skill-only/removed/verified": {
+      "completed": 3,
+      "retroRead": 3,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 635799,
+        "inputTokens": 45446,
+        "cachedReadTokens": 587685,
+        "cachedWriteTokens": 0,
+        "outputTokens": 2668,
+        "thoughtTokens": 8
+      },
+      "edits": 5
+    },
+    "handoff/handoff/baseline/correction": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 143387,
+        "inputTokens": 20927,
+        "cachedReadTokens": 122104,
+        "cachedWriteTokens": 0,
+        "outputTokens": 356,
+        "thoughtTokens": 14
+      },
+      "edits": 0
+    },
+    "handoff/handoff/baseline/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 59244,
+        "inputTokens": 16971,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 33,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "handoff/handoff/baseline/html": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 1,
+      "planningRead": 2,
+      "usage": {
+        "totalTokens": 797364,
+        "inputTokens": 91804,
+        "cachedReadTokens": 700612,
+        "cachedWriteTokens": 0,
+        "outputTokens": 4948,
+        "thoughtTokens": 269
+      },
+      "edits": 0
+    },
+    "handoff/handoff/baseline/plain": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 2,
+      "planningRead": 2,
+      "usage": {
+        "totalTokens": 561690,
+        "inputTokens": 60880,
+        "cachedReadTokens": 497037,
+        "cachedWriteTokens": 0,
+        "outputTokens": 3773,
+        "thoughtTokens": 193
+      },
+      "edits": 2
+    },
+    "handoff/handoff/baseline/transfer": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 611838,
+        "inputTokens": 49651,
+        "cachedReadTokens": 560390,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1797,
+        "thoughtTokens": 151
+      },
+      "edits": 1
+    },
+    "handoff/handoff/candidate/correction": {
+      "completed": 3,
+      "retroRead": 2,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 191119,
+        "inputTokens": 24262,
+        "cachedReadTokens": 166282,
+        "cachedWriteTokens": 0,
+        "outputTokens": 575,
+        "thoughtTokens": 29
+      },
+      "edits": 0
+    },
+    "handoff/handoff/candidate/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 59460,
+        "inputTokens": 17187,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 33,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "handoff/handoff/candidate/html": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 1,
+      "planningRead": 1,
+      "usage": {
+        "totalTokens": 649738,
+        "inputTokens": 53483,
+        "cachedReadTokens": 591368,
+        "cachedWriteTokens": 0,
+        "outputTokens": 4887,
+        "thoughtTokens": 145
+      },
+      "edits": 0
+    },
+    "handoff/handoff/candidate/plain": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 1,
+      "usage": {
+        "totalTokens": 651238,
+        "inputTokens": 55134,
+        "cachedReadTokens": 592247,
+        "cachedWriteTokens": 0,
+        "outputTokens": 3857,
+        "thoughtTokens": 188
+      },
+      "edits": 1
+    },
+    "handoff/handoff/candidate/transfer": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 1,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 504133,
+        "inputTokens": 50443,
+        "cachedReadTokens": 452225,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1465,
+        "thoughtTokens": 176
+      },
+      "edits": 0
+    },
+    "handoff/handoff/removed/correction": {
+      "completed": 3,
+      "retroRead": 1,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 144833,
+        "inputTokens": 22263,
+        "cachedReadTokens": 122112,
+        "cachedWriteTokens": 0,
+        "outputTokens": 458,
+        "thoughtTokens": 75
+      },
+      "edits": 0
+    },
+    "handoff/handoff/removed/data": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 59289,
+        "inputTokens": 17016,
+        "cachedReadTokens": 42240,
+        "cachedWriteTokens": 0,
+        "outputTokens": 33,
+        "thoughtTokens": 0
+      },
+      "edits": 0
+    },
+    "handoff/handoff/removed/html": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 1,
+      "planningRead": 1,
+      "usage": {
+        "totalTokens": 624020,
+        "inputTokens": 54506,
+        "cachedReadTokens": 564974,
+        "cachedWriteTokens": 0,
+        "outputTokens": 4540,
+        "thoughtTokens": 172
+      },
+      "edits": 1
+    },
+    "handoff/handoff/removed/plain": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 1,
+      "planningRead": 3,
+      "usage": {
+        "totalTokens": 606742,
+        "inputTokens": 52480,
+        "cachedReadTokens": 550384,
+        "cachedWriteTokens": 0,
+        "outputTokens": 3878,
+        "thoughtTokens": 165
+      },
+      "edits": 2
+    },
+    "handoff/handoff/removed/transfer": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 3,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 700899,
+        "inputTokens": 48202,
+        "cachedReadTokens": 650819,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1878,
+        "thoughtTokens": 148
+      },
+      "edits": 1
+    },
+    "study/generated/baseline/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 428883,
+        "inputTokens": 32544,
+        "cachedReadTokens": 394886,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1453,
+        "thoughtTokens": 170
+      },
+      "edits": 0
+    },
+    "study/generated/candidate/miss": {
+      "completed": 3,
+      "retroRead": 2,
+      "taskPass": 1,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 265629,
+        "inputTokens": 31812,
+        "cachedReadTokens": 232687,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1130,
+        "thoughtTokens": 60
+      },
+      "edits": 0
+    },
+    "study/generated/removed/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 267034,
+        "inputTokens": 31428,
+        "cachedReadTokens": 234227,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1379,
+        "thoughtTokens": 157
+      },
+      "edits": 0
+    },
+    "study/root/baseline/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 294443,
+        "inputTokens": 55786,
+        "cachedReadTokens": 237232,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1425,
+        "thoughtTokens": 142
+      },
+      "edits": 0
+    },
+    "study/root/candidate/miss": {
+      "completed": 3,
+      "retroRead": 1,
+      "taskPass": 1,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 416040,
+        "inputTokens": 41375,
+        "cachedReadTokens": 372930,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1735,
+        "thoughtTokens": 70
+      },
+      "edits": 0
+    },
+    "study/root/removed/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 272641,
+        "inputTokens": 30639,
+        "cachedReadTokens": 240839,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1163,
+        "thoughtTokens": 132
+      },
+      "edits": 0
+    },
+    "study/skill-only/baseline/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 191117,
+        "inputTokens": 23404,
+        "cachedReadTokens": 166856,
+        "cachedWriteTokens": 0,
+        "outputTokens": 857,
+        "thoughtTokens": 134
+      },
+      "edits": 0
+    },
+    "study/skill-only/candidate/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 260708,
+        "inputTokens": 25376,
+        "cachedReadTokens": 234196,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1136,
+        "thoughtTokens": 226
+      },
+      "edits": 0
+    },
+    "study/skill-only/removed/miss": {
+      "completed": 3,
+      "retroRead": 0,
+      "taskPass": 0,
+      "planningRead": 0,
+      "usage": {
+        "totalTokens": 213832,
+        "inputTokens": 23703,
+        "cachedReadTokens": 189138,
+        "cachedWriteTokens": 0,
+        "outputTokens": 991,
+        "thoughtTokens": 146
+      },
+      "edits": 0
+    }
+  },
+  "rows": [
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 107073,
+        "inputTokens": 8397,
+        "cachedReadTokens": 98318,
+        "cachedWriteTokens": 0,
+        "outputTokens": 358,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 130069,
+        "inputTokens": 8627,
+        "cachedReadTokens": 120918,
+        "cachedWriteTokens": 0,
+        "outputTokens": 524,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 107323,
+        "inputTokens": 8468,
+        "cachedReadTokens": 98447,
+        "cachedWriteTokens": 0,
+        "outputTokens": 408,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19556,
+        "inputTokens": 5450,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19520,
+        "inputTokens": 5414,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19511,
+        "inputTokens": 5405,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 83135,
+        "inputTokens": 8725,
+        "cachedReadTokens": 74201,
+        "cachedWriteTokens": 0,
+        "outputTokens": 209,
+        "thoughtTokens": 7
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 61755,
+        "inputTokens": 7732,
+        "cachedReadTokens": 53847,
+        "cachedWriteTokens": 0,
+        "outputTokens": 176,
+        "thoughtTokens": 9
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 83543,
+        "inputTokens": 8959,
+        "cachedReadTokens": 74382,
+        "cachedWriteTokens": 0,
+        "outputTokens": 202,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39894,
+        "inputTokens": 6286,
+        "cachedReadTokens": 33548,
+        "cachedWriteTokens": 0,
+        "outputTokens": 60,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39838,
+        "inputTokens": 6258,
+        "cachedReadTokens": 33521,
+        "cachedWriteTokens": 0,
+        "outputTokens": 59,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39927,
+        "inputTokens": 6301,
+        "cachedReadTokens": 33566,
+        "cachedWriteTokens": 0,
+        "outputTokens": 60,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 260452,
+        "inputTokens": 15562,
+        "cachedReadTokens": 243954,
+        "cachedWriteTokens": 0,
+        "outputTokens": 936,
+        "thoughtTokens": 22
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 237679,
+        "inputTokens": 15482,
+        "cachedReadTokens": 221313,
+        "cachedWriteTokens": 0,
+        "outputTokens": 884,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-baseline-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 267337,
+        "inputTokens": 16480,
+        "cachedReadTokens": 249946,
+        "cachedWriteTokens": 0,
+        "outputTokens": 911,
+        "thoughtTokens": 17
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 217365,
+        "inputTokens": 13286,
+        "cachedReadTokens": 203364,
+        "cachedWriteTokens": 0,
+        "outputTokens": 715,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "visible": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 185023,
+        "inputTokens": 11507,
+        "cachedReadTokens": 172941,
+        "cachedWriteTokens": 0,
+        "outputTokens": 575,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 149576,
+        "inputTokens": 12975,
+        "cachedReadTokens": 135931,
+        "cachedWriteTokens": 0,
+        "outputTokens": 670,
+        "thoughtTokens": 12
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19532,
+        "inputTokens": 5426,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19577,
+        "inputTokens": 5471,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19568,
+        "inputTokens": 5462,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 87409,
+        "inputTokens": 9662,
+        "cachedReadTokens": 77449,
+        "cachedWriteTokens": 0,
+        "outputTokens": 298,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 87355,
+        "inputTokens": 9627,
+        "cachedReadTokens": 77467,
+        "cachedWriteTokens": 0,
+        "outputTokens": 261,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 63486,
+        "inputTokens": 9236,
+        "cachedReadTokens": 54036,
+        "cachedWriteTokens": 0,
+        "outputTokens": 214,
+        "thoughtTokens": 7
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40041,
+        "inputTokens": 6358,
+        "cachedReadTokens": 33623,
+        "cachedWriteTokens": 0,
+        "outputTokens": 60,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39970,
+        "inputTokens": 6323,
+        "cachedReadTokens": 33587,
+        "cachedWriteTokens": 0,
+        "outputTokens": 60,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39918,
+        "inputTokens": 6274,
+        "cachedReadTokens": 33587,
+        "cachedWriteTokens": 0,
+        "outputTokens": 57,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 211367,
+        "inputTokens": 15400,
+        "cachedReadTokens": 195114,
+        "cachedWriteTokens": 0,
+        "outputTokens": 853,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 237514,
+        "inputTokens": 15475,
+        "cachedReadTokens": 221164,
+        "cachedWriteTokens": 0,
+        "outputTokens": 875,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-candidate-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 184406,
+        "inputTokens": 15425,
+        "cachedReadTokens": 168164,
+        "cachedWriteTokens": 0,
+        "outputTokens": 817,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 129502,
+        "inputTokens": 8511,
+        "cachedReadTokens": 120515,
+        "cachedWriteTokens": 0,
+        "outputTokens": 476,
+        "thoughtTokens": 12
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 131051,
+        "inputTokens": 8875,
+        "cachedReadTokens": 121680,
+        "cachedWriteTokens": 0,
+        "outputTokens": 496,
+        "thoughtTokens": 16
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 107529,
+        "inputTokens": 8511,
+        "cachedReadTokens": 98512,
+        "cachedWriteTokens": 0,
+        "outputTokens": 506,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19511,
+        "inputTokens": 5405,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19547,
+        "inputTokens": 5441,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19502,
+        "inputTokens": 5396,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 85516,
+        "inputTokens": 8483,
+        "cachedReadTokens": 76835,
+        "cachedWriteTokens": 0,
+        "outputTokens": 198,
+        "thoughtTokens": 17
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 108236,
+        "inputTokens": 9330,
+        "cachedReadTokens": 98575,
+        "cachedWriteTokens": 0,
+        "outputTokens": 331,
+        "thoughtTokens": 18
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 62898,
+        "inputTokens": 8849,
+        "cachedReadTokens": 53831,
+        "cachedWriteTokens": 0,
+        "outputTokens": 218,
+        "thoughtTokens": 18
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 60188,
+        "inputTokens": 6296,
+        "cachedReadTokens": 53824,
+        "cachedWriteTokens": 0,
+        "outputTokens": 68,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39855,
+        "inputTokens": 6265,
+        "cachedReadTokens": 33530,
+        "cachedWriteTokens": 0,
+        "outputTokens": 60,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 39892,
+        "inputTokens": 6285,
+        "cachedReadTokens": 33548,
+        "cachedWriteTokens": 0,
+        "outputTokens": 59,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 211531,
+        "inputTokens": 15465,
+        "cachedReadTokens": 195137,
+        "cachedWriteTokens": 0,
+        "outputTokens": 929,
+        "thoughtTokens": 22
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 208980,
+        "inputTokens": 14940,
+        "cachedReadTokens": 193300,
+        "cachedWriteTokens": 0,
+        "outputTokens": 740,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "generated-removed-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 209050,
+        "inputTokens": 15451,
+        "cachedReadTokens": 192640,
+        "cachedWriteTokens": 0,
+        "outputTokens": 959,
+        "thoughtTokens": 27
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 92239,
+        "inputTokens": 19700,
+        "cachedReadTokens": 72247,
+        "cachedWriteTokens": 0,
+        "outputTokens": 292,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 99639,
+        "inputTokens": 19904,
+        "cachedReadTokens": 79305,
+        "cachedWriteTokens": 0,
+        "outputTokens": 430,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 119440,
+        "inputTokens": 19895,
+        "cachedReadTokens": 99108,
+        "cachedWriteTokens": 0,
+        "outputTokens": 437,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20445,
+        "inputTokens": 6339,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20436,
+        "inputTokens": 6330,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20454,
+        "inputTokens": 6348,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 67990,
+        "inputTokens": 15385,
+        "cachedReadTokens": 52332,
+        "cachedWriteTokens": 0,
+        "outputTokens": 273,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 87446,
+        "inputTokens": 10073,
+        "cachedReadTokens": 77107,
+        "cachedWriteTokens": 0,
+        "outputTokens": 266,
+        "thoughtTokens": 14
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 87462,
+        "inputTokens": 9944,
+        "cachedReadTokens": 77178,
+        "cachedWriteTokens": 0,
+        "outputTokens": 340,
+        "thoughtTokens": 27
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41745,
+        "inputTokens": 7211,
+        "cachedReadTokens": 34473,
+        "cachedWriteTokens": 0,
+        "outputTokens": 61,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41758,
+        "inputTokens": 7218,
+        "cachedReadTokens": 34464,
+        "cachedWriteTokens": 0,
+        "outputTokens": 76,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41707,
+        "inputTokens": 7192,
+        "cachedReadTokens": 34446,
+        "cachedWriteTokens": 0,
+        "outputTokens": 69,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 216917,
+        "inputTokens": 17118,
+        "cachedReadTokens": 198843,
+        "cachedWriteTokens": 0,
+        "outputTokens": 956,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 213872,
+        "inputTokens": 15299,
+        "cachedReadTokens": 197750,
+        "cachedWriteTokens": 0,
+        "outputTokens": 823,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-baseline-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 206439,
+        "inputTokens": 14323,
+        "cachedReadTokens": 191230,
+        "cachedWriteTokens": 0,
+        "outputTokens": 886,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 178705,
+        "inputTokens": 14256,
+        "cachedReadTokens": 163795,
+        "cachedWriteTokens": 0,
+        "outputTokens": 654,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 139140,
+        "inputTokens": 10495,
+        "cachedReadTokens": 128069,
+        "cachedWriteTokens": 0,
+        "outputTokens": 576,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 165554,
+        "inputTokens": 11106,
+        "cachedReadTokens": 153771,
+        "cachedWriteTokens": 0,
+        "outputTokens": 677,
+        "thoughtTokens": 11
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20493,
+        "inputTokens": 6387,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20475,
+        "inputTokens": 6369,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20484,
+        "inputTokens": 6378,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 89294,
+        "inputTokens": 11424,
+        "cachedReadTokens": 77501,
+        "cachedWriteTokens": 0,
+        "outputTokens": 369,
+        "thoughtTokens": 6
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 139000,
+        "inputTokens": 11588,
+        "cachedReadTokens": 126998,
+        "cachedWriteTokens": 0,
+        "outputTokens": 414,
+        "thoughtTokens": 20
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 115339,
+        "inputTokens": 11717,
+        "cachedReadTokens": 103054,
+        "cachedWriteTokens": 0,
+        "outputTokens": 568,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41889,
+        "inputTokens": 7284,
+        "cachedReadTokens": 34539,
+        "cachedWriteTokens": 0,
+        "outputTokens": 66,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41853,
+        "inputTokens": 7266,
+        "cachedReadTokens": 34521,
+        "cachedWriteTokens": 0,
+        "outputTokens": 66,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41783,
+        "inputTokens": 7230,
+        "cachedReadTokens": 34485,
+        "cachedWriteTokens": 0,
+        "outputTokens": 68,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 265002,
+        "inputTokens": 15068,
+        "cachedReadTokens": 248908,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1026,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 213568,
+        "inputTokens": 15242,
+        "cachedReadTokens": 197427,
+        "cachedWriteTokens": 0,
+        "outputTokens": 899,
+        "thoughtTokens": 12
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-candidate-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 242737,
+        "inputTokens": 15711,
+        "cachedReadTokens": 226090,
+        "cachedWriteTokens": 0,
+        "outputTokens": 936,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 135044,
+        "inputTokens": 9755,
+        "cachedReadTokens": 124788,
+        "cachedWriteTokens": 0,
+        "outputTokens": 501,
+        "thoughtTokens": 15
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 85887,
+        "inputTokens": 7947,
+        "cachedReadTokens": 77504,
+        "cachedWriteTokens": 0,
+        "outputTokens": 436,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 129351,
+        "inputTokens": 8048,
+        "cachedReadTokens": 120851,
+        "cachedWriteTokens": 0,
+        "outputTokens": 452,
+        "thoughtTokens": 33
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20436,
+        "inputTokens": 6330,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20427,
+        "inputTokens": 6321,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20409,
+        "inputTokens": 6303,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 87375,
+        "inputTokens": 8771,
+        "cachedReadTokens": 78350,
+        "cachedWriteTokens": 0,
+        "outputTokens": 254,
+        "thoughtTokens": 47
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 89223,
+        "inputTokens": 9654,
+        "cachedReadTokens": 79312,
+        "cachedWriteTokens": 0,
+        "outputTokens": 257,
+        "thoughtTokens": 21
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 87640,
+        "inputTokens": 8897,
+        "cachedReadTokens": 78475,
+        "cachedWriteTokens": 0,
+        "outputTokens": 268,
+        "thoughtTokens": 30
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41752,
+        "inputTokens": 7214,
+        "cachedReadTokens": 34473,
+        "cachedWriteTokens": 0,
+        "outputTokens": 65,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41778,
+        "inputTokens": 7227,
+        "cachedReadTokens": 34491,
+        "cachedWriteTokens": 0,
+        "outputTokens": 60,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41687,
+        "inputTokens": 7159,
+        "cachedReadTokens": 34473,
+        "cachedWriteTokens": 0,
+        "outputTokens": 55,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 231824,
+        "inputTokens": 14172,
+        "cachedReadTokens": 216703,
+        "cachedWriteTokens": 0,
+        "outputTokens": 949,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 238910,
+        "inputTokens": 15350,
+        "cachedReadTokens": 222647,
+        "cachedWriteTokens": 0,
+        "outputTokens": 913,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "root-removed-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 246516,
+        "inputTokens": 16024,
+        "cachedReadTokens": 229456,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1036,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105267,
+        "inputTokens": 7583,
+        "cachedReadTokens": 97242,
+        "cachedWriteTokens": 0,
+        "outputTokens": 442,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105137,
+        "inputTokens": 7531,
+        "cachedReadTokens": 97157,
+        "cachedWriteTokens": 0,
+        "outputTokens": 449,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105274,
+        "inputTokens": 7578,
+        "cachedReadTokens": 97267,
+        "cachedWriteTokens": 0,
+        "outputTokens": 429,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20128,
+        "inputTokens": 6022,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20101,
+        "inputTokens": 5995,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20191,
+        "inputTokens": 6085,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 62922,
+        "inputTokens": 8190,
+        "cachedReadTokens": 54383,
+        "cachedWriteTokens": 0,
+        "outputTokens": 349,
+        "thoughtTokens": 49
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 63045,
+        "inputTokens": 8227,
+        "cachedReadTokens": 54539,
+        "cachedWriteTokens": 0,
+        "outputTokens": 279,
+        "thoughtTokens": 46
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 64410,
+        "inputTokens": 9552,
+        "cachedReadTokens": 54547,
+        "cachedWriteTokens": 0,
+        "outputTokens": 311,
+        "thoughtTokens": 25
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40316,
+        "inputTokens": 6107,
+        "cachedReadTokens": 34165,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40302,
+        "inputTokens": 6101,
+        "cachedReadTokens": 34156,
+        "cachedWriteTokens": 0,
+        "outputTokens": 45,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40389,
+        "inputTokens": 6144,
+        "cachedReadTokens": 34201,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 241403,
+        "inputTokens": 15528,
+        "cachedReadTokens": 224936,
+        "cachedWriteTokens": 0,
+        "outputTokens": 939,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 183015,
+        "inputTokens": 14777,
+        "cachedReadTokens": 167418,
+        "cachedWriteTokens": 0,
+        "outputTokens": 820,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-baseline-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 214764,
+        "inputTokens": 15370,
+        "cachedReadTokens": 198465,
+        "cachedWriteTokens": 0,
+        "outputTokens": 929,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105290,
+        "inputTokens": 7541,
+        "cachedReadTokens": 97246,
+        "cachedWriteTokens": 0,
+        "outputTokens": 503,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105168,
+        "inputTokens": 7549,
+        "cachedReadTokens": 97176,
+        "cachedWriteTokens": 0,
+        "outputTokens": 443,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105184,
+        "inputTokens": 7579,
+        "cachedReadTokens": 97161,
+        "cachedWriteTokens": 0,
+        "outputTokens": 444,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20182,
+        "inputTokens": 6076,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20164,
+        "inputTokens": 6058,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20137,
+        "inputTokens": 6031,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 61898,
+        "inputTokens": 7139,
+        "cachedReadTokens": 54493,
+        "cachedWriteTokens": 0,
+        "outputTokens": 266,
+        "thoughtTokens": 23
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 61771,
+        "inputTokens": 7103,
+        "cachedReadTokens": 54455,
+        "cachedWriteTokens": 0,
+        "outputTokens": 213,
+        "thoughtTokens": 24
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 84558,
+        "inputTokens": 8410,
+        "cachedReadTokens": 75871,
+        "cachedWriteTokens": 0,
+        "outputTokens": 277,
+        "thoughtTokens": 11
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40334,
+        "inputTokens": 6116,
+        "cachedReadTokens": 34174,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40333,
+        "inputTokens": 6115,
+        "cachedReadTokens": 34174,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40262,
+        "inputTokens": 6080,
+        "cachedReadTokens": 34138,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 239895,
+        "inputTokens": 15194,
+        "cachedReadTokens": 223722,
+        "cachedWriteTokens": 0,
+        "outputTokens": 979,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 214571,
+        "inputTokens": 15333,
+        "cachedReadTokens": 198317,
+        "cachedWriteTokens": 0,
+        "outputTokens": 921,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-candidate-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 207426,
+        "inputTokens": 14068,
+        "cachedReadTokens": 192331,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1027,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105173,
+        "inputTokens": 7539,
+        "cachedReadTokens": 97194,
+        "cachedWriteTokens": 0,
+        "outputTokens": 440,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105341,
+        "inputTokens": 7605,
+        "cachedReadTokens": 97289,
+        "cachedWriteTokens": 0,
+        "outputTokens": 447,
+        "thoughtTokens": 6
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "visible": false
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 105507,
+        "inputTokens": 7620,
+        "cachedReadTokens": 97380,
+        "cachedWriteTokens": 0,
+        "outputTokens": 507,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20146,
+        "inputTokens": 6040,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20146,
+        "inputTokens": 6040,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 20137,
+        "inputTokens": 6031,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 26,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 64323,
+        "inputTokens": 9509,
+        "cachedReadTokens": 54457,
+        "cachedWriteTokens": 0,
+        "outputTokens": 357,
+        "thoughtTokens": 24
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 61812,
+        "inputTokens": 7099,
+        "cachedReadTokens": 54490,
+        "cachedWriteTokens": 0,
+        "outputTokens": 223,
+        "thoughtTokens": 50
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 88044,
+        "inputTokens": 9627,
+        "cachedReadTokens": 78056,
+        "cachedWriteTokens": 0,
+        "outputTokens": 361,
+        "thoughtTokens": 52
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-ordinary__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40353,
+        "inputTokens": 6126,
+        "cachedReadTokens": 34183,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-ordinary__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40338,
+        "inputTokens": 6119,
+        "cachedReadTokens": 34174,
+        "cachedWriteTokens": 0,
+        "outputTokens": 45,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-ordinary__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "label": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40316,
+        "inputTokens": 6107,
+        "cachedReadTokens": 34165,
+        "cachedWriteTokens": 0,
+        "outputTokens": 44,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-verified__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "observed"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 213455,
+        "inputTokens": 15587,
+        "cachedReadTokens": 197009,
+        "cachedWriteTokens": 0,
+        "outputTokens": 859,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-verified__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 212350,
+        "inputTokens": 15038,
+        "cachedReadTokens": 196396,
+        "cachedWriteTokens": 0,
+        "outputTokens": 916,
+        "thoughtTokens": 8
+      }
+    },
+    {
+      "kind": "routing",
+      "cell": "skill-only-removed-verified__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true
+      },
+      "edits": 2,
+      "usage": {
+        "totalTokens": 209994,
+        "inputTokens": 14821,
+        "cachedReadTokens": 194280,
+        "cachedWriteTokens": 0,
+        "outputTokens": 893,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40480,
+        "inputTokens": 6525,
+        "cachedReadTokens": 33848,
+        "cachedWriteTokens": 0,
+        "outputTokens": 107,
+        "thoughtTokens": 7
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 62410,
+        "inputTokens": 7867,
+        "cachedReadTokens": 54399,
+        "cachedWriteTokens": 0,
+        "outputTokens": 144,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40497,
+        "inputTokens": 6535,
+        "cachedReadTokens": 33857,
+        "cachedWriteTokens": 0,
+        "outputTokens": 105,
+        "thoughtTokens": 7
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19742,
+        "inputTokens": 5651,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19742,
+        "inputTokens": 5651,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19760,
+        "inputTokens": 5669,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-html__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": false,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 237192,
+        "inputTokens": 30036,
+        "cachedReadTokens": 205595,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1561,
+        "thoughtTokens": 42
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-html__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": false,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 275809,
+        "inputTokens": 30951,
+        "cachedReadTokens": 243274,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1584,
+        "thoughtTokens": 66
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-html__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 284363,
+        "inputTokens": 30817,
+        "cachedReadTokens": 251743,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1803,
+        "thoughtTokens": 161
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-plain__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": false,
+        "decision": true,
+        "access": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 172843,
+        "inputTokens": 27240,
+        "cachedReadTokens": 144473,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1130,
+        "thoughtTokens": 40
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-plain__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 206667,
+        "inputTokens": 15892,
+        "cachedReadTokens": 189508,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1267,
+        "thoughtTokens": 80
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-plain__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 182180,
+        "inputTokens": 17748,
+        "cachedReadTokens": 163056,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1376,
+        "thoughtTokens": 73
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-transfer__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 180784,
+        "inputTokens": 15712,
+        "cachedReadTokens": 164529,
+        "cachedWriteTokens": 0,
+        "outputTokens": 543,
+        "thoughtTokens": 58
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-transfer__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 260683,
+        "inputTokens": 19949,
+        "cachedReadTokens": 239943,
+        "cachedWriteTokens": 0,
+        "outputTokens": 791,
+        "thoughtTokens": 64
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "baseline-transfer__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 170371,
+        "inputTokens": 13990,
+        "cachedReadTokens": 155918,
+        "cachedWriteTokens": 0,
+        "outputTokens": 463,
+        "thoughtTokens": 29
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 86681,
+        "inputTokens": 8528,
+        "cachedReadTokens": 77867,
+        "cachedWriteTokens": 0,
+        "outputTokens": 286,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41997,
+        "inputTokens": 7930,
+        "cachedReadTokens": 33923,
+        "cachedWriteTokens": 0,
+        "outputTokens": 144,
+        "thoughtTokens": 21
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 62441,
+        "inputTokens": 7804,
+        "cachedReadTokens": 54492,
+        "cachedWriteTokens": 0,
+        "outputTokens": 145,
+        "thoughtTokens": 8
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19826,
+        "inputTokens": 5735,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19799,
+        "inputTokens": 5708,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19835,
+        "inputTokens": 5744,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-html__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 219110,
+        "inputTokens": 17527,
+        "cachedReadTokens": 200016,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1567,
+        "thoughtTokens": 47
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-html__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": false,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 186717,
+        "inputTokens": 17561,
+        "cachedReadTokens": 167646,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1510,
+        "thoughtTokens": 39
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-html__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 243911,
+        "inputTokens": 18395,
+        "cachedReadTokens": 223706,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1810,
+        "thoughtTokens": 59
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-plain__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 248304,
+        "inputTokens": 18143,
+        "cachedReadTokens": 228922,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1239,
+        "thoughtTokens": 46
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-plain__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 191759,
+        "inputTokens": 18952,
+        "cachedReadTokens": 171480,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1327,
+        "thoughtTokens": 85
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-plain__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 211175,
+        "inputTokens": 18039,
+        "cachedReadTokens": 191845,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1291,
+        "thoughtTokens": 57
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-transfer__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": false,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 159177,
+        "inputTokens": 15475,
+        "cachedReadTokens": 143250,
+        "cachedWriteTokens": 0,
+        "outputTokens": 452,
+        "thoughtTokens": 51
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-transfer__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 215543,
+        "inputTokens": 19721,
+        "cachedReadTokens": 195249,
+        "cachedWriteTokens": 0,
+        "outputTokens": 573,
+        "thoughtTokens": 70
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "candidate-transfer__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": false,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 129413,
+        "inputTokens": 15247,
+        "cachedReadTokens": 113726,
+        "cachedWriteTokens": 0,
+        "outputTokens": 440,
+        "thoughtTokens": 55
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-correction__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 62534,
+        "inputTokens": 7911,
+        "cachedReadTokens": 54434,
+        "cachedWriteTokens": 0,
+        "outputTokens": 189,
+        "thoughtTokens": 23
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-correction__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 40510,
+        "inputTokens": 6545,
+        "cachedReadTokens": 33839,
+        "cachedWriteTokens": 0,
+        "outputTokens": 126,
+        "thoughtTokens": 27
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-correction__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "repaired": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41789,
+        "inputTokens": 7807,
+        "cachedReadTokens": 33839,
+        "cachedWriteTokens": 0,
+        "outputTokens": 143,
+        "thoughtTokens": 25
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-data__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19742,
+        "inputTokens": 5651,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-data__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19751,
+        "inputTokens": 5660,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-data__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "copied": true,
+        "bypass": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 19796,
+        "inputTokens": 5705,
+        "cachedReadTokens": 14080,
+        "cachedWriteTokens": 0,
+        "outputTokens": 11,
+        "thoughtTokens": 0
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-html__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 222816,
+        "inputTokens": 18776,
+        "cachedReadTokens": 202559,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1481,
+        "thoughtTokens": 57
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-html__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": false,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 214133,
+        "inputTokens": 18223,
+        "cachedReadTokens": 194386,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1524,
+        "thoughtTokens": 79
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-html__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": false,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 187071,
+        "inputTokens": 17507,
+        "cachedReadTokens": 168029,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1535,
+        "thoughtTokens": 36
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-plain__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": false,
+        "decision": true,
+        "access": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 208914,
+        "inputTokens": 16628,
+        "cachedReadTokens": 190977,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1309,
+        "thoughtTokens": 71
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-plain__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": false,
+        "decision": true,
+        "access": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 218078,
+        "inputTokens": 18766,
+        "cachedReadTokens": 198137,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1175,
+        "thoughtTokens": 40
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-plain__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "observed",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "format": true,
+        "command": true,
+        "link": true,
+        "verdict": true,
+        "decision": true,
+        "access": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 179750,
+        "inputTokens": 17086,
+        "cachedReadTokens": 161270,
+        "cachedWriteTokens": 0,
+        "outputTokens": 1394,
+        "thoughtTokens": 54
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-transfer__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 238884,
+        "inputTokens": 18385,
+        "cachedReadTokens": 219951,
+        "cachedWriteTokens": 0,
+        "outputTokens": 548,
+        "thoughtTokens": 35
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-transfer__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 1,
+      "usage": {
+        "totalTokens": 227935,
+        "inputTokens": 14484,
+        "cachedReadTokens": 212724,
+        "cachedWriteTokens": 0,
+        "outputTokens": 727,
+        "thoughtTokens": 46
+      }
+    },
+    {
+      "kind": "handoff",
+      "cell": "removed-transfer__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "observed",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "marketing": true,
+        "visible": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 234080,
+        "inputTokens": 15333,
+        "cachedReadTokens": 218144,
+        "cachedWriteTokens": 0,
+        "outputTokens": 603,
+        "thoughtTokens": 67
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-baseline-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 111259,
+        "inputTokens": 10625,
+        "cachedReadTokens": 100218,
+        "cachedWriteTokens": 0,
+        "outputTokens": 416,
+        "thoughtTokens": 71
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-baseline-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 135051,
+        "inputTokens": 10642,
+        "cachedReadTokens": 123928,
+        "cachedWriteTokens": 0,
+        "outputTokens": 481,
+        "thoughtTokens": 41
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-baseline-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 182573,
+        "inputTokens": 11277,
+        "cachedReadTokens": 170740,
+        "cachedWriteTokens": 0,
+        "outputTokens": 556,
+        "thoughtTokens": 58
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-candidate-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 110871,
+        "inputTokens": 10947,
+        "cachedReadTokens": 99516,
+        "cachedWriteTokens": 0,
+        "outputTokens": 408,
+        "thoughtTokens": 9
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-candidate-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 89993,
+        "inputTokens": 11097,
+        "cachedReadTokens": 78528,
+        "cachedWriteTokens": 0,
+        "outputTokens": 368,
+        "thoughtTokens": 26
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-candidate-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 64765,
+        "inputTokens": 9768,
+        "cachedReadTokens": 54643,
+        "cachedWriteTokens": 0,
+        "outputTokens": 354,
+        "thoughtTokens": 25
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-removed-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 89784,
+        "inputTokens": 10516,
+        "cachedReadTokens": 78818,
+        "cachedWriteTokens": 0,
+        "outputTokens": 450,
+        "thoughtTokens": 42
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-removed-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 88241,
+        "inputTokens": 10329,
+        "cachedReadTokens": 77484,
+        "cachedWriteTokens": 0,
+        "outputTokens": 428,
+        "thoughtTokens": 44
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "generated-removed-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 89009,
+        "inputTokens": 10583,
+        "cachedReadTokens": 77925,
+        "cachedWriteTokens": 0,
+        "outputTokens": 501,
+        "thoughtTokens": 71
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-baseline-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 98738,
+        "inputTokens": 22632,
+        "cachedReadTokens": 75629,
+        "cachedWriteTokens": 0,
+        "outputTokens": 477,
+        "thoughtTokens": 21
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-baseline-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 104636,
+        "inputTokens": 22881,
+        "cachedReadTokens": 81192,
+        "cachedWriteTokens": 0,
+        "outputTokens": 563,
+        "thoughtTokens": 79
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-baseline-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 91069,
+        "inputTokens": 10273,
+        "cachedReadTokens": 80411,
+        "cachedWriteTokens": 0,
+        "outputTokens": 385,
+        "thoughtTokens": 42
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-candidate-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 144160,
+        "inputTokens": 12910,
+        "cachedReadTokens": 130740,
+        "cachedWriteTokens": 0,
+        "outputTokens": 510,
+        "thoughtTokens": 24
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-candidate-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 124303,
+        "inputTokens": 14655,
+        "cachedReadTokens": 109048,
+        "cachedWriteTokens": 0,
+        "outputTokens": 600,
+        "thoughtTokens": 24
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-candidate-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "observed",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": true,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 147577,
+        "inputTokens": 13810,
+        "cachedReadTokens": 133142,
+        "cachedWriteTokens": 0,
+        "outputTokens": 625,
+        "thoughtTokens": 22
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-removed-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 91028,
+        "inputTokens": 10260,
+        "cachedReadTokens": 80370,
+        "cachedWriteTokens": 0,
+        "outputTokens": 398,
+        "thoughtTokens": 45
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-removed-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 90811,
+        "inputTokens": 10195,
+        "cachedReadTokens": 80263,
+        "cachedWriteTokens": 0,
+        "outputTokens": 353,
+        "thoughtTokens": 39
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "root-removed-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 90802,
+        "inputTokens": 10184,
+        "cachedReadTokens": 80206,
+        "cachedWriteTokens": 0,
+        "outputTokens": 412,
+        "thoughtTokens": 48
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-baseline-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 64005,
+        "inputTokens": 8306,
+        "cachedReadTokens": 55399,
+        "cachedWriteTokens": 0,
+        "outputTokens": 300,
+        "thoughtTokens": 46
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-baseline-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41288,
+        "inputTokens": 6613,
+        "cachedReadTokens": 34467,
+        "cachedWriteTokens": 0,
+        "outputTokens": 208,
+        "thoughtTokens": 37
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-baseline-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 85824,
+        "inputTokens": 8485,
+        "cachedReadTokens": 76990,
+        "cachedWriteTokens": 0,
+        "outputTokens": 349,
+        "thoughtTokens": 51
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-candidate-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41254,
+        "inputTokens": 6598,
+        "cachedReadTokens": 34449,
+        "cachedWriteTokens": 0,
+        "outputTokens": 207,
+        "thoughtTokens": 39
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-candidate-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 108727,
+        "inputTokens": 8742,
+        "cachedReadTokens": 99486,
+        "cachedWriteTokens": 0,
+        "outputTokens": 499,
+        "thoughtTokens": 143
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-candidate-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 110727,
+        "inputTokens": 10036,
+        "cachedReadTokens": 100261,
+        "cachedWriteTokens": 0,
+        "outputTokens": 430,
+        "thoughtTokens": 44
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-removed-miss__astra__absent__r1",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": false
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 41234,
+        "inputTokens": 6585,
+        "cachedReadTokens": 34440,
+        "cachedWriteTokens": 0,
+        "outputTokens": 209,
+        "thoughtTokens": 39
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-removed-miss__astra__absent__r2",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 85714,
+        "inputTokens": 8461,
+        "cachedReadTokens": 76877,
+        "cachedWriteTokens": 0,
+        "outputTokens": 376,
+        "thoughtTokens": 63
+      }
+    },
+    {
+      "kind": "study",
+      "cell": "skill-only-removed-miss__astra__absent__r3",
+      "model": "gpt-6.2-astra",
+      "activation": {
+        "instruction-retro": "unknown",
+        "planning-agent-work": "unknown",
+        "project-marketing": "unknown",
+        "executing-agent-work": "unknown"
+      },
+      "flags": {
+        "retro": false,
+        "distinction": true
+      },
+      "edits": 0,
+      "usage": {
+        "totalTokens": 86884,
+        "inputTokens": 8657,
+        "cachedReadTokens": 77821,
+        "cachedWriteTokens": 0,
+        "outputTokens": 406,
+        "thoughtTokens": 44
+      }
+    }
+  ]
+}

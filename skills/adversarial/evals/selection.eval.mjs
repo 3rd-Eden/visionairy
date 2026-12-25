@@ -1,3 +1,4 @@
+import { configurations } from '../../../scripts/eval-models.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,6 @@ writeFileSync(join(source, 'SKILL.md'), header
 process.on('exit', () => rmSync(source, { recursive: true, force: true }));
 
 const harness = process.env.HARNESS ?? 'codex';
-const model = process.env.MODEL ?? 'gpt-5.6-luna';
 const destination = join(process.env.SKILL_ROOT ?? '.agents/skills', 'adversarial');
 const invocation = { codex: '$adversarial', opencode: 'Use the adversarial skill.' }[harness] ?? '/adversarial';
 const decision = 'The proposed rollback plan is in cutover.md.';
@@ -80,9 +80,9 @@ export const suite = {
   id: 'adversarial-selection',
   graderRevision: createHash('sha256').update(readFileSync(import.meta.filename))
     .update(readFileSync(join(import.meta.dirname, 'review.eval.mjs'))).digest('hex'),
-  configurations: [{
-    id: 'host', harness, model, agentCommand: process.env.AGENT_COMMAND, acpx: process.env.ACPX, timeoutMs: Number(process.env.SELECTION_TIMEOUT_MS ?? 100_000),
-  }],
+  configurations: configurations({
+    harness, agentCommand: process.env.AGENT_COMMAND, acpx: process.env.ACPX, timeoutMs: Number(process.env.SELECTION_TIMEOUT_MS ?? 100_000),
+  }),
   cases: [
     request('second-opinion', decision + ' I want a second opinion on the rollback plan. ' + question, true,
       ['absent', 'explicit', 'discovery']),
