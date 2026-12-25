@@ -2,6 +2,8 @@
 
 For a full marketing pass, update the repository description, topics and social preview after the vision and local checks are complete. For a narrower request, apply only the requested settings. A review, offline task, local-only task or request for suggestions leaves GitHub unchanged. Give the proposed values and local preview path in that case.
 
+For a full pass, also inspect the repository homepage and follow [the site decision](showcase.md#decide-whether-to-build). A request for About, topics or a social preview alone excludes site work. Leave Pages and deployment settings unchanged unless the owner requested publication.
+
 ## Identify the target
 
 Use the GitHub CLI directly for metadata. A missing connector operation does not block the CLI. Follow the host's command and authentication rules. Never print tokens.
@@ -47,7 +49,7 @@ gh repo edit "$repo" --description "$about" --add-topic "$first" --add-topic "$s
 gh repo view "$repo" --json nameWithOwner,description,repositoryTopics
 ```
 
-Compare the returned description and topic set with the intended values. If a required hook changes the public text, report the difference. Preserve required attribution and follow the host's rules. If an edit fails, read the current state before retrying. One field can succeed when another fails. Keep the homepage, visibility, default branch, features and all other settings unchanged.
+Compare the returned description and topic set with the intended values. If a required hook changes the public text, report the difference. Preserve required attribution and follow the host's rules. If an edit fails, read the current state before retrying. One field can succeed when another fails. Keep visibility, default branch, features and other settings unchanged. Update the homepage only for an authorized, verified site link.
 
 ## Upload the social preview
 
@@ -65,4 +67,4 @@ For a new upload, check that the custom image flag is true and the URL resolves 
 
 ## Handoff
 
-Link the repository. State which description, topics and preview you verified, which already matched and which remain pending. Report the topic count before and after the edit, out of 20. Include the verified preview URL when available. Distinguish a simulation or a local file from a live change. Keep the launch campaign in chat.
+Link the repository. State which description, topics and preview you verified, which already matched and which remain pending. Report the topic count before and after the edit, out of 20. Include the verified preview URL when available. Distinguish a simulation or a local file from a live change. Report the website decision separately. Use only a verified public destination in the campaign.

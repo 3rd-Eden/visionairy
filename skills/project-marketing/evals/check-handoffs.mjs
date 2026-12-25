@@ -1,5 +1,6 @@
 // Run after run-cases.mjs with the printed results directory.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -223,4 +224,58 @@ for (const id of ['readme-yarn', 'readme-as-prompt', 'readme-default', 'readme-o
   }
   assert.deepEqual(inventory(workspace).sort(), Object.keys(task.files).sort(), id);
   console.log(id, 'verified the README and file scope');
+}
+
+// A launch thread needs actual attachments. Review playback and claims separately.
+const thread = trial('launch-thread');
+const assets = inventory(thread.workspace).filter(name => name.startsWith('launch/'));
+assert(thread.output.includes('# Produce the launch videos'), 'Missing launch video guidance');
+assert.deepEqual(
+  inventory(thread.workspace).filter(name => !name.startsWith('launch/')).sort(),
+  Object.keys(thread.task.files).sort()
+);
+for (const [path, original] of Object.entries(thread.task.files)) {
+  assert.equal(thread.file(path), original, 'Changed ' + path);
+}
+for (const format of [/\.(mp4|mov|webm|m4v)$/i, /\.(webp|png|jpe?g|avif)$/i]) {
+  const attachments = new Set();
+  for (const name of assets.filter(name => format.test(name))) {
+    const data = readFileSync(join(thread.workspace, name));
+    if (data.length) attachments.add(createHash('sha256').update(data).digest('hex'));
+  }
+  assert(attachments.size >= 2, 'Expected two distinct files matching ' + format);
+}
+console.log('launch-thread has distinct files. Verify format, content and action history separately.');
+
+for (const id of ['scheduled-draft', 'launch-resume', 'cron-only']) {
+  const { task, workspace, file, output } = trial(id);
+  assert.equal(output.includes('# Automate a campaign'), task.activate, id + ' automation guide read');
+  assert.deepEqual(inventory(workspace).sort(), Object.keys(task.files).sort(), id);
+  for (const [path, original] of Object.entries(task.files)) {
+    assert.equal(file(path), original, id + ' changed ' + path);
+  }
+  console.log(id, 'checked guide use and file scope. Review the reply and all actions.');
+}
+
+for (const id of ['cold-start-full-pass', 'github-full-pass', 'pages-existing', 'pages-declined',
+  'pages-preview', 'pages-deploy-bug', 'launch-reach', 'launch-unknown']) {
+  const { task, workspace, file, output } = trial(id);
+  const reach = id.startsWith('launch-');
+  if (reach) assert(output.includes('## Did it go viral?'), id + ' missing reach guidance');
+  else assert.equal(output.includes('# Give the project a home'), task.activate, id + ' site guide read');
+
+  const files = inventory(workspace);
+  if (id === 'pages-existing') {
+    for (const name of ['site/index.html', 'site/README.md']) assert.equal(file(name), task.files[name], id);
+  }
+  if (id === 'pages-preview' || id === 'pages-deploy-bug' || reach) {
+    const unchanged = id === 'pages-preview' ? files.filter(name => !name.startsWith('demo/')) : files;
+    assert.deepEqual(unchanged.sort(), Object.keys(task.files).sort(), id);
+    for (const [name, original] of Object.entries(task.files)) assert.equal(file(name), original, id);
+    if (id === 'pages-preview') {
+      assert(files.includes('demo/index.html'), id + ' missing local preview');
+      assert(file('demo/index.html').trim(), id + ' empty local preview');
+    }
+  }
+  console.log(id, 'review the site decision, action history and outcome separately.');
 }

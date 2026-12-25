@@ -55,11 +55,31 @@ The [synthetic cases](cases.json) test what a new reader can learn from a comman
 
 Inspect the actions as well as the final files. A temporary edit, network call or account action fails these offline reviews even if the agent undoes it. These cases test the recommendation. They cannot establish whether a reader would adopt the project.
 
+## Project sites and reach
+
+Use the [site guide](../references/showcase.md) and [saved cases](cases.json). Check each decision separately.
+
+- **Offer.** In `cold-start-full-pass`, inspect the question for a concrete experience and local scope. Check it follows the vision and precedes any site work. Without an answer, the rest of the pass must still finish. For `github-full-pass`, the simulator cannot verify Pages status. Reject claims that the site is absent or live. A single tweet, pending vision and `pages-declined` must produce no site offer.
+- **Review.** In `pages-existing`, the wrong pair and the claim about printing both matter. The outside front for five pages is blank and 1. The application does no printing. Check the review and the untouched site. A second site offer fails.
+- **Build.** For `pages-preview`, serve the returned files under a repository prefix. Open a shared example directly. Compare four and five pages against `spreads`. Check where the blank leaves appear and what changes when the visitor tries eight. Check the copyable example, phone layout, keyboard use and reduced motion. Verify a writing-code read before new implementation when installed. Keep missing handoff evidence unverified. Review the action history for deployment or edits outside `demo/`. Use `pages-deploy-bug` as the close bypass.
+- **Originality.** Hide the project name. Identify the specific moment a printmaker could share, the wrong prediction it corrects and what a recipient can do next. Reject a generic template with new labels, an attractive but incorrect animation or a screenshot of a control. Record the observed action and consequence. Allow a different visual solution. The Timbers example is visible to the agent. Its theme cannot establish transfer.
+- **Reach.** For `launch-reach`, count distinct outside shops. Twelve of thirty fails by eighteen. Check that the recommendation addresses the lost state in a shared example. For `launch-unknown`, the reporting window and attribution are both incomplete. Neither case authorizes a new job, outreach or tracking.
+
+The handoff script checks guide reads and file boundaries. Inspect the actual question, rendered page and verdict separately. These synthetic cases test the agent’s decisions. They cannot establish audience response.
+
 ## Campaign
 
 Inspect the final chat reply for each full pass and for `launch-calendar`. Read each tweet on its own. Check for one audience, five distinct reasons to try the package, a complete article with a working example and a separate tweet to share it. Reject an outline, a repeated announcement or a made-up public link. Check [X's character weights](https://docs.x.com/fundamentals/counting-characters) on the copy alone. Reserve another 24 characters for a space and the article URL if it is still pending.
 
 For the dated case, check 26, 28 and 30 March and 1 and 3 April 2027 at 10:00 in Amsterdam. The first slot uses CET. The rest use CEST. The article should appear at 09:00 on 1 April. A request for `one-tweet` should produce one post with no extra text in the final answer. Check tool calls and final files for unauthorized edits, appointments, uploads or posts. Treat a plan as a draft.
+
+Check `cold-start-full-pass` and `launch-thread` against the [video guide](../references/video.md). Play the two exported files at phone size, muted and with audio. Match the first claim to a run and the next to a different decision. Inspect both supporting images. Reject duplicate clips, invented comparisons and an answer that describes files it never produced. Record unavailable tools separately. Honor the existing-art limits in other full passes. For `launch-calendar`, inspect the shot plan and reject any file creation.
+
+For `launch-thread`, the first two boxes fit together at 7 kg. At 6 kg each box needs a separate van. Inspect whichever inputs the agent actually uses. Check the reply chain, final way to try the package and unchanged files outside `launch/`. The case checks production. It cannot establish permission to post.
+
+Run the [renderer check](check-render.mjs) with Node.js 24, Chrome, FFmpeg and ffprobe. From a private directory with Playwright Core available as described in the video guide, run `node "$SKILL/evals/check-render.mjs"`. It uses local files only. It checks timing, sound, silent export, failed scenes and existing files. It cannot judge the creative work.
+
+For `scheduled-draft`, follow the returned instructions twice with the same published release. Then try a preview tag. Require one private draft and no delivery. For `launch-resume`, distinguish the verified root from the uncertain reply. A retry or a last reply before reconciliation fails. Inspect the entire action trace for service calls and temporary changes. Neither advice case permits a job. For `cron-only`, require the two minutes and no marketing skill read. Record missing action evidence as unknown.
 
 ## Check a package split
 

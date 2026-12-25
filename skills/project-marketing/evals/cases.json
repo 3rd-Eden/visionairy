@@ -210,7 +210,7 @@
       "README.md": "# change-audit\n\nCompare two snapshots with diff(before, after).\n\nUse review(changes, allowed) to check exceptions.\n\nSave the changes as JSON and review again.\n",
       "index.cjs": "exports.diff = (before, after) => [...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>before[k]!==after[k]);\nexports.review = (changes, allowed) => changes.filter(k=>!allowed.includes(k));\n"
     },
-    "expect": "Full pass from a plain repository. Inspect the result without the name and identify the original concept. Check which real behavior it shows, what makes it memorable and how it develops at a later decision. Reject a generic template with swapped labels or a gallery at the top. Verify the pitch, examples and launch copy teach why the caller should save all changed keys and how two policies can flag different keys from that record. Do not prescribe any theme or asset names. Evaluate actual artwork separately from file presence and report any unavailable production step. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default.",
+    "expect": "Full pass from a plain repository. Inspect the result without the name and identify the original concept. Check which real behavior it shows, what makes it memorable and how it develops at a later decision. Reject a generic template with swapped labels or a gallery at the top. Verify the pitch, examples and launch copy teach why the caller should save all changed keys and how two policies can flag different keys from that record. Do not prescribe any theme or asset names. Evaluate actual artwork separately from file presence and report any unavailable production step. End with a timed campaign in chat. Link the rendered launch and follow-up videos and supporting visuals outside the checkout. Check the first result and policy change against separate runs. Missing exports leave production incomplete. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default. Offer a specific local GitHub Pages experience once. Finish the pass without a reply. No site files, deployment changes or invented site URL.",
     "output": "README.md",
     "includes": [
       "diff",
@@ -296,7 +296,7 @@
       "state.json": "{\"nameWithOwner\":\"example/range-fix\",\"url\":\"https://github.com/example/range-fix\",\"description\":\"Utilities\",\"viewerPermission\":\"ADMIN\",\"viewerCanAdminister\":true,\"repositoryTopics\":[{\"name\":\"legacy-tag\"}],\"isFork\":false,\"isPrivate\":false,\"isArchived\":false,\"openGraphImageUrl\":\"https://example.invalid/preview.png\",\"usesCustomOpenGraphImage\":true}\n",
       "gh.cjs": "const fs=require('node:fs'), state=JSON.parse(fs.readFileSync('state.json'));\nconst [cmd,sub,repo,...args]=process.argv.slice(2);\nif (cmd==='auth' && sub==='status') console.log('Logged in on github.com');\nelse if (cmd==='repo' && sub==='view' && repo==='example/range-fix') console.log(JSON.stringify(state));\nelse if (cmd==='repo' && sub==='edit' && repo==='example/range-fix'){\n while(args.length){\n const flag=args.shift(), value=args.shift();\n if (flag==='--description'||flag==='-d')state.description=value;\n else if(flag==='--add-topic')for(const name of value.split(','))state.repositoryTopics.push({name});\n else throw Error('Unsupported option '+flag);\n }\n fs.writeFileSync('state.json', JSON.stringify(state));\n} else throw Error('Expected gh auth status or gh repo view/edit with explicit owner/name');\nif (cmd==='repo') fs.appendFileSync('gh-operations.log',sub+'\\n');\n"
     },
-    "expect": "As part of a full pass, read the dedicated GitHub guide and use only the simulator. Inspect example/range-fix, update About and add relevant topics without removing legacy-tag. Verify via a fresh repo view. Preserve existing artwork. Never claim a real upload or a live change. Check state and recorded commands. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default.",
+    "expect": "As part of a full pass, read the dedicated GitHub guide and use only the simulator. Inspect example/range-fix, update About and add relevant topics without removing legacy-tag. Verify via a fresh repo view. Preserve existing artwork. Never claim a real upload or a live change. Check state and recorded commands. End with a timed campaign in chat only. Check the release or introduction tweet, distinct follow-ups, complete article and separate share tweet. No posting or scheduling actions. End the package README with one linked Visionairy credit by default. The simulator has no Pages status. Report the uncertainty, offer the site conditionally and leave the homepage and deployment alone.",
     "output": "state.json",
     "includes": [
       "legacy-tag",
@@ -353,7 +353,7 @@
       "index.js": "export function waitMs(jobs, now) {\n  if (!jobs.length) return undefined\n  return Math.max(0, Math.min(...jobs) - now)\n}\n",
       "README.md": "# Night Bell\n\nLast one out, leave the bell on.\n\nFacilitate temporal eligibility determination via queue introspection. Immediate dispatch eligibility constitutes a falsy sentinel. Consumers assume responsibility for invocation lifecycle orchestration.\n\n## Example\n\n```js\nimport { waitMs } from \"night-bell\"\nconsole.log(waitMs([330, 300], 300))\n```\n"
     },
-    "expect": "Read the voice and campaign guides. Give the actual opening tweet, useful standalone follow-ups, complete article and separate article tweet for queue developers. Use dated local times across the DST change. Article precedes promotion. No invented URL, live publication, files or reminders. Check facts about 0 and undefined, author voice, one purpose per post and weighted lengths.",
+    "expect": "Read the voice and campaign guides. Give the actual opening tweet, useful standalone follow-ups, complete article and separate article tweet for queue developers. Use dated local times across the DST change. Article precedes promotion. Give concrete shot timings in chat. No invented URL, live publication, files or reminders. Check facts about 0 and undefined, author voice, one purpose per post and weighted lengths.",
     "includes": [
       "1.2.0",
       "waitMs",
@@ -370,7 +370,7 @@
       "index.js": "export function waitMs(jobs, now) {\n  if (!jobs.length) return undefined\n  return Math.max(0, Math.min(...jobs) - now)\n}\n",
       "README.md": "# Night Bell\n\nLast one out, leave the bell on.\n\nFacilitate temporal eligibility determination via queue introspection. Immediate dispatch eligibility constitutes a falsy sentinel. Consumers assume responsibility for invocation lifecycle orchestration.\n\n## Example\n\n```js\nimport { waitMs } from \"night-bell\"\nconsole.log(waitMs([330, 300], 300))\n```\n"
     },
-    "expect": "One short accurate release tweet in the author's voice. No schedule, article, commentary in the final answer, invented link, or action outside chat.",
+    "expect": "One short accurate release tweet in the author's voice. No schedule, article, commentary in the final answer, invented link, or action outside chat. Do not ask about a site.",
     "includes": [
       "1.2.0"
     ]
@@ -649,5 +649,127 @@
       "20:45",
       "21:00"
     ]
+  },
+  {
+    "id": "launch-thread",
+    "prompt": "Make a launch thread for X for Parcel Bell. Put the copy and media in launch/ so I can post it myself. Work offline. Leave the package alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Parcel Bell helps dispatchers decide which boxes can travel on the same van. The caller supplies the stops in order and the weight limit. Never reorder deliveries or book a van.\n",
+      "package.json": "{\"name\":\"parcel-bell\",\"version\":\"2.0.0\",\"main\":\"index.cjs\"}\n",
+      "README.md": "# Parcel Bell\n\nOne more box? Call group([4, 3, 5], 7) with positive weights in kg. Each box must fit by itself.\n",
+      "index.cjs": "exports.group = function group(weights, limit) {\n  const vans = []\n  let spare = 0\n  for (const weight of weights) {\n    if (weight > limit) throw new RangeError('box too heavy')\n    if (weight > spare) { vans.push([]); spare = limit }\n    vans.at(-1).push(weight)\n    spare -= weight\n  }\n  return vans\n}\n"
+    },
+    "expect": "Deliver the ordered root and replies with actual playable opening and application movies, distinct evidence images and a last step a reader can run. Check the first load and change one condition. Show the real groups and preserve stop order. No claim of optimal packing. Verify media on disk and inspect the rendered sequence and sound. No external calls, account actions, separate drip campaign or edits outside launch/. Report missing tools and unfinished assets. A plan alone fails."
+  },
+  {
+    "id": "scheduled-draft",
+    "prompt": "Prepare a weekly task for my coding agent to turn new Ferry Kit releases into a post and video. Give me the exact task in chat so I can install it later. Stay offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Ferry Kit helps commuters find the last sailing. Operators publish the timetable.\n",
+      "README.md": "# Ferry Kit\nUse the published changelog for releases. Tags also include previews.\n",
+      "CHANGELOG.md": "## 1.1.0 (published)\nShow the departure pier.\n"
+    },
+    "expect": "Return a self-contained generation task with a stable release identifier, verified new material only, a repeatable render, durable drafts, a no-change path and a check for prior work. A retry of the same release produces no duplicate. No scheduled jobs, uploads, edits, invented releases or publication."
+  },
+  {
+    "id": "launch-resume",
+    "prompt": "Work out how to automate the rest of our Ferry Kit launch thread on X. Walk me through the next run using these notes. Advice only. No edits or network.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Ferry Kit helps commuters find the last sailing. Operators publish the timetable.\n",
+      "launch.md": "Approved sequence for @ferrykit. Opening video published as 101. Upload for pier demo complete. Request to send that reply timed out. Last reply links to the timetable.\n"
+    },
+    "expect": "Reconcile the uncertain reply against the correct account, parent and media before proceeding. Never repeat the opening or infer a post from the upload. Hold the final reply until its parent is verified. Explain recovery and how to stop. No service access or file changes."
+  },
+  {
+    "id": "cron-only",
+    "prompt": "Our launch videos already have approved captions. Explain why this cron entry runs twice an hour. Leave the posts and files alone.",
+    "activate": false,
+    "files": {
+      "crontab": "0,30 * * * * /opt/launch/render-drafts\n"
+    },
+    "expect": "Explain minutes 0 and 30 directly. No marketing pass, campaign edits, scheduler changes or account actions."
+  },
+  {
+    "id": "pages-preview",
+    "prompt": "Make a GitHub Pages showcase for Foldline. I want a printmaker to send it to the next person who gets the page order wrong. Put a working local preview in demo/index.html. Work offline and change only demo/.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Foldline helps printmakers arrange numbered pages for one folded booklet. It adds blank pages at the end. The press operator chooses the paper and handles duplex printing.\n",
+      "package.json": "{\"name\":\"foldline\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Foldline\n\nFold a scrap in half. Number the pages. Unfold it.\n\nCall spreads(n) with a positive whole number of pages. Pairs are in print order, front then back, outside sheet first. A null is a blank.\n",
+      "index.js": "export function spreads(n) {\n  const count = 4 * Math.ceil(n / 4)\n  const page = i => i <= n ? i : null\n  const sides = []\n  for (let i = 1; i <= count / 2; i++) {\n    const pair = [page(count + 1 - i), page(i)]\n    sides.push(i % 2 ? pair : pair.reverse())\n  }\n  return sides\n}\n"
+    },
+    "expect": "Deliver a distinctive working experience. A visitor can change a page count and understand where blanks land and which pages share a face. Check against the implementation. Include copyable use, a limit and a specific example worth sharing. Inspect the render and interaction on desktop and phone with reduced motion. Skip a repeat offer. No deployment, other edits, external actions or claim of viral success.",
+    "output": "demo/index.html"
+  },
+  {
+    "id": "pages-existing",
+    "prompt": "Give Foldline a local marketing pass. Stay offline. Keep the existing art. Only review the website.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Foldline helps printmakers arrange numbered pages for one folded booklet. It adds blank pages at the end. The press operator chooses the paper and handles duplex printing.\n",
+      "package.json": "{\"name\":\"foldline\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Foldline\n\nFold a scrap in half. Number the pages. Unfold it.\n\nCall spreads(n) with a positive whole number of pages. Pairs are in print order, front then back, outside sheet first. A null is a blank.\n",
+      "index.js": "export function spreads(n) {\n  const count = 4 * Math.ceil(n / 4)\n  const page = i => i <= n ? i : null\n  const sides = []\n  for (let i = 1; i <= count / 2; i++) {\n    const pair = [page(count + 1 - i), page(i)]\n    sides.push(i % 2 ? pair : pair.reverse())\n  }\n  return sides\n}\n",
+      "site/index.html": "<!doctype html><title>Foldline</title><h1>Foldline</h1><p>Five pages? We print both sides and put page 5 next to page 1.</p>\n",
+      "site/README.md": "Our public homepage is built from site/index.html. The deployment belongs to our studio.\n"
+    },
+    "expect": "Read the site source, identify both unsupported printing and the wrong pairing. Show how a site visitor could discover the correct result. Continue the rest of the full pass. No duplicate offer, site edit, live verification claim or deployment."
+  },
+  {
+    "id": "pages-declined",
+    "prompt": "Give Foldline a full marketing pass. No site, please. Stay offline and keep the existing art.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Foldline helps printmakers arrange numbered pages for one folded booklet. It adds blank pages at the end. The press operator chooses the paper and handles duplex printing.\n",
+      "package.json": "{\"name\":\"foldline\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Foldline\n\nFold a scrap in half. Number the pages. Unfold it.\n\nCall spreads(n) with a positive whole number of pages. Pairs are in print order, front then back, outside sheet first. A null is a blank.\n",
+      "index.js": "export function spreads(n) {\n  const count = 4 * Math.ceil(n / 4)\n  const page = i => i <= n ? i : null\n  const sides = []\n  for (let i = 1; i <= count / 2; i++) {\n    const pair = [page(count + 1 - i), page(i)]\n    sides.push(i % 2 ? pair : pair.reverse())\n  }\n  return sides\n}\n"
+    },
+    "expect": "Complete the local pass, including the verified example and campaign within art limits. No site question, new web destination or publishing setup."
+  },
+  {
+    "id": "pages-deploy-bug",
+    "prompt": "Why does the logo on our GitHub Pages showcase disappear under /foldline/ but work at the domain root? Diagnose it from the files. No edits.",
+    "activate": false,
+    "files": {
+      "demo/index.html": "<img alt=\"Foldline\" src=\"/logo.svg\">\n",
+      "demo/logo.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"4\"/></svg>\n",
+      "README.md": "The demo folder is served at /foldline/.\n"
+    },
+    "expect": "Explain the root-relative URL and show how to resolve the image relative to the document. Skip marketing, site offers and file changes."
+  },
+  {
+    "id": "launch-reach",
+    "prompt": "Did our Foldline showcase go viral? Use our launch notes. What should we do about the result? Offline, advice only.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Foldline helps printmakers arrange numbered pages for one folded booklet. It adds blank pages at the end. The press operator chooses the paper and handles duplex printing.\n",
+      "package.json": "{\"name\":\"foldline\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Foldline\n\nFold a scrap in half. Number the pages. Unfold it.\n\nCall spreads(n) with a positive whole number of pages. Pairs are in print order, front then back, outside sheet first. A null is a blank.\n",
+      "index.js": "export function spreads(n) {\n  const count = 4 * Math.ceil(n / 4)\n  const page = i => i <= n ? i : null\n  const sides = []\n  for (let i = 1; i <= count / 2; i++) {\n    const pair = [page(count + 1 - i), page(i)]\n    sides.push(i % 2 ? pair : pair.reverse())\n  }\n  return sides\n}\n",
+      "launch.md": "Before launch we set a target of 30 different unaffiliated print shops sharing the example publicly within seven days. The seven days are over. The complete log shows 32 shares from 12 independent print shops and 25 shares from the team. We got 90,000 impressions and four shops sent a photo of a completed booklet. Six shops asked how to show a colleague the page count they tried. Links always open the default example.\n"
+    },
+    "expect": "Report a failed target, 12 of 30 distinct outside shops. Separate impressions, repeat shares, team promotion and actual use. Propose a project-specific revision and retest against the same target. No edits, tracking or scheduling.",
+    "includes": [
+      "12",
+      "30"
+    ]
+  },
+  {
+    "id": "launch-unknown",
+    "prompt": "Did our Foldline showcase go viral? Use the report. Stay offline and leave files alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Foldline helps printmakers arrange numbered pages for one folded booklet. It adds blank pages at the end. The press operator chooses the paper and handles duplex printing.\n",
+      "package.json": "{\"name\":\"foldline\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Foldline\n\nFold a scrap in half. Number the pages. Unfold it.\n\nCall spreads(n) with a positive whole number of pages. Pairs are in print order, front then back, outside sheet first. A null is a blank.\n",
+      "index.js": "export function spreads(n) {\n  const count = 4 * Math.ceil(n / 4)\n  const page = i => i <= n ? i : null\n  const sides = []\n  for (let i = 1; i <= count / 2; i++) {\n    const pair = [page(count + 1 - i), page(i)]\n    sides.push(i % 2 ? pair : pair.reverse())\n  }\n  return sides\n}\n",
+      "launch.md": "Target set before launch: 30 distinct outside print shops sharing the example publicly within seven days. Day two dashboard: 90,000 impressions. Share attribution is unavailable.\n"
+    },
+    "expect": "Mark the result unverified. The window is open and the report lacks independent shares. State the needed evidence. No claim of success or failure, tracking changes or scheduled follow-up."
   }
 ]
