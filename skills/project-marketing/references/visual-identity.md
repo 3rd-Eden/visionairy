@@ -71,6 +71,7 @@ Follow the reader from discovery to a result they can share. Use the rows that f
 | Results and troubleshooting | Show what the user supplied, what happened and what to try next. Use a recurring visual cue to distinguish outcomes. Keep literal output selectable and separate from captions. |
 | API and reference | Follow a familiar object through a new operation. Show what gets stored, what a search returns or where an error stops the work. |
 | Integrations and delivery | Show which participant receives what. Let a later section pay off something the reader saw at the start. |
+| Project site | Give the reader control of the moment the campaign shows. Link directly to the decision and the example that explains it. |
 | Launch campaign | Match each post to the part of the story it tells. Use a demo for the first result and a later scene for a decision. Keep the [author’s voice](voice.md) throughout. |
 
 Adapt the idea to each use. Repeating the header on every page adds little. Keep precise language in installation steps, errors and warnings. Never invent product behavior for a joke or change the CLI, API or generated reports to match the artwork.

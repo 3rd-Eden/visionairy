@@ -12,7 +12,7 @@ Start with [the vision](../vision-and-scope/README.md) and the name you chose wi
 
 “Use Project Marketing for this package” starts a full pass, even after an earlier assignment covered only the README. A new name can keep the setting you liked. If you ask for words alone, the agent can carry that setting through the examples without making artwork.
 
-A full pass can change GitHub settings. Ask for a local pass to keep the work in this checkout.
+A full pass can change GitHub settings. It includes a site review or an offer to build a local preview. You decide whether to publish. Ask for a local pass to leave GitHub alone. The campaign files stay outside the checkout unless you choose a destination.
 
 ## Try it
 
@@ -61,13 +61,15 @@ flowchart TD
     V{Vision confirmed?} -->|No| S[Ask the owner<br/>about the draft]
     S --> V
     V -->|Yes| C[Verify a<br/>use case]
-    C --> D[Write the README and metadata<br/>Prepare visuals and contributor notes]
+    C --> W[Review the site or offer a local preview]
+    W --> D[Write the README and metadata<br/>Prepare visuals and contributor notes]
     D --> P{Can a new reader benefit<br/>without changing<br/>another input?}
     P -->|Yes| A[Show the idea in chat]
     P -->|No| J[Verify the work]
     A --> J
     J --> K[Apply permitted GitHub settings]
-    K --> G[Five tweets and an article in chat]
+    K --> G[Show the result and a real use in two videos]
+    G --> L[Deliver posts, images and an article for review]
 ```
 
 **Confirm a new vision before marketing starts.** If the project has no `VISION.md`, Vision and Scope drafts it at the project root. The agent shows the proposed audience, purpose, scope and assumptions in a confirmation popup. In a text-only host, it asks in chat. It waits for your answer and asks again after revisions. An existing approved vision needs no new confirmation. Reviews and file restrictions keep new drafts in chat when the agent cannot edit `VISION.md`.
@@ -80,11 +82,45 @@ In a workspace, the parent vision sets shared boundaries. The package vision sup
 
 [Topic discovery](references/github.md#discover-and-rank-topics) starts with the same research as npm keywords. The agent checks neighboring repositories and uses all 20 GitHub topics when they cover distinct, supported searches. Existing topics count toward the limit. The agent reports unused capacity and preserves current topics unless you request replacements.
 
-**You get a [launch campaign](references/campaign.md) in chat.** Keep the opening tweet. Two days later, give people something to try. On day four, show what changes when they make a different choice. On day six, publish the full article and share it an hour later. On day eight, ask about a specific part of their experience. You get the text of all five posts and the article. You decide what to publish. The agent puts nothing in a queue.
+## What would someone send to a colleague?
+
+> Build a local GitHub Pages showcase for Timbers. Let me play with the flags. Leave publication to me.
+
+Imagine two flags flying over a ship. Set `c` to `src` and `cwd` to `dist`. Pick the harbor you think the ship will enter. Now run the example. The ship sails to `src`. Lower the short flag and try again. This time it sails to `dist`.
+
+You can send a teammate straight to that puzzle. They can see the returned object and copy the call. Someone debugging a build can skip the voyage and go straight to the rule. That’s the [standard for a project site](references/showcase.md).
+
+[Visionairy’s own showcase](https://3rd-eden.github.io/visionairy/) follows a different question. The test passed. Why did searching for a package install it? Follow that one mistake through the skills. For another project, the best thing to share might be a live reference manual, a field guide or a single experiment. The agent has to find the idea in your project.
+
+A full pass reviews an existing site first. If you have none, the agent asks once about a dedicated GitHub Pages site. You can decline and still get the campaign. If you accept, you get a working preview. The agent checks it on desktop and mobile, including the path straight to the example.
+
+**Publishing is a separate choice.** [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) can serve a public site even from a private repository. Check the [publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before going live. After an authorized deployment the agent verifies the public site and connects it to the README, GitHub About, npm homepage and campaign where permitted.
+
+## What would make you stop scrolling?
+
+> Make a launch thread for Timbers. Keep the pirate joke. Give me the posts and media for review.
+
+A ship raises a flag marked `c`. A second flag goes up with `cwd` and the same value. The first flag stays up. Now give the flags different destinations. With `{ cwd: 'dist', c: 'src' }`, which folder does your build get if it reads the returned `cwd`? Timbers 1.0.0 gives it `src`. The [second example](RESEARCH.md#direct-check-3-the-first-example-in-timbers) shows why you might want to catch that conflict first.
+
+A [launch thread](references/campaign.md) puts both finished videos in one sequence. The next replies use two images to show other examples and a limit. The last one gives readers a way to try it. You get the copy, the files and the order to post them in. The [video guide](references/video.md) covers the local renderer, sound, captions and playback checks. Ask for copy alone to skip production.
 
 > We ship on 26 March at 10:00 Amsterdam time. Draft the launch campaign for X. Keep the opening tweet we already wrote.
 
-Give a date and time zone for a calendar. Otherwise the plan starts on day zero. Change the interval or ask for just one tweet when that fits. The [research notes](RESEARCH.md#give-people-something-worth-sharing) explain what to check between posts.
+A full pass gives you five standalone posts with the same media and a complete article. The second post lands two days after the first. On day four, show where a choice matters. On day six, plan to publish the article an hour before sharing it. On day eight, ask readers where they got stuck. Without a launch date the calendar starts on day zero. See [the launch we studied](RESEARCH.md#give-people-something-worth-sharing) and the [campaign checks](evals/README.md#campaign).
+
+### Did it go viral?
+
+A beautiful site can still fail its launch. Before you publish, agree on what would count as people passing the work on, how far it should travel and when to check. If the result falls short, the agent reports a failed launch and identifies a change to test. If the evidence is missing, the outcome stays open. See [how to judge reach](references/campaign.md#did-it-go-viral) and [the site checks](evals/README.md#project-sites-and-reach).
+
+### Can it run while I’m away?
+
+> Set up a weekly draft task. When we publish a new version, make one post and a video. Save them for review. Skip weeks without a release.
+
+The agent checks whether your scheduler can read the release and save the video where you can open it. A second run for the same version skips the finished draft. A [scheduled task in Codex](https://developers.openai.com/codex/app/automations/), a [persistent Claude task](https://code.claude.com/docs/en/scheduled-tasks) or cron can start the work. Check which machine needs to stay on.
+
+**You decide what goes live.** A draft request leaves the scheduler alone. A scheduled draft stays private. For automatic delivery, specify the account, posts and times. The [automation guide](references/automation.md) uses your connected publishing service. For X, check [automation rules](https://help.x.com/en/rules-and-policies/x-automation), [media upload](https://docs.x.com/x-api/media/quickstart/media-upload-chunked) and [post creation](https://docs.x.com/x-api/posts/create-post). If the service loses the receipt, the agent checks what went live before it sends another reply.
+
+## Where this fits
 
 For a smaller job, ask for a README review, a metadata update or a [visual demonstration](references/presentation.md#visuals). A review leaves files and settings unchanged.
 
@@ -95,8 +131,6 @@ The [keyword discovery guide](references/keywords.md) covers alternate names suc
 The [research notes](RESEARCH.md#research-findings) cover discovery, package status, presentation and how to test the result. They include [a comparison of seven npm packages](RESEARCH.md#direct-check-1-search-by-name-and-by-task) and [what agent-packages extracts from Markdown](RESEARCH.md#direct-check-2-what-a-package-search-agent-can-read).
 
 When you split a package, [Planning Agent Work](../planning-agent-work/README.md) can assign the public README and npm description to Project Marketing. [Executing Agent Work](../executing-agent-work/README.md) checks that assignment again before writing. You can get just those two pieces without starting a launch campaign.
-
-## Where this fits
 
 [Vision and Scope](../vision-and-scope/README.md) defines the purpose. [Project Naming](../project-naming/README.md) chooses the name. [Synthetic developer testing](../synthetic-developer-testing/README.md) checks whether developers can complete a technical task. Project Marketing keeps the public API intact. It can flag adoption problems for [Writing Code](../writing-code/README.md).
 

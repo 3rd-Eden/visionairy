@@ -17,7 +17,9 @@ The original brief starts with a maintenance cost. A package that nobody adopts 
 5. Include distinctive artwork and visible evidence of the result. Prefer an animated GIF for motion. Use a screenshot when the result is clear in one frame. Treat the image shown before someone clicks a shared repository link as its own design task. The author singled out Gum's purple and pink packaging, continuous background, large lettering and short purpose line.
 6. Write like the maintainer explaining a real decision. Check that the reader can predict the result. Preserve the author's humor where it helps.
 7. Check what people pass in and what they receive. Look for an existing path to a new reader that leaves agent inputs and automation intact.
-8. Finish a full pass with a timed campaign **in chat**. Give the author an opening tweet, follow-ups, a complete article and a tweet for the article. Leave posting to the author.
+8. Review the project site or offer a dedicated GitHub Pages experience. Let visitors reach the most surprising example directly. Keep local production and publication separate.
+9. Give the author a timed campaign with two finished videos, evidence images, five posts and an article. Keep delivery separate.
+10. Set a target for organic sharing before launch. Compare the observed result with that target and report actual use separately.
 
 ## Separate responsibilities
 
@@ -179,6 +181,8 @@ console.log(flags);
 // { c: 'src', cwd: 'src' }
 ```
 
+I also ran `timbers(['-c, --cwd'], { cwd: 'dist', c: 'src' })`. The returned object was `{ cwd: 'src', c: 'src' }`. With only `{ cwd: 'dist' }`, the result was `{ cwd: 'dist' }`. A caller that wants to reject conflicting values must check them before the call.
+
 Keep the pirate opening. Put the standalone example first. Follow it with the Argh integration and name both packages in that install step. A maintainer's checkout could hide the missing dependency. These observations concern the documentation. The package was left unchanged.
 
 ### Make the package recognizable before the click
@@ -297,6 +301,12 @@ There was a simpler fix in our own guides. In a clean project install, all 11 gu
 
 ### Give people something worth sharing
 
+The [wasmshake install post](https://x.com/Cyb3ristic/status/2135466655224398165) closes a thread. The [16.3-second opening](https://x.com/Cyb3ristic/status/2135451264108671230) shrinks one package on screen as a mascot shakes. At about eight seconds the same operation repeats across five packages. Sound follows the movement. The command stays on screen at the end.
+
+The [25.4-second follow-up](https://x.com/Cyb3ristic/status/2135451267476476034) starts with a cost question. It shows blurred placeholders becoming photos in two interfaces. The next images cover [other packages](https://x.com/Cyb3ristic/status/2135451269615550860) and [a deployment constraint](https://x.com/Cyb3ristic/status/2135451272233005158). A reader gets a reason to care before the final links.
+
+This is the production standard for a campaign. Show a result, show what someone can do with it, test its limits and make it easy to try. The thread illustrates the sequence. We did not reproduce its benchmarks or cost estimates. The clips alone cannot tell us how they were made or how many viewers adopted the package.
+
 Pick a demonstration with a surprising, verifiable result. Try an origin story, a before-and-after example, a small teaching moment or a common misconception. Use the strongest angle the evidence supports. Show the command or essential code, the outcome and a direct link. For an article, expand the problem and explain the tradeoffs. Keep the final draft in chat.
 
 In [a developer study of Twitter](https://research.cs.queensu.ca/home/ahmed/home/teaching/CISC880/F18/papers/Software-Developers-Twitter-DCS-350-IR.pdf), researchers surveyed 271 GitHub users, interviewed 27 developers and conducted a follow-up survey with 1,413 respondents. Developers reported learning about tools, keeping up with changes and promoting projects. These are self-reported uses of a particular platform. They suggest a useful writing test. What can another developer teach a colleague by forwarding this link?
@@ -341,6 +351,6 @@ Use field data for voluntary sharing and repeat use. A simulated endorsement can
 
 ## Proposed handoff for authoring
 
-A full pass prepares the package metadata, consumer README, contributor material that needs to move, visible demonstration, header and link preview. Preserve useful existing assets. Apply and verify [GitHub settings](references/github.md) within scope and finish with the timed campaign in chat. A focused refresh changes only the requested material and reports related gaps. Keep releases and social posts separate.
+A full pass prepares the package metadata, consumer README, contributor material that needs to move, visible demonstration, header and link preview. Preserve useful existing assets. Apply and verify [GitHub settings](references/github.md) within scope and finish with the timed campaign and its media. A focused refresh changes only the requested material and reports related gaps. Keep releases and social posts separate.
 
 The eight questions now have evidence and proposed decisions. The exact order of sections, the choice of visual by task and the effect of personality on real recommendations still need comparative trials. Keep these questions open when converting this research into skill instructions.
