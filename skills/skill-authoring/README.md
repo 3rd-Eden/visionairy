@@ -33,6 +33,10 @@ Save the original mistake so you can reproduce it. Before you write the guide, r
 
 [Research Isolation](../research-isolation/README.md) helps check what the next agent can see. [Writing Agent Evals](../writing-agent-evals/README.md) checks the result. A correct answer to the worked example still matters. Report it separately from success on a new request.
 
+## When does another skill take over a decision?
+
+Suppose a release check finds a missing permission. The access skill checks the grant and returns a decision. The release check can resume only if the grant covers the requested action. Put that trigger before the action in the instructions. Test a request that reaches the decision and a nearby one that already has the required evidence. The [dependency handoff cases](../build-or-reuse/evals/README.md#check-a-dependency-handoff) show how to check the sequence and the delivered result separately.
+
 ## Choose the scope
 
 Suppose your project leaves publication to a release manager. Where does “Publish this release” belong? Creating a second skill would still give the project a job the manager owns.

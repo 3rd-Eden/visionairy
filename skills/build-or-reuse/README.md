@@ -30,6 +30,12 @@ When a dependency solves part of a problem, use that part. Research what remains
 
 Ask [Writing Tests](../writing-tests/README.md) to protect the rule we kept. Let the author edit a draft, try the same change as another user and read the draft back. Which edit survived?
 
+## When we maintain the dependency
+
+A gap can appear midway through [Writing Code](../writing-code/README.md) or [Writing Agent Evals](../writing-agent-evals/README.md). Check the public API and supported versions first. For example, a caller may choose which requests need a deadline while the client library owns cancellation.
+
+If our team maintains the library and can change it, add the missing behavior and its test there. Try the public API from a second caller, then finish the original request. If the available version already works, use it directly. For a read-only review, report the evidence and leave both projects unchanged. See the [handoff cases](evals/README.md#check-a-dependency-handoff).
+
 ## Audit a package
 
 Ask [build-or-reuse](SKILL.md) for a whole-project review to get findings without changes. Ask it to start cleanup when you want implementation. A request to broaden a review or verify a claim does not authorize edits. Report incidental compatibility and security findings separately. Do not change versions, overrides or runtime requirements to fix them.
