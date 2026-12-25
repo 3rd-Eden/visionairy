@@ -18,6 +18,10 @@ For a new skill, [Skill Authoring](../skill-authoring/README.md) saves the reque
 
 The review script uses Node.js built-in modules. The [rollout case](evals/README.md) uses the repository's acp-evals installation.
 
+## When the runner lacks a feature
+
+A suite decides which trials need isolation. The runner manages the session. If the runner appears to lack an operation, use [Build or Reuse](../build-or-reuse/README.md) before extending the harness. The [handoff cases](../build-or-reuse/evals/README.md#check-a-dependency-handoff) check both the package and its caller. Changing the wording of a request stays in the suite.
+
 ## Run saved cases
 
 An agent found the right answer in the example. Good. Can it make the decision on another project? [Research Isolation](../research-isolation/README.md) helps check whether the prompt or installed files supply the answer. [Choose the claim](references/evaluation.md#what-does-a-pass-establish) before you run the case. A skill read, a correct result, transfer to a new task and an improvement over a baseline each need different evidence.

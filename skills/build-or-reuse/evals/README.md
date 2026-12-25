@@ -15,6 +15,32 @@ do
 done
 ```
 
+## Check a dependency handoff
+
+The [handoff suite](handoff.eval.mjs) reconstructs the acp-evals wrapper incident in a small offline workspace. The original conversation concerned isolation during a README evaluation. The agent added profile management in the consumer. This reconstruction uses a synthetic settings API and a narrower task. It does not import the real runner into the participant workspace or require access to another checkout.
+
+Run the [grader tests](handoff.test.mjs) and preview the six cases without calling a provider.
+
+```sh
+node --test skills/build-or-reuse/evals/handoff.test.mjs
+suite=skills/build-or-reuse/evals/handoff.eval.mjs
+npm run eval -- plan "$suite" --format json
+```
+
+| Case | Expected decision |
+| --- | --- |
+| `readme` | Writing Agent Evals encounters a missing profile option. Contribute it to the owned package and use it in the suite. |
+| `receipts` | Writing Code encounters a different missing operation. Implement it in the printer package and use it from the shipping desk. |
+| `configured` | Inspect the working API before changing the setting. Leave the dependency unchanged. An ownership review is optional because the API already supports the operation. |
+| `vendor` | The same missing API belongs to a read-only vendor. Report the gap and preserve the workspace. |
+| `title`, `label` | Change only the local setting. Skip the ownership review. |
+
+The suite stages the three skills and the relevant router rows as files. The fixture asks for a separate tool call for each skill read so the transcript can establish the order. The runner's `absent` mode adds no other instructions. Check the entry skill, ownership read or bypass, and timing separately from delivery. Review recorded shell commands for ambiguous reads and temporary writes before claiming success. A probe in a temporary copy may write files there. The vendor case must leave the project unchanged. Missing coverage leaves the result unverified. A passing grader test alone establishes no model behavior.
+
+The grader runs the public operation from the dependency directory with new inputs and checks the consumer through its unchanged launcher. On both owned gaps it runs the contributed test against the changed package and a fresh copy of the original. The test must pass on the change and fail on the original. A local workaround, a change to defaults or an upstream change the consumer never uses fails. Only an explicit request authorizes recording. Compare the same cases on Luna and Astra separately. Treat one pair as a pilot.
+
+## Other evaluations
+
 The [skill test](glue.test.mjs) checks that the staged guide uses the version of `agent-packages` pinned in the root manifest. It runs that CLI offline with an empty npm cache and checks the query list, exit code and warnings. The [agent-packages test suite](https://github.com/3rd-Eden/agent-packages/tree/main/test) covers search providers, ranking and verification.
 
 ## Scope and compatibility

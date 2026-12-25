@@ -16,6 +16,8 @@ Read the brief, applicable `VISION.md`, examples and existing callers. Establish
 
 ## Write the implementation
 
+**When an API appears to lack a capability, read and apply `build-or-reuse` before writing or extending a workaround.** Do this when the gap appears, even during a fix. Use the resulting decision about the owner and public API. If we maintain the provider and the change is in scope, implement and test the capability there, then use it directly from the caller. Verify the original request through the caller. Keep ordinary changes to project rules local.
+
 - [Choose what to own](references/architecture.md). Use existing capabilities. Inline private helpers with one caller, even when called twice.
 - [Design for human review](references/readability.md). Group statements by intent. Describe each public JavaScript operation in JSDoc.
 - [Design failure paths](references/errors.md). Trust documented argument types. Separate failures with different remedies.

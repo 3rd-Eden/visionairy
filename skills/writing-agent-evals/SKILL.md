@@ -10,6 +10,10 @@ Identify the decision the evaluation must support. For a single incident, compar
 
 Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
 
+## When the runner falls short
+
+If the runner appears unable to express a trial, isolate a session, handle cancellation or report evidence, read and apply `build-or-reuse` before adding code to the harness. Check the actual API and who maintains it. Use the supported operation or, when authorized, contribute the missing operation to the runner with a regression test. Return to the original case and verify it through the public interface. Keep prompts, fixtures, expected behavior and project policy in the suite. A routine case or grader edit needs no ownership review.
+
 ## Change one prompt
 
 Run `acp-evals plan suite.mjs --baseline DIR --format json` against the saved results. Identify reusable, stale, missing and blocked trials. Report the sessions, prompts and historical cost by currency. Keep unknown costs separate. Replay a grader change offline.

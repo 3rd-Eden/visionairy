@@ -43,6 +43,8 @@ If a private helper has one caller, keep the work in that caller. Calling it twi
 
 Let types and documentation describe the caller’s contract. Check external data where it enters the system. Keep the business rules visible. When a simpler design breaks compatibility, show the old and new calls and the version impact. Respect any compatibility constraints the project sets.
 
+If a feature seems to need a new adapter, pause before writing it. [Build or Reuse](../build-or-reuse/README.md) checks the API and who owns the missing operation. If our package should provide it and we can change it, test the fix in that package and try the original call again. A change to a product rule alone stays with the caller.
+
 ## Try it outside the checkout
 
 Run the formatter, [the Biome check](references/readability.md#run-the-check) and the project tests. If an optimization makes the code harder to read, show me the benchmark. Include the small inputs. We’ll be running those too.

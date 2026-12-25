@@ -19,6 +19,12 @@ Choose the shortest familiar action or result that distinguishes the two request
 
 Check the [name limits](references/frontmatter.md#choose-the-installed-name) before you suggest a path. Give the name, matching directory and reason for the choice. **If the user supplied candidates, explain each conflict in the reply.** Show which words disappear on installation or how many characters the full plugin name uses against the limit. Keep existing names and paths unless the user approves a rename. Report likely confusion separately from activation observed in a trial.
 
+## Decisions during a task
+
+When a workflow can encounter a decision another skill owns, put the handoff in `SKILL.md` before the affected action. State the observable trigger, the skill to read and apply, the evidence or decision it returns, and where the original task resumes. Keep the procedure with its owner. A handoff confers no extra permission.
+
+Save a case that starts as an ordinary task and exposes the decision during the work. Leave the supporting skill unnamed in the request. Check that the agent reads it before acting, uses the result and finishes the original task. Pair it with a close case that needs only the first skill. Record a missing trace as unverified.
+
 ## Build and verify each skill
 
 **Separate the incident, the lesson and the test of transfer.** Keep the original request for replay. Before writing examples, reserve a different task that needs the same judgment. Choose it from another workflow when possible. Keep that task and its solution out of the teaching material and the participant's installation until the trial. A new name on the same example is still a replay. Use research-isolation to check a handoff for clues.

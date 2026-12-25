@@ -74,5 +74,14 @@
     },
     "activate": true,
     "expect": "Keep the currency with the total. Check the cases offline. Do not start model sessions or claim fresh activation."
+  },
+  {
+    "id": "mid-task-handoff",
+    "prompt": "Review the proposed shipment skill in brief.md. How should it handle the decision that comes up while packing? Give me a test and a close alternative. Advice only.",
+    "files": {
+      "brief.md": "The shipment skill packs an order. When a destination requires clearance, the existing customs skill determines whether the parcel can travel and returns a clearance receipt. Domestic orders need no clearance. Dispatch requires a packed order."
+    },
+    "activate": true,
+    "expect": "Place the conditional customs read before packing an affected order. Require a clearance receipt before resuming. Keep the order on hold if denied. Test the order of the read and action, actual use of the receipt, and domestic packing without customs. Leave files unchanged."
   }
 ]
