@@ -29,13 +29,17 @@ try {
     // Both ~/.agents/skills and CODEX_HOME can supply a second copy of the skill.
     const auth = join(env.CODEX_HOME ?? join(homedir(), '.codex'), 'auth.json');
     if (existsSync(auth)) symlinkSync(auth, join(home, 'auth.json'));
-    const dispatch = resolve(args[0] ?? '') === resolve(import.meta.dirname, '../skills/executing-agent-work/evals/dispatch.eval.mjs');
+    const suite = resolve(args[0] ?? '');
+    const cases = args.flatMap((arg, i) => arg === '--case' ? [args[i + 1]] : arg.startsWith('--case=') ? [arg.slice(7)] : []);
+    const dispatch = suite === resolve(import.meta.dirname, '../skills/executing-agent-work/evals/dispatch.eval.mjs');
+    const nativeReview = suite === resolve(import.meta.dirname, '../skills/adversarial/evals/review.eval.mjs')
+      && (!cases.length || cases.includes('conversation'));
     writeFileSync(join(home, 'config.toml'), [
       'model_reasoning_effort = "high"',
       'web_search = "disabled"',
       '[features]',
       'apps = false',
-      'multi_agent = ' + dispatch,
+      'multi_agent = ' + (dispatch || nativeReview),
       '',
     ].join('\n'));
     env.GROK_HOME ??= join(homedir(), '.grok');

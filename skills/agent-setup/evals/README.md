@@ -283,3 +283,9 @@ For the natural correction, use the [four-minute comparison](routing/natural-com
 The [controlled comparison](routing/controls.eval.mjs) is separate. It contains 36 sessions for the flat reply and the rule question. Neither comparison starts during an offline check. See the [revision 4 results](routing/results.md) for the generated handoff rule and its limits.
 
 Use the [scope comparison](routing/scopes.eval.mjs) for the current root, generated and skill-only instructions. Keep each result separate. The [historical pilot](routing/pilot.eval.mjs) retains its original files. A recording with different skill inputs cannot establish current behavior.
+
+## Score saved routing trials
+
+Run `node skills/agent-setup/evals/routing/score.mjs RECORDING_ROOT OUTPUT_JSON` for each saved set. Add `--complete-read-coverage` only if the harness captured every skill read, including reads through shell commands. If coverage is uncertain, leave the flag off. The scorer keeps missing evidence as `unknown`.
+
+The [report](routing/report.mjs) counts a bypass only when the scorer returns `not observed`. This requires a complete turn and evidence that rules out a read in both skill locations. An observed read or an unresolved read cannot pass a bypass check.

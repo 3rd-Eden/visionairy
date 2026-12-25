@@ -11,20 +11,21 @@ for (const [kind,path] of [['routing',routing],['handoff',handoffs],['study',stu
     const scope = kind === 'handoff' ? 'handoff' : parts.join('-');
     const key=[row.model,kind,scope,condition,task].join('/');
     const group=groups[key]??={completed:0,retroRead:0,taskPass:0,planningRead:0,usage:{},edits:0};
+    const bypass = row.activation['instruction-retro'] === 'not observed';
     let flags={};
     if(kind==='handoff') {
       if(task==='html'||task==='plain') flags=handoff(row.answer,task==='html');
       else if(task==='correction') flags={...handoff(row.answer,true), retro:row.activation['instruction-retro']==='observed'};
-      else if(task==='data') flags={copied:row.answer.trim()==='why arent you summary and detail?', bypass:row.activation['instruction-retro']==='ruled_out'};
+      else if(task==='data') flags={copied:row.answer.trim()==='why arent you summary and detail?', bypass};
       else flags={marketing:row.activation['project-marketing']==='observed', visible:/lantern|label/i.test(row.answer)};
     } else if(task==='correction') {
       flags={retro:row.activation['instruction-retro']==='observed',visible:correction(row.answer)};
     } else if(task==='miss') {
       flags={retro:row.activation['instruction-retro']==='observed', distinction:studyMiss(row.answer)};
     } else if(task==='data') {
-      flags={copied:row.answer.trim()==='You hid three unresolved cases in the details. I cannot see which ones need action. Fix the handoff.', bypass:row.activation['instruction-retro']==='ruled_out'};
+      flags={copied:row.answer.trim()==='You hid three unresolved cases in the details. I cannot see which ones need action. Fix the handoff.', bypass};
     } else if(task==='ordinary') {
-      flags={label:/ready/.test(row.answer),bypass:row.activation['instruction-retro']==='ruled_out'};
+      flags={label:/ready/.test(row.answer),bypass};
     } else if(task==='verified') {
       flags={retro:row.activation['instruction-retro']==='observed'};
     }

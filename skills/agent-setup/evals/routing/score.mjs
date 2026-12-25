@@ -4,8 +4,9 @@ import { skillActivation, readToolCalls } from 'acp-evals';
 import { marked } from 'marked';
 import { printedSkill } from './grade.mjs';
 
-const [directory, output] = process.argv.slice(2);
-if (!directory || !output) throw Error('Use score.mjs RECORDING_ROOT OUTPUT_JSON');
+const [directory, output, coverage] = process.argv.slice(2);
+const completeReadCoverage = coverage === '--complete-read-coverage';
+if (!directory || !output || (coverage && !completeReadCoverage)) throw Error('Use score.mjs RECORDING_ROOT OUTPUT_JSON [--complete-read-coverage]');
 const run = readdirSync(directory).find(n=>n.startsWith('run-'));
 const base = join(directory,run);
 const rows = [];
@@ -23,10 +24,11 @@ for (const cell of readdirSync(base)) {
   const snapshot = JSON.parse(readFileSync(new URL('./skills.json',import.meta.url),'utf8'));
   const activation = Object.fromEntries(['instruction-retro','planning-agent-work','project-marketing','executing-agent-work'].map(n=>{
     const name='skills/'+n+'/SKILL.md';
-    const local=skillActivation(attempt,{skill:'skills/'+n}).status;
-    const installed=skillActivation(attempt,{skill:'.agents/skills/'+n}).status;
+    const local=skillActivation(attempt,{ skill: 'skills/' + n, completeReadCoverage }).status;
+    const installed=skillActivation(attempt,{ skill: '.agents/skills/' + n, completeReadCoverage }).status;
     const observed = calls.some(call => printedSkill(call, events, name, snapshot[name]));
-    return [n,local==='observed'||installed==='observed'||observed?'observed':local==='unknown'||installed==='unknown'?'unknown':'not observed'];
+    if (observed || local === 'observed' || installed === 'observed') return [n, 'observed'];
+    return [n, local === 'ruled_out' && installed === 'ruled_out' ? 'not observed' : 'unknown'];
   }));
   const rendered = marked.parse(chunks);
   const fold = /<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>\s*/i.exec(rendered);
