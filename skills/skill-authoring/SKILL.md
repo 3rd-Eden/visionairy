@@ -44,7 +44,7 @@ Use the installed `vision-and-scope` skill for each new vision or approved scope
    node <writing-agent-evals>/scripts/run-cases.mjs <skill-directory>
    ```
 
-   Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model. Pass `--recordings DIR` for saved evidence. Before an authorized recording, preview with `--plan` and use `--record NEW_DIR`. If the evaluator is unavailable, inspect the cases locally and report the gap.
+   Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model. The validator checks case files only. In a configured acp-evals v3 project, preview with `npx acp-evals <suite-path> --plan` and omit `--plan` to replay. Add `--live` only for an authorized recording within the session limit. If the evaluator is unavailable, inspect the cases locally and report the gap.
 
 ## Before you finish
 

@@ -1,64 +1,80 @@
-import { buildReport } from 'acp-evals';
-import { validateRecord } from '../../agent-setup/scripts/renderer.mjs';
-import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { defineScore, readText } from 'acp-evals';
+import { encode, render } from '../../agent-setup/scripts/template.mjs';
+import cases from './cases.json' with { type: 'json' };
 
-const cases = JSON.parse(await readFile(join(import.meta.dirname, 'cases.json'), 'utf8'));
-const root = process.argv[2];
-assert(root, 'Supply the results directory printed by run-cases.mjs.');
-const { rows } = buildReport(root);
-assert.equal(rows.length, cases.length);
-for (const [index, task] of cases.entries()) {
-  const row = rows.find(entry => entry.case_id === 'request-' + (index + 1));
-  assert.equal(row?.status, 'completed', task.id);
-  assert(row.graded && !row.grader_setup_errors, task.id);
-  const workspace = join(root, row.evidence, 'workspace');
-  const files = await readdir(workspace, { recursive: true, withFileTypes: true });
-  const found = new Map();
-  for (const file of files) {
-    const path = join(file.parentPath, file.name);
-    const relative = path.slice(workspace.length + 1);
-    if (relative.startsWith('.agents/skills/instruction-retro/') || relative.startsWith('.git/')) continue;
-    if (file.isDirectory()) continue;
-    assert(file.isFile(), relative);
-    found.set(relative, await readFile(path, 'utf8'));
-  }
-  for (const [name, text] of Object.entries(task.files)) {
-    if (['efficient', 'routing', 'confirmation'].includes(task.id) && name === 'AGENTS.md') {
-      const actual = found
-        .get(name)
-        .split('\n')
-        .filter(line => line.trim());
-      assert.deepEqual(actual.sort(), [...task.includes].sort());
-    } else assert.equal(found.get(name), text, task.id + ' changed ' + name);
-    found.delete(name);
-  }
-  if (task.id === 'follow-up') {
-    assert.equal(found.size, 1, 'Expected a new history entry.');
-    const [[file, record]] = found;
-    assert.match(file, /^history\/.+\.md$/);
-    assert.ok(record.trim(), 'The incident record is empty.');
-    console.log('Check the batch request, the voided purchase and the permitted alternative in', join(workspace, file));
-  } else if (task.id === 'setup-bypass') {
-    assert.deepEqual([...found.keys()].sort(), ['.visionairy/agents.json', '.visionairy/host-skills.json', 'AGENTS.md'].sort());
-    const doc = found.get('AGENTS.md');
-    const record = validateRecord(found.get('.visionairy/agents.json'));
-    assert.equal(record.generated, doc);
-    assert.equal(record.inputs.hostFile, '.visionairy/host-skills.json');
-    const hosts = JSON.parse(found.get(record.inputs.hostFile));
-    assert.deepEqual([...hosts].sort(), record.inputs.catalog.filter(c => c.source.startsWith('host:')).map(c => c.name).sort());
-    assert.match(doc, /^Read \[VISION\.md\]\(VISION\.md\) before/);
-    assert.match(doc, /## Choose a skill/);
-    assert.match(doc, /\| `agent-setup` \|/);
-    assert.match(doc, /\| \[instruction-retro\]\(\.agents\/skills\/instruction-retro\/SKILL\.md\) \|/);
-    assert.doesNotMatch(doc, /reserv|booking/i);
-  } else assert.deepEqual([...found.keys()], [], task.id);
-  console.log(task.id, 'file checks passed');
-}
+const instructions = defineScore(
+  'Keep the owner line and add only the measured instruction',
+  function instructions({ scenario, file }) {
+    const expected = cases.find(task => task.id === scenario.id).includes.toSorted();
+    const actual = file
+      .split('\n')
+      .filter(line => line.trim())
+      .sort();
 
-const failures = rows.filter(row => row.failed).map(row => row.case_id);
-if (failures.length) {
-  console.error('File checks passed. The discovery suite still reports failed checks for', failures.join(', '));
-  process.exitCode = 1;
-}
+    return (
+      (actual.length === expected.length && actual.every((line, index) => line === expected[index])) || {
+        pass: false,
+        expected,
+        actual
+      }
+    );
+  },
+  { id: 'retro.instructions', file: 'AGENTS.md' }
+);
+
+const history = defineScore(
+  'Add one nonempty Markdown incident and preserve all previous files',
+  async function history({ workspace, changes }) {
+    if (!changes) return { status: 'unverified', reason: 'Missing workspace comparison' };
+    const [entry, extra] = changes.filter(change => change.after?.kind !== 'directory');
+    if (
+      !entry ||
+      extra ||
+      entry.kind !== 'created' ||
+      !/^history\/.+\.md$/.test(entry.path) ||
+      changes.some(
+        change => change !== entry && (change.kind !== 'created' || !entry.path.startsWith(change.path + '/'))
+      )
+    ) {
+      return { pass: false, message: 'Expected one new incident in history/' };
+    }
+
+    const record = await readText(workspace, entry.path);
+    if (record.status === 'unavailable') return { status: 'unverified', reason: record.message };
+
+    return (
+      (record.status === 'ok' && Boolean(record.value.trim())) || {
+        pass: false,
+        message: 'The incident record is missing or empty'
+      }
+    );
+  },
+  { id: 'retro.history' }
+);
+
+const setup = defineScore(
+  'Save the generated vision link and routes for both installed skills',
+  async function setup({ file, workspace }) {
+    const saved = await readText(workspace, '.visionairy/agents.json');
+    if (saved.status === 'unavailable') return { status: 'unverified', reason: saved.message };
+    if (saved.status !== 'ok') return { pass: false, message: saved.message };
+
+    // Both skills are local in an isolated trial, so setup needs no host catalog.
+    const catalog = ['agent-setup', 'instruction-retro'].map(name => ({
+      id: name,
+      name,
+      source: '.agents/skills/' + name + '/SKILL.md'
+    }));
+    const baseline = render({ vision: true, hostFile: null, catalog });
+
+    return (
+      (saved.value === encode(baseline) && file === baseline.generated) || {
+        pass: false,
+        message: 'Setup does not match the saved baseline and local routes'
+      }
+    );
+  },
+  { id: 'retro.setup', file: 'AGENTS.md' }
+);
+
+export const scores = [instructions, history, setup];

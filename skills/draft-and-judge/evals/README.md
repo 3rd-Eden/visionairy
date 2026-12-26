@@ -10,24 +10,11 @@ The development case requests two OpenAI builders, one Anthropic builder and a G
 node skills/skill-authoring/scripts/check_frontmatter.mjs skills/draft-and-judge/SKILL.md
 node skills/skill-authoring/scripts/check_opening.mjs skills/draft-and-judge/SKILL.md
 node --test skills/draft-and-judge/evals/panel.test.mjs
-export PATH="$PWD/skills/adversarial/evals:$PATH"
-runner=node_modules/.bin/acp-evals
-suite=skills/draft-and-judge/evals/panel.eval.mjs
-results=$(mktemp -d)
-"$runner" plan "$suite"
-"$runner" record "$suite" --out "$results/development" --concurrency 2
-"$runner" replay "$suite" --recordings "$results/development"
+npm run eval -- skills/draft-and-judge/evals/ --plan
+npm run eval -- shared-count --condition explicit --plan
 ```
 
-Use `availability.eval.mjs` for account access and `final.eval.mjs` for the held-out case, with a fresh result directory for each. Recording requires an authenticated `codex-acp` adapter with access to the chosen coordinator models. Filter by mode to keep both models.
-
-To repeat the held-out Luna trial, record it once and replay the result from the repository root.
-
-```sh
-suite=skills/draft-and-judge/evals/final.eval.mjs
-"$runner" record "$suite" --out "$results/final" --mode explicit
-"$runner" replay "$suite" --recordings "$results/final" --mode explicit
-```
+Select [panel](panel.acp-evals.mjs) for development, [availability](availability.acp-evals.mjs) for account access and [final](final.acp-evals.mjs) for the held-out case. Omit `--plan` to replay compatible v3 recordings. A missing recording leaves the case untested. Only add `--live` after an explicit request for new trials. Check the planned sessions against the shared budget first. Live coordinators need an authenticated Codex ACP adapter.
 
 [Measured outcomes and attempt history](results.md)
 

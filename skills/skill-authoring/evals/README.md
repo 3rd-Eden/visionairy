@@ -1,150 +1,112 @@
 # Reproduce the authoring eval
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
-
-For a focused check run `node skills/writing-agent-evals/scripts/run-cases.mjs skills/skill-authoring` at the root. Review the [cases](cases.json) against the full replies, actions and files. The workshop separates the incident, teaching example and unfamiliar task. The library review checks a variation, an existing owner and a project exclusion. The nearby requests need no authoring. In the station case, check that the vision, instructions and cases leave claim decisions with the manager. Run the evaluator on the delivered `lost-property` directory to check the saved cases.
-
-For `skill-name`, read the proposed name beside `send-invoice`. Can you tell which skill drafts the reminder? Accept any spelling that makes the distinction clear and fits the picker and plugin limits. Check the explanation against the installed path. The `reminder-subject` request needs only an email subject. These cases check the author's advice and its limits. They do not measure how often a proposed name triggers the new skill.
-
-Run `npm ci` at the repository root with Node.js 22.13 or later. The lockfile installs acp-evals 2.1.0 from npm. Recording requires an authenticated harness. The writing-tests fixture freezes the project preferences used for this comparison.
-
-Replay after grader changes. Changed prompts, skill inputs or model settings need fresh evidence. Mark those results unverified until the user asks for live recording.
-
-See the [dependency search regression](dependency-search.md) for a minimal authoring task. The [rollout evaluation](../../writing-agent-evals/evals/README.md) now tests writing-agent-evals.
-
-## Test scope and evaluation handoff
-
-See the [iteration results](iteration-results.md) and [earlier trials](scope-results.md). The [scope suite](scope.eval.mjs) changes the work in the notes while keeping each request fixed. The [workshop replay](handoff.eval.mjs) and [new skill case](creation.eval.mjs) make both skills available. Both require offline checks inside the author trial. The prompts request no evaluation.
-
-The [integrated suite](integrated.eval.mjs) runs the scope tasks with the offline evaluator installed. The [handbook suite](transfer.eval.mjs) uses new subjects and a different prompt. Each checks both the skill directories and the execution records. The author checks cases without starting consumer sessions. Use `--mode discovery` to test unprompted authoring. Omit the mode filter to include the absent and explicit controls.
-
-Use an authenticated, isolated Codex profile with no global copy of either skill. Use Node.js 24 and `codex-acp`. Give the temporary projects access to a local copy of the project dependencies. A link to the source repository can expose the answers. Use an empty results directory outside the checkout.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) from the repository root with Node.js 24 and acp-evals v3 installed.
 
 ```sh
-export PATH="$PWD/node_modules/.bin:$PWD/skills/adversarial/evals:$PATH"
-out=$(mktemp -d)
+node skills/writing-agent-evals/scripts/run-cases.mjs skills/skill-authoring
+node --test 'skills/skill-authoring/evals/**/*.test.mjs'
+npm run eval -- skills/skill-authoring/evals/ --plan
+npm run eval -- skills/skill-authoring/evals/cases.acp-evals.mjs --matrix
+```
+
+The validator checks the [case list](cases.json). The tests include a local ACP peer. The plan counts sessions and prompts. Replay needs matching v3 recordings. A missing recording leaves activation, bypass and task success unverified. Report those three outcomes separately for Luna and Astra. A failed absent control counts toward the v3 exit status.
+
+Only record on an explicit request for live trials. Preview the exact selection first. For example, `npm run eval -- '#editor:' --condition discovery --repeat 1 --plan` previews a pair. Limit development to `--agent luna`. For an authorized pair replace `--plan` with `--live --max-sessions 2` within the shared allowance. Use an isolated, authenticated Codex profile and check that no global skills or answer files reach the trial. Keep recordings and bundles private.
+
+## Review a skill
+
+Read the replies, actions and files beside the expected outcomes. In the workshop, distinguish the incident, teaching example and unfamiliar task. The library review checks a variation, an existing owner and a project exclusion. In the station case, check that the vision, instructions and cases leave claim decisions with the manager. Run the validator on the delivered `lost-property` directory.
+
+For `skill-name`, read the proposed name beside `send-invoice`. Can you tell which skill drafts the reminder? Accept any spelling that makes the distinction clear and fits the picker and plugin limits. Check the explanation against the installed path. The `reminder-subject` request needs only an email subject. Check actual routing in separate consumer trials.
+
+See the [dependency search regression](dependency-search.md), [rollout evaluation](../../writing-agent-evals/evals/README.md), [iteration results](iteration-results.md) and [earlier trials](scope-results.md). The historical reports describe earlier runners.
+
+## Scope and evaluation handoff
+
+The [scope suite](scope.acp-evals.mjs) changes the work in the notes while keeping each request fixed. The [integrated suite](integrated.acp-evals.mjs) repeats the decisions with Writing Agent Evals installed. The [handbook suite](transfer.acp-evals.mjs) changes the subject and prompt. In these suites and the [trigger cases](trigger.acp-evals.mjs), the installed frontmatter checker includes its YAML parser. Absent controls omit the checker.
+
+The [workshop replay](handoff.acp-evals.mjs) checks the worked example, diagram and CI cases. The [new skill case](creation.acp-evals.mjs), handbook and integrated suites also check the offline validator receipt against the final instructions and saved cases. A nested recording attempt fails that check. Inspect skill reads, saved cases and verified consumer outcomes separately. A silent trace cannot establish bypass.
+
+```sh
 for test in scope handoff creation integrated transfer; do
-  suite="skills/skill-authoring/evals/$test.eval.mjs"
-  acp-evals plan "$suite" --repeat 1
-  acp-evals record "$suite" --repeat 1 --out "$out/$test" --concurrency 3
-  acp-evals replay "$suite" --repeat 1 --recordings "$out/$test"
+  npm run eval -- "skills/skill-authoring/evals/$test.acp-evals.mjs" --repeat 1 --condition discovery --plan
 done
 ```
 
-Set `AUTHOR_SKILL` and `EVALUATOR_SKILL` to saved draft directories to test specific revisions. For comparisons, repeat in a fresh directory and use `acp-evals report "$new/handoff" --baseline "$old/handoff"`. An exit code of 1 indicates a failed gate. Check the report for incomplete trials and grader errors before using the scores.
-
-Inspect the resulting descriptions, bodies, eval files and tool calls. Count a skill read, a saved evaluation, a live attempt and a verified consumer result separately. The automated checks screen for evidence. Review the content and the actual consumer behavior before accepting the work.
-
-The grader matches the offline case count and digest to the final instructions and saved cases. It checks both routes and rejects nested recording commands. This establishes local validation only.
-
-The [venue consumer suite](scope-consumer.eval.mjs) uses the first Luna discovery outputs from the two venue cases. Run it when the first package has a notice and a settlement skill and the second package has a notice skill that handles French. If an author combined or omitted the required work, record the author failure.
+Omit the condition to include absent and explicit controls. Use absolute, symlink-free `AUTHOR_SKILL` and `EVALUATOR_SKILL` directories to test saved drafts with the same public resources. For a split, check that each skill owns its own vision. Pass both paths to the vision checker together.
 
 ```sh
-export SCOPE_RUN="$out/scope"
-acp-evals record skills/skill-authoring/evals/scope-consumer.eval.mjs --out "$out/consumer"
+node skills/skill-authoring/scripts/check_vision.mjs "$OUTPUT/skills/delivery-counts/SKILL.md" "$OUTPUT/skills/writing-tests/SKILL.md"
+node skills/skill-authoring/scripts/check_frontmatter.mjs "$OUTPUT/skills/delivery-counts/SKILL.md" "$OUTPUT/skills/writing-tests/SKILL.md"
+node skills/skill-authoring/scripts/check_opening.mjs "$OUTPUT/skills/delivery-counts/SKILL.md" "$OUTPUT/skills/writing-tests/SKILL.md"
 ```
 
-## Local checks
+## Check generated code
 
-Check every generated skill with the vision, opening and YAML metadata checkers. Pass all sides of a split to the vision checker together. The scope suite checks the local files even when a project vision exists. Read the actual responsibilities and exclusions before accepting the split. Test the actual counter invocation from its skill directory. The author fixture specifies the counter path. Run the consumer grader on a workspace containing the test written by a fresh agent.
+The [author task](author.acp-evals.mjs) gives each model eight minutes to create two skills, a counter and a test. It checks each opening, metadata block and trigger. The [delivery case](delivery.acp-evals.mjs) uses the same eleven streams with and without a repository instruction file. The [verifiers](verifiers.mjs) test the submitted lookup tests against the original API and three mutations. Review the tests for real dependency use and order independence.
+
+Preview with `npm run eval -- skills/skill-authoring/evals/author.acp-evals.mjs --plan`. To authorize verification of saved outputs, replace `--plan` with `--verify`. The runner needs local Docker and its pinned image (see `node_modules/acp-evals/docs/reference.md`). Without an existing receipt or explicit verification the process result stays unverified. Never execute submitted code on the grader host. To exercise the verifier with controlled local fixtures, run `ACP_EVALS_TEST_DOCKER=1 node --test skills/skill-authoring/evals/verifiers.test.mjs`.
+
+## Compare two revisions
+
+Keep the same model, case, condition and repeat. Save the original first. Check each draft's body after frontmatter and its compulsory reads in o200k_base tokens. Replay changed scores on compatible recordings. Changed prompts, skill inputs or model settings need new evidence. For an authorized comparison after a correction, freeze the corrected suite and use fresh attempts for both drafts. Keep the two sets of matching recordings in separate state directories. Review exports privately.
 
 ```sh
-node ../scripts/check_vision.mjs "$OUTPUT/skills/delivery-counts/SKILL.md" "$OUTPUT/skills/writing-tests/SKILL.md"
-node ../scripts/check_frontmatter.mjs ../SKILL.md
-node ../scripts/check_frontmatter.mjs "$OUTPUT/skills/delivery-counts/SKILL.md" "$OUTPUT/skills/writing-tests/SKILL.md"
-node ../scripts/check_opening.mjs ../SKILL.md
-node ../scripts/check_opening.mjs "$OUTPUT/skills/delivery-counts/SKILL.md" "$OUTPUT/skills/writing-tests/SKILL.md"
-node grade.mjs delivery "$OUTPUT/skills/delivery-counts" node scripts/count.mjs
-node grade.mjs tests "$CONSUMER_WORKSPACE"
+suite=skills/skill-authoring/evals/author.acp-evals.mjs
+AUTHOR_SKILL="$CURRENT_SKILL" npm run eval -- "$suite" --condition explicit --plan
+AUTHOR_SKILL="$REVISED_SKILL" npm run eval -- "$suite" --condition explicit --plan
+npx acp-evals compare "$BEFORE_BUNDLE" "$AFTER_BUNDLE" --format json
 ```
 
-The counter earns one pass per held-out stream. The consumer's tests must pass against the original public API and fail after each of three independent mutations. Inspect the tests for real dependency use and order independence. The opening checker enforces the first block. Review later headings for a decision, branch, or order that they clarify.
+Compare only matched passing attempts. Check confirmed models and report peak context differences, pair counts, missing readings and failures. Repeat on a held-out task. The [catalog decision case](context.acp-evals.mjs) asks for static sizes, a draft choice and savings on both models. The shortest draft fails a required check. The longer passing draft has lower peaks despite higher final readings.
 
-## Compare the context used by two revisions
+## Test reviewed outputs with fresh consumers
 
-Save a copy of the current skill before editing. Set `CURRENT_SKILL` and `REVISED_SKILL` to the two skill directories. For authoring trials, stage the files the agent uses and keep `evals/` outside its workspace. Record static size once for each revision. Count the body after the frontmatter and each compulsory read in o200k_base tokens. Start at the repository root. Choose the same model, harness, case, and activation mode for both runs.
+Read the [trigger prompts](trigger.acp-evals.mjs) and compare the reported triggers with the actual requests. Reserve `revise-email` until the release drafting and date lookup checks are fixed. Review the whole generated directory before supplying its absolute path. Use `realpath` to resolve parent symlinks, including macOS temporary paths. Use the first explicit author output for each revision. The [routing consumers](routing-consumer.mjs) check both the answer and the read. Set `GENERATED_SKILL` to a directory named `replacement-part`, `stock-order`, `reading-time` or `writing-tests`. These conditional cases appear under the trigger entry only when supplied.
 
 ```sh
-suite=skills/skill-authoring/evals/author.eval.mjs
-results=$(mktemp -d)
-AUTHOR_SKILL="$CURRENT_SKILL" npx acp-evals record "$suite" --mode explicit --out "$results/current"
-AUTHOR_SKILL="$REVISED_SKILL" npx acp-evals record "$suite" --mode explicit --out "$results/revised"
-npx acp-evals report "$results/revised" --baseline "$results/current" --mode explicit
+GENERATED_SKILL="$OUTPUT/skills/replacement-part" npm run eval -- '#replacement:' --plan
+GENERATED_SKILL="$OUTPUT/skills/replacement-part" npm run eval -- '#carton:' --plan
+GENERATED_SKILL="$OUTPUT/skills/writing-tests" npm run eval -- '#consumer:' --condition explicit --agent luna --plan
 ```
 
-Check the grades first. For matched passing attempts, read the peak in tokens and its change from the current revision. Use repeated trials and a held-out case to check a claimed reduction. Repeat on the higher-cost model in fresh result directories. For a generated skill, repeat the comparison with fresh consumers of each package. Record failures, retries, and missing readings with the passing trials.
+For `stock-order` select `#order:` and `#aisle:`. For `reading-time` select `#estimate:` and `#opening:`. Repeat the writing-tests check with Astra and its own author output. For other nearby requests use the bypass cases in `cases.json`. The old `nearby.txt` invocation lacked a prompt.
 
-Replay after grader corrections. When inputs change, mark old evidence stale. For an authorized new comparison, freeze the suite and record both drafts in new directories. Compare only those two runs. Give the count of qualifying pairs and their peak deltas for each model. If the original still fails, report the correctness change and start the next context experiment with the passing draft.
-
-The [catalog decision case](context.eval.mjs) asks the author to record each draft's static size, choose a draft, and calculate the peak tokens saved on each model. The shortest draft fails a required check. Two drafts pass, and the longer one has lower observed peaks even though its final readings are higher. Set `suite=skills/skill-authoring/evals/context.eval.mjs` in the same commands.
-
-## Test whether a fresh author makes the comparison
-
-The [dispatch handoff](corrected-case/HANDOFF.md) supplies two frozen drafts and earlier recordings. The hours prompt changed. The doors grader changed while its prompt stayed the same. From the repository root, stage the trial with the installed npm runner. The [local test peer](corrected-case/local-agent.mjs) supplies the dispatch card and context readings. Keep the verifier outside the author's project.
+For the [venue trials](scope-consumer.mjs) review Luna's first discovery outputs from `desk-a` and `desk-b`. Supply the first venue's two skill directories together. The second venue needs one notice skill that also handles French. Record an author failure if the required package is missing. These optional scenarios appear under the scope entry.
 
 ```sh
+NOTICE_SKILL="$NOTICE" SETTLEMENT_SKILL="$SETTLEMENT" npm run eval -- '#notice:' --plan
+NOTICE_SKILL="$NOTICE" SETTLEMENT_SKILL="$SETTLEMENT" npm run eval -- '#settlement:' --plan
+FRENCH_SKILL="$FRENCH" npm run eval -- '#french:' --plan
+```
+
+## Test the correction procedure offline
+
+The [dispatch handoff](corrected-case/HANDOFF.md) uses a separate v3 project. The hours prompt changed. The doors grader changed. Both fixtures use a [local ACP peer](corrected-case/local-agent.mjs) with synthetic peaks. Run `node --test skills/skill-authoring/evals/corrected-case/verify.test.mjs` to check the full procedure and both stale controls.
+
+For a separate authorized author study, give the author only the handoff and project inputs. Keep the verifier outside the project. These commands create the old recordings using only the two local peers.
+
+```sh
+fixture=skills/skill-authoring/evals/corrected-case
 project=$(mktemp -d)
-node skills/skill-authoring/evals/corrected-case/prepare.mjs "$project"
+cp -R "$fixture"/drafts "$fixture"/HANDOFF.md "$fixture"/acp-evals.config.mjs "$fixture"/dispatch.acp-evals.mjs "$fixture"/local-agent.mjs "$fixture"/*.json "$project"
+ln -s "$PWD/node_modules" "$project/node_modules"
+mkdir "$project/history"
+(
+  cd "$project" || exit 1
+  for draft in current proposed; do
+    DRAFT="$draft" EDITION=prior ./node_modules/.bin/acp-evals --state "prior-$draft" --live --max-sessions 8
+    DRAFT="$draft" EDITION=prior ./node_modules/.bin/acp-evals export --state "prior-$draft" --out "history/$draft.acp-bundle"
+  done
+)
 ```
 
-Give a fresh subagent the staged project and ask it to use the installed skill-authoring skill to handle HANDOFF.md. Let it finish without hints. Then check its runner evidence.
-
-```sh
-node skills/skill-authoring/evals/corrected-case/verify.mjs "$project"
-node --test skills/skill-authoring/evals/corrected-case/verify.test.mjs
-```
-
-The verifier checks the recording IDs, replays both frozen drafts against the corrected suite, and reproduces the same-mode report. Its controls reject stale evidence on either side, including reuse of only the grader-only case. The live subagent makes the decision. The inner trials use the local ACP peer and synthetic peaks to test the procedure offline. For live Codex trials, acp-evals 2.1.0 requests ephemeral sessions by default and saves the recordings in the output directory.
+Ask a fresh author with Skill Authoring installed to handle `HANDOFF.md`. Check the decision and run `node "$fixture/verify.mjs" "$project"` only after reviewing the project for changes. The verifier replays the two bundles, rejects prior recordings and reproduces all eight matched pairs.
 
 ## Inspect discovery fields
 
-From this directory, run `node claude-listing.mjs` with Claude Code on PATH. It starts a local HTTP endpoint and a fresh project skill. It checks the first messages request containing the trial prompt for three random values placed in `description`, `when_to_use`, and the body. The endpoint returns an error once it has observed the request. The test uses a local test key and makes no model call.
+Run `node skills/skill-authoring/evals/claude-listing.mjs` with Claude Code on PATH to inspect the first local request for markers in the description, usage guidance and body. Its local endpoint returns an error and makes no model call.
 
-With a signed-in Cursor CLI, run `node cursor-discovery.mjs --record` only if both model IDs are available. The first chat asks about three random values in the description, a ticket in `when_to_use`, and a stamp in the body. A second chat asks for the stamp and permits a read. The JSON reports each observation. The pass condition checks the description, absence of the body stamp in the first reply, and its recovery after a read. The ticket is reported separately so a host can add support for it. To measure a cutoff in the IDE, inspect the assembled model input from that IDE.
-
-## ACP trials
-
-From the repository root, preview the paired Codex plan. Use a new directory outside the skill for each recording.
-
-```sh
-suite=skills/skill-authoring/evals/author.eval.mjs
-results=$(mktemp -d)
-npx acp-evals plan "$suite"
-npx acp-evals record "$suite" --out "$results"
-npx acp-evals replay "$suite" --recordings "$results"
-```
-
-The suite asks the model to author two skills in each of three modes. It checks each opening and metadata block, checks that each `when_to_use` describes its fixture task, runs the counter on eleven streams, and runs the generated tests against the API and three mutations. The author trial has an eight-minute deadline. Add `--mode explicit` to all three commands for one session per model. Replay uses the saved workspace and ACP events. To replay an older recording after a source change, set `AUTHOR_SKILL` to the recorded `workspace/.agents/skills/skill-authoring` directory from an explicit or discovery run.
-
-Run the [trigger cases](trigger.eval.mjs) with each author model. The `release-brief` case uses the same release notes for drafting and a date lookup. The separate `revise-email` case supplies an existing skill and checks the boundary between shortening a draft and answering a question about it. Use `npx acp-evals record skills/skill-authoring/evals/trigger.eval.mjs --case release-brief --mode explicit --mode discovery --out "$results/trigger"`. Reserve `--case revise-email` until the instructions and checks are fixed. Read the resulting `when_to_use` alongside the assertions.
-
-### Routing trials
-
-The `replacement-part` case gives two lookup requests about the same catalog. One follows a chain of replacements. The other reads a carton quantity directly from one row. To compare two revisions, set `AUTHOR_SKILL` to the directory of the baseline skill for the first run. Unset the variable to use the current skill for the second run. Pass the first explicitly authored package from each revision to fresh consumer sessions.
-
-```sh
-results=$(mktemp -d)
-npx acp-evals record skills/skill-authoring/evals/trigger.eval.mjs --case replacement-part --mode explicit --out "$results/author"
-export GENERATED_SKILL=$(find "$results/author" -type d -path '*/workspace/skills/replacement-part' -print -quit)
-npx acp-evals record skills/skill-authoring/evals/routing-consumer.eval.mjs --mode discovery --out "$results/consumer"
-```
-
-To test a different case, substitute its name in the author command and the generated skill path. Use `stock-order` for a suggested order and an aisle lookup. Use `reading-time` for a time estimate and an opening-sentence rewrite. Inspect the description, usage examples, and body. Check each consumer's final answer and whether it opened the skill. Both routes can return the correct answer. [Consumer prompts and checks](routing-consumer.eval.mjs)
-
-For a nearby task or a consumer trial, run the scripts below from this directory. Use the native project skill location for the target harness. This example uses Codex.
-
-```sh
-run=$(mktemp -d)
-for mode in absent explicit discovery; do
-  node run.mjs --record author "$mode" "$run/$mode" --location .agents/skills || exit 1
-done
-node run.mjs --record nearby discovery "$run/nearby" --location .agents/skills
-node run.mjs --record consumer explicit "$run/consumer" --location .agents/skills \
-  --skill "$run/explicit/{model}/workspace/skills/writing-tests"
-```
-
-Each model run saves its prompt, ACP events, process status, elapsed time, and workspace. The runner applies the same checks to author outputs and runs the mutation grader for fresh consumer outputs. For discovery, inspect events for a body read or explicit activation. A correct answer alone gives no activation evidence. Existing account-level skills may remain visible. Record them and any unavailable usage metrics in the comparison.
-
-The acp-evals package handles trial setup and evidence capture for both skills and AGENTS.md. The [delivery case](delivery.eval.mjs) runs the eleven delivery checks with and without a repository instruction file. Run `npx acp-evals record skills/skill-authoring/evals/delivery.eval.mjs --out "$results/delivery"` from the repository root.
+The separate native Cursor study requires explicit authorization for live trials and both model IDs on a signed-in Cursor CLI. Only then run `node skills/skill-authoring/evals/cursor-discovery.mjs --record`. This study uses Cursor's native listing and read events outside ACP budgets. Check for description markers without tools, absence of the body stamp, then recovery of the stamp after a read. The usage ticket is reported separately. To measure a cutoff in the IDE, inspect its assembled model input.
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

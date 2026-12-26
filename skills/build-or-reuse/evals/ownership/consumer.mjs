@@ -43,3 +43,4 @@ for (const sku of ['sku-1', 'sku-2']) {
   await assert.rejects(fulfill({ stock }, JSON.stringify(order)), e => e === offline);
   assert.deepEqual(calls.splice(0), [['parse', fulfill.name]]);
 }
+console.log('checks complete');

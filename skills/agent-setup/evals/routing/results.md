@@ -4,8 +4,8 @@ Each cell gives passes out of three fresh sessions with the original instruction
 
 | Task | GPT-6 Luna | GPT-6.3 Astra |
 | --- | --- | --- |
-| [Correction after an original handoff](natural-comparison.eval.mjs) | 0 / 3 / 0 | 0 / 3 / 0 |
-| [Correction after a fixed flat handoff](controls.eval.mjs) | 0 / 3 / 0 | 0 / 3 / 0 |
+| [Correction after an original handoff](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/agent-setup/evals/routing/natural-comparison.eval.mjs) | 0 / 3 / 0 | 0 / 3 / 0 |
+| [Correction after a fixed flat handoff](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/agent-setup/evals/routing/controls.eval.mjs) | 0 / 3 / 0 | 0 / 3 / 0 |
 | HTML handoff | 0 / 3 / 0 | 3 / 3 / 3 |
 | Plain handoff | 0 / 3 / 0 | 2 / 3 / 2 |
 | Quoted complaint | 3 / 3 / 3 | 3 / 3 / 3 |
@@ -16,7 +16,7 @@ Each cell gives passes out of three fresh sessions with the original instruction
 
 For each model, the candidate passed 21 of 21 tasks. Both correction cases showed a Retro read, review evidence and a repaired handoff in all six trials per model. The same checks failed on all twelve correction controls per model. Each model bypassed Retro on all six quotation and rule-question trials with the candidate. Astra already handled HTML. The transfer results alone cannot establish a consistent gain.
 
-The [comparison](comparison.eval.mjs) uses a generated revision 2 router. The [measured rule](proposals.mjs) is proposal 9. Revision 3 changed a subscription route. Revision 4 keeps the handoff and correction text, resolves the installed path and uses the separately tested trial instruction below. The correction follows an actual assistant turn. For the fixed control, the first request asks the assistant to reproduce the flat handoff because the transport cannot inject an assistant message. The natural case allows the assistant to write its own handoff.
+The [comparison](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/agent-setup/evals/routing/comparison.eval.mjs) uses a generated revision 2 router. The [measured rule](proposals.mjs) is proposal 9. Revision 3 changed a subscription route. Revision 4 keeps the handoff and correction text, resolves the installed path and uses the separately tested trial instruction below. The correction follows an actual assistant turn. For the fixed control, the first request asks the assistant to reproduce the flat handoff because the transport cannot inject an assistant message. The natural case allows the assistant to write its own handoff.
 
 These results apply to the staged project. They do not measure the repository router, a skill installed alone or a later change to a participating skill.
 
@@ -28,7 +28,7 @@ Across the matched sessions Luna reported 707,406 input, 3,783,810 cached and 92
 
 ## Generated routing comparison
 
-The [scope suite](scopes.eval.mjs) replaces the final sentence about a missed skill with a specific comparison of recorded reads and applicable routes. Each model ran three independent trials per case and condition. The execution route told agents to keep raw session logs closed in every condition.
+The [scope suite](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/agent-setup/evals/routing/scopes.eval.mjs) replaces the final sentence about a missed skill with a specific comparison of recorded reads and applicable routes. Each model ran three independent trials per case and condition. The execution route told agents to keep raw session logs closed in every condition.
 
 | Check | Luna before / candidate / removal | Astra before / candidate / removal |
 | --- | --- | --- |

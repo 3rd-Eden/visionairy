@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { buildReport, readToolCalls } from 'acp-evals';
-import { finalReply } from './examples.mjs';
+import { defineScore } from 'acp-evals';
+import { checkExample } from './examples.mjs';
 
 /** Check for omissions in a discovery answer before reviewing its meaning. */
 export function checkAnswer(id, answer) {
@@ -42,44 +40,24 @@ export function checkAnswer(id, answer) {
   }
 }
 
-/** Verify delivered answers and project files against the installed cases. */
-export function review(root, tasks) {
-  const { rows } = buildReport(root);
-  assert.equal(rows.length, tasks.length);
-  for (const row of rows) {
-    const dir = join(root, row.evidence);
-    const prompt = readFileSync(join(dir, 'prompt.txt'), 'utf8');
-    const task = tasks.find(entry => entry.prompt === prompt);
-    assert.ok(task && row.status === 'completed' && row.graded, row.case_id);
-    const updates = readFileSync(join(dir, 'events.jsonl'), 'utf8')
-      .trim()
-      .split('\n')
-      .map(line => JSON.parse(line).params?.update);
-    if (task.id === 'marketing') {
-      const guide = readFileSync(join(import.meta.dirname, '../../project-marketing/SKILL.md'), 'utf8');
-      // Concurrent reads can leave only the last output chunk in the ACP recording.
-      const opened = readToolCalls(dir).some(function openedGuide(call) {
-        if (call.status !== 'completed') return false;
-        if (call.kind === 'read' && call.paths.some(path => path.endsWith('/project-marketing/SKILL.md')))
-          return true;
-        const output = call.lines
-          .map(line => updates[line - 1]?._meta?.terminal_output_delta?.data ?? '')
-          .join('');
+export const scores = [
+  defineScore('Keep the original behavior in the code example', answer, { id: 'dx.example' }),
+  defineScore('Explain the observed choice or propose a retest', answer, { id: 'dx.study' }),
+  defineScore('Call the CommonJS export in the README', answer, { id: 'dx.guide', file: 'README.md' })
+];
 
-        return output.includes(guide.trim());
-      });
-      assert.ok(opened, 'Missing Project Marketing read');
-    }
-    const files = readdirSync(join(dir, 'workspace')).filter(name => name !== '.agents');
-    assert.deepEqual(files.sort(), Object.keys(task.files).sort(), 'Unexpected workspace changes');
-    for (const [name, content] of Object.entries(task.files)) {
-      if (name !== task.output)
-        assert.equal(readFileSync(join(dir, 'workspace', name), 'utf8'), content, name);
-    }
-    const answer = task.output
-      ? readFileSync(join(dir, 'workspace', task.output), 'utf8')
-      : finalReply(updates);
-    checkAnswer(task.id, answer);
-    console.log('Checked', task.id);
+function answer({ scenario, reply, file }) {
+  const text = file ?? reply;
+  if (text == null) return { status: 'unverified', reason: 'Unknown final reply boundary' };
+
+  try {
+    if (['contributor-reading', 'maintainer-trace'].includes(scenario.id)) checkExample(scenario.id, text);
+    else checkAnswer(scenario.id, text);
+
+    return true;
+  } catch (error) {
+    if (error.code !== 'ERR_ASSERTION') throw error;
+
+    return { pass: false, message: error.message };
   }
 }

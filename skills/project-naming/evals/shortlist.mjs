@@ -1,13 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { replaySuite } from 'acp-evals';
-import { answer } from '../../adversarial/evals/review.eval.mjs';
 import { availableNames } from '../scripts/availability.mjs';
-import { suggestions, suite } from './names.eval.mjs';
-
-const read = file => JSON.parse(readFileSync(file, 'utf8'));
 
 // Two writers can give the same name different meanings. Preserve each distinct explanation.
 const key = ({ name, story }) => JSON.stringify([name, story]);
@@ -31,14 +25,17 @@ export async function screen(trials) {
 }
 
 function candidates(trials) {
-  return Array.from(Map.groupBy(trials, trial => trial.prompt), function uniqueChoices([prompt, group]) {
-    const options = new Map();
-    for (const trial of group) {
-      for (const option of trial.options ?? []) options.set(key(option), option);
-    }
+  return Array.from(
+    Map.groupBy(trials, trial => trial.prompt),
+    function uniqueChoices([prompt, group]) {
+      const options = new Map();
+      for (const trial of group) {
+        for (const option of trial.options ?? []) options.set(key(option), option);
+      }
 
-    return { prompt, options };
-  });
+      return { prompt, options };
+    }
+  );
 }
 
 /**
@@ -69,7 +66,10 @@ export function reveal(trials, votes) {
     const choices = groups.get(prompt);
     assert.ok(choices, 'Missing brief');
     assert.deepEqual(choices.map(key).sort(), [...options.keys()].sort(), 'Changed choices');
-    assert.ok(choices.every(c => [true, false, 'unsure'].includes(c.keep)), 'Incomplete review');
+    assert.ok(
+      choices.every(c => [true, false, 'unsure'].includes(c.keep)),
+      'Incomplete review'
+    );
   }
 
   return trials.map(function creditList({ prompt, options, ...trial }) {
@@ -87,7 +87,9 @@ export function reveal(trials, votes) {
  */
 export function compare(lists) {
   const counts = {};
-  for (const [id, group] of Map.groupBy(lists, list => list.model ? list.model + '/' + list.case_id : list.case_id)) {
+  for (const [id, group] of Map.groupBy(lists, list =>
+    list.model ? list.model + '/' + list.case_id : list.case_id
+  )) {
     const totals = { both: 0, skillOnly: 0, withoutOnly: 0, neither: 0, unresolved: 0 };
     for (const pair of Map.groupBy(group, list => list.repeat).values()) {
       const withSkill = pair.find(list => list.mode === 'discovery')?.kept;
@@ -105,32 +107,44 @@ export function compare(lists) {
 }
 
 /**
- * Read private drafts from selected recordings and preserve missing results.
- * @param {string} recordings Directory with ACP results.
- * @param {object} [comparison] Suite that produced the recordings.
- * @param {object} [filter] Same selection used during capture.
- * @returns {Promise<Array<object>>} Drafts for the coordinator to screen.
- * @throws {Error} If the recording cannot be replayed.
+ * Keep every selected naming trial. Only confirmed, passing drafts reach the ballot.
+ * @param {object} report Private JSON replay from acp-evals.
+ * @returns {Array<object>} Drafts and unresolved attempts for the coordinator.
  */
-export async function collect(recordings, comparison = suite, filter) {
-  const { rows } = await replaySuite(comparison, { recordings, filter });
-  const trials = [];
-  for (const row of rows) {
-    if (!row.selected) continue;
-    const { case_id, repeat, mode, evidence, status } = row;
-    const prompt = comparison.cases.find(c => c.id === case_id).prompt;
-    const result = evidence && join(recordings, evidence);
-    const complete = status === 'completed' && result && row.graded && !row.grader_setup_errors && !row.failed &&
-      read(join(result, 'run.json')).model_confirmed === row.model;
-    trials.push({ model: row.model, case_id, repeat, mode, prompt, status, evidence, options: complete ? suggestions(answer(result)) : null });
-  }
+export function collect(report) {
+  return report.trials.map(function list({
+    agent,
+    scenario,
+    repeat,
+    condition,
+    scores,
+    status,
+    recordingId
+  }) {
+    const drafts = scores.find(score => score.id === 'naming.drafts');
+    assert.ok(drafts, 'Select only the private drafts comparison');
+    const complete =
+      status === 'passed' &&
+      recordingId &&
+      drafts.status === 'passed' &&
+      agent.confirmedModel === agent.model;
 
-  return trials;
+    return {
+      model: agent.model,
+      case_id: scenario.id,
+      repeat,
+      mode: condition,
+      prompt: scenario.prompt,
+      status,
+      recordingId,
+      options: complete ? drafts.metadata.options : null
+    };
+  });
 }
 
 if (import.meta.main) {
-  const [recordings, review] = process.argv.slice(2);
-  const trials = await screen(await collect(recordings));
-  const lists = review && reveal(trials, read(review));
+  const [report, review] = process.argv.slice(2);
+  const trials = await screen(collect(JSON.parse(readFileSync(report, 'utf8'))));
+  const lists = review && reveal(trials, JSON.parse(readFileSync(review, 'utf8')));
   console.log(JSON.stringify(lists ? { counts: compare(lists), lists } : ballot(trials), null, 2));
 }

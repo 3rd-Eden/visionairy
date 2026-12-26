@@ -40,6 +40,8 @@ Ask the teammate what the artifact will do. Save the prediction before running i
 
 ## Reuse a project runner
 
-No runner is required. With an existing acp-evals 2.1.0 suite, use plain tasks with `modes: ['absent']`. Map one draft per opaque case ID to `README.md` in `fixtures`. Omit skill instructions. Keep checks in the evaluator. Do not stage this skill with participants.
+No runner is required. In a trusted acp-evals v3 project, use an `instructions` suite with `conditions: ['absent']` on each scenario for a README-only comparison. Map one draft per opaque case ID to `README.md` in `fixtures`. Use a source path for a file or `{ text }` for literal content. Keep this skill, the checks and the version key outside participant workspaces. Confirm the staged files in the plan.
 
-In this repository use the root `npm run eval --` wrapper for `plan`, `record` into a fresh output directory and `replay`. Check the plan and active model. The wrapper isolates the Codex profile. Verify workspace and tool access separately. Inspect `events.jsonl`, `run.json`, the prompt and the final workspace. Match the case IDs with the private key after review. Replay checks old evidence. Report new drafts as untested until a live comparison is requested. For suite construction, trace analysis or judge validation, use writing-agent-evals.
+Set `suite` to the study’s `*.acp-evals.mjs` path. Run `npx acp-evals "$suite" --plan` or, from the Visionairy root, `npm run eval -- "$suite" --plan`. Remove `--plan` to replay matching v3 recordings. Check the agent, condition, repeat and session limit. Visionairy uses an isolated Codex profile. Verify workspace and tool access separately. The installed routing study tests the agent’s choice of skill. Keep it separate from a developer’s use of a README.
+
+Use the score context to inspect prompts, turns, calls, activity and the final workspace. Match case IDs to the private key after review. Report new drafts as untested until compatible evidence exists. Only add `--live` for an explicitly requested recording within the shared allowance. For suite construction, trace analysis or judge validation, use writing-agent-evals.

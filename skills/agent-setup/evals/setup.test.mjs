@@ -8,17 +8,21 @@ import { tmpdir } from 'node:os';
 const skills = join(import.meta.dirname, '../..');
 const attention = JSON.parse(await readFile(join(import.meta.dirname, 'attention.json')));
 const disclosure = JSON.parse(await readFile(join(import.meta.dirname, 'disclosure.json')));
-const source = join(skills, 'agent-setup/scripts/setup.mjs');
+const scripts = join(skills, 'agent-setup/scripts');
 
 async function project(t) {
   const root = await mkdtemp(join(tmpdir(), 'first-visit-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const cwd = join(root, 'project');
   const folder = join(cwd, '.agents/skills');
-  const script = join(folder, 'agent-setup/scripts/setup.mjs');
-  await mkdir(join(folder, 'agent-setup/scripts'), { recursive: true });
-  await copyFile(source, script);
-  for (const name of ['renderer.mjs', 'maintenance.mjs']) await copyFile(join(skills, 'agent-setup/scripts', name), join(folder, 'agent-setup/scripts', name));
+  const installed = join(folder, 'agent-setup/scripts');
+  const script = join(installed, 'setup.mjs');
+  await mkdir(installed, { recursive: true });
+  await Promise.all(
+    ['setup.mjs', 'renderer.mjs', 'template.mjs', 'maintenance.mjs'].map(name =>
+      copyFile(join(scripts, name), join(installed, name))
+    )
+  );
 
   return {
     cwd, folder, root,

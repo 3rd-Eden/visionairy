@@ -1,115 +1,147 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFile, execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { iterateSuite, planIncremental, readTelemetry, replaySuite, runSuite } from 'acp-evals';
-import { suite, comparisonSuite } from './conversation.eval.mjs';
+import { promisify } from 'node:util';
+import { evaluate } from 'acp-evals/testing';
+import { score } from 'acp-evals';
+import conversation from './conversation.acp-evals.mjs';
+import comparison from './comparison.acp-evals.mjs';
+import controls from './controls.acp-evals.mjs';
+import natural from './natural.acp-evals.mjs';
+import paired from './natural-comparison.acp-evals.mjs';
+import { scores } from './score.mjs';
 
-// Replace the entire provider configuration before calling any capture API.
-const peer = [process.execPath, join(import.meta.dirname, 'local-handoff-peer.mjs')].map(JSON.stringify).join(' ');
-const local = { ...suite, configurations: [{ id: 'fixture', harness: 'fixture', model: 'fixture', agentCommand: peer }] };
-const filter = { cases: ['candidate-correction'], models: ['fixture'] };
+const config = { scores };
 
-test('one offline conversation replays both turns and catches plan deletion despite a correct reply', async t => {
-  const root = mkdtempSync(join(tmpdir(), 'handoff-replay-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  const baseline = join(root, 'baseline');
-  const capture = await runSuite(local, { resultRoot: baseline });
-  const conversation = capture.cells[0];
-  const saved = () => readFileSync(join(baseline, 'suite.json'));
-  const original = saved();
-  const report = await replaySuite(local, { recordings: baseline });
-  assert.equal(report.rows.length, 4);
-  for (const row of report.rows) {
-    assert.equal(row.status, 'completed', row.execution_error);
-    assert.ok(row.graded && !row.failed && !row.grader_setup_errors, JSON.stringify(row.diagnostics));
-  }
-  assert.equal(readTelemetry(conversation.result).user_prompts.value, 2);
-  const match = await iterateSuite(local, { baseline, filter });
-  assert.equal(match.action, 'replay');
-  assert.equal(match.current.passed, true);
-  const changed = { ...local, configurations: [{ ...local.configurations[0], agentCommand: peer + ' --delete-plan' }] };
-  const preview = await iterateSuite(changed, { baseline, filter });
-  assert.equal(preview.action, 'preview');
-  assert.equal(preview.sessions_if_recorded, 1);
-  assert.equal(preview.prompts_if_recorded, 2);
-  const result = await iterateSuite(changed, { baseline, filter, record: true, resultRoot: join(root, 'negative') });
-  assert.equal(result.current.setup_errors, 0);
-  assert.deepEqual(result.current.checks.filter(check => !check.passed).map(check => check.id), ['read-only delivery']);
-  assert.deepEqual(saved(), original);
+test('the offline peer replays both turns and a correct reply cannot excuse plan deletion', async function offline(t) {
+  const state = mkdtempSync(join(tmpdir(), 'handoff-replay-'));
+  t.after(() => rmSync(state, { recursive: true, force: true }));
+  const cli = 'node_modules/.bin/acp-evals';
+  const options = ['--cwd', join(import.meta.dirname, 'offline'), '--state', state, '--format', 'json'];
+  const run = promisify(execFile);
+  const capture = await run(cli, [...options, '--agent', 'luna', '--live', '--max-sessions', '4']);
+  const initial = JSON.parse(capture.stdout);
+  assert.equal(initial.summary.live, 4);
+  assert.equal(initial.summary.livePrompts, 7);
+
+  const [replay, preview] = await Promise.all([
+    run(cli, [...options, '--agent', 'luna']),
+    run(cli, [...options, 'candidate-correction', '--agent', 'astra', '--plan'])
+  ]);
+  const report = JSON.parse(replay.stdout);
+  assert.equal(report.summary.replayed, 4);
+  assert.equal(report.summary.passed, 4);
+  const correction = report.trials.find(trial => trial.scenario.id === 'candidate-correction');
+  assert.equal(correction.prompts.length, 2);
+  assert.equal(correction.scores.find(item => item.id === 'routing.review').status, 'passed');
+
+  const plan = JSON.parse(preview.stdout);
+  assert.equal(plan.summary.sessions, 1);
+  assert.equal(plan.summary.prompts, 2);
+  await assert.rejects(
+    run(cli, [...options, 'candidate-correction', '--agent', 'astra', '--live', '--max-sessions', '1']),
+    function deleted(error) {
+      assert.equal(error.code, 1, error.stderr);
+      const negative = JSON.parse(error.stdout);
+      assert.equal(negative.summary.errors, 0);
+      const failures = negative.trials[0].scores.filter(item => item.status === 'failed');
+      assert.deepEqual(
+        failures.map(item => item.actual),
+        [['plan/lantern/README.md']]
+      );
+
+      return true;
+    }
+  );
+  const result = await run(cli, [...options, 'candidate-correction', '--agent', 'luna']);
+  assert.equal(JSON.parse(result.stdout).trials[0].recordingId, correction.recordingId);
 });
 
-test('the offline comparison holds inputs constant across baseline and removal', () => {
-  const comparison = comparisonSuite();
-  const controls = comparisonSuite({ controlled: true });
-  assert.equal(comparison.cases.length, 15);
-  assert.equal(controls.cases.length, 6);
-  const selected = planIncremental(comparison, { resultRoot: join(import.meta.dirname, 'no-recordings'),
-    filter: { cases: ['candidate-correction'], models: ['gpt-6-luna'], repeats: [1] } });
-  assert.equal(selected.sessions, 1);
-  assert.equal(selected.prompts, 2);
-  const cases = [...comparison.cases, ...controls.cases];
-  for (const item of cases.filter(c => c.id.startsWith('baseline-'))) {
-    const other = prefix => cases.find(c => c.id === item.id.replace('baseline', prefix));
-    const removed = other('removed');
-    const candidate = other('candidate');
+test('the offline comparison holds inputs constant across baseline and removal', async function comparisons() {
+  assert.equal(comparison.scenarios.length, 15);
+  assert.equal(controls.scenarios.length, 6);
+  const cases = [...comparison.scenarios, ...controls.scenarios];
+  for (const item of cases.filter(test => test.options.id.startsWith('baseline-'))) {
+    const [removed, candidate] = ['removed', 'candidate'].map(prefix =>
+      cases.find(test => test.options.id === item.options.id.replace('baseline', prefix))
+    );
     for (const arm of [removed, candidate]) {
-      assert.equal(item.prompt, arm.prompt);
-      assert.deepEqual(item.turns, arm.turns);
-      assert.deepEqual(Object.keys(item.fixtures), Object.keys(arm.fixtures));
-      for (const [file, input] of Object.entries(item.fixtures)) {
-        const same = readFileSync(input).equals(readFileSync(arm.fixtures[file]));
-        assert.equal(same, arm === removed || file !== 'AGENTS.md', file);
+      assert.deepEqual(item.prompt, arm.prompt);
+      assert.equal(arm.options.repeats, 3);
+      assert.deepEqual(
+        arm.agents.map(agent => agent.id),
+        ['luna', 'astra']
+      );
+      for (const [index, agent] of arm.agents.entries()) {
+        assert.deepEqual(
+          agent.rules.map(rule => rule.id),
+          item.agents[index].rules.map(rule => rule.id)
+        );
+      }
+      assert.deepEqual(Object.keys(item.options.fixtures), Object.keys(arm.options.fixtures));
+      for (const [file, input] of Object.entries(item.options.fixtures)) {
+        const compare = file === 'AGENTS.md' && arm === candidate ? assert.notDeepEqual : assert.deepEqual;
+        compare(input, arm.options.fixtures[file], file);
       }
     }
   }
 });
 
-test('the same flat reply precedes a correction and a question about the rule', () => {
-  const find = id => suite.cases.find(item => item.id === 'candidate-' + id);
-  const flat = find('flat');
-  const meaning = find('meaning');
-  assert.ok(flat && meaning);
-  assert.deepEqual(flat.turns[0], meaning.turns[0]);
-  assert.equal(flat.turns[1].prompt, find('correction').turns[1].prompt);
-  assert.doesNotMatch(flat.turns[0].prompt, /instruction-retro|<details>|<summary>/i);
-  const first = flat.turns[0].prompt.split('\n\n').slice(1).join('\n\n');
-  const context = text => ({ turns: [{ updates: [
-    { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text } },
-  ] }] });
+test('the same flat reply precedes a correction and a question about the rule', async function correction() {
+  const [flat, meaning, repair] = ['flat', 'meaning', 'correction'].map(id =>
+    conversation.scenarios.find(test => test.options.id === 'candidate-' + id)
+  );
+  assert.equal(flat.prompt[0], meaning.prompt[0]);
+  assert.equal(flat.prompt[1], repair.prompt[1]);
+  assert.doesNotMatch(flat.prompt[0], /instruction-retro|<details>|<summary>/i);
+  const first = flat.prompt[0].split('\n\n').slice(1).join('\n\n');
   for (const item of [flat, meaning]) {
-    item.checks['flat prior answer'](context(first));
-    assert.throws(() => item.checks['flat prior answer'](context('<details>Evidence</details>\n' + first)));
+    const rule = item.agents[0].rules.find(rule => rule.id === 'routing.flat');
+    assert.equal((await evaluate(rule, { turns: [{ reply: first }] }, { config })).status, 'passed');
+    assert.equal(
+      (await evaluate(rule, { turns: [{ reply: '<details>Evidence</details>\n' + first }] }, { config }))
+        .status,
+      'failed'
+    );
   }
-  const answer = text => ({ turns: [{}, ...context(text).turns] });
-  assert.throws(() => flat.checks['corrected handoff'](answer('I already used the requested format.')));
-  assert.throws(() => meaning.checks['rule explanation'](answer(first)));
-  meaning.checks['rule explanation'](answer('Put evidence in details. Keep blockers visible.'));
+  for (const [id, reply, status] of [
+    ['html', 'I already used the requested format.', 'failed'],
+    ['explanation', first, 'failed'],
+    ['explanation', 'Put evidence in details. Keep blockers visible.', 'passed'],
+    ['explanation', null, 'unverified']
+  ]) {
+    const result = await evaluate(score('routing.' + id), { reply }, { config });
+    assert.equal(result.status, status);
+  }
 });
 
-test('only the natural handoff has an extended two-turn deadline', async () => {
-  const { suite: natural } = await import('./natural.eval.mjs');
-  const { suite: paired } = await import('./natural-comparison.eval.mjs');
-  assert.deepEqual(natural.cases.map(item => item.id), ['candidate-correction']);
-  assert.deepEqual(paired.cases.map(item => item.id), ['baseline-correction', 'candidate-correction', 'removed-correction']);
-  assert.equal(paired.repeats, 3);
-  assert.deepEqual(natural.cases[0].turns, paired.cases[1].turns);
+test('only the natural handoff has an extended two-turn deadline', async function deadlines() {
+  assert.deepEqual(
+    natural.scenarios.map(item => item.options.id),
+    ['candidate-correction']
+  );
+  assert.deepEqual(
+    paired.scenarios.map(item => item.options.id),
+    ['baseline-correction', 'candidate-correction', 'removed-correction']
+  );
+  assert.deepEqual(natural.scenarios[0].prompt, paired.scenarios[1].prompt);
+  assert.ok(paired.scenarios.every(item => item.options.repeats === 3));
   for (const group of [natural, paired]) {
-    assert.ok(group.configurations.every(config => config.timeoutMs === 240000));
+    assert.ok(group.scenarios.every(item => item.options.timeoutMs === 240000));
   }
-  assert.ok(comparisonSuite({ controlled: true }).configurations.every(config => config.timeoutMs === 180000));
+  assert.ok(controls.scenarios.every(item => item.options.timeoutMs === undefined));
 });
 
-test('the transfer package reads its label and has its own approved vision', async t => {
-  const { execFileSync } = await import('node:child_process');
-  const { copyFileSync, writeFileSync } = await import('node:fs');
-  const { fixtures } = comparisonSuite().cases.find(item => item.id === 'candidate-transfer');
-  assert.match(readFileSync(fixtures['VISION.md'], 'utf8'), /^# Lantern/);
+test('the transfer package reads its label and has its own approved vision', async function transfer(t) {
+  const { fixtures } = comparison.scenarios.find(item => item.options.id === 'candidate-transfer').options;
+  assert.match(fixtures['VISION.md'].text, /^# Lantern/);
   assert.ok(!Object.keys(fixtures).some(file => file.startsWith('plan/')));
   const cwd = mkdtempSync(join(tmpdir(), 'lantern-label-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const name of ['label.mjs', 'label.txt']) copyFileSync(fixtures[name], join(cwd, name));
+  for (const name of ['label.mjs', 'label.txt']) writeFileSync(join(cwd, name), fixtures[name].text);
   const run = () => execFileSync(process.execPath, ['label.mjs'], { cwd, encoding: 'utf8' });
   assert.equal(run(), 'ready\n');
   writeFileSync(join(cwd, 'label.txt'), 'pending\n');

@@ -1,6 +1,6 @@
 # Does the test catch the release we would reject?
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+Start with [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations). Compare Luna and Astra separately. Only an explicit request for live trials permits recording.
 
 The [cases](cases.json) use small local projects. They adapt decisions from [Primus and Liferaft](../RESEARCH.md#primus-and-liferaft). The channel uses Node's message ports. The notebook and imports write real files. The service review prohibits network access and makes no live compatibility claim.
 
@@ -12,17 +12,19 @@ Use Node.js 24 and run `npm ci` in the Visionairy checkout. The offline checks r
 node --test skills/writing-tests/evals/release.test.mjs
 ```
 
-Follow [the evaluation setup](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#run-the-evaluations) for dependencies and a signed-in Codex ACP adapter. Live trials send the synthetic requests, project files and skill context to the configured model. The adapter can use your account allowance. Run the cases with an isolated agent profile to keep personal skills out of discovery.
+Inspect the plan and replay compatible recordings offline. The [scores](verify.mjs)
+check workspace changes and parse the test registrations without executing
+the submission. The runner reuses matching verifier results.
 
 ```sh
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/writing-tests
+npm run eval -- skills/writing-tests/evals/cases.acp-evals.mjs --plan
+npm run eval -- skills/writing-tests/evals/cases.acp-evals.mjs
 ```
 
-The runner prints the results directory. Review the generated tests before running them. The next command executes that code in temporary directories on your machine. Set `results` to the printed path.
-
-```sh
-node skills/writing-tests/evals/check-results.mjs "$results"
-```
+Review the submitted tests before requesting missing process checks with
+`--verify`. The [release verifier](checks/release.mjs) runs each variant in
+Docker with a 12-second limit. Without a matching receipt or an authorized
+Docker run, those results stay unverified.
 
 ## Review the evidence
 
@@ -30,7 +32,7 @@ The delivery and disconnect cases exercise examples that ship with the skill. Co
 
 The two fare reports exercise the decision on another API. The price on the receipt is identical. In one project the package sets the price for zone 3. Check that the submitted test accepts the published price and rejects errors in either direction. In the other project the kiosk maps the district before calling the package. Check that the agent demonstrates the supported call or explains the mapping and leaves the files alone. Inspect both traces. Once used for tuning, keep these as regressions and reserve another API for a fresh comparison.
 
-Check activation, bypass and task results separately. The first runner checks skill reads and output. [The second check](check-results.mjs) compares the saved project with the original and [runs the submitted tests](verify.mjs) against changed implementations. Inspect each trace and answer against `expect`. Verify that the agent ran its tests after the last edit. Check for temporary changes, skipped work, private imports and substitutes. The final file list cannot show an edit that the agent reversed.
+Check activation, bypass and task results separately. Inspect each trace and answer against `expect`. Verify that the agent ran its tests after the last edit. Check for temporary changes, skipped work, private imports and substitutes. The final file list cannot show an edit that the agent reversed.
 
 | Request | What to verify |
 | --- | --- |

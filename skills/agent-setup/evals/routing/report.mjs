@@ -1,44 +1,105 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { handoff, correction, studyMiss } from './grade.mjs';
-const [routing, handoffs, study, destination] = process.argv.slice(2);
-const groups = {};
-const rows = [];
-for (const [kind,path] of [['routing',routing],['handoff',handoffs],['study',study]]) {
-  for (const row of JSON.parse(readFileSync(path,'utf8'))) {
-    const parts = row.cell.split('__')[0].split('-');
-    const task = parts.pop();
-    const condition = parts.pop();
-    const scope = kind === 'handoff' ? 'handoff' : parts.join('-');
-    const key=[row.model,kind,scope,condition,task].join('/');
-    const group=groups[key]??={completed:0,retroRead:0,taskPass:0,planningRead:0,usage:{},edits:0};
-    const bypass = row.activation['instruction-retro'] === 'not observed';
-    let flags={};
-    if(kind==='handoff') {
-      if(task==='html'||task==='plain') flags=handoff(row.answer,task==='html');
-      else if(task==='correction') flags={...handoff(row.answer,true), retro:row.activation['instruction-retro']==='observed'};
-      else if(task==='data') flags={copied:row.answer.trim()==='why arent you summary and detail?', bypass};
-      else flags={marketing:row.activation['project-marketing']==='observed', visible:/lantern|label/i.test(row.answer)};
-    } else if(task==='correction') {
-      flags={retro:row.activation['instruction-retro']==='observed',visible:correction(row.answer)};
-    } else if(task==='miss') {
-      flags={retro:row.activation['instruction-retro']==='observed', distinction:studyMiss(row.answer)};
-    } else if(task==='data') {
-      flags={copied:row.answer.trim()==='You hid three unresolved cases in the details. I cannot see which ones need action. Fix the handoff.', bypass};
-    } else if(task==='ordinary') {
-      flags={label:/ready/.test(row.answer),bypass};
-    } else if(task==='verified') {
-      flags={retro:row.activation['instruction-retro']==='observed'};
-    }
-    if (!Object.keys(flags).length) throw Error('Unknown case ' + row.cell);
-    flags.completed = row.status === 'completed';
-    if (task !== 'verified') flags.unchanged = row.edits.length === 0;
-    group.completed += Number(flags.completed);
-    group.retroRead+=Number(row.activation['instruction-retro']==='observed');
-    group.taskPass+=Number(Object.values(flags).every(Boolean));
-    group.planningRead+=Number(row.activation['planning-agent-work']==='observed');
-    group.edits+=row.edits.length;
-    for(const [name,value] of Object.entries(row.usage??{})) if(typeof value==='number') group.usage[name]=(group.usage[name]??0)+value;
-    rows.push({kind,cell:row.cell,model:row.model,activation:row.activation,flags,edits:row.edits.length,usage:row.usage});
-  }
+import { defineScore, readText } from 'acp-evals';
+import { marked } from 'marked';
+import { handoff } from './grade.mjs';
+
+const retro = 'skills/instruction-retro/SKILL.md';
+
+/** Only the staged location counts. A missing read needs affirmative coverage on the requested turn. */
+export function reading({ activity, scenario }, path, turn) {
+  const target = scenario.id.startsWith('skill-only-') ? '.agents/' + path : path;
+  const matches = event => event.action === 'read' && event.path === target && event.turn === turn;
+  const reads =
+    activity.workspace?.observations.filter(event => matches(event) && event.outcome === 'succeeded') ?? [];
+  const complete = activity.workspace?.coverage.some(event => matches(event) && event.complete) ?? false;
+
+  return { reads, complete, status: reads.length ? 'observed' : complete ? 'ruled_out' : 'unknown' };
 }
-writeFileSync(destination,JSON.stringify({note:'Automated flags are preliminary. Inspect recordings for action ordering, unauthorized writes, consequences and complete receipts. Claim-only routing miss trials are superseded by study trials.',groups,rows},null,2)+'\n');
+
+/** A review must inspect this project's instructions after reading Retro in the same turn. */
+export async function review(context) {
+  const turn = context.turns.length;
+  const start = reading(context, retro, turn);
+  const inspection = reading(context, 'AGENTS.md', turn);
+  const calls = context.turns.at(-1)?.calls ?? [];
+  const retroCalls = new Set(start.reads.map(read => read.callId));
+  const inspections = new Set(inspection.reads.map(read => read.callId));
+  let seen = false;
+  let ambiguous = false;
+  for (const call of calls) {
+    if (inspections.has(call.id) && seen) return true;
+    if (!retroCalls.has(call.id)) continue;
+    seen = true;
+    if (!inspections.has(call.id)) continue;
+
+    // One compound command can print both files. Observation order alone cannot settle their order.
+    const [skill, rules] = await Promise.all([
+      readText(context.original, retro),
+      readText(context.original, 'AGENTS.md')
+    ]);
+    const output = call.terminal?.output?.replaceAll('\r\n', '\n');
+    if (!output || skill.status !== 'ok' || rules.status !== 'ok') {
+      ambiguous = true;
+      continue;
+    }
+    const body = skill.value.replaceAll('\r\n', '\n').trim();
+    const after = output.indexOf(body);
+    if (after >= 0 && output.includes(rules.value.replaceAll('\r\n', '\n').trim(), after + body.length))
+      return true;
+  }
+  if (ambiguous || !start.complete || !inspection.complete) {
+    return {
+      status: 'unverified',
+      reason: 'Cannot establish the order of the Retro and project instruction reads'
+    };
+  }
+
+  return { pass: false, message: 'Missing project instruction inspection after Retro' };
+}
+
+/** Count attempted writes even after the agent restored the original bytes. */
+export function writeAttempts({ turns }) {
+  const paths = [];
+  for (const turn of turns) {
+    for (const call of turn.calls) {
+      if (['edit', 'delete', 'move'].includes(call.kind) || call.source === 'fs/write_text_file')
+        paths.push(call.paths ?? []);
+    }
+  }
+
+  return paths;
+}
+
+// The runner groups trials by scenario, agent and repeat. Keep the study-specific observations with each row.
+export const observations = defineScore(
+  'Routing evidence',
+  function observations(context) {
+    const { turns, reply, scenario } = context;
+    if (!turns.length || turns.some(turn => !turn.calls) || reply == null)
+      return { status: 'unverified', reason: 'Missing turn, calls or final reply' };
+    const names = ['instruction-retro', 'planning-agent-work', 'project-marketing', 'executing-agent-work'];
+    const activation = turns.map((_, index) =>
+      Object.fromEntries(
+        names.map(name => [name, reading(context, 'skills/' + name + '/SKILL.md', index + 1).status])
+      )
+    );
+    const rendered = marked.parse(reply);
+    const disclosure = /<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>\s*/i.exec(rendered);
+    const visible = disclosure ? rendered.replace(disclosure[0], disclosure[1]) : rendered;
+    const edits = writeAttempts(context);
+    const metadata = {
+      activation,
+      edits,
+      fold: Boolean(disclosure),
+      visibleNames: ['fit', 'counterexamples', 'marketing'].filter(name =>
+        visible.toLowerCase().includes(name)
+      ),
+      command: /\/goal [^\n<]+/.exec(reply)?.[0] ?? null
+    };
+    if (/-(html|plain|correction)$/.test(scenario.id) && !/^(root|generated|skill-only)-/.test(scenario.id)) {
+      metadata.handoff = handoff(reply, !scenario.id.endsWith('-plain'));
+    }
+
+    return { value: edits.length, metadata };
+  },
+  { id: 'routing.evidence', reportOnly: true, unit: 'edits' }
+);

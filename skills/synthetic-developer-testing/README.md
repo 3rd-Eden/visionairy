@@ -171,9 +171,9 @@ The [saved cases](evals/cases.json) include personas that span job titles, repea
 
 The skill checks the proposed code on its own before it delivers a report. A contributor who copies a branch should get its rule and rationale. A maintainer who names a callback should keep the receiver that the arrow used. A desk check leaves execution unverified.
 
-Use `npm run test:dx` for local checks and automatic replay. Pass `-- --recordings DIR` for a saved run. The runner checks the [cases](evals/cases.json) and inspects both regression examples in each compatible recording. Only on an explicit request, use `npm run test:dx -- --record NEW_DIR` for fresh Luna and Astra trials.
+In a Visionairy checkout, `npm run test:dx` tests the example checks and `npm run test:discovery` checks the routing fixtures. Both run offline Node tests. Follow the [evaluation guide](evals/README.md) to preview the standalone cases and the study with generated project instructions, then replay matching v3 recordings. Missing or stale recordings leave behavior unverified.
 
-The [example checks](evals/examples.mjs) parse JavaScript without executing the response. The contributor fixture requires a comment beside the pause branch that identifies the supplied rule and explains why the count stays unchanged. The callback fixture checks the named function, receiver, validation, rejection and save. It accepts the array method’s receiver argument or an explicit binding. These checks cover the two recorded patterns. They cannot establish equivalence for arbitrary rewrites. The command exits with an error on missing or ambiguous evidence.
+The [example checks](evals/examples.mjs) parse JavaScript without executing the response. The contributor fixture requires a comment beside the pause branch that identifies the supplied rule and explains why the count stays unchanged. The callback fixture checks the named function, receiver, validation, rejection and save. It accepts the array method’s receiver argument or an explicit binding. These checks cover the two recorded patterns. They cannot establish equivalence for arbitrary rewrites. A wrong example fails the check. If the runner cannot identify the final reply, the example stays unverified.
 
 ## Related work
 

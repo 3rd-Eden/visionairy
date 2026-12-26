@@ -1,12 +1,13 @@
 # Check a plan in a fresh session
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
 
 Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
 
 ```sh
-node --test skills/planning-agent-work/evals/tools.test.mjs
+node --test skills/planning-agent-work/evals/*.test.mjs
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/planning-agent-work
+npm run eval -- skills/planning-agent-work/evals/cases.acp-evals.mjs
 ```
 
 Check each completed trace for the skill read and actual operations. The evaluator checks the read and a few stable strings. Inspect the complete reply, changed files and tool calls before accepting the task. The harness excludes `evals/` when it stages the skill.
@@ -30,15 +31,15 @@ The supplied inventory tests selection. It cannot prove live access to a provide
 
 For the printer plan, inspect the packet for the skill, its timing and the byte check. The route lookup needs neither planning nor printer instructions.
 
-Run the three extraction cases from the repository root.
+Plan the three extraction cases, then replay compatible recordings. Each case uses a separate five-minute session on each model.
 
 ```sh
-suite=skills/planning-agent-work/evals/extraction.eval.mjs
-results=$(mktemp -d)
-npm run eval -- plan "$suite"
-npm run eval -- record "$suite" --out "$results/run"
-npm run eval -- replay "$suite" --recordings "$results/run"
+suite=skills/planning-agent-work/evals/extraction.acp-evals.mjs
+npm run eval -- "$suite" --plan
+npm run eval -- "$suite"
 ```
+
+The execution trial stages the approved extraction plan. The runner omits the unrelated counter demo’s tests and example plan from the execution skill. Use the full install to try that demo.
 
 The [planning request](extraction/request.txt) uses project-relative skill links. The [name suggestion](extraction/proposal.txt) is context for manual replay only. The [execution request](extraction/execution.txt) starts independently with an approved vision and a reduced plan that omits the specialist. Both trials use synthetic projects. Offline planning must leave availability unresolved. Inspect the packet for conditional use after acceptance. Inspect the execution trace for a marketing read before public copy, a working example and an unchanged scope. Check each outcome separately. A packet mention alone cannot prove use.
 

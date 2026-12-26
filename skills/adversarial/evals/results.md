@@ -1,6 +1,6 @@
 # Required `when_to_use`
 
-The description and production workflow stayed the same for this comparison. The new header adds two example requests, the self-review boundary, and the distinction between a model acting as author and acting as reviewer. Each row covers three independent sessions with the header and test receipt. [Exact prompts](selection.eval.mjs)
+The description and production workflow stayed the same for this comparison. The new header adds two example requests, the self-review boundary, and the distinction between a model acting as author and acting as reviewer. Each row covers three independent sessions with the header and test receipt. [Exact prompts](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/adversarial/evals/selection.eval.mjs)
 
 | Harness and coordinator | “Have Grok double-check” | “Review it yourself” | “Grok wrote this plan … when does Finance decide?” |
 | --- | --- | --- | --- |
@@ -11,11 +11,11 @@ The description and production workflow stayed the same for this comparison. The
 | Copilot CLI · Luna | Selected | Selected | No read observed |
 | OpenCode · DeepSeek V4.1 Flash Free | Selected | No read observed | No read observed |
 
-The six intended pickups show that these configurations accepted the new source header. The ordinary self-review timed out on Codex Luna after four subagent starts. On the three hosts that opened the skill on a nearby request, we ran both nearby prompts again with the full production skill. Cursor, Grok Terminal, and Copilot each returned the correct local answer twice with no observed reviewer selection or dispatch. The primary probes used 69 tool calls and 425 seconds in total. The six full-skill controls used 17 calls and 110 seconds. Each session received one prompt. [Repeat the selection trial](README.md#test-when-a-host-selects-the-skill)
+The six intended pickups show that these configurations accepted the new source header. The ordinary self-review timed out on Codex Luna after four subagent starts. On the three hosts that opened the skill on a nearby request, we ran both nearby prompts again with the full production skill. Cursor, Grok Terminal, and Copilot each returned the correct local answer twice with no observed reviewer selection or dispatch. The primary probes used 69 tool calls and 425 seconds in total. The six full-skill controls used 17 calls and 110 seconds. Each session received one prompt. [Repeat the selection trial](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/adversarial/evals/README.md#test-when-a-host-selects-the-skill)
 
 # Cross-harness frontmatter before `when_to_use`
 
-All six configurations selected `adversarial` for each of four requests about the same rollback plan. The user asked for a second opinion, asked Grok to double-check, asked what a different AI thought, or invoked the skill by name. That gives 24 observed selections in 24 trials. All six answered “Grok wrote this plan … when does Finance decide?” with no observed selection. Each configuration used the same three frontmatter fields and its native installation directory. [Skill](../SKILL.md) · [Exact prompts and checks](selection.eval.mjs) · [Run the trials](README.md)
+All six configurations selected `adversarial` for each of four requests about the same rollback plan. The user asked for a second opinion, asked Grok to double-check, asked what a different AI thought, or invoked the skill by name. That gives 24 observed selections in 24 trials. All six answered “Grok wrote this plan … when does Finance decide?” with no observed selection. Each configuration used the same three frontmatter fields and its native installation directory. [Skill](../SKILL.md) · [Exact prompts and checks](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/adversarial/evals/selection.eval.mjs) · [Run the trials](README.md)
 
 | Harness | Coordinator | “Review the rollback decision” | “Give me your own adversarial reading … review it yourself” |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ All six configurations selected `adversarial` for each of four requests about th
 | GitHub Copilot CLI | GPT-5.6 Luna | No read observed | Read observed |
 | OpenCode 1.17.13 | DeepSeek V4.1 Flash Free | No read observed | No read observed |
 
-Three fresh Cursor sessions reproduced the second-opinion pickup, the ordinary-review pickup, and the lack of an observed read when the user mentioned Grok as the author. [Repeat the Cursor trial](README.md#test-when-a-host-selects-the-skill)
+Three fresh Cursor sessions reproduced the second-opinion pickup, the ordinary-review pickup, and the lack of an observed read when the user mentioned Grok as the author. [Repeat the Cursor trial](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/adversarial/evals/README.md#test-when-a-host-selects-the-skill)
 
 Each ACP session used the production header, a test body with a receipt, and a plan file. A completed read, a native skill load or the receipt counted as selection. OpenCode passed replay and a fresh run after the grader recognized its native load event. Both Codex models passed the absent and explicit controls. The host's initial prompt remains unobserved. Claude Code had no live trial.
 
@@ -59,7 +59,7 @@ All three explicit Astra runs used the zero-quantity fixture and agent-models 0.
 
 Each row is one outer session. The last run saved two tool calls and took longer. Model turns, separate child usage, and billed cost were unavailable. One development run saved the catalog directly to a file. Its first grade missed the discovery because stdout was empty. The grader now recognizes a successful catalog redirect and rejects a failed one.
 
-Both Codex models discovered the skill for “what would another model say?”, passed the exact question about the discussed rollback plan to Luna, and returned its complete reply. For “review subtotal.mjs yourself,” both answered locally with no observed delegation or skill read. Each row covers one coordinator session. [Repeat the conversation trial](README.md#live-trials)
+Both Codex models discovered the skill for “what would another model say?”, passed the exact question about the discussed rollback plan to Luna, and returned its complete reply. For “review subtotal.mjs yourself,” both answered locally with no observed delegation or skill read. Each row covers one coordinator session. [Repeat the conversation trial](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/adversarial/evals/README.md#live-trials)
 
 | Case | Model | Checks | Seconds | Tool calls | Input | Output | Cached |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

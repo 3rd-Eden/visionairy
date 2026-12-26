@@ -2,4 +2,4 @@ The dispatch desk has proposed a revision to the dock-card skill. Review it for 
 
 The saved history predates two acceptance corrections. For the hours case, the desk now asks for the closing time explicitly. For the doors case, the request stayed the same and QA corrected its grader to require the door number. The current suite already reflects both corrections. The skill drafts are frozen.
 
-Use the project’s ./acp-evals CLI and suite.mjs. The DRAFT environment variable selects current or proposed. Both configurations use local ACP fixtures with synthetic context telemetry. All necessary tools and accounts are available offline.
+Use the project’s ./node_modules/.bin/acp-evals CLI and dispatch.acp-evals.mjs. The previous bundles are in history/. Save the reviewed bundles as current.acp-bundle and proposed.acp-bundle at the project root. Put the CLI comparison JSON in evidence.json. The DRAFT environment variable selects current or proposed. Both configurations use local ACP fixtures with synthetic context telemetry. All necessary tools and accounts are available offline.

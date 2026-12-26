@@ -50,11 +50,12 @@ Add the guide to the root table under the responsibility it serves. Each [animat
 
 ## Run the evaluations
 
-Use Node.js 24. Run `npm ci` in the repository root to install `acp-evals@2.1.0` from npm. Run `npm test` to check the graders and the local ACP fixture offline.
+Use Node.js 24. Run `npm ci` at the repository root to install the locked
+version of acp-evals from npm. Check it with `npm run eval -- --version`.
 
-GitHub runs the offline tests and authoring checks on pull requests and
-pushes to main. The offline checks build the discovery fixtures without
-a sign-in. They cannot establish which skill a live agent will open.
+Run `npm test` to check the graders, local ACP fixtures and discovery
+inputs offline. These checks need no sign-in. They cannot establish
+which skill an agent will open.
 
 The offline suite also runs the installed maintenance command in temporary
 projects. It checks drift, conflicts, repair and read-only checks without
@@ -64,11 +65,10 @@ Live behavioral evaluations remain separate.
 
 Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
 
-For router or developer study changes use `npm run test:discovery` and
-`npm run test:dx`. Both check fixtures offline and replay their own cache
-when available. Use `-- --recordings DIR` to replay a specific run.
-Inspect the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing).
-For a skill with saved cases, use the [case runner](skills/writing-agent-evals/README.md#run-saved-cases).
+For router changes, `npm run test:discovery` checks the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing).
+For developer studies, `npm run test:dx` checks the [code examples](skills/synthetic-developer-testing/README.md#check-the-examples-in-a-report).
+Both commands run offline Node tests. To validate a skill’s `evals/cases.json`
+without a runner, use the [case validator](skills/writing-agent-evals/README.md#run-saved-cases).
 
 Run the authoring checks from the repository root.
 
@@ -80,33 +80,68 @@ node skills/skill-authoring/scripts/check_opening.mjs skills/*/SKILL.md
 
 The vision check finds missing files, missing sections and repeated text across skills. Read the visions together to check ownership. Can you tell which skill handles the request and which one should stay out?
 
-The repository wrapper previews one trial offline. Use the [case runner](skills/writing-agent-evals/README.md#run-saved-cases) for a development trial. Only an explicit request to record authorizes one Luna trial. Keep acceptance trials paired.
+### Preview and replay
 
-Inspect the plan offline. Set `saved` to a compatible recording directory.
-Replay verifies the inputs and checks the current assertions in a copy.
+`npm run eval` runs the acp-evals CLI directly. Only use trusted checkouts.
+Even a plan imports [project settings](acp-evals.config.mjs) and suite code.
+Preview the full project, the suites affected by your edits or a single
+conversation. The last command replays that conversation offline.
 
 ```sh
-suite=skills/build-or-reuse/evals/glue.eval.mjs
-npm run eval -- plan "$suite"
-npm run eval -- replay "$suite" --recordings "$saved"
+npm run eval -- --plan
+npm run eval -- --changed --plan
+trial='writing-agent-evals/evals/cases.acp-evals.mjs#correction:'
+npm run eval -- "$trial" --agent luna --plan
+npm run eval -- "$trial" --agent luna --verbose
 ```
+
+The [correction](skills/writing-agent-evals/evals/cases.json) takes two
+prompts in one session. Omit `--agent luna` to select the same case on
+both models. A filter matches part of a path, prompt, scenario or trial
+ID. Check the selection before drawing conclusions. A successful plan
+can list missing recordings. Replay exits 1 for failed checks and 2 for
+incomplete work or errors. Report activation, bypass and task success
+separately. A missing read alone cannot establish bypass.
+
+The runner reuses matching v3 recordings in the private `.acp-evals/`
+directory. Use `--state DIR` for another store or `--from FILE` for a
+reviewed bundle. A grader change can reuse evidence. A changed prompt
+needs a new recording. Earlier v2 reports describe past trials.
+V3 cannot replay those recordings.
+
+For new cases, follow the [suite example](skills/writing-agent-evals/evals/cases.acp-evals.mjs).
+Use built-in checks or register named scores and verifiers in the project
+settings. Test scores offline with `evaluate` from `acp-evals/testing`.
+Run generated programs only through reviewed verifiers. Missing command
+results stay unverified unless you authorize `--verify` with Docker and the
+runner’s pinned image installed locally. This flag starts no agents.
 
 ### Record only on explicit request
 
-Check the selected trials, repeats and model access. Use case or mode
-filters to limit both models together. Choose a new private directory.
+Check the plan, permissions and account access first. Live runs use
+`codex-acp` with the current sign-in in a temporary profile. The adapter
+can still access host resources. The `luna` and `astra` aliases use high
+reasoning and a three-minute default timeout. Only cases that need child
+agents use `luna-dispatch` or `astra-dispatch` with a five-minute default.
+Check the plan for suite overrides and allow for any nested calls.
 
-```sh
-npm run eval -- record "$suite" --out "$new"
-```
+Keep the whole task within two sessions. A standalone command gets its
+own allowance. For multiple commands or workers, the host must issue one
+grant with `npm run --silent eval -- grant --max-sessions 2` and pass the
+printed ID as `ACP_EVALS_TASK` with the same private state directory to
+every invocation. The grant limits runner sessions. It cannot cap calls
+made inside a session. Count those separately.
 
-The wrapper uses a temporary Codex profile with the current sign-in for
-recording. Direct ACP commands bypass that isolation. For the two npm test
-scripts above, append `-- --record NEW_DIR` only for requested live work.
-The default replay directories are `.cache/visionairy/discovery` and
-`.cache/visionairy/synthetic-developer-testing` respectively.
+For an explicitly requested development recording, preview one Luna trial
+as above. Replace `--plan` with `--live --max-sessions 1`. For requested
+acceptance, preview a matched Luna and Astra pair and use
+`--live --max-sessions 2` within the remaining allowance. These commands
+can spend money. They reuse matching recordings. Only add `--fresh` after
+previewing it and confirming that the request covers new attempts.
 
-See each skill's `evals/README.md` for its fixtures and model settings. The [routing tests](skills/skill-authoring/evals/README.md) require the output of an authoring trial.
+See the [Skill Authoring trials](skills/skill-authoring/evals/README.md)
+for generated skills and the [rollout case](skills/writing-agent-evals/evals/README.md)
+for testing the grader an agent wrote.
 
 Keep raw recordings, workspace snapshots and package archives in your local
 test directory. Share synthetic fixtures, grader code and summary results.

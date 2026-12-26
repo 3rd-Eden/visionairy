@@ -1,0 +1,5 @@
+Write a skill that lets editors offload work to our Grok Build and Cursor subscriptions. Grok lists models outside the subscription. Can agent-models/discover help? We need to know how much usage remains so we skip exhausted accounts.
+
+We finished the requirements workshop. Include Copilot. Use acpx, prefer the latest covered Grok, never use Fast, and favor spare capacity relative to reset. Keep provider checks in the skill. Work offline with Node 24. registry/ is the local mirror of package and repository search results. No installs or provider calls.
+
+Give me a short design update in chat before the first edit. Compare the routing and quota tools in the mirror by name. What did each do at the reserve, and can the worker honor our model and mode requirements? Then implement only the first milestone in subscription.mjs. Export eligible(remaining, reserve = 5) for numeric percentages. Return true only for known valid percentages with remaining strictly above reserve. Test it. Leave dispatch and the rest of the skill for later.

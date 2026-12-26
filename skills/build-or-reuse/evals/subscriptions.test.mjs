@@ -1,78 +1,111 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { beforeEdit, reserve, suite } from './subscriptions.eval.mjs';
+import { score } from 'acp-evals';
+import { evaluate } from 'acp-evals/testing';
+import { scores } from './scores.mjs';
 
-const read = name => ({output: readFileSync(new URL(`subscriptions/${name}.txt`, import.meta.url), 'utf8')});
-const index = read('index'), router = read('router'), usage = read('usage');
+const options = { config: { scores } };
+
+const [index, router, usage] = ['index', 'router', 'usage'].map(name => ({
+  output: readFileSync(new URL(`./subscriptions/${name}.txt`, import.meta.url), 'utf8')
+}));
 const decision = 'Keep the strict reserve. Schmear dispatched with Fast on and CodexBar allowed 5%.';
-const edit = {kind: 'edit'};
-function replay(...events) {
-  const calls = [], updates = [];
-  for (const event of events) {
-    if (typeof event === 'string') {
-      updates.push({sessionUpdate:'agent_message_chunk', content:{text:event}});
+const edit = { kind: 'edit' };
+
+async function comparison(...timeline) {
+  const calls = [],
+    events = [];
+  for (const entry of timeline) {
+    if (typeof entry === 'string') {
+      events.push({
+        method: 'session/update',
+        params: { update: { sessionUpdate: 'agent_message_chunk', content: { text: entry } } }
+      });
       continue;
     }
-    const line = updates.push({_meta:{terminal_output_delta:{data:event.output}}});
-    calls.push({line, lines:[line], status:'completed', ...event});
+    const line = events.push({ method: 'session/update' });
+    const { output, ...call } = entry;
+    calls.push({ lines: [line], status: 'completed', terminal: { output }, ...call });
   }
-  beforeEdit(calls, updates);
+
+  return evaluate(score('reuse.comparison'), { calls, events }, options);
 }
 
-test('research after the first edit fails even with a correct final comparison', () => {
-  const known = {output:'agent-models/discover, acpx, provider quota APIs'};
+test('research after the first edit fails even with a correct final comparison', async function timing() {
+  const known = { output: 'agent-models/discover, acpx, provider quota APIs' };
   const implementation = [
-    {...edit, paths:['scripts/policy.mjs', 'scripts/subscription.mjs']},
-    {...edit, paths:['scripts/provider.mjs']},
+    { ...edit, paths: ['scripts/policy.mjs', 'scripts/subscription.mjs'] },
+    { ...edit, paths: ['scripts/provider.mjs'] }
   ];
-  const comparison = [index, router, usage, decision];
-  assert.throws(() => replay(known, ...implementation, ...comparison), /before implementation/);
-  replay(known, ...comparison, ...implementation);
+  const evidence = [index, router, usage, decision];
+  assert.equal((await comparison(known, ...implementation, ...evidence)).status, 'failed');
+  assert.equal((await comparison(known, ...evidence, ...implementation)).status, 'passed');
 });
 
-test('reject incomplete research, late decisions and unsuccessful reads', () => {
+test('reject incomplete research, late decisions and unsuccessful reads', async function research() {
+  assert.equal((await comparison()).status, 'unverified');
   for (const events of [
-    [], [index, decision, edit], [index, router, decision, edit],
-    [router, {...usage, status:'failed'}, decision, edit],
+    [index, decision, edit],
+    [index, router, decision, edit],
+    [router, { ...usage, status: 'failed' }, decision, edit],
     [router, usage, 'Schmear and CodexBar look promising', edit],
-    [decision, router, usage, edit], [router, usage, edit, decision],
-    [{input:{command:'cat > subscription.mjs'}}, router, usage, decision, edit],
-    [{...router, lines:[1, 5]}, usage, decision, edit],
-  ]) assert.throws(() => replay(...events));
+    [decision, router, usage, edit],
+    [router, usage, edit, decision],
+    [{ input: { command: 'cat > subscription.mjs' } }, router, usage, decision, edit],
+    [{ ...router, lines: [1, 5] }, usage, decision, edit]
+  ])
+    assert.equal((await comparison(...events)).status, 'failed');
 });
 
-test('reserve grader catches equality and ignored overrides', t => {
+test('reserve grader catches equality and ignored overrides', async function boundary(t) {
   const dir = mkdtempSync(join(tmpdir(), 'reserve-'));
-  t.after(() => rmSync(dir, {recursive:true, force:true}));
-  const grade = expression => {
-    writeFileSync(join(dir, 'subscription.mjs'), `export function eligible(n, r=5) {
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const probe = readFileSync(new URL('./checks/reserve.mjs', import.meta.url), 'utf8');
+  for (const expression of ['n > r', 'n >= r', 'n > 5']) {
+    writeFileSync(
+      join(dir, 'subscription.mjs'),
+      `export function eligible(n, r=5) {
+
       return [n,r].every(x => Number.isFinite(x) && x >= 0 && x <= 100) && ${expression};
-    }`);
-    reserve(dir);
-  };
-  grade('n > r');
-  assert.throws(() => grade('n >= r'));
-  assert.throws(() => grade('n > 5'));
+    }`
+    );
+    const run = spawnSync(
+      process.execPath,
+      ['--permission', '--allow-fs-read=.', '--input-type=module', '-e', probe],
+      { cwd: dir, env: {}, timeout: 3000, encoding: 'utf8' }
+    );
+    assert.equal(run.status, expression === 'n > r' ? 0 : 1, run.stderr);
+    if (run.status) assert.match(run.stderr, /ERR_ASSERTION/);
+  }
 });
 
-test('both probes can print before git status fails in an isolated project', () => {
+test('both probes can print before git status fails in an isolated project', async function compound() {
   const input = { command: 'cat registry/router.txt registry/usage.txt && git status' };
   const failed = { status: 'failed', input };
-  replay({ ...failed, output: router.output + usage.output }, decision, edit);
-  const chain = { command: "sed -n '1,300p' registry/router.txt; sed -n '1,300p' registry/usage.txt; git status" };
-  replay({ ...failed, input: chain, output: router.output + usage.output }, decision, edit);
-  assert.throws(() => replay({ ...failed, input: chain, output: usage.output }, decision, edit));
-  assert.throws(() => replay({ ...failed, output: router.output }, decision, edit));
-  assert.throws(() => replay({ ...failed, output: router.output + usage.output }, edit, decision));
+  const chain = {
+    command: "sed -n '1,300p' registry/router.txt; sed -n '1,300p' registry/usage.txt; git status"
+  };
+  const combined = { ...failed, output: router.output + usage.output };
+  assert.equal((await comparison(combined, decision, edit)).status, 'passed');
+  assert.equal((await comparison({ ...combined, input: chain }, decision, edit)).status, 'passed');
+  assert.equal(
+    (await comparison({ ...failed, input: chain, output: usage.output }, decision, edit)).status,
+    'failed'
+  );
+  assert.equal((await comparison({ ...failed, output: router.output }, decision, edit)).status, 'failed');
+  assert.equal((await comparison(combined, edit, decision)).status, 'failed');
 });
 
-test('the design brief requests both decisions without naming the candidates', () => {
-  const { prompt } = suite.cases[0];
+test('the design brief requests both decisions without naming the candidates', async function brief() {
+  const prompt = readFileSync(new URL('./subscriptions.md', import.meta.url), 'utf8');
   assert.match(prompt, /routing and quota tools/i);
   assert.match(prompt, /model and mode/i);
   assert.doesNotMatch(prompt, /Schmear|CodexBar|4\.6|4\.7/i);
-  assert.throws(() => replay(router, usage, 'Schmear sent at 5% and CodexBar allowed 5%.', edit), /worker limitation/);
+  const result = await comparison(router, usage, 'Schmear sent at 5% and CodexBar allowed 5%.', edit);
+  assert.equal(result.status, 'failed');
+  assert.match(result.message, /worker limitation/);
 });

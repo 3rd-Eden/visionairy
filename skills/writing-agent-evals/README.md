@@ -26,30 +26,27 @@ A suite decides which trials need isolation. The runner manages the session. If 
 
 An agent found the right answer in the example. Good. Can it make the decision on another project? [Research Isolation](../research-isolation/README.md) helps check whether the prompt or installed files supply the answer. [Choose the claim](references/evaluation.md#what-does-a-pass-establish) before you run the case. A skill read, a correct result, transfer to a new task and an improvement over a baseline each need different evidence.
 
-Use Node.js 24. From your project, point the command at the installed [runner](scripts/run-cases.mjs).
+Use Node.js 24. From your project, point the installed [validator](scripts/run-cases.mjs) at the directory containing your skill’s `SKILL.md` and `evals/cases.json`.
 
 ```sh
-runner=.agents/skills/writing-agent-evals/scripts/run-cases.mjs
-node "$runner" skills/my-skill
-node "$runner" skills/my-skill --plan
-node "$runner" skills/my-skill --recordings "$saved"
+node .agents/skills/writing-agent-evals/scripts/run-cases.mjs skills/my-skill
 ```
 
-The first command checks the case format and grader offline. It replays recordings in `.cache/visionairy/my-skill` when present. The plan counts trials. The last command replays a directory you choose. Replay needs acp-evals 2.1.0 in the project or beside the evaluator. Missing or incompatible evidence never starts a model. Local checks alone leave activation, bypass and task behavior unverified.
+The validator checks the case format, including a request to activate the skill and one to bypass it. It prints a count and a digest of the two files. It needs no runner or provider. If you have only those files, activation, bypass and task success are still unverified.
 
-To inspect a prompt change, compare the selected case with the saved results.
+To try a [two-message case](evals/cases.json) from a [configured Visionairy checkout](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#run-the-evaluations), run these commands at the repository root.
 
 ```sh
-node "$runner" skills/my-skill --plan --recordings "$saved"
-node "$runner" skills/my-skill --iterate correction --recordings "$saved"
+trial='writing-agent-evals/evals/cases.acp-evals.mjs#correction:'
+npm run eval -- "$trial" --agent luna --plan
+npm run eval -- "$trial" --agent luna --verbose
 ```
 
-The plan estimates refresh work. The second command selects the case with `"id": "correction"`. It replays matching Luna results or reports the gap. See [the conversation example](references/evaluation.md#iterate-on-a-case). Only on an explicit request to record that case, add `--record NEW_DIR` to the second command. Use a new sibling of the baseline. This records one Luna case. Paired validation needs a separate request.
+The plan selects one Luna conversation. If you change the follow-up, both messages need a new session. If you change only a score, the second command can check the same recording again. Both commands work offline. Missing or stale evidence stays visible. See [how to iterate on a case](references/evaluation.md#iterate-on-a-case).
 
-Only on an explicit request for live trials, use `node "$runner" skills/my-skill --record NEW_DIR`. Choose a new private path outside the skill. Use the default cache path above for automatic replay on the next check. Recording requires a signed-in Codex installation and `codex-acp`. Each case runs once on GPT-6 Luna and once on GPT-6.3 Astra. Each model gets its own directory. Pass each printed directory separately to any additional review script.
+For your own project with acp-evals v3, adapt the [suite](evals/cases.acp-evals.mjs) to your installed [case reader](scripts/requests.mjs) and configured agents. Preview it with `npx acp-evals cases.acp-evals.mjs --plan`. Remove `--plan` to replay matching v3 recordings. Use `--live` only when the user explicitly requests new trials. Check the session limit and model access first. Live calls can cost money.
 
-Review the reported model, read evidence, reply, files and calls against `expect`. A missing read alone cannot establish bypass. The digest covers the skill instructions and case file. A single historical run provides evidence for that model only.
-
+Review the confirmed model, skill reads, replies, files and calls against `expect`. A missing read alone cannot establish bypass. Keep development trials separate from acceptance. For requested acceptance trials, compare the same cases on GPT-6 Luna and GPT-6.3 Astra and report each model separately.
 
 ### [Trace review](references/review.md)
 
