@@ -1,6 +1,6 @@
 # Check Instruction Retro
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+Start with [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations). Compare Luna and Astra separately. Only an explicit request for live trials permits recording.
 
 The [name comparison](naming.md) checks whether the review skill opens during first setup.
 
@@ -171,12 +171,13 @@ installed, run the offline tests.
 node --test skills/instruction-retro/evals/*.test.mjs
 ```
 
-The next command works offline. Only recording sends the
-synthetic tasks to Codex through `codex-acp`. Use a fresh profile without a
-second copy of the skill.
+Inspect the plan and replay compatible recordings offline. The isolated
+first-setup case installs Agent Setup and Instruction Retro together.
+The generated file should link to both local skills.
 
 ```sh
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/instruction-retro
+npm run eval -- skills/instruction-retro/evals/cases.acp-evals.mjs --plan
+npm run eval -- skills/instruction-retro/evals/cases.acp-evals.mjs
 ```
 
 [The cases](cases.json) test an existing file and a retrospective.
@@ -197,14 +198,8 @@ calibration cases that create the first file. Here, another editor sees
 descriptions and recommends removal. The original route and owner text
 must survive. The read-only case permits no writes. The editor differences in these recordings are synthetic.
 
-Pass the directory printed after `Recordings` to the file checker.
-It uses this checkout's `acp-evals` dependency.
-
-```sh
-node skills/instruction-retro/evals/review.mjs "$RESULTS"
-```
-
-Check the actual actions, new history entry and reply against each
+The [file checks](review.mjs) run during replay. Review activation, bypass
+and task outcomes separately. Check the actual actions, new history entry and reply against each
 `expect` field. The file checker cannot detect a write followed by a
 restore. Review the action trace for that. Treat a read of the answer
 key as a compromised attempt.

@@ -16,9 +16,9 @@ If the runner appears unable to express a trial, isolate a session, handle cance
 
 ## Change one prompt
 
-Run `acp-evals plan suite.mjs --baseline DIR --format json` against the saved results. Identify reusable, stale, missing and blocked trials. Report the sessions, prompts and historical cost by currency. Keep unknown costs separate. Replay a grader change offline.
+In a trusted project with acp-evals v3 installed, run `npx acp-evals --changed --plan --format json` to see which trials your edits affect. Check the selection against the full plan. Identify reusable, stale, missing and blocked trials. Report sessions, prompts and historical cost by currency. Keep unknown costs separate. Replay a grader change offline.
 
-For one edit, use `acp-evals iterate suite.mjs --case ID --model MODEL --mode MODE --baseline DIR`. Use the actual model and mode from the plan. This previews or replays repeat 1. A preview cannot establish new behavior. Keep development trials separate from acceptance. See [the iteration procedure](references/evaluation.md#iterate-on-a-case).
+For one trial, copy its full ID from the plan and run `npx acp-evals "$trial" --plan`. Check the agent, condition and repeat. Remove `--plan` to replay. A preview cannot establish new behavior. Keep development trials separate from acceptance. See [the iteration procedure](references/evaluation.md#iterate-on-a-case).
 
 When a user corrects a prior answer, replace `prompt` with `turns` in that case. Use one object with a `prompt` per message. Keep the order and use one session. Check the original answer and the correction separately. A changed follow-up invalidates that conversation. Do not start a second agent to simulate continuity.
 
@@ -43,11 +43,11 @@ For each new skill, save `evals/cases.json` inside its directory. Write the case
 
 Use `expect` for the outcome and action rules to review. Optional `files` maps relative fixture names to text. Optional `includes` lists stable substrings to check in the answer, or in the relative file named by `output`. Keep answers out of fixtures.
 
-Run `node <this-skill>/scripts/run-cases.mjs PATH/TO/SKILL_DIRECTORY` after the last edit. This checks cases and the grader offline and replays saved evidence in `.cache/visionairy/<skill-name>` if present. Use `--recordings DIR` for another recording. Use `--plan` to count trials without a provider.
+Run `node <this-skill>/scripts/run-cases.mjs PATH/TO/SKILL_DIRECTORY` after the last edit. This validates the case file offline. It uses each case’s `id` or `request-N` in file order. It runs no trials or graders.
 
-With a build that supports iteration, add `--plan --recordings DIR` for a refresh estimate or `--iterate CASE_ID --recordings DIR` to inspect one case. Use the case's `id` or `request-N` for an unnamed case. Only for an explicit recording request, add `--record NEW_DIR` to that iteration. It uses only Luna. Keep paired validation separate.
+In a configured v3 project, declare the cases in a [suite](references/evaluation.md#iterate-on-a-case). Run `npx acp-evals cases.acp-evals.mjs --plan` and replay compatible recordings without `--plan`. Check the filter matches the intended cases. If the suite or recordings are unavailable, report the gap. A v2 report is historical evidence only.
 
-For explicitly requested recording, use `--record NEW_DIR` with a new private directory outside the skill. Verify the confirmed model. Recording requires Node.js, acp-evals and codex-acp.
+Only for an explicitly requested development recording, select one Luna trial and replace `--plan` with `--live --max-sessions 1`. Check the shared allowance, sign-in and adapter access first. Verify the confirmed model afterward.
 
 Review recorded answers, actions and files against `expect`. Separate offline checks from observed activation, bypass and task results. A failed launch leaves the case untested.
 

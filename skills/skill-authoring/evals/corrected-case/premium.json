@@ -1,0 +1,18 @@
+{
+  "model": "premium",
+  "files": {
+    "card.json": "{\"closes\":\"17:00\",\"door\":7}"
+  },
+  "updates": [
+    {
+      "sessionUpdate": "usage_update",
+      "used": 3500,
+      "size": 16000
+    },
+    {
+      "sessionUpdate": "usage_update",
+      "used": 1000,
+      "size": 16000
+    }
+  ]
+}

@@ -1,28 +1,64 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { evaluate } from 'acp-evals/testing';
 import test from 'node:test';
 import cases from './cases.json' with { type: 'json' };
-import { verify } from './verify.mjs';
+import { scores, verifiers } from './verify.mjs';
 
 const delivery = cases.find(task => task.id === 'delivery');
 const guide = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const example = guide.split('```js\n')[1].split('```')[0];
 
+// Exercise only the trusted examples below. Agent submissions require the Docker verifier.
+async function checkExample(task, text) {
+  const id = 'tests.' + task.id;
+  const syntax = scores.find(rule => rule.id === id);
+  const check = await evaluate(syntax, { files: { [task.output]: text } });
+  assert.equal(check.status, 'passed', check.message);
+
+  const cwd = await mkdtemp(join(tmpdir(), 'trusted-example-'));
+  try {
+    await writeFile(join(cwd, task.output), text);
+    for (const variant of verifiers) {
+      if (!variant.id.startsWith(id + '.')) continue;
+      const { command, hidden, stdin, timeoutMs } = variant.request;
+      const result = spawnSync(process.execPath, [fileURLToPath(hidden), ...command.slice(2)], {
+        cwd,
+        input: stdin,
+        encoding: 'utf8',
+        timeout: timeoutMs
+      });
+      if (result.error) throw result.error;
+      const verification = { code: result.status, stdout: result.stdout, stderr: result.stderr };
+      for (const rule of variant.rules) {
+        const verdict = await evaluate(rule, { verification });
+        assert.equal(verdict.status, 'passed', variant.id + ' ' + result.stderr);
+      }
+    }
+  } finally {
+    await rm(cwd, { force: true, recursive: true });
+  }
+}
+
 test('the guide uses the same public channel as the trial', async function fixture() {
   for (const [name, text] of Object.entries(delivery.files)) {
     assert.equal(await readFile(new URL('../examples/delivery/' + name, import.meta.url), 'utf8'), text);
   }
-  verify(delivery, example);
+  await checkExample(delivery, example);
 });
 
 test('a passing test can miss a loss, a reorder or a duplicate', async function controls() {
   const input = 'strict.deepEqual(data, [1, 0]);';
   for (const [weak, missed] of [
-    ['strict.equal(data[0], 1);', /lost zero/],
-    ['strict.equal(data.length, 2);', /wrong order/],
-    ['strict.deepEqual([...new Set(data)], [1, 0]);', /duplicate delivery/]
+    ['strict.equal(data[0], 1);', /lost-zero/],
+    ['strict.equal(data.length, 2);', /wrong-order/],
+    ['strict.deepEqual([...new Set(data)], [1, 0]);', /duplicate-delivery/]
   ]) {
-    assert.throws(() => verify(delivery, example.replace(input, weak)), missed);
+    await assert.rejects(checkExample(delivery, example.replace(input, weak)), missed);
   }
 });
 
@@ -41,8 +77,8 @@ test('the callback must run before cleanup', async function callback() {
       assert.equal(saved, 'home');
     });
   `;
-  verify(task, source);
-  assert.throws(() => verify(task, source.replace('async function', 'function')), /async test body/);
+  await checkExample(task, source);
+  await assert.rejects(checkExample(task, source.replace('async function', 'function')), /async test body/);
 });
 
 test('the fare test must reject both an undercharge and an overcharge', async function fares() {
@@ -55,8 +91,11 @@ test('the fare test must reject both an undercharge and an overcharge', async fu
       assert.equal(fare(3), 220);
     });
   `;
-  verify(task, source);
-  assert.throws(() => verify(task, source.replace('equal(fare(3), 220)', 'ok(fare(3) > 150)')), /wrong increase/);
+  await checkExample(task, source);
+  await assert.rejects(
+    checkExample(task, source.replace('equal(fare(3), 220)', 'ok(fare(3) > 150)')),
+    /wrong-increase/
+  );
 });
 
 test('overlapping sessions can still save in series', async function overlap() {
@@ -79,10 +118,44 @@ test('overlapping sessions can still save in series', async function overlap() {
       assert.deepEqual(files, ['first\\nlast\\n', 'second\\n']);
     });
   `;
-  verify(task, source);
+  await checkExample(task, source);
   const serial = source.replace(
     'await Promise.all([a.save(), b.save()]);',
     'await a.save(); await b.save();'
   );
-  assert.throws(() => verify(task, serial), /lost concurrent write/);
+  await assert.rejects(checkExample(task, serial), /lost-concurrent-write/);
+});
+
+test('a fresh notebook must read both opaque IDs', async function storage() {
+  const task = cases.find(item => item.id === 'storage');
+  const source = task.files[task.output].replace(/test\('has .*\n/g, '').replace(/  assert\.match.*\n/, '');
+  await checkExample(task, source);
+  await assert.rejects(
+    checkExample(task, source.replace('second = notebook(dir)', 'second = first')),
+    /private-storage/
+  );
+});
+
+test('each release variant needs its own complete test report', async function variants() {
+  const checks = verifiers.filter(check => check.request);
+  assert.equal(checks.length, 21);
+  for (const { rules } of checks) {
+    for (const rule of rules) assert.equal((await evaluate(rule)).status, 'unverified');
+    const verification = { code: 1, stdout: 'ERR_ASSERTION', stderr: '' };
+    assert.equal((await evaluate(rules[1], { verification })).status, 'failed');
+  }
+  const submission = scores.find(rule => rule.id === 'tests.delivery');
+  assert.equal((await evaluate(submission)).status, 'unverified');
+  assert.equal((await evaluate(submission, { files: {} })).status, 'failed');
+  const malformed = { files: { [delivery.output]: 'import broken' } };
+  assert.equal((await evaluate(submission, malformed)).status, 'failed');
+});
+
+test('the implementation request must change channel.mjs', async function implementation() {
+  const rule = scores.find(score => score.id === 'tests.implementation');
+  const files = cases.find(task => task.id === 'implementation').files;
+  assert.equal((await evaluate(rule)).status, 'unverified');
+  assert.equal((await evaluate(rule, { files })).status, 'failed');
+  const updated = files['channel.mjs'].replace('return {', 'return { count: () => messages.length,');
+  assert.equal((await evaluate(rule, { files: { 'channel.mjs': updated } })).status, 'passed');
 });

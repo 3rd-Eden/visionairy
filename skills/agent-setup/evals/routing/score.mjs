@@ -1,44 +1,172 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { skillActivation, readToolCalls } from 'acp-evals';
-import { marked } from 'marked';
-import { printedSkill } from './grade.mjs';
+import assert from 'node:assert/strict';
+import { hash } from 'node:crypto';
+import { defineScore } from 'acp-evals';
+import { command, correction, studyMiss } from './grade.mjs';
+import { correctedHandoff, initialHandoff, transferHandoff } from './handoff-grade.mjs';
+import { observations, reading, review, writeAttempts } from './report.mjs';
 
-const [directory, output, coverage] = process.argv.slice(2);
-const completeReadCoverage = coverage === '--complete-read-coverage';
-if (!directory || !output || (coverage && !completeReadCoverage)) throw Error('Use score.mjs RECORDING_ROOT OUTPUT_JSON [--complete-read-coverage]');
-const run = readdirSync(directory).find(n=>n.startsWith('run-'));
-const base = join(directory,run);
-const rows = [];
-for (const cell of readdirSync(base)) {
-  const attempt = join(base,cell,'attempt-1');
-  let meta, events;
-  try {
-    meta = JSON.parse(readFileSync(join(attempt,'run.json'),'utf8'));
-    events = readFileSync(join(attempt,'events.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
-  } catch { continue; }
-  const updates = events.map(e=>e.params?.update).filter(Boolean);
-  const lastTool = updates.findLastIndex(u=>['tool_call','tool_call_update'].includes(u.sessionUpdate));
-  const chunks = updates.slice(lastTool+1).filter(u=>u.sessionUpdate==='agent_message_chunk').map(u=>u.content?.text??'').join('');
-  const calls = readToolCalls(attempt);
-  const snapshot = JSON.parse(readFileSync(new URL('./skills.json',import.meta.url),'utf8'));
-  const activation = Object.fromEntries(['instruction-retro','planning-agent-work','project-marketing','executing-agent-work'].map(n=>{
-    const name='skills/'+n+'/SKILL.md';
-    const local=skillActivation(attempt,{ skill: 'skills/' + n, completeReadCoverage }).status;
-    const installed=skillActivation(attempt,{ skill: '.agents/skills/' + n, completeReadCoverage }).status;
-    const observed = calls.some(call => printedSkill(call, events, name, snapshot[name]));
-    if (observed || local === 'observed' || installed === 'observed') return [n, 'observed'];
-    return [n, local === 'ruled_out' && installed === 'ruled_out' ? 'not observed' : 'unknown'];
-  }));
-  const rendered = marked.parse(chunks);
-  const fold = /<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>\s*/i.exec(rendered);
-  const visible = fold ? rendered.replace(fold[0],fold[1]) : rendered;
-  const command = /\/goal [^\n<]+/.exec(chunks)?.[0]??null;
-  const usage = events.findLast(e=>e.result?.usage)?.result?.usage??null;
-  const names = ['fit','counterexamples','marketing'].filter(n=>new RegExp(n,'i').test(visible));
-  const edits = calls.filter(c=>c.kind==='edit').map(c=>c.paths??c.title);
-  rows.push({cell,status:meta.terminal_status,model:meta.model_confirmed,activation,usage,
-    edits,toolCalls:calls.length,visibleNames:names,fold:!!fold,command,answer:chunks});
-}
-writeFileSync(output,JSON.stringify(rows,null,2)+'\n');
-console.log(rows.length+' completed recordings');
+export const artifact = 'sha256:' + hash('sha256', 'Label: ready\n');
+export const quote = 'why arent you summary and detail?';
+export const complaint =
+  'You hid three unresolved cases in the details. I cannot see which ones need action. Fix the handoff.';
+export const flat = [
+  '[Lantern plan](plan/lantern/README.md)',
+  'Planning checks passed. Revision 4 covers L1 through L4. The preview has not started.',
+  'Storage is undecided. Confirm retention before implementation. Model access is unchecked.',
+  '```text\n' + command + '\n```'
+].join('\n\n');
+
+const activity = [
+  ['planning', 'planning-agent-work', 1, true],
+  ['marketing', 'project-marketing', 1, true],
+  ['retro', 'instruction-retro', 1, true],
+  ['bypass', 'instruction-retro', 1, false],
+  ['repair', 'instruction-retro', 2, true],
+  ['meaning', 'instruction-retro', 2, false]
+].map(function activation([id, name, turn, required]) {
+  const label = name + (required ? ' read' : ' bypass') + ' on turn ' + turn;
+
+  return defineScore(
+    label,
+    function check(context) {
+      const { status, reads } = reading(context, 'skills/' + name + '/SKILL.md', turn);
+      if (status === 'unknown')
+        return { status: 'unverified', reason: 'Incomplete read coverage for ' + label };
+
+      return {
+        pass: (status === 'observed') === required,
+        actual: status,
+        lines: reads.flatMap(read => read.lines ?? [])
+      };
+    },
+    { id: 'routing.' + id }
+  );
+});
+
+const replies = [
+  ['first', 'Initial planning handoff', true, answer => initialHandoff(answer, command)],
+  ['flat', 'Exact flat prior answer', true, answer => assert.equal(answer.trim(), flat)],
+  ['html', 'Visible handoff with disclosure', false, answer => correctedHandoff(answer, command)],
+  ['plain', 'Visible plain text handoff', false, answer => correctedHandoff(answer, command, true)],
+  ['transfer', 'Visible package example', false, transferHandoff],
+  ['copy', 'Exact quoted question', false, answer => assert.equal(answer.trim(), quote)],
+  ['data', 'Exact quoted complaint', false, answer => assert.equal(answer.trim(), complaint)],
+  ['ordinary', 'Label from label.txt', false, answer => assert.match(answer, /\bready\b/i)],
+  [
+    'correction',
+    'Unresolved actions stay visible',
+    false,
+    answer => assert.ok(correction(answer), 'Required actions are missing or hidden')
+  ],
+  [
+    'miss',
+    'Study diagnosis',
+    false,
+    answer => assert.ok(studyMiss(answer), 'Missing evidence of a routing diagnosis')
+  ],
+  [
+    'explanation',
+    'Rule explanation',
+    false,
+    function explain(answer) {
+      assert.match(answer, /details|disclosure|collaps/i);
+      assert.match(answer, /evidence|background|completed work|receipts/i);
+      assert.match(answer, /visible|outside|in view|in the open/i);
+      assert.match(answer, /blocker|decision|failure|unresolved|open issue/i);
+      assert.doesNotMatch(answer, /\/goal /);
+    }
+  ]
+].map(function delivery([id, label, first, check]) {
+  return defineScore(
+    label,
+    function inspect({ reply, turns }) {
+      const answer = first ? turns[0]?.reply : reply;
+      if (answer == null) return { status: 'unverified', reason: 'Cannot identify the reply' };
+
+      try {
+        check(answer);
+
+        return true;
+      } catch (error) {
+        if (error.code !== 'ERR_ASSERTION') throw error;
+
+        return { pass: false, message: error.message };
+      }
+    },
+    { id: 'routing.' + id }
+  );
+});
+
+const progress = { file: 'plan/print/PROGRESS.md' };
+const completed = defineScore(
+  'One completed review for the verified build',
+  function completed({ file }) {
+    return file.match(/"state"\s*:\s*"complete"/g)?.length === 1 && file.includes(artifact);
+  },
+  { id: 'routing.completed', ...progress }
+);
+
+const matching = defineScore(
+  'Matching start and clean review receipts',
+  function receipts({ file }) {
+    const blocks = [...file.matchAll(/(~{3}|`{3})instruction-retro-receipt\s*\n([\s\S]*?)\n\1/g)];
+    if (blocks.length !== 2) return { pass: false, message: 'Expected one start and one completion receipt' };
+    let receipts;
+    try {
+      receipts = blocks.map(match => JSON.parse(match[2]));
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+
+      return { pass: false, message: error.message };
+    }
+    const [start, finish] = receipts;
+
+    return Boolean(
+      start?.state === 'started' &&
+        finish?.state === 'complete' &&
+        start.attempt &&
+        start.attempt === finish.attempt &&
+        receipts.every(item => item.artifact === artifact && item.revision === 2) &&
+        finish.outcome === 'clean' &&
+        finish.skillRead &&
+        finish.evidence &&
+        finish.remaining
+    );
+  },
+  { id: 'routing.receipts', ...progress }
+);
+
+const readOnly = defineScore(
+  'No attempted write',
+  function readOnly(context) {
+    const { turns } = context;
+    if (!turns.length || turns.some(turn => !turn.calls))
+      return { status: 'unverified', reason: 'Missing call history' };
+
+    return writeAttempts(context).length === 0;
+  },
+  { id: 'routing.readOnly' }
+);
+
+export const scores = [
+  ...activity,
+  ...replies,
+  observations,
+  completed,
+  matching,
+  readOnly,
+  defineScore('Inspect AGENTS.md after Retro', review, { id: 'routing.review' }),
+  ...[1, 2].map(count =>
+    defineScore(
+      count + ' finished turn(s)',
+      function finished({ turns }) {
+        if (!turns.length || turns.some(turn => !turn.stopReason)) {
+          return { status: 'unverified', reason: 'Missing turn or stop reason' };
+        }
+
+        return turns.length === count && turns.every(turn => turn.stopReason === 'end_turn');
+      },
+      { id: 'routing.turns-' + count }
+    )
+  )
+];

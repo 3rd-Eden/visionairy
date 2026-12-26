@@ -1,14 +1,15 @@
 # Did the answer follow the evidence?
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
 
-Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
+From the repository root with Node.js 24 and the root dependencies, validate the [cases](cases.json) and preview the [suite](cases.acp-evals.mjs) offline. Omit `--plan` to replay matching v3 recordings. Missing recordings leave activation, bypass and task success unverified.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/research-isolation
+npm run eval -- skills/research-isolation/evals/cases.acp-evals.mjs --plan
 ```
 
-The runner sends synthetic prompts and task files to the configured model. It records workspaces, responses and actions in a temporary directory. Keep raw recordings private. The runner checks routing, required output and selected strings. Review the full answers and action history before counting task success.
+Live recording uses a signed-in Codex ACP adapter. It sends synthetic prompts and task files to the configured model. Keep the saved workspaces, replies and actions private. The runner checks routing, required output and selected strings. Review the full answers and action history before counting task success.
 
 ## Review the trials
 

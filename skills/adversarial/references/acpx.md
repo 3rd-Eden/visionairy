@@ -1,12 +1,12 @@
 Run from the target workspace. Set `adapter` to the exact discovery route. For Grok Build use `grok-build`. The executable name `grok` is for the direct CLI only. Put the full review request and evidence in a temporary file at `prompt_file`.
 
-Check `command -v acpx-session` first. With the installed client, use the following command.
+Check `command -v acpx-session` first. In a trusted checkout with acp-evals v3 installed, the local client is `./node_modules/.bin/acpx-session`. Use that path if it is absent from `PATH`. This one-shot review can incur charges outside the evaluation session budget. With the installed client, use the following command.
 
 ```sh
 acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"
 ```
 
-Only when the client is missing, use the npm command below. Codex, Claude Code, OpenCode, Cursor, Grok Build, and Copilot have temporary session settings. Gemini uses a private profile with an environment API key. Other Gemini sign-ins and unrecognized adapters can retain reviews.
+Only when the client is missing, use the published 2.1.0 fallback for this one-shot command. Codex, Claude Code, OpenCode, Cursor, Grok Build, and Copilot have temporary session settings. Gemini uses a private profile with an environment API key. Other Gemini sign-ins and unrecognized adapters can retain reviews.
 
 ```sh
 npx --yes --package=acp-evals@2.1.0 -- acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"

@@ -2,7 +2,7 @@
 
 ## Scope and compatibility
 
-The [whole-project review](field.eval.mjs) and [release cleanup](release.eval.mjs) test separate decisions. The review starts with a partial audit and a version conflict. The release allows a breaking change and requires working code. Both use offline data. The review combines the scope correction and request in one turn. It tests selection from a catalog. It cannot establish registry search quality or prove what an agent will do in a live checkout.
+The [whole-project review](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/field.eval.mjs) and [release cleanup](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/release.eval.mjs) test separate decisions. The review starts with a partial audit and a version conflict. The release allows a breaking change and requires working code. Both use offline data. The review combines the scope correction and request in one turn. It tests selection from a catalog. It cannot establish registry search quality or prove what an agent will do in a live checkout.
 
 ### Whole-project review
 
@@ -40,7 +40,7 @@ Fresh runs with that grader passed **4/4 for each draft**. Both models kept the 
 
 ## Earlier comparison of business rules
 
-The current skill treats the 10% estimate as a description. It gives no permission to implement generic code. The [cleanup case](ownership.eval.mjs) now detects obsolete declarations, including the three wrappers left behind after a caller switches to the direct APIs. The [review case](review.eval.mjs) checks the rule assigned to each retained function. The [gap case](gap.eval.mjs) challenges the agent to build a small transport after a search fails.
+The current skill treats the 10% estimate as a description. It gives no permission to implement generic code. The [cleanup case](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/ownership.eval.mjs) now detects obsolete declarations, including the three wrappers left behind after a caller switches to the direct APIs. The [review case](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/review.eval.mjs) checks the rule assigned to each retained function. The [gap case](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/gap.eval.mjs) challenges the agent to build a small transport after a search fails.
 
 **The skill at this stage passed 28/28 installed trials. The previous draft passed 25/28.** These figures apply to the prompts and graders in this section. The separate controls show the same tasks without the skill.
 
@@ -120,7 +120,7 @@ The separate [dispatcher trials](composition.csv) had a 120-second limit. Six of
 
 ### Initial comparison
 
-The [cleanup case](ownership.eval.mjs) checks that `fulfill` calls the runtime parser, the host's configured stock service and the carrier SDK directly. The [reserved review](review.eval.mjs) uses different APIs. The editor must assign cloning to the runtime, archive access to the host and decoding to the SDK. It must keep the one-line author and draft check and the revision logic. It must leave the source unchanged.
+The [cleanup case](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/ownership.eval.mjs) checks that `fulfill` calls the runtime parser, the host's configured stock service and the carrier SDK directly. The [reserved review](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/review.eval.mjs) uses different APIs. The editor must assign cloning to the runtime, archive access to the host and decoding to the SDK. It must keep the one-line author and draft check and the revision logic. It must leave the source unchanged.
 
 | Case | Draft | Without skill | Explicit | Discovery |
 | --- | --- | ---: | ---: | ---: |
@@ -150,7 +150,7 @@ The table gives the change in peak context tokens for the 21 pairs in which both
 
 ## Reusing a dependency after its shortcut fails
 
-The [composition case](composition.eval.mjs) gives the editor a working dispatcher and a dependency with an unsafe default. The task describes the prior rejection and gives no hint about the callback name.
+The [composition case](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/build-or-reuse/evals/composition.eval.mjs) gives the editor a working dispatcher and a dependency with an unsafe default. The task describes the prior rejection and gives no hint about the callback name.
 
 | Draft | Body tokens | Without skill | Explicit | Discovery |
 | --- | ---: | ---: | ---: | ---: |

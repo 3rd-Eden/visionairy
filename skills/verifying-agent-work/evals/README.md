@@ -1,14 +1,15 @@
 # Check post-build verification
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
 
-Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
+From the repository root with Node.js 24 and the root dependencies, validate the [cases](cases.json) and preview the [suite](cases.acp-evals.mjs) offline. Omit `--plan` to replay matching v3 recordings. Missing recordings leave activation, bypass and task success unverified.
 
 ```sh
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/verifying-agent-work
+npm run eval -- skills/verifying-agent-work/evals/cases.acp-evals.mjs --plan
 ```
 
-Check the skill read on activation and its absence on bypass. Then inspect tool calls, file changes and the actual report or reply. The string checks cannot validate the findings.
+Check the skill read on activation. A bypass needs complete read coverage. Then inspect tool calls, file changes and the actual report or reply. The string checks cannot validate the findings.
 
 | Case | Expected action | Task evidence |
 | --- | --- | --- |

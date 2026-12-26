@@ -15,19 +15,14 @@ Both drafts ran with the same prompt, fixtures, explicit invocation, two models 
 
 The adapter observed a Red Alert read on both sides of all three qualifying pairs. Each peak is the highest context use the ACP adapter reported for that coordinator. Astra used less in both repeats. Luna has one qualifying pair. This case supports a small saving for a brief that gives the coordinator the full inventory. It leaves the effect on open-ended provider discovery unmeasured. The [comparison data](comparison.json) includes the grades, run IDs and tool counts.
 
-## Reproduce the comparison
+## Check this case in v3
 
-Run `npm ci` at the repository root to install acp-evals 2.1.0. A fresh recording needs an authenticated Codex ACP adapter.
+Use the [repository setup](../../../../CONTRIBUTING.md#run-the-evaluations) and preview the four trials offline.
 
 ```sh
-suite=skills/draft-and-judge/evals/context/study.eval.mjs
-work=$(mktemp -d)
-mkdir -p "$work/first/draft-and-judge"
-cp skills/draft-and-judge/evals/context/draft-1.md "$work/first/draft-and-judge/SKILL.md"
-cp skills/draft-and-judge/README.md "$work/first/draft-and-judge/README.md"
-RED_ALERT_SOURCE="$work/first/draft-and-judge" node_modules/.bin/acp-evals record "$suite" --out "$work/first-run"
-RED_ALERT_SOURCE=skills/draft-and-judge node_modules/.bin/acp-evals record "$suite" --out "$work/revised-run"
-node_modules/.bin/acp-evals report "$work/revised-run" --baseline "$work/first-run"
+npm run eval -- door-sign --plan
 ```
+
+The [study](study.acp-evals.mjs) uses the current skill. For a first-draft comparison in a separate checkout, replace the contents of `skills/draft-and-judge/SKILL.md` there with [draft 1](draft-1.md). Keep the same fixtures, models and repeat numbers. Omit `--plan` to replay compatible v3 recordings. The v2 results above are historical. Only record on explicit request. Compare peak context only for matched passing pairs.
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

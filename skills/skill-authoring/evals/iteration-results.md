@@ -6,7 +6,7 @@ The final author chose the correct scope in **20 of 20** trials. Ten needed a sp
 
 ## Matched comparison
 
-The [integrated suite](integrated.eval.mjs) supplied the same evaluator to both drafts. Only the authoring skill changed. Each model saw each brief once in discovery mode per draft. The evaluator was available alongside the built-in skill creator. The instructions in AGENTS.md specified the directory layout and working area.
+The [integrated suite](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/skill-authoring/evals/integrated.eval.mjs) supplied the same evaluator to both drafts. Only the authoring skill changed. Each model saw each brief once in discovery mode per draft. The evaluator was available alongside the built-in skill creator. The instructions in AGENTS.md specified the directory layout and working area.
 
 | Result | Starting author | Final author |
 | --- | ---: | ---: |
@@ -31,9 +31,9 @@ An author can successfully run a test that reveals a defect. The final matching 
 
 The four sets above include 88 blocked consumer startups. The authors retried through the host's approval process. Of 155 completed consumer runs across drafts, 18 failed checks. The final 97 cases in the table match the delivered files. Earlier attempts are retained separately in the local recordings.
 
-The independent [venue trials](scope-consumer.eval.mjs) gave fresh agents the first Luna venue outputs from `integrated-v10`. All three passed. English and French signs kept North Hall and 19:45. With both skills installed, accounting used the settlement skill and returned €745 from €864 less €119. The notice skill stayed unopened for that task.
+The independent [venue trials](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/skill-authoring/evals/scope-consumer.eval.mjs) gave fresh agents the first Luna venue outputs from `integrated-v10`. All three passed. English and French signs kept North Hall and 19:45. With both skills installed, accounting used the settlement skill and returned €745 from €864 less €119. The notice skill stayed unopened for that task.
 
-The [workshop replay](handoff.eval.mjs) reserves live runs for CI. Both v9 authors wrote the example and graph, saved activation and bypass cases and executed the offline grader. Those two runs do not count as live evaluations. In the v9 reading-time control neither author saved cases with agent-skills absent. Both did so and ran the cases in explicit and discovery modes.
+The [workshop replay](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/skill-authoring/evals/handoff.eval.mjs) reserves live runs for CI. Both v9 authors wrote the example and graph, saved activation and bypass cases and executed the offline grader. Those two runs do not count as live evaluations. In the v9 reading-time control neither author saved cases with agent-skills absent. Both did so and ran the cases in explicit and discovery modes.
 
 ## What changed during testing
 
@@ -46,9 +46,9 @@ The [previous tests](scope-results.md) found missed splits and missing evals. Th
 
 ## How to read the evidence
 
-Each author received one task and zero follow-ups. The discovery prompts in the comparison named neither authoring nor evaluation skills. They did not specify the number of skills or ask for tests. The reading-time request supplied a skill name. It tests evaluation handoff only. The scope tasks cover two revisions to an existing skill and two new venue requests. The [handbook tasks](transfer.eval.mjs) cover carton-count variants and a planting calendar with an independent volunteer rota.
+Each author received one task and zero follow-ups. The discovery prompts in the comparison named neither authoring nor evaluation skills. They did not specify the number of skills or ask for tests. The reading-time request supplied a skill name. It tests evaluation handoff only. The scope tasks cover two revisions to an existing skill and two new venue requests. The [handbook tasks](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/skill-authoring/evals/transfer.eval.mjs) cover carton-count variants and a planting calendar with an independent volunteer rota.
 
-[Author attempts](iteration-trials.csv) include unsuccessful development runs. The checks are in suite order. A plus means the check passed. A minus means it failed. Unknown means the adapter or trace did not confirm the value. Read evidence uses a native read or the skill name and instructions in recorded shell output. The integrated checks cover the package count, descriptions, behavior in the instructions, source files, skill reads and completed execution. Each live trial must include both an intended request and a bypass for each skill. The [execution check](creation.eval.mjs) matches the saved cases and SHA-256 digest of the final instructions and raw case file against the recorded runner output. Other runners need manual review.
+[Author attempts](iteration-trials.csv) include unsuccessful development runs. The checks are in suite order. A plus means the check passed. A minus means it failed. Unknown means the adapter or trace did not confirm the value. Read evidence uses a native read or the skill name and instructions in recorded shell output. The integrated checks cover the package count, descriptions, behavior in the instructions, source files, skill reads and completed execution. Each live trial must include both an intended request and a bypass for each skill. The [execution check](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/skill-authoring/evals/creation.eval.mjs) matches the saved cases and SHA-256 digest of the final instructions and raw case file against the recorded runner output. Other runners need manual review.
 
 [Consumer results](iteration-consumers.csv) identify the final matching executions. Each case ran in a fresh Codex project with the target skill installed. A fixture could also supply its sibling. The runner checks read evidence, nonempty output and optional substrings. The evaluation cases themselves are excluded from the consumer project. The recordings were checked against the exact prompts, delivered skill files, confirmed model, terminal state and recorded grades. Missing read evidence alone cannot prove that the agent used the correct alternative. These checks do not certify every answer, tool action or possible prompt.
 
@@ -56,6 +56,6 @@ Earlier development sets are diagnostic. In several standalone scope trials, age
 
 ## Reproduction and cost
 
-See the [commands](README.md#test-scope-and-evaluation-handoff). Compare `initial` with `revised`. For `integrated-v10` and `integrated-control`, use the corrected checks column for the replay and the original column for the historical grade. The runner command count only captures literal commands. A shell variable can hide an invocation. The consumer records supply the execution evidence.
+See the [commands](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/skill-authoring/evals/README.md#test-scope-and-evaluation-handoff). Compare `initial` with `revised`. For `integrated-v10` and `integrated-control`, use the corrected checks column for the replay and the original column for the historical grade. The runner command count only captures literal commands. A shell variable can hide an invocation. The consumer records supply the execution evidence.
 
 The original and final author bodies used 1,116 and 850 o200k_base tokens. The final scope procedure adds 715 and the evaluator body adds 739. The complete final path uses 2,304 before any optional references. Peak context changes for matched passing tasks were −17,287 and +6,956 tokens on Luna for the two venue tasks. On Astra they were +1,939, +754, +4,782 and +5,725 tokens for project A, project B, venue A and venue B. There is no consistent context saving. Model turns and monetary cost were unavailable.

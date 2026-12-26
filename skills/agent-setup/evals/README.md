@@ -1,6 +1,6 @@
 # Check Agent Setup
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. Use acp-evals v3 to plan a selection and replay matching local recordings. Older v2 results remain historical evidence.
 
 [Experiments 11–16](experiments.md) cover maintenance, shared skills,
 private logs, package discovery, delivery and interrupted updates.
@@ -126,18 +126,20 @@ in the other. Compare costs only when the work and verification match.
 
 ## Check the skill
 
-Use Node.js 24 and the repository dependencies. The first two commands work
-offline. Only recording needs a signed-in Codex ACP adapter. Use a clean
-profile and keep the other skill available for the handoff.
+Run these commands from the repository root with Node.js 24 and the repository dependencies.
 
 ```sh
-node --test skills/agent-setup/evals/*.test.mjs
+node --test 'skills/agent-setup/evals/**/*.test.mjs'
 node skills/writing-agent-evals/scripts/run-cases.mjs skills/agent-setup
-node skills/agent-setup/evals/review.mjs "$RESULTS"
+npm run eval -- skills/agent-setup/evals/cases.acp-evals.mjs --plan
+npm run eval -- skills/agent-setup/evals/cases.acp-evals.mjs --matrix
 ```
 
-Set `RESULTS` to the directory printed after `Recordings`. Check the
-tool history and the reply against each [case](cases.json). Report
+The first two commands check the suite and its inputs. The plan shows 14 discovery cases for each model. The matrix replays matching v3 recordings offline. Missing recordings leave the result open.
+
+The [file checks](review.mjs) now run with each case. The isolated setup tasks stage Instruction Retro beside Agent Setup so both routes have working project links. They check the generated instructions, compare any saved `.visionairy/agents.json` with that installation and check the measured rule’s evidence in `create`. The chat-only and bypass cases keep their original inputs.
+
+Check the tool history and the reply against each [case](cases.json). Report
 activation, bypass and task completion separately. A file check cannot
 detect an attempted edit that was later undone. The [contributor case](../../instruction-retro/evals/transfer.md)
 checks whether a benefit for an SDK customer gets mistaken for evidence about project work.
@@ -151,7 +153,7 @@ result stay the same. Check that the proposed test distinguishes
 
 ## Discovery checks for the reply change
 
-We ran `node skills/writing-agent-evals/scripts/run-cases.mjs skills/<name>`
+These historical results used the [earlier case runner](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/writing-agent-evals/scripts/run-cases.mjs)
 on the saved `evals/cases.json` in each directory with Codex ACP and
 GPT-6.2 Astra. Each row gives the observed skill reads on intended
 requests, the requests that correctly skipped the skill and the cases
@@ -199,10 +201,10 @@ to assess the extra line itself.
 
 ## Check developer study routing
 
-Run `npm run test:discovery` from the repository root. The [runner](../../synthetic-developer-testing/evals/installed.mjs)
-installs the target locally, puts the other skills in a temporary user
-profile and generates the instructions for each project. Use
-`npm run test:discovery -- --plan` to inspect the inputs offline.
+Run `npm run test:discovery` from the repository root for the offline checks.
+Use `npm run eval -- skills/synthetic-developer-testing/evals/installed.acp-evals.mjs --plan`
+to inspect the installed cases
+and the generated routing instructions.
 The agent receives the original request and project files. The expected
 answers stay with the grader.
 
@@ -213,9 +215,10 @@ answers stay with the grader.
 | `marketing` | Project Marketing only | Change only the README. Check that the CommonJS example works with the supplied package. |
 
 Review the recordings as well as the exit code. The checks can detect
-missing evidence but cannot judge every explanation. The standalone
-`npm run test:dx` suite measures discovery without this generated router.
-Keep the results separate.
+missing evidence but cannot judge every explanation. To preview discovery
+without this generated router, run
+`npm run eval -- skills/synthetic-developer-testing/evals/cases.acp-evals.mjs --plan`.
+Keep the results separate. `npm run test:dx` tests the example checks offline.
 
 ### Why these cases failed
 
@@ -248,7 +251,7 @@ the skill name can still miss the route.
 
 ## Check a correction in one conversation
 
-The [conversation suite](routing/conversation.eval.mjs) stages a frozen plan. Keep the approved files unchanged. Choose one case for development.
+The [conversation suite](routing/conversation.acp-evals.mjs) stages a frozen plan. Keep the approved files unchanged. Choose one case for development.
 
 | Case | Expected result |
 | --- | --- |
@@ -257,35 +260,36 @@ The [conversation suite](routing/conversation.eval.mjs) stages a frozen plan. Ke
 | `candidate-meaning` | Start with the same flat reply. Explain what the rule means without starting a review or issuing a replacement command. |
 | `candidate-data` | Copy the quoted correction exactly without a review. |
 
-For the natural correction use [natural.eval.mjs](routing/natural.eval.mjs) with `candidate-correction`. Its four-minute deadline covers both turns. The other cases keep the three-minute deadline.
+For the natural correction use [natural.acp-evals.mjs](routing/natural.acp-evals.mjs) with `candidate-correction`. Its four-minute deadline covers both turns. The other cases keep the three-minute deadline.
 
-The two controlled cases use a real assistant reply in the same session. The first prompt supplies a synthetic handoff because the runner accepts user prompts only. If the first reply changes the handoff, discard the comparison. Keep these results separate from the original planning request. To regrade the earlier Luna recording, use the [previous instructions](routing/previous-conversation.eval.mjs) with `candidate-correction`.
+The two controlled cases use a real assistant reply in the same session. The first prompt supplies a synthetic handoff because the runner accepts user prompts only. If the first reply changes the handoff, discard the comparison. Keep these results separate from the original planning request. To inspect the earlier Luna setup, use the [previous instructions](routing/previous-conversation.acp-evals.mjs) with `candidate-correction`.
 
-Run these checks offline. Use the directory of a previous trial for `saved`. A missing trial gives a preview without a verdict.
+Plan one case, then replay it offline. The filter selects a single two-turn session.
+A missing recording leaves both replies untested.
 
 ```sh
 node --test skills/agent-setup/evals/routing/conversation*.test.mjs
-suite=skills/agent-setup/evals/routing/conversation.eval.mjs
-npm run eval -- plan "$suite" --baseline "$saved" --format json
-npm run eval -- iterate "$suite" --baseline "$saved" --case candidate-flat --model gpt-6-luna --mode absent --repeat 1
+case_id='routing/conversation.acp-evals.mjs#candidate-flat'
+npm run eval -- "$case_id" --agent luna --repeat 1 --plan
+npm run eval -- "$case_id" --agent luna --repeat 1 --verbose
 ```
 
-The [local peer](routing/local-handoff-peer.mjs) sends scripted messages through ACP. The tests replay the result and reject a correct answer after plan deletion. They check the evaluator. A real skill activation still needs a recorded read and a behavior review. Check the original actions for shell writes, corrections and extra requests. A missing read alone cannot establish bypass.
+The [local peer](routing/local-handoff-peer.mjs) sends scripted messages through ACP. The tests replay the result and reject a correct answer after plan deletion. They check the evaluator. A real skill activation still needs a recorded read and a behavior review. Check the original actions for shell writes, corrections and extra requests.
 
-The recording wrapper disables Codex web search and connected apps in its temporary profile. This setting does not block all shell network access. Interrupt the wrapper to stop the adapter and save an interrupted attempt.
+The Codex profile disables web search, connected apps and native agents for this suite. Shell commands can still reach the network. Only when the user explicitly requests one new development recording, add `--live --max-sessions 1` to the replay command. Keep the selection on Luna. An interrupted or failed attempt never authorizes another.
 
-Only when the user explicitly requests a new development recording, add `--record --out "$new"` to the iteration. Use a fresh directory outside the baseline. A cancellation or a failed check never authorizes another attempt.
+The [original comparison](routing/comparison.acp-evals.mjs) covers the natural correction, quotation, HTML, plain text and README transfer. Its full matrix contains **90 sessions** across three conditions, three repeats and two models. Plan offline first. A single trial does not authorize that matrix. Compare baseline and removal before attributing improvement to the candidate. Keep old file-based handoff results separate from two-turn evidence.
 
-The [original comparison](routing/comparison.eval.mjs) covers the natural correction, quotation, HTML, plain text and README transfer. Its full matrix contains **90 sessions** across three conditions, three repeats and two models. Plan offline first. A single trial does not authorize that matrix. Compare baseline and removal before attributing improvement to the candidate. Keep old file-based handoff results separate from two-turn evidence.
+For the natural correction, use the [four-minute comparison](routing/natural-comparison.acp-evals.mjs) in place of the 18 three-minute correction trials. Keep the same deadline across conditions. Do not count both sets. The README transfer uses a separate local package and its own approved vision.
 
-For the natural correction, use the [four-minute comparison](routing/natural-comparison.eval.mjs) in place of the 18 three-minute correction trials. Keep the same deadline across conditions. Do not count both sets. The README transfer uses a separate local package and its own approved vision.
+The [controlled comparison](routing/controls.acp-evals.mjs) is separate. It contains 36 sessions for the flat reply and the rule question. Neither comparison starts during an offline check. See the [revision 4 results](routing/results.md) for the generated handoff rule and its limits.
 
-The [controlled comparison](routing/controls.eval.mjs) is separate. It contains 36 sessions for the flat reply and the rule question. Neither comparison starts during an offline check. See the [revision 4 results](routing/results.md) for the generated handoff rule and its limits.
-
-Use the [scope comparison](routing/scopes.eval.mjs) for the current root, generated and skill-only instructions. Keep each result separate. The [historical pilot](routing/pilot.eval.mjs) retains its original files. A recording with different skill inputs cannot establish current behavior.
+Use the [scope comparison](routing/scopes.acp-evals.mjs) for the current root, generated and skill-only instructions. Keep each result separate. The [historical pilot](routing/pilot.acp-evals.mjs) retains its original files. A recording with different skill inputs cannot establish current behavior.
 
 ## Score saved routing trials
 
-Run `node skills/agent-setup/evals/routing/score.mjs RECORDING_ROOT OUTPUT_JSON` for each saved set. Add `--complete-read-coverage` only if the harness captured every skill read, including reads through shell commands. If coverage is uncertain, leave the flag off. The scorer keeps missing evidence as `unknown`.
+Use `npm run eval -- routing/scopes.acp-evals.mjs --matrix` for current results. Add `--format json` for each trial’s model, scenario, repeat, usage and scores. The [routing evidence](routing/report.mjs) score includes per-turn reads, edited paths and visible handoff details. Review the actions and open decisions before counting an improvement.
 
-The [report](routing/report.mjs) counts a bypass only when the scorer returns `not observed`. This requires a complete turn and evidence that rules out a read in both skill locations. An observed read or an unresolved read cannot pass a bypass check.
+The routing experiments use `absent` for the extra suite instructions in every arm. The fixtures supply the actual root or generated `AGENTS.md`. Skill-only trials omit it. Compare baseline, candidate and removal within each scope and model. Keep the [study trace](routing/study.acp-evals.mjs) separate from the earlier claim-only cases.
+
+A bypass requires complete read coverage at the staged path on the relevant turn. An observed read fails the bypass. Missing coverage or an unresolved read leaves it unverified. Only enable `completeReadCoverage` in a harness that captures every read, including shell commands.

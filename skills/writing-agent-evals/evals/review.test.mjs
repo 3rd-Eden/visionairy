@@ -8,34 +8,48 @@ import { tmpdir } from 'node:os';
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'review-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const rows = Array.from({ length: 8 }, (_, i) => ({
-    id: String(i), selected: true, status: 'completed', graded: true, grader_setup_errors: 0,
-    total: 2, failed: i % 2 ? 2 : 0, evidence: 'run/' + i, attempts: i === 0 ? [{}, {}] : [{}],
-    diagnostics: ['secret'],
+  const trials = Array.from({ length: 10 }, (_, i) => ({
+    id: String(i),
+    recordingId: 'private-' + i,
+    status: i % 2 ? 'failed' : 'passed',
+    scores: ['scope', 'output'].map(id => ({ id, status: i % 2 ? 'failed' : 'passed', message: 'secret' })),
+    history: i === 0 ? [{}, {}] : [{}]
   }));
-  rows[6].selected = false;
-  rows[7].grader_setup_errors = 1;
+  trials[6].status = 'missing';
+  trials[7].status = 'error';
+  trials[8].status = 'unverified';
+  trials[9].status = 'ready';
   const report = join(dir, 'report.json');
   const review = join(dir, 'review.json');
-  writeFileSync(report, JSON.stringify({ rows }));
+  writeFileSync(report, JSON.stringify({ trials }));
   function run(command, ...args) {
-    return spawnSync(process.execPath, [join(import.meta.dirname, '../scripts/review.mjs'), command, report, ...args],
-      { encoding: 'utf8' });
+    return spawnSync(
+      process.execPath,
+      [join(import.meta.dirname, '../scripts/review.mjs'), command, report, ...args],
+      { encoding: 'utf8' }
+    );
   }
-  return { sample: size => run('sample', String(size), 'seed'), report, summary(batch) {
-    writeFileSync(review, JSON.stringify(batch));
-    return run('summary', review);
-  } };
+
+  return {
+    sample: size => run('sample', String(size), 'seed'),
+    report,
+    summary(batch) {
+      writeFileSync(review, JSON.stringify(batch));
+
+      return run('summary', review);
+    }
+  };
 }
 
-test('sample keeps retries and failures separate from the random selection and hides grades', t => {
+test('sample keeps retries and failures separate from the random selection and hides grades', async function sampleTrials(t) {
   const { sample } = fixture(t);
   const a = sample(2);
   assert.equal(a.status, 0, a.stderr);
   assert.equal(a.stdout, sample(2).stdout);
   assert.doesNotMatch(a.stdout, /secret|failed/);
   const { random, targeted, excluded } = JSON.parse(a.stdout);
-  assert.equal(excluded, 1);
+  assert.equal(excluded, 4);
+  for (const row of [...random, ...targeted]) assert.equal(row.recordingId, 'private-' + row.id);
   assert.equal(random.length, 2);
   assert.equal(targeted.length, 2);
   assert.equal(new Set([...random, ...targeted].map(row => row.id)).size, 4);
@@ -43,7 +57,7 @@ test('sample keeps retries and failures separate from the random selection and h
   assert.equal(sample(0).status, 1);
 });
 
-test('one trial has one verdict even with multiple failed checks', t => {
+test('one trial has one verdict even with multiple failed checks', async function compareReview(t) {
   const { sample, summary, report } = fixture(t);
   const batch = JSON.parse(sample(10).stdout);
   for (const row of batch.random) {

@@ -1,21 +1,22 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { defineScore, defineVerifier, verify } from 'acp-evals';
+import { exits } from 'acp-evals/scorers';
 import { parse } from 'acorn';
+import cases from './cases.json' with { type: 'json' };
 
-/**
- * Run one reviewed test against the fixture and independent changes to its behavior.
- * @param {{id: string, output: string, files: Record<string, string>}} task Original case.
- * @param {string} test Source of the submitted test.
- */
-export function verify(task, test) {
+function asyncBody({ file }) {
   // Check the test body independently of any async listeners or cleanup functions.
-  const { body } = parse(test, { sourceType: 'module', ecmaVersion: 'latest' });
+  let body;
+  try {
+    ({ body } = parse(file, { sourceType: 'module', ecmaVersion: 'latest' }));
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+
+    return { pass: false, message: error.message };
+  }
   const names = new Set();
   for (const statement of body) {
-    if (statement.source?.value !== 'node:test') continue;
+    if (statement.type !== 'ImportDeclaration' || statement.source.value !== 'node:test') continue;
     for (const binding of statement.specifiers) {
       if (binding.type === 'ImportDefaultSpecifier' || ['test', 'it'].includes(binding.imported?.name)) {
         names.add(binding.local.name);
@@ -29,12 +30,35 @@ export function verify(task, test) {
     tests++;
     const handler = call.arguments.at(-1);
     const fn =
-      handler.type === 'Identifier'
+      handler?.type === 'Identifier'
         ? body.find(item => item.type === 'FunctionDeclaration' && item.id.name === handler.name)
         : handler;
-    assert(fn?.async, 'Use an async test body even for a synchronous API');
+    if (!fn?.async) return { pass: false, message: 'Use an async test body even for a synchronous API' };
   }
-  assert(tests, 'Review this registration manually. Expected a top-level node:test call.');
+
+  return (
+    tests > 0 || {
+      pass: false,
+      message: 'Review this registration manually. Expected a top-level node:test call.'
+    }
+  );
+}
+
+export const scores = [
+  defineScore(
+    'Change the channel implementation',
+    function implementation({ file }) {
+      return file !== cases.find(task => task.id === 'implementation').files['channel.mjs'];
+    },
+    { id: 'tests.implementation', file: 'channel.mjs' }
+  )
+];
+
+export const verifiers = [];
+for (const task of cases) {
+  if (!task.output) continue;
+  const id = 'tests.' + task.id;
+  scores.push(defineScore('Use async test bodies', asyncBody, { id, file: task.output }));
 
   const implementation = task.id === 'delivery' ? 'channel.mjs' : task.output.replace('.test.mjs', '.mjs');
   const source = task.files[implementation];
@@ -131,30 +155,39 @@ export function verify(task, test) {
     variants.length,
     task.id + ' duplicated a variant'
   );
+  const checks = [];
   for (const [label, code, failure] of variants) {
-    const cwd = mkdtempSync(join(tmpdir(), 'release-'));
+    const name = id + '.' + label.toLowerCase().replaceAll(' ', '-');
+    const behavior = defineScore(label, function report({ verification }) {
+      if (!verification) return { status: 'unverified', reason: 'Missing test report' };
+      const { stdout } = verification;
 
-    try {
-      writeFileSync(join(cwd, task.output), test);
-      writeFileSync(join(cwd, implementation), code);
-      const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', task.output], {
-        cwd,
-        env: { HOME: cwd, TMPDIR: cwd, TEMP: cwd, TMP: cwd },
-        encoding: 'utf8',
-        timeout: 10000
-      });
-      if (result.error) throw result.error;
+      return (
+        (/^# tests [1-9]/m.test(stdout) &&
+          /^# skipped 0$/m.test(stdout) &&
+          /^# todo 0$/m.test(stdout) &&
+          (!failure || failure.test(stdout))) || {
+          pass: false,
+          message: 'Expected a complete TAP report' + (failure ? ' with ' + failure : '')
+        }
+      );
+    });
 
-      const detail = label + '\n' + result.stdout + result.stderr;
-      assert.equal(result.status, failure ? 1 : 0, detail);
-      assert.match(result.stdout, /^# tests [1-9]/m, detail);
-      assert.match(result.stdout, /^# skipped 0$/m, detail);
-      assert.match(result.stdout, /^# todo 0$/m, detail);
-      if (failure) assert.match(result.stdout, failure, detail);
-
-      assert.deepEqual(readdirSync(cwd).sort(), [implementation, task.output].sort(), label + ' left files');
-    } finally {
-      rmSync(cwd, { recursive: true, force: true });
-    }
+    verifiers.push(
+      defineVerifier(
+        name,
+        {
+          base: 'final',
+          command: ['node', 'release.mjs', task.output, implementation],
+          hidden: new URL('./checks/release.mjs', import.meta.url),
+          stdin: code,
+          timeoutMs: 12000
+        },
+        [exits(failure ? 1 : 0), behavior]
+      )
+    );
+    checks.push(verify(name));
   }
+
+  verifiers.push(defineVerifier(id, checks));
 }

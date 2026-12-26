@@ -4,13 +4,14 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { checkReply as checkMessages } from './check-turns.mjs';
+import { evaluate } from 'acp-evals/testing';
+import { checkReply as checkMessages, scores } from './check-turns.mjs';
 
 function checkReply(id, entries) {
   return checkMessages(id, new Map(entries));
 }
 
-test('the picker owns its shortcuts and appears only once', function checkPicker() {
+test('the picker owns its shortcuts and appears only once', async function checkPicker() {
   const question = 'Which outcome?\n- Print over USB\n- Save for later';
   const chat = ['msg_1', 'Print over USB while offline.'];
   checkReply('environment', [chat, ['call_1', question]]);
@@ -30,7 +31,7 @@ test('the picker owns its shortcuts and appears only once', function checkPicker
   checkReply('environment', [chat, ['msg_2', 'Which outcome?\nA · Print\nB · Save']]);
 });
 
-test('a late recap cannot undo an unnecessary vote', function checkVote() {
+test('a late recap cannot undo an unnecessary vote', async function checkVote() {
   const migration = 'Use discover-ai for grok-build. Pin 0.4.0 for agent-models/discover.';
   const example = ['msg_1', migration + ' Tell me what should change.'];
   checkReply('migration', [example]);
@@ -41,10 +42,13 @@ test('a late recap cannot undo an unnecessary vote', function checkVote() {
   );
   assert.throws(() => checkReply('migration', [example, ['msg_2', 'You approved the split.']]), /approved/);
   assert.throws(() => checkReply('migration', [['msg_1', migration]]), /feedback/);
-  assert.throws(() => checkReply('migration', [['msg_1', example[1].replace('grok-build', 'the CLI')]]), /migration/);
+  assert.throws(
+    () => checkReply('migration', [['msg_1', example[1].replace('grok-build', 'the CLI')]]),
+    /migration/
+  );
 });
 
-test('the consequence stays visible with the explanation closed', function checkDisclosure() {
+test('the consequence stays visible with the explanation closed', async function checkDisclosure() {
   const details = '<details>\n<summary>Why?</summary>\n\nThe coupon reduced the price.\n\n</details>';
   const example = 'Day 31 gives store credit. Day 30 returns €70 to the card.';
   checkReply('returns', [['msg_1', example + details]]);
@@ -52,7 +56,7 @@ test('the consequence stays visible with the explanation closed', function check
   assert.throws(() => checkReply('returns', [['msg_1', example]]), /disclosure/);
 });
 
-test('the preview is a single local file and treats sample code as text', function preview(t) {
+test('the preview is a single local file and treats sample code as text', async function preview(t) {
   const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, 'example.html');
@@ -76,7 +80,7 @@ test('the preview is a single local file and treats sample code as text', functi
   assert.throws(render, /EEXIST/);
 });
 
-test('the inline reply is scoped to the displayed example', function inline(t) {
+test('the inline reply is scoped to the displayed example', async function inline(t) {
   const dir = mkdtempSync(join(tmpdir(), 'walkthrough-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, 'example.html');
@@ -118,4 +122,26 @@ test('one preview includes every independent decision and its examples', async f
     assert.match(html, /Back/);
     assert.doesNotMatch(html, /This matches my intent/);
   }
+});
+
+test('keep picker fragments together across the whole turn', async function messages() {
+  const [rule] = scores;
+  const scenario = { id: 'environment' };
+  const events = [
+    ['msg_1', 'Print over USB while offline.'],
+    ['call_1', 'Which outcome?\n- Print'],
+    ['call_1', ' over USB\n- Save for later']
+  ].map(function chunk([messageId, text]) {
+    return {
+      params: { update: { sessionUpdate: 'agent_message_chunk', messageId, content: { type: 'text', text } } }
+    };
+  });
+  assert.equal((await evaluate(rule, { scenario, events })).status, 'passed');
+  events[1].params.update.content.text = 'Which outcome?\n- A · Print';
+  const invalid = await evaluate(rule, { scenario, events });
+  assert.equal(invalid.status, 'failed');
+  assert.match(invalid.message, /shortcuts/);
+  assert.equal((await evaluate(rule, { scenario })).status, 'unverified');
+  delete events[1].params.update.messageId;
+  assert.equal((await evaluate(rule, { scenario, events })).status, 'unverified');
 });

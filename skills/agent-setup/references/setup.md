@@ -39,7 +39,7 @@ Collapse only successful work, evidence and background. Read the reply with ever
 
 ## Route by task
 
-Read the installed names and paths. Use the [shipped trigger table](../scripts/renderer.mjs)
+Read the installed names and paths. Use the [shipped trigger table](../scripts/template.mjs)
 for the Visionairy skills that are present. The helper checks project
 installations and its own siblings. Check the host list for skills in
 another location. If necessary, complete the table in the editor.

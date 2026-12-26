@@ -1,11 +1,13 @@
-Use a verified JSON report from `acp-evals report RUN --format json` or `replay`. Keep review files outside the recording and the target workspace. From the skill directory, use a fresh output path and save the seed.
+Use the JSON output of a v3 replay. Keep the report and review private. Set `REPORT` and `REVIEW` to new absolute file paths outside the recording and the target workspace. In the trusted project, set `suite` to the suite path and run `npx acp-evals "$suite" --format json > "$REPORT"`. In Visionairy, use `npm run --silent eval -- "$suite" --format json > "$REPORT"` to keep npm’s header out of the report.
+
+Check the selection and exit status. Failed grades are useful for review. A plan alone has no grades. The sampler needs at least one trial with a recording ID and a passed or failed verdict. From the skill directory, save the seed and use the same report for both commands.
 
 ```sh
 node scripts/review.mjs sample "$REPORT" 10 round1 > "$REVIEW"
 node scripts/review.mjs summary "$REPORT" "$REVIEW"
 ```
 
-Run the second command after review. Both commands write JSON and exit nonzero on errors. The first takes up to ten random selected trials with complete grades. It adds up to ten other failures or retries for diagnosis. Adjust the size to the workload. Inspect excluded attempts separately for missing evidence or runner defects. The second command checks the report digest and sample membership. Keep the original report unchanged.
+Run the second command after review. Both commands write JSON and exit nonzero on errors. The first samples up to ten graded trials at random. It adds up to ten other failures or trials with multiple attempts for diagnosis. Adjust the size to the workload. Inspect excluded attempts separately for missing evidence or runner defects. The second command checks the report digest and sample membership. Keep the original report unchanged.
 
 1. Give the maintainer the prompt, applicable instructions, original inputs, final output and relevant events. Hide grader decisions during review. Use authorized local evidence. Remove sensitive content before sharing.
 2. In each sample entry set `decision` to `pass`, `fail` or `unknown`. Leave pending decisions null. In `note`, cite the artifact or event and explain the first supported mistake or why the output meets the task. Record other independent problems separately. Never invent a human label.

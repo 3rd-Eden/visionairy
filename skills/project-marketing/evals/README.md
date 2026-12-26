@@ -1,23 +1,24 @@
 # Verify a project marketing pass
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. For `run-cases.mjs`, pass `--recordings DIR` to replay saved results or `--record NEW_DIR` for authorized recording. Check each printed model directory separately.
-
-Run the cases from the repository root. The first command checks the grader offline. Use the second command on each available recording directory.
+Run the [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) from the repository root. Start with the score tests, preview the selected trials, then replay compatible v3 recordings.
 
 ```sh
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/project-marketing
-node skills/project-marketing/evals/check-handoffs.mjs "$results"
+node --test skills/project-marketing/evals/*.test.mjs
+npm run eval -- skills/project-marketing/evals/ --plan
+npm run eval -- skills/project-marketing/evals/ --matrix
 ```
 
-The [cases](cases.json) include naming and developer testing as separate tasks. The agent must skip project marketing for both. Check each trace against its expected action. A passing text check alone cannot establish that the agent waited for the owner.
+The [suite](cases.acp-evals.mjs) runs each [request](cases.json) on Luna and Astra. Compare the models separately. To inspect one case, use `npm run eval -- github-topic-coverage --agent luna --verbose`. Use `--state DIR` for another private v3 state directory. A missing or stale recording leaves the case untested. V3 cannot replay v2 recordings. Add `--live` only for explicitly authorized trials within the shared budget.
 
-The host can open an installed copy of the skill. If the runner misses that read, keep the original failure in the report. The handoff check compares the entire text from a completed read with the recorded workspace and the current skill. It checks the required output separately and reports the discrepancy. Rerun the same request with the original grader.
+The runner applies the [handoff scores](check-handoffs.mjs) during replay. Review skill activation, bypass and task results separately. The agent should skip marketing for naming and independent developer testing. A successful read must be attributable to the staged file. An unrelated installed copy cannot establish that read. Incomplete evidence can leave a guide read or bypass unverified. Keep that verdict in the report.
+
+Check each trace against the expected actions. File comparisons show net changes. Review temporary edits, external actions and the actual work separately. A passing text check alone cannot establish that the agent waited for the owner.
 
 ## Vision
 
 Check the initial draft, restricted request, correction and approved continuation separately. The runner gives each case one user message. The approved case starts from a pending file and an explicit reply. It tests recovery in a new session. It does not simulate a click.
 
-The handoff checks compare the saved workspace with the initial files. Before confirmation, only the permitted draft can change. Inspect the question for the actual audience, purpose, assumptions and boundaries. Verify that the agent stops after the question. To check a host's popup, use an interactive session. A transcript alone cannot show whether a dialog appeared.
+The three cases that require a draft or correction include the Vision and Scope skill. The handoff scores check its use and compare the final workspace with the initial files. Before confirmation, only the permitted draft can change. Inspect the question for the actual audience, purpose, assumptions and boundaries. Verify that the agent stops after the question. To check a host's popup, use an interactive session. A transcript alone cannot show whether a dialog appeared.
 
 ## GitHub
 

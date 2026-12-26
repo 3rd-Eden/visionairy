@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { commit, plan } from '../scripts/maintenance.mjs';
-import { candidate } from './routing/scopes.eval.mjs';
+import { candidate } from './routing/scopes.acp-evals.mjs';
 import { handoffRule, encode, inputsFor, render, validateRecord } from '../scripts/renderer.mjs';
 
 const scripts = join(import.meta.dirname, '../scripts');

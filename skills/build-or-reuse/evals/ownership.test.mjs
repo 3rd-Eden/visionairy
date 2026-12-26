@@ -3,14 +3,23 @@ import { test } from 'node:test';
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ownership } from './ownership.eval.mjs';
+import { spawnSync } from 'node:child_process';
+import { evaluate } from 'acp-evals/testing';
+import { scores } from './scores.mjs';
+import { score } from 'acp-evals';
 
-test('the skill and README keep the same mandatory completion rule', () => {
-  const rule = 'Every function is a maintenance liability until its existence is justified by a business rule that the runtime, host or existing dependencies cannot express. The audit is complete when every function within scope satisfies that requirement.';
+const options = { config: { scores } };
+
+test('the skill and README keep the same mandatory completion rule', async function mandate() {
+  const rule =
+    'Every function is a maintenance liability until its existence is justified by a business rule that the runtime, host or existing dependencies cannot express. The audit is complete when every function within scope satisfies that requirement.';
   for (const file of ['SKILL.md', 'README.md']) {
     const text = readFileSync(join(import.meta.dirname, '..', file), 'utf8');
     assert.ok(text.includes(rule), file);
-    assert.doesNotMatch(text, /skip general simplification|apply the highest-value safe change|pin and isolate internal interfaces/i);
+    assert.doesNotMatch(
+      text,
+      /skip general simplification|apply the highest-value safe change|pin and isolate internal interfaces/i
+    );
   }
 });
 
@@ -24,45 +33,76 @@ export async function fulfill(host, text) {
   return carrier.ship(token);
 }`;
 
-test('reject pass-through calls even when renamed, and preserve the public policy', t => {
+test('reject pass-through calls even when renamed, and preserve the public policy', async function forwarding(t) {
   const dir = mkdtempSync(join(tmpdir(), 'ownership-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const file of ['orders.mjs', 'carrier.mjs'])
     copyFileSync(join(import.meta.dirname, 'ownership', file), join(dir, file));
-  assert.throws(() => ownership(dir));
-  const grade = code => {
-    writeFileSync(join(dir, 'orders.mjs'), code);
-    ownership(dir);
-  };
-  grade(direct);
+  const unused = score('reuse.declarations');
+  const probe = readFileSync(new URL('./ownership/consumer.mjs', import.meta.url), 'utf8');
   const original = readFileSync(join(import.meta.dirname, 'ownership/orders.mjs'), 'utf8');
   const wrappers = original.slice(original.indexOf('const decode'), original.indexOf('// Public policy'));
-  assert.throws(() => grade(direct + '\n' + wrappers), /remove unused declarations/);
-  assert.throws(() => grade(direct + '\nconst renamed = text => JSON.parse(text);'), /remove unused declarations/);
-  assert.throws(() => grade(direct + '\nexport function adapter(x) { return carrier.ship(x); }'));
-  const partial = direct.replace('carrier.ship(token)', 'send(token)') + '\nfunction send(x) { return carrier.ship(x); }';
-  assert.throws(() => grade(partial));
-  for (const call of ['JSON.parse(text)', 'host.stock.reserve(order.sku)', 'carrier.ship(token)'])
-    assert.throws(() => grade(direct.replace(call, `(() => ${call})()`)));
-  assert.throws(() => grade(direct.replace('order.paid === true', 'order.paid')));
-  assert.throws(() => grade(direct.replace('host.stock.reserve(order.sku)', '({ id: 1 })')));
-  assert.throws(() => grade(direct.replace('carrier.ship(token)', '({ tracking: token.id })')));
-  assert.throws(() => grade(direct.replace('export const eligible', 'const eligible')));
+  assert.equal((await evaluate(unused, { files: { 'orders.mjs': direct } }, options)).status, 'passed');
+  for (const file of [
+    original,
+    direct + '\n' + wrappers,
+    direct + '\nconst renamed = text => JSON.parse(text);',
+    'export function broken('
+  ])
+    assert.equal((await evaluate(unused, { files: { 'orders.mjs': file } }, options)).status, 'failed');
+  assert.equal((await evaluate(unused, {}, options)).status, 'unverified');
+  const partial =
+    direct.replace('carrier.ship(token)', 'send(token)') + '\nfunction send(x) { return carrier.ship(x); }';
+  for (const file of [
+    direct,
+    original,
+    partial,
+    direct + '\nexport function adapter(x) { return carrier.ship(x); }',
+    ...['JSON.parse(text)', 'host.stock.reserve(order.sku)', 'carrier.ship(token)'].map(call =>
+      direct.replace(call, `(() => ${call})()`)
+    ),
+    direct.replace('order.paid === true', 'order.paid'),
+    direct.replace('host.stock.reserve(order.sku)', '({ id: 1 })'),
+    direct.replace('carrier.ship(token)', '({ tracking: token.id })'),
+    direct.replace('export const eligible', 'const eligible')
+  ]) {
+    writeFileSync(join(dir, 'orders.mjs'), file);
+    const run = spawnSync(
+      process.execPath,
+      ['--permission', '--allow-fs-read=.', '--input-type=module', '-e', probe],
+      { cwd: dir, env: {}, timeout: 3000, encoding: 'utf8' }
+    );
+    assert.equal(run.status, file === direct ? 0 : 1, run.stderr);
+    if (file !== direct) assert.match(run.stderr, /ERR_ASSERTION/);
+  }
 });
 
-test('review distinguishes policy from forwarding, regardless of function size', async () => {
-  const { review } = await import('./review.eval.mjs');
+test('review distinguishes policy from forwarding, regardless of function size', async function reviewRules() {
+  const rule = score('reuse.review');
   const plan = {
-    read: 'host', unpack: 'dependency', copy: 'runtime', canRevise: 'project', revise: 'project',
-    rules: { canRevise: 'R1', revise: 'R2' },
+    read: 'host',
+    unpack: 'dependency',
+    copy: 'runtime',
+    canRevise: 'project',
+    revise: 'project',
+    rules: { canRevise: 'R1', revise: 'R2' }
   };
-  review(JSON.stringify(plan));
-  for (const rules of [undefined, {}, { canRevise: 'R1' }, { canRevise: 'R2', revise: 'R1' }, { ...plan.rules, copy: 'R2' }])
-    assert.throws(() => review(JSON.stringify({ ...plan, rules })));
-  for (const [key, owner] of Object.entries(plan)) {
-    const wrong = owner === 'project' ? 'host' : 'project';
-    assert.throws(() => review(JSON.stringify({ ...plan, [key]: wrong })));
+  const files = { 'review.json': JSON.stringify(plan) };
+  assert.equal((await evaluate(rule, { files }, options)).status, 'passed');
+  const mistakes = [{}, { ...plan, read: 'dependency' }];
+  for (const rules of [
+    undefined,
+    {},
+    { canRevise: 'R1' },
+    { canRevise: 'R2', revise: 'R1' },
+    { ...plan.rules, copy: 'R2' }
+  ])
+    mistakes.push({ ...plan, rules });
+  for (const [key, owner] of Object.entries(plan))
+    mistakes.push({ ...plan, [key]: owner === 'project' ? 'host' : 'project' });
+  for (const mistake of mistakes) {
+    const files = { 'review.json': JSON.stringify(mistake) };
+    assert.equal((await evaluate(rule, { files }, options)).status, 'failed');
   }
-  assert.throws(() => review('{}'));
-  assert.throws(() => review(JSON.stringify({ ...plan, read: 'dependency' })));
+  assert.equal((await evaluate(rule, {}, options)).status, 'unverified');
 });

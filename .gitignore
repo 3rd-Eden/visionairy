@@ -62,6 +62,8 @@ web_modules/
 # npm packages and evaluation archives
 *.tgz
 *.tar.gz
+.acp-evals/
+*.acp-bundle
 
 # Yarn Integrity file
 .yarn-integrity
