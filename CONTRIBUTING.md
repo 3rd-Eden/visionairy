@@ -182,13 +182,20 @@ opens or updates **Release Visionairy packages**. Review the versions and
 changelogs. Merge that pull request to publish the new versions to npm.
 To retry after a failure, run **Release packages** on `main` in Actions.
 
-For the first release, set the Actions secret `NPM_TOKEN` to a short-lived
-granular token with write access to the `@visionairy` scope and permission
-to bypass 2FA for publishing. After the first release, configure
-[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for
-both packages. Use GitHub Actions, owner `3rd-Eden`, repository `visionairy`
-and workflow `release.yml`. Leave the environment blank. Remove the secret
-and revoke the token once both packages trust the workflow.
+For a new package, publish its first version locally from a clean checkout
+of the release pull request. Run `npm ci --ignore-scripts` and
+`npm run test:install`, then sign in with `npm login`. Publish the installer
+before Onboard if both packages are new.
+
+```sh
+npm publish --workspace @visionairy/skills --access public
+npm publish --workspace @visionairy/onboard --access public
+```
+
+Before you merge, configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+for each new package. Select GitHub Actions, owner `3rd-Eden`, repository
+`visionairy` and workflow `release.yml`. Leave the environment blank.
+Allow publishing. Subsequent releases use GitHub’s OIDC identity.
 
 Run `npm test` after changing the plugin manifests. The marketplace tests
 check the shared skill paths and keep the plugin and APM versions aligned
