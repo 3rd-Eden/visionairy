@@ -1,0 +1,7 @@
+# @visionairy/skills
+
+## 0.1.1
+
+### Patch Changes
+
+- 15e1ac5: Choose skills by task, preview their installation paths and create AGENTS.md with Agent Setup. Keep custom folder names when you update the skills.
