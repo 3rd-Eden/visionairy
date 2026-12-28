@@ -19,7 +19,7 @@ async function project(t) {
   const script = join(installed, 'setup.mjs');
   await mkdir(installed, { recursive: true });
   await Promise.all(
-    ['setup.mjs', 'renderer.mjs', 'template.mjs', 'maintenance.mjs'].map(name =>
+    ['setup.mjs', 'renderer.mjs', 'template.mjs', 'routes.json', 'maintenance.mjs'].map(name =>
       copyFile(join(scripts, name), join(installed, name))
     )
   );

@@ -1,6 +1,6 @@
 import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, resolve, sep } from 'node:path';
-import { isTaskFolder, roots, routes } from './template.mjs';
+import { currentRoutes, isTaskFolder, roots } from './template.mjs';
 
 export { encode, handoffRule, render, revision, validateRecord } from './template.mjs';
 
@@ -36,6 +36,7 @@ function read(root, path) {
 }
 // Inspect at most one task folder. Never search inside another skill for examples.
 function localSkills(root, directories) {
+  const routes = currentRoutes();
   const found = new Map();
   for (const dir of directories) {
     if (!exists(root, dir)) continue;
@@ -71,6 +72,7 @@ function localSkills(root, directories) {
 
 /** List project and declared host skills in routing order. */
 export function discover(root, hostFile = null, pinnedHosts = [], placements = []) {
+  const routes = currentRoutes();
   const found = localSkills(root, roots);
   // Preview an install. The commit checks the actual files again without these paths.
   for (const { name, path } of placements) found.set(name, { name, source: path + '/SKILL.md' });

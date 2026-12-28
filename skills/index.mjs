@@ -1,20 +1,16 @@
 import { hash } from 'node:crypto';
-import { globSync, lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { lstatSync, realpathSync, statSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { join, posix, relative, sep } from 'node:path';
+import { join, posix } from 'node:path';
 import { apply, current } from './files.mjs';
 import { discover, safePath } from './agent-setup/scripts/renderer.mjs';
-import { isTaskFolder, routes } from './agent-setup/scripts/template.mjs';
+import { isPortableName, isTaskFolder } from './agent-setup/scripts/template.mjs';
 import { firstSetup, plan, statePath } from './agent-setup/scripts/maintenance.mjs';
 import { frontmatter } from './skill-authoring/scripts/frontmatter.mjs';
-import pkg from './package.json' with { type: 'json' };
+import { isSkillFile, withCollection } from './source.mjs';
 
 const receipt = '.visionairy/skills.json';
 const targets = { codex: '.agents/skills', 'claude-code': '.claude/skills' };
-const collection = import.meta.dirname;
-const patterns = pkg.files.filter(pattern => pattern.includes('/') && !pattern.startsWith('!'));
-const exclude = pkg.files.flatMap(pattern => (pattern.startsWith('!') ? [pattern.slice(1)] : []));
 
 /** Check a folder before a prompt or a script adds it to the project path. */
 export function folderError(folder) {
@@ -25,27 +21,29 @@ export function folderError(folder) {
 
 /** Give previews and file writes the same project-relative skill directory. */
 export function skillPath({ name, folder }, agent = 'codex') {
-  if (!Object.hasOwn(routes, name)) throw Error('Unknown skill "' + name + '". Use --list to see the names.');
+  if (!isPortableName(name)) throw Error('Invalid skill name. Use --list to see the names.');
   if (!Object.hasOwn(targets, agent)) throw Error('Choose --agent codex or --agent claude-code.');
+  if (name === folder) throw Error('Choose a folder other than the skill name.');
   if (folder != null && folderError(folder))
     throw Error('Invalid folder for ' + name + '. ' + folderError(folder));
 
   return posix.join(targets[agent], agent === 'claude-code' ? '' : (folder ?? ''), name);
 }
 
-/** List the shipped skills in the same order as the Agent Setup table. */
+/** List the skills on main in the same order as the Agent Setup table. */
 export async function list() {
-  return Promise.all(
-    Object.entries(routes).map(async function describe([name, task]) {
-      const source = await readFile(join(collection, name, 'SKILL.md'), 'utf8');
-      const { metadata, description } = frontmatter(source, name);
-      const folder = metadata?.get('visionairy-folder');
-      if (folder !== undefined && folderError(folder))
-        throw Error(name + '/SKILL.md — ' + folderError(folder));
+  return withCollection(catalog);
+}
 
-      return { name, task, description, folder: folder ?? null };
-    })
-  );
+function catalog({ files, routes }) {
+  return Object.entries(routes).map(function describe([name, task]) {
+    const source = files.get(name).get('SKILL.md').toString();
+    const { metadata, description } = frontmatter(source, name);
+    const folder = metadata?.get('visionairy-folder');
+    if (folder !== undefined && folderError(folder)) throw Error(name + '/SKILL.md — ' + folderError(folder));
+
+    return { name, task, description, folder: folder ?? null };
+  });
 }
 
 /**
@@ -53,24 +51,36 @@ export async function list() {
  * A dry run performs the same ownership checks and writes nothing.
  * @param {import('./index.mjs').InstallOptions} [options]
  */
-export async function install({
-  cwd = process.cwd(),
-  skills,
-  folders = {},
-  agent,
-  flat,
-  dryRun = false,
-  instructions = false,
-  includeMarkdown = false,
-  includeCatalog = false,
-  reviewed
-} = {}) {
+export async function install(options = {}) {
+  const { cwd = process.cwd(), agent } = options;
   if (!statSync(cwd, { throwIfNoEntry: false })?.isDirectory()) {
     throw Error('Choose an existing project directory with --cwd. Could not open ' + cwd + '.');
   }
   const root = realpathSync(cwd);
   if (agent !== undefined && !Object.hasOwn(targets, agent)) {
     throw Error('Choose --agent codex or --agent claude-code.');
+  }
+
+  return withCollection(installSkills, { ...options, root });
+}
+
+function installSkills(
+  { files, revision, routes },
+  {
+    root,
+    skills,
+    folders = {},
+    agent,
+    flat,
+    dryRun = false,
+    instructions = false,
+    includeMarkdown = false,
+    includeCatalog = false,
+    reviewed
+  }
+) {
+  if (reviewed && reviewed.revision !== revision) {
+    throw Error('The skills changed on main after the preview. Review the new commit before applying it.');
   }
   const original = current(root, receipt);
   const invalid = 'Invalid ' + receipt + '. Restore the project copy before you retry.';
@@ -90,7 +100,7 @@ export async function install({
   )
     throw Error(invalid);
 
-  // A record cannot give the installer ownership outside the files this package ships.
+  // A record cannot give the installer ownership outside the skill file allowlist.
   for (const [name, entry] of Object.entries(saved.skills)) {
     if (
       !Object.hasOwn(routes, name) ||
@@ -103,13 +113,7 @@ export async function install({
 
     for (const [file, digest] of Object.entries(entry.files)) {
       const path = name + '/' + file;
-      if (
-        typeof digest !== 'string' ||
-        !/^[a-f0-9]{64}$/.test(digest) ||
-        file.split('/').some(part => !/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(part)) ||
-        !patterns.some(pattern => posix.matchesGlob(path, pattern)) ||
-        exclude.some(pattern => posix.matchesGlob(path, pattern))
-      )
+      if (typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest) || !isSkillFile(path))
         throw Error(invalid);
     }
   }
@@ -117,7 +121,7 @@ export async function install({
     throw Error('This project uses ' + saved.agent + '. Omit --agent to keep that installation.');
   }
   agent = saved.agent;
-  const available = await list();
+  const available = catalog({ files, routes });
   const installedNames = Object.keys(saved.skills);
   const keepFlat =
     installedNames.length > 0 && installedNames.every(name => saved.skills[name].folder === null);
@@ -141,19 +145,8 @@ export async function install({
   }
   const target = targets[agent];
   const installed = new Map(discover(root).map(({ name, source }) => [name, source]));
-  const files = new Map();
   const changes = [];
   const outputs = new Map();
-
-  // Use the npm allowlist in a checkout too. Evaluation fixtures can contain other skills.
-  for (const file of globSync(patterns, { cwd: collection, exclude, withFileTypes: true })) {
-    const path = relative(collection, join(file.parentPath, file.name)).split(sep).join('/');
-    const name = path.split('/')[0];
-    if (!selected.has(name) || file.isDirectory()) continue;
-    if (!file.isFile()) throw Error('Expected a regular skill file at ' + path);
-    if (!files.has(name)) files.set(name, []);
-    files.get(name).push(path.slice(name.length + 1));
-  }
 
   for (const skill of available) {
     const { name } = skill;
@@ -181,10 +174,8 @@ export async function install({
     }
     const hashes = {};
     let action = !previous ? 'add' : from === path ? 'keep' : 'move';
-    const paths = files.get(name) ?? [];
+    const paths = files.get(name);
     const pending = outputs.size;
-    if (!paths.includes('SKILL.md') || !paths.includes('LICENSE'))
-      throw Error('Incomplete package for ' + name);
 
     // Check every managed file before changing any skill. Other project files stay in place.
     const verified = new Map();
@@ -199,13 +190,13 @@ export async function install({
         );
       }
       verified.set(old, bytes);
-      if (bytes && (from !== path || !paths.includes(file))) outputs.set(old, { before: bytes, after: null });
+      if (bytes && (from !== path || !paths.has(file))) outputs.set(old, { before: bytes, after: null });
     }
 
-    for (const file of paths.sort()) {
+    for (const [file, contents] of paths) {
       const destination = path + '/' + file;
       const before = verified.has(destination) ? verified.get(destination) : current(root, destination);
-      let after = readFileSync(safePath(collection, name + '/' + file));
+      let after = contents;
       if (file.endsWith('.md')) {
         after = Buffer.from(after.toString().replaceAll('.agents/skills/' + name, path));
       }
@@ -216,7 +207,7 @@ export async function install({
       if (!before?.equals(after)) outputs.set(destination, { before, after });
     }
     if (action === 'keep' && outputs.size !== pending) action = 'update';
-    saved.skills[name] = { folder, files: hashes };
+    if (action !== 'keep') saved.skills[name] = { folder, revision, files: hashes };
     changes.push({ name, folder, path, action, ...(action === 'move' && { from }) });
   }
 
@@ -224,6 +215,7 @@ export async function install({
   const document = instructions || moves.length ? current(root, 'AGENTS.md')?.toString() : undefined;
   const report = {
     cwd: root,
+    revision,
     agent,
     dryRun,
     skills: changes,

@@ -85,17 +85,18 @@ the skill a task folder. You can still type `$writing-tests`.
 regression-tests/writing-tests/SKILL.md
 ```
 
-[Guided setup](packages/onboard/README.md) is available in this checkout
-ahead of the first npm release. In a fresh Visionairy checkout, replace
-`../my-project` with the path to your existing project.
+Start [guided setup](packages/onboard/README.md) in your project.
 
 ```sh
-npm ci --omit=dev --ignore-scripts \
-  --workspace @visionairy/onboard
-npm run onboard -- --cwd ../my-project
+npx @visionairy/onboard
 ```
 
-Press **Enter** to install all 19 skills. To see the names and paths
+Starting with version 0.1.2, setup uses Git to read the latest skills
+from [`main`](https://github.com/3rd-Eden/visionairy/tree/main/skills)
+on GitHub. The preview and installation use the same commit in one
+interactive session. Version 0.1.1 uses the files in the npm package.
+
+Press **Enter** to install all skills. To see the names and paths
 first, press **p** and then **Tab**. Press **Esc** to return.
 To try the example above, press **/**, type `coverage` and press
 **Enter**. Press **f** and type
@@ -107,7 +108,7 @@ Press **a** to read the `AGENTS.md` that
 the installed files. Setup keeps existing instructions you wrote.
 Start a new session in your project after setup.
 
-Run the second command again to update your selection. Add `--all` to
+Run the command again to update your selection. Add `--all` to
 include new skills. Keep `.visionairy/skills.json` with the installed files
 so the next run can recognize your folders and protect local edits.
 For scripts and custom tools, use [`@visionairy/skills`](skills/README.md).

@@ -288,7 +288,7 @@ function checkInputs(root, bytes) {
 function validateTransition(before, after) {
   if (!Array.isArray(before) || !Array.isArray(after) || before.length !== 3 || after.length !== 3 || before[2] !== after[2]) throw Error('Invalid transaction');
   const next = validateRecord(after[1]);
-  if (![2, 3, 4].includes(next.revision)) throw Error('Unsupported transaction target revision');
+  if (next.revision < 2) throw Error('Unsupported transaction target revision');
   if (before[0] === null && before[1] === null) {
     if (after[0] !== next.generated) throw Error('Invalid creation transaction');
   } else {

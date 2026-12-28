@@ -23,15 +23,12 @@
     "index.d.mts",
     "cli.mjs",
     "cli.d.mts",
-    "*/SKILL.md",
-    "*/VISION.md",
-    "*/LICENSE",
-    "*/references/**",
-    "*/scripts/*.{mjs,js,json,html,grit}",
-    "!*/scripts/*.test.mjs",
-    "*/examples/**",
-    "walkthrough/assets/mascot.png",
-    "instruction-retro/evals/example.json"
+    "source.mjs",
+    "agent-setup/scripts/maintenance.mjs",
+    "agent-setup/scripts/renderer.mjs",
+    "agent-setup/scripts/template.mjs",
+    "agent-setup/scripts/routes.json",
+    "skill-authoring/scripts/frontmatter.mjs"
   ],
   "dependencies": {
     "yaml": "2.9.1"

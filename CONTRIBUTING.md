@@ -149,17 +149,24 @@ Remove account data, local paths and session identifiers from shared results.
 
 ## Check installation manifests
 
-[`@visionairy/skills`](skills/package.json) ships the collection directly
-from `skills/`. Add the task to the [Agent Setup table](skills/agent-setup/scripts/template.mjs)
-and the name to [`SkillName`](skills/index.d.mts) for editor completion.
-Check that the package’s `files` list includes the scripts, examples and
-other files each installed skill reads. Keep trial fixtures out of the
-package. They can contain copies of `SKILL.md`.
+Both npm commands read the skills from `main` on GitHub. Add a new skill
+to the [Agent Setup table](skills/agent-setup/scripts/routes.json) and to
+[`SkillName`](skills/index.d.mts) for editor completion in the next installer
+release. Check that the [installer](skills/source.mjs) selects the scripts,
+examples and other files the skill reads. Keep trial fixtures out of the
+installation. They can contain copies of `SKILL.md`.
+
+When you change the text of an existing task, append one object to
+`previous` in the Agent Setup table. Include the old text for each task
+you changed. Setup uses those entries to verify an older `AGENTS.md`
+before it updates the links and task descriptions.
 
 Run `npm run test:install` to pack the installer and
 [`@visionairy/onboard`](packages/onboard/package.json), install the
 archives in a temporary project and check the commands offline. The
-test uses dependencies from this checkout. `npm test` includes it.
+test uses dependencies from this checkout and a local Git repository.
+It changes the skills after packing and checks both commands against the
+new commit. `npm test` includes it.
 To inspect both archives without publishing, run the following command.
 
 ```sh
@@ -170,12 +177,18 @@ npm pack --dry-run \
 
 ### Release the npm packages
 
-Run `npm run changeset` with each change that affects users. Select
-`@visionairy/skills` for installed skill files or installer changes and
-`@visionairy/onboard` for the setup experience. Commit the generated
-Markdown file with the change. Use `npm run changeset -- status` to
-preview the versions. Changesets updates the exact installer dependency
-in Onboard when the installer changes.
+A skill change ships when it reaches `main`. Skip the Changeset for skill
+instructions, examples, references, scripts and new skills. Users get
+these changes the next time they install or update the skill.
+
+Run `npm run changeset` when you change an npm command. Select
+`@visionairy/skills` for changes to the installer or its public API.
+This includes changes to the setup and frontmatter code that the
+[installer package](skills/package.json) runs. Select `@visionairy/onboard`
+for changes to the guided setup. Commit the generated Markdown file
+with the change. Use `npm run changeset -- status` to preview the
+versions. Changesets updates the exact installer dependency in Onboard
+when the installer changes.
 
 After checks pass on `main`, [the release workflow](.github/workflows/release.yml)
 opens or updates **Release Visionairy packages**. Review the versions and

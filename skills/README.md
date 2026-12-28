@@ -8,10 +8,11 @@ You can still invoke `$writing-tests`.
 
 ## Choose the folder
 
-Use Node.js 22.20 or later. Review the skills before use. They run with
-your agent’s permissions. Before the first npm release, follow the
-[checkout instructions](https://github.com/3rd-Eden/visionairy#choose-the-paths-codex-sees).
-After the npm release, preview the change from your project.
+Use Git, npm and Node.js 22.20 or later. Each run reads the latest skills
+from [`main`](https://github.com/3rd-Eden/visionairy/tree/main/skills) on
+GitHub. If Git cannot read the collection, the installer leaves your
+project unchanged. Review the skills before use. They run with your
+agent’s permissions. Preview the change from your project.
 
 ```sh
 npx @visionairy/skills --dry-run \
@@ -39,13 +40,16 @@ directory that holds `SKILL.md`.
 - Start with all skills or choose a few. Later runs use the selection
   and paths in `.visionairy/skills.json`. Pass `--all` to include new skills.
   Changing a folder moves the managed files. Your own files stay in place.
+- Check `revision` in the `--json` output for the commit used by this run.
+  The record for each skill saves the commit that last wrote its files.
+  Each separate command checks Git again, even after a dry run.
 - The installer stops at a conflicting edit, link or existing copy from
   another installer. Keep a copy of your edits before you restore a
   managed file. Use `--dry-run` to check the result.
 
 ## Install from JavaScript
 
-After release, run `npm install @visionairy/skills`. Run this
+Run `npm install @visionairy/skills`. Run this
 module from the project where you want the skill.
 
 ```js
@@ -65,10 +69,12 @@ It prints `.agents/skills/regression-tests/writing-tests`. Pass `cwd`
 for another project, `dryRun: true` for a preview or `instructions: true`
 to include project instructions. Add `includeMarkdown: true` to see the
 proposed `AGENTS.md` in `result.markdown` when it changes. Pass a dry run
-as `reviewed` on the next call to stop if the proposed actions, paths
-or reviewed text change.
+as `reviewed` on the next call to stop if the Git commit, proposed actions,
+paths or reviewed text change.
 
 Use `list()` for the default names, tasks, descriptions and folders.
+In TypeScript, pass the `name` from that list to select a skill added
+since your installer release.
 For a picker, pass `includeCatalog: true` with `dryRun: true`. Each
 entry in `result.catalog` uses the project's saved folder or your
 override, even if you have yet to select that skill.

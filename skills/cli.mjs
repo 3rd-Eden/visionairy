@@ -1,5 +1,6 @@
 import { parseArgs, stripVTControlCharacters } from 'node:util';
 import { install, list } from './index.mjs';
+import { withCollection } from './source.mjs';
 import pkg from './package.json' with { type: 'json' };
 
 /** Offer a first task that the selected installation can handle. */
@@ -30,6 +31,8 @@ export function summary(report) {
     lines.push(report.instructions.padEnd(7) + 'AGENTS.md and .visionairy/agents.json');
   } else if (report.instructions === 'preserve') lines.push('keep   Existing project instructions');
   else if (report.instructions === 'keep') lines.push('keep   AGENTS.md and .visionairy/agents.json');
+
+  if (report.revision) lines.unshift('Git    main @ ' + report.revision.slice(0, 12));
 
   return lines.join('\n');
 }
@@ -106,6 +109,7 @@ export async function run({ wizard, name = pkg.name, version = pkg.version } = {
         '  -h, --help            Show help.',
         '',
         'Skills run with your agent’s permissions. Review them before use.',
+        'Each run uses Git to read the latest skills from 3rd-Eden/visionairy on main.',
         'Start with all skills by default. Later runs update the installed skills.',
         'Without a terminal, the command previews changes unless you supply --yes.'
       ].join('\n')
@@ -154,7 +158,7 @@ export async function run({ wizard, name = pkg.name, version = pkg.version } = {
     !values['dry-run'] &&
     !values.yes
   ) {
-    return wizard(options, { motion: !values['no-motion'] }).catch(fail);
+    return withCollection(() => wizard(options, { motion: !values['no-motion'] })).catch(fail);
   }
   const report = await install({ ...options, dryRun: !values.yes }).catch(fail);
   if (!report) return;

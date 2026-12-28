@@ -1,42 +1,33 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { isAbsolute } from 'node:path';
+import table from './routes.json' with { type: 'json' };
 
-export const revision = 4;
-export const routes = {
-  'vision-and-scope': 'Write or revise VISION.md or decide who owns a responsibility.',
-  'project-naming': 'Choose a name or check it before publication.',
-  'build-or-reuse': 'Decide what to build, reuse or stop maintaining.',
-  'planning-agent-work': 'Create or revise an implementation plan, schedule or handoff.',
-  walkthrough: 'Walk through a plan or check a design with an example.',
-  'executing-agent-work':
-    'Start or resume work on an approved plan. Read this skill before inspecting plan files. Never open raw session logs. Use the Instruction Retro prompt extractor only.',
-  'writing-code': 'Design an API, implement a feature, fix a bug or refactor code.',
-  'writing-tests': 'Write or debug software tests or check coverage.',
-  'verifying-agent-work': 'Check a finished build against the agreed plan.',
-  'research-isolation': 'Run independent research or check a trial for bias.',
-  adversarial: 'Get an independent review from another model.',
-  'draft-and-judge': 'Have two providers draft independently and a third judge or combine their work.',
-  'use-subscriptions':
-    'Before starting independent work or choosing a worker, use spare subscription capacity when delegation is permitted. Also check usage on request.',
-  'synthetic-developer-testing':
-    'Assess developer experience from study notes or recorded sessions, including how developers choose packages, use the project or recover from errors.',
-  'project-marketing':
-    'Write a public README, package description or launch copy, or review the visual identity.',
-  'agent-setup': 'Create the first AGENTS.md in a project.',
-  'instruction-retro': 'Review existing agent instructions or investigate a correction or costly success.',
-  'skill-authoring': 'Create or revise a skill or review SKILL.md.',
-  'writing-agent-evals': 'Write, repair or compare evaluations of agent behavior.'
-};
+export const routes = table.routes;
+export const revision = table.previous.length + 1;
+
+// A setup session can supply the routes from the same commit as the skills.
+export const collections = new AsyncLocalStorage();
+
+/** Standalone Agent Setup uses the table installed with its scripts. */
+export function currentRoutes() {
+  return collections.getStore()?.routes ?? routes;
+}
+
 export const roots = ['.agents/skills', '.claude/skills', '.codex/skills', 'skills'];
 
-/** A task folder adds one portable path component above a stable skill name. */
-export function isTaskFolder(folder) {
+/** Accept a single directory name on all supported systems. */
+export function isPortableName(folder) {
   return (
     typeof folder === 'string' &&
     folder.length <= 64 &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(folder) &&
-    !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])$/.test(folder) &&
-    !Object.hasOwn(routes, folder)
+    !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])$/.test(folder)
   );
+}
+
+/** A task folder adds one portable path component above a stable skill name. */
+export function isTaskFolder(folder) {
+  return isPortableName(folder) && !Object.hasOwn(currentRoutes(), folder);
 }
 
 /** Keep a correction separate from a question about a rule. */
@@ -56,8 +47,12 @@ export function handoffRule(source) {
 }
 
 /** Generate instructions for the current or a saved template revision. */
-export function render(inputs, version = revision) {
-  if (![1, 2, 3, 4].includes(version)) throw Error('Unknown generator revision: ' + version);
+export function render(inputs, version) {
+  const routes = currentRoutes();
+  const previous = collections.getStore()?.previous ?? table.previous;
+  if (version === undefined) version = previous.length + 1;
+  if (!Number.isInteger(version) || version < 1 || version > previous.length + 1)
+    throw Error('Unknown generator revision: ' + version);
   if (
     !inputs ||
     Object.keys(inputs).sort().join(',') !== 'catalog,hostFile,vision' ||
@@ -129,14 +124,9 @@ export function render(inputs, version = revision) {
     });
     for (const c of inputs.catalog) {
       const label = c.source.startsWith('host:') ? '`' + c.name + '`' : '[' + c.name + '](' + c.source + ')';
-      const trigger =
-        version < 4 && c.name === 'executing-agent-work'
-          ? 'Start or resume work on an approved plan.'
-          : version < 3 && c.name === 'use-subscriptions'
-            ? 'Check subscription limits or allocate spare capacity.'
-            : version === 1 && c.name === 'synthetic-developer-testing'
-              ? 'Test how a new developer uses the project or recovers from errors.'
-              : routes[c.name];
+      // Each change keeps the text it replaced so an older baseline can still be checked.
+      const old = previous.slice(version - 1).find(rows => Object.hasOwn(rows, c.name));
+      const trigger = (old ?? routes)[c.name];
       units.push({ id: 'row:' + c.id, text: '| ' + label + ' | ' + trigger + ' |' });
     }
   }

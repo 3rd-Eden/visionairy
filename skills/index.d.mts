@@ -1,5 +1,8 @@
-/** Skill names available in this release. Task folders do not change these identifiers. */
+declare const fromGit: unique symbol;
+
+/** Names known to this installer and additional names returned by the Git catalog. */
 export type SkillName =
+  | (string & { readonly [fromGit]: true })
   | 'adversarial'
   | 'agent-setup'
   | 'build-or-reuse'
@@ -44,7 +47,7 @@ export interface InstallOptions {
   flat?: boolean;
   /** Preview the changes without writing files. */
   dryRun?: boolean;
-  /** Reject changes to the actions and paths since this dry run. */
+  /** Reject changes to the Git commit, actions and paths since this dry run. */
   reviewed?: Installation;
   /** Create or update generated project instructions. Defaults to false. */
   instructions?: boolean;
@@ -66,6 +69,8 @@ export interface Placement {
 
 export interface Installation {
   cwd: string;
+  /** Full Git commit ID of the skills checked for this run. */
+  revision: string;
   agent: 'codex' | 'claude-code';
   dryRun: boolean;
   skills: Placement[];
@@ -78,7 +83,7 @@ export interface Installation {
   vision: boolean;
 }
 
-/** List the shipped skills in the same order as the Agent Setup table. */
+/** List the skills on main in the same order as the Agent Setup table. */
 export function list(): Promise<Skill[]>;
 
 /** Return a reason to reject a task folder, or undefined if the name is valid. */

@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { EventEmitter, once } from 'node:events';
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
+import { appendFile, cp, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
-import { describe, test } from 'node:test';
+import { basename, dirname, join, resolve } from 'node:path';
+import { after, before, describe, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import pty from '@lydell/node-pty';
 import xterm from '@xterm/headless';
@@ -15,6 +16,66 @@ import { install, list, skillPath } from '@visionairy/skills';
 const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
 const wizard = join(root, 'packages/onboard/cli.mjs');
+const upstream = 'https://github.com/3rd-Eden/visionairy.git';
+
+// Use a real local main branch. Forbid network access even if the installer uses the wrong URL.
+function mirror(directory) {
+  return {
+    GIT_ALLOW_PROTOCOL: 'file',
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: join(directory, 'no-global-config'),
+    GIT_CONFIG_COUNT: '1',
+    GIT_CONFIG_KEY_0: 'url.' + pathToFileURL(directory).href + '.insteadOf',
+    GIT_CONFIG_VALUE_0: upstream
+  };
+}
+
+async function saveSkills(cwd) {
+  const options = { cwd, env: { PATH: process.env.PATH, ...mirror(cwd) } };
+  await exec('git', ['add', '--force', 'skills'], options);
+  await exec(
+    'git',
+    [
+      '-c',
+      'user.name=Installer test',
+      '-c',
+      'user.email=test@example.org',
+      'commit',
+      '-qm',
+      'Update the skills'
+    ],
+    options
+  );
+
+  return (await exec('git', ['rev-parse', 'HEAD'], options)).stdout.trim();
+}
+
+async function repository(directory) {
+  const options = { cwd: directory, env: { PATH: process.env.PATH, ...mirror(directory) } };
+  await exec('git', ['init', '--quiet', '--template=', '--initial-branch=main'], options);
+  await exec('git', ['config', 'uploadpack.allowFilter', 'true'], options);
+  await cp(join(root, 'skills'), join(directory, 'skills'), {
+    recursive: true,
+    filter: path => !['node_modules', '.acp-evals'].includes(basename(path))
+  });
+
+  return saveSkills(directory);
+}
+
+const directory = await mkdtemp(join(tmpdir(), 'Visionairy Git '));
+const settings = mirror(directory);
+const previous = { ...process.env };
+before(async function localGit() {
+  Object.assign(process.env, settings);
+  await repository(directory);
+});
+after(async function cleanup() {
+  for (const key of Object.keys(settings)) {
+    if (key in previous) process.env[key] = previous[key];
+    else delete process.env[key];
+  }
+  await rm(directory, { recursive: true, force: true });
+});
 
 async function project(t) {
   const cwd = await realpath(await mkdtemp(join(tmpdir(), 'Visionairy project ')));
@@ -84,7 +145,7 @@ function terminal(t, cwd, executable, { cols = 100, rows = 30, env = {}, args = 
 }
 
 describe('Project skill installation', { concurrency: true }, function installation() {
-  test('the two packed commands install all public skills, support files and working routes offline', async function release(t) {
+  test('the two packed commands install all public skills, support files and working routes from Git', async function release(t) {
     const [consumer, cwd] = await Promise.all([project(t), project(t)]);
     const cache = join(consumer, 'empty-cache');
     const flags = ['--offline', '--ignore-scripts', '--no-fund', '--no-audit', '--cache', cache];
@@ -125,6 +186,117 @@ describe('Project skill installation', { concurrency: true }, function installat
     const bin = join(consumer, 'node_modules/.bin');
     const onboard = join(bin, 'visionairy-onboard');
     const standalone = join(bin, 'visionairy-skills');
+    await t.test(
+      'one npm install follows new commits without running downloaded code',
+      async function latest(t) {
+        const [source, cwd, other] = await Promise.all([project(t), project(t), project(t)]);
+        const env = { ...process.env, ...mirror(source) };
+        const first = await repository(source);
+        const args = ['--skill', 'project-marketing', '--yes', '--json'];
+        const initial = JSON.parse((await exec(standalone, args, { cwd, env })).stdout);
+        const file = join(cwd, initial.skills[0].path, 'SKILL.md');
+        const previous = await readFile(file, 'utf8');
+        const review = await exec(standalone, ['--skill', 'project-marketing', '--json'], {
+          cwd: other,
+          env
+        });
+        const session = terminal(t, other, onboard, {
+          env: mirror(source),
+          args: ['--skill', 'project-marketing']
+        });
+        await session.see(/Install 1 skill\b/);
+        const note = '\nCheck the command in a new project before you publish the guide.\n';
+        await appendFile(join(source, 'skills/project-marketing/SKILL.md'), note);
+        await writeFile(
+          join(source, 'skills/skill-authoring/scripts/frontmatter.mjs'),
+          'throw Error("Downloaded code ran");'
+        );
+        const extra = join(source, 'skills/release-notes');
+        await mkdir(extra);
+        await cp(join(source, 'skills/project-marketing/LICENSE'), join(extra, 'LICENSE'));
+        await writeFile(join(extra, 'VISION.md'), 'Tell users what to change when they upgrade.\n');
+        await writeFile(
+          join(extra, 'SKILL.md'),
+          [
+            '---',
+            'name: release-notes',
+            'description: Write upgrade instructions.',
+            'when_to_use: Explain how to migrate an existing project.',
+            'metadata:',
+            '  visionairy-folder: explain-an-upgrade',
+            '---',
+            'Test the upgrade in a new project.'
+          ].join('\n')
+        );
+        const table = join(source, 'skills/agent-setup/scripts/routes.json');
+        const { routes, previous: history } = JSON.parse(await readFile(table));
+        routes['release-notes'] = 'Show users how to upgrade.';
+        history.push({ 'project-marketing': routes['project-marketing'] });
+        routes['project-marketing'] = 'Test the quick start before you publish.';
+        await writeFile(table, JSON.stringify({ routes, previous: history }));
+        const second = await saveSkills(source);
+        const apply = [
+          "import { install } from '@visionairy/skills';",
+          'const reviewed = JSON.parse(process.argv[1]);',
+          "await install({cwd: reviewed.cwd, skills: ['project-marketing'], reviewed});"
+        ].join('\n');
+        await assert.rejects(
+          exec(process.execPath, ['--input-type=module', '-e', apply, review.stdout], {
+            cwd: consumer,
+            env
+          }),
+          /changed on main after the preview/
+        );
+        assert.deepEqual(readdirSync(other), []);
+        const update = JSON.parse((await exec(onboard, args, { cwd, env })).stdout);
+        assert.equal(update.skills[0].action, 'update');
+        assert.equal(await readFile(file, 'utf8'), previous + note);
+        assert.equal(initial.revision, first);
+        assert.equal(update.revision, second);
+        await session.see(/Project setup complete/, '\r');
+        assert.equal(await readFile(join(other, initial.skills[0].path, 'SKILL.md'), 'utf8'), previous);
+        const refresh = JSON.parse((await exec(standalone, args, { cwd: other, env })).stdout);
+        assert.equal(refresh.revision, second);
+        assert.equal(refresh.skills[0].action, 'update');
+        const repair = JSON.parse((await exec(onboard, args, { cwd: other, env })).stdout);
+        assert.equal(repair.instructions, 'update');
+        assert.match(
+          await readFile(join(other, 'AGENTS.md'), 'utf8'),
+          /Test the quick start before you publish/
+        );
+        const listing = JSON.parse((await exec(standalone, ['--list', '--json'], { cwd, env })).stdout);
+        assert.equal(listing.at(-1).name, 'release-notes');
+        const more = ['--skill', 'release-notes', '--skill', 'skill-authoring', '--yes', '--json'];
+        await exec(onboard, more, { cwd, env });
+        assert.equal(
+          await readFile(join(cwd, '.agents/skills/explain-an-upgrade/release-notes/SKILL.md'), 'utf8'),
+          await readFile(join(extra, 'SKILL.md'), 'utf8')
+        );
+        assert.match(
+          await readFile(join(cwd, 'AGENTS.md'), 'utf8'),
+          /release-notes.*Show users how to upgrade/
+        );
+        const receipt = JSON.parse(await readFile(join(cwd, '.visionairy/skills.json')));
+        assert.equal(receipt.skills['project-marketing'].revision, second);
+        const folder = receipt.skills['skill-authoring'].folder;
+        assert.match(
+          await readFile(
+            join(cwd, '.agents/skills', folder, 'skill-authoring/scripts/frontmatter.mjs'),
+            'utf8'
+          ),
+          /Downloaded code ran/
+        );
+        const linked = join(source, 'skills/project-marketing/SKILL.md');
+        await rm(linked);
+        await symlink('../writing-tests/SKILL.md', linked);
+        await saveSkills(source);
+        await assert.rejects(exec(standalone, args, { cwd, env }), /regular skill file/);
+        assert.equal(await readFile(file, 'utf8'), previous + note);
+        for (const archive of archives) {
+          assert.ok(!archive.files.some(file => file.path.endsWith('/SKILL.md')));
+        }
+      }
+    );
     await t.test(
       'find a task and preview the Codex path before approving the installed command',
       async function search(t) {
@@ -187,10 +359,13 @@ describe('Project skill installation', { concurrency: true }, function installat
 
         const folders = Object.fromEntries(available.map(skill => [skill.name, skill.folder]));
         const caller = [
-          "import { skillPath, type SkillName } from '@visionairy/skills';",
+          "import { list, skillPath, type SkillName } from '@visionairy/skills';",
           code,
           'const folders = ' + JSON.stringify(folders) + ' satisfies Record<SkillName, string>;',
           'const name: SkillName = result.skills[0].name;',
+          'const commit: string = result.revision;',
+          'const selection = (await list()).map(skill => skill.name);',
+          'await install({ skills: selection, dryRun: true });',
           'const preview = await install({ folders, dryRun: true, includeCatalog: true });',
           'const path: string = skillPath(preview.catalog![0], preview.agent);',
           'await install({ folders, reviewed: preview });',
@@ -261,6 +436,21 @@ describe('Project skill installation', { concurrency: true }, function installat
     const again = JSON.parse(repeat.stdout);
     assert.equal(again.instructions, 'keep');
     assert.equal(again.skills.filter(skill => skill.action === 'keep').length, names.length);
+  });
+
+  test('an unavailable Git source leaves the project alone and help still works', async function offline(t) {
+    const [cwd, empty, scratch] = await Promise.all([project(t), project(t), project(t)]);
+    const env = { ...process.env, ...mirror(empty), TMPDIR: scratch };
+    for (const command of [wizard, join(root, 'skills/bin.mjs')]) {
+      const args = [command, '--yes', '--json'];
+      await assert.rejects(exec(process.execPath, args, { cwd, env }), /Could not read main/);
+      const missing = { cwd, env: { ...env, PATH: empty } };
+      await assert.rejects(exec(process.execPath, args, missing), /Install Git/);
+      assert.match((await exec(process.execPath, [command, '--help'], missing)).stdout, /--list/);
+      assert.match((await exec(process.execPath, [command, '--version'], missing)).stdout, /^\d+\.\d+\.\d+/);
+    }
+    assert.deepEqual(readdirSync(cwd), []);
+    assert.deepEqual(globSync('visionairy-*', { cwd: scratch }), []);
   });
 
   test('preview choices use the installed folder even when that skill is outside the selection', async function catalog(t) {
@@ -642,12 +832,15 @@ describe('Project skill installation', { concurrency: true }, function installat
 
     // Let the move finish. Agent Setup then fails on the journal sync under
     // Node 26 permissions, or on the denied AGENTS.md write on earlier versions.
+    const scratch = await project(t);
     await assert.rejects(
       exec(
         process.execPath,
         [
           '--permission',
+          '--allow-child-process',
           '--allow-fs-read=*',
+          '--allow-fs-write=' + scratch,
           '--allow-fs-write=' + join(cwd, '.agents'),
           '--allow-fs-write=' + join(cwd, '.visionairy'),
           join(root, 'packages/onboard/cli.mjs'),
@@ -655,7 +848,7 @@ describe('Project skill installation', { concurrency: true }, function installat
           'writing-tests=regressions',
           '--yes'
         ],
-        { cwd }
+        { cwd, env: { ...process.env, TMPDIR: scratch } }
       ),
       error =>
         error.code === 1 &&

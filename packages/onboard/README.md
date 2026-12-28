@@ -6,25 +6,18 @@ the copy you installed in the project.
 
 ## Set up a project
 
-Use Node.js 22.20 or later and npm. Review the skills before you use them.
-They run with your agent’s permissions.
-
-**Before the first npm release**, run these commands from a fresh
-[Visionairy checkout](https://github.com/3rd-Eden/visionairy).
-Replace `../my-project` with an existing project directory.
+Use Git, npm and Node.js 22.20 or later. Each run reads the latest
+skills from [`main`](https://github.com/3rd-Eden/visionairy/tree/main/skills)
+on GitHub. Review the skills before you use them. They run with your
+agent’s permissions. Start in your project.
 
 ```sh
-npm ci --omit=dev --ignore-scripts \
-  --workspace @visionairy/onboard
-npm run onboard -- --cwd ../my-project
+npx @visionairy/onboard
 ```
-
-After the first npm release, start in your project and run
-`npx @visionairy/onboard`.
 
 If npm asks to download the package, check its name and version first.
 The red thread leads from your project to the keys you can use. Press
-**Enter** on the first screen to install all 19 skills for Codex.
+**Enter** on the first screen to install all skills for Codex.
 You can use the arrow keys or go straight to a choice.
 
 | Key | What you can do |
@@ -38,7 +31,9 @@ You can use the arrow keys or go straight to a choice.
 
 Use **↑** and **↓** to read longer previews. Press **Esc** to go back
 or cancel from the main screen. Setup writes files only when you choose
-the install or update action.
+the install or update action. The interactive preview and installation
+use the same Git commit. If Git cannot read the collection, setup leaves
+your project unchanged.
 
 The mascot winks and changes tools in a 256-color terminal with
 enough space. Start typing at any time. Use `--no-motion` to skip the
@@ -49,7 +44,7 @@ animation or set `NO_COLOR=1` for plain text.
 You fixed a bug. Press **/**, type `coverage` and press **Enter** to
 choose Writing Tests. Press **f**, type `regression-tests` and press
 **Enter**. Check the proposed path before you install. You can also
-preview that change with the command below after the npm release.
+preview that change with the command below.
 
 ```sh
 npx @visionairy/onboard --dry-run \
@@ -61,8 +56,6 @@ The preview shows `.agents/skills/regression-tests/writing-tests/SKILL.md`.
 Replace `--dry-run` with `--yes` to install it. Start a new Codex session
 in the project and type `$writing-tests`. The folder gives the agent one
 more clue when the skill listing omits descriptions.
-
-For a checkout, pass the same options after `npm run onboard -- --cwd ../my-project`.
 
 ## Keep the team’s choices
 
