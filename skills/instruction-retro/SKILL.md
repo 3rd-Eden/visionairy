@@ -1,5 +1,7 @@
 ---
 name: instruction-retro
+metadata:
+  visionairy-folder: review-agents-md-and-corrections
 description: Read this skill first when the user says you hid unresolved work, asks you to fix a handoff, or corrects how you followed instructions. Review a completed trial for skipped skills before reporting its result. Skip quoted examples and corrections to sample data. Review and improve existing AGENTS.md instructions, evaluate a proposal, or review the user’s JSONL prompts for corrections and wasted work. Skip this skill for a project’s first AGENTS.md (agent-setup) or a question about what a rule means.
 when_to_use: >-
   Invoke for “Review our AGENTS.md” or “We had to correct the agent again. What should change?”

@@ -1,5 +1,7 @@
 ---
 name: draft-and-judge
+metadata:
+  visionairy-folder: compare-independent-drafts
 description: Use Draft and Judge when the user requests independent drafts from two providers and a third provider to judge, assess or combine them. This includes requests with named providers, multiple builders or several judges.
 when_to_use: >-
   Invoke for “use Draft and Judge on the handover” or “have two providers draft alternatives and a third combine the best parts.”

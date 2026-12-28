@@ -11,7 +11,7 @@ You don’t need to know how to fix it. Give me an example I can try with
 a fresh agent. If I can get it to make the same mistake, we’ve got a
 test case for the skill.
 
-Want to adapt these skills to your workflow or start your own collection? [Make them your own](skills/README.md).
+Want to adapt these skills to your workflow or start your own collection? [Make them your own](skills/README.md#make-them-your-own).
 
 ## Give feedback on a skill
 
@@ -30,7 +30,7 @@ Each skill lives in `skills/<skill-name>/`. Start with [the project vision](VISI
 
 Keep the same directory and skill name as the skill matures. A README can hold early design notes. When you turn the notes into a skill, use [Vision and Scope](skills/vision-and-scope/README.md) to write a local `VISION.md`. After a split, give each skill its own vision. Name the result each owns and what it leaves to the other. Save a request that tests the boundary and one that should go elsewhere.
 
-Add a `SKILL.md` with a unique `name`, a `description` and the instructions. Include the files the example needs. Copy the root [MIT license](LICENSE) into the skill directory so each installation includes the license notice.
+Add a `SKILL.md` with a unique `name`, a `description`, a `when_to_use` example and the instructions. Choose a [task folder](skills/skill-authoring/references/frontmatter.md#choose-the-installed-name) in `metadata.visionairy-folder`. Include the files the example needs. Copy the root [MIT license](LICENSE) into the skill directory so each installation includes the license notice.
 
 Mark the skill **In progress** in its guide and [the skills table](README.md#the-skills). Explain what works, what needs testing and how to give feedback. Leave [`metadata.internal`](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md#optional-fields) unset so the full install includes the skill. Remove the label when the skill is ready. Keep the links and install command intact.
 
@@ -148,6 +148,28 @@ test directory. Share synthetic fixtures, grader code and summary results.
 Remove account data, local paths and session identifiers from shared results.
 
 ## Check installation manifests
+
+[`@visionairy/skills`](skills/package.json) ships the collection directly
+from `skills/`. Add the task to the [Agent Setup table](skills/agent-setup/scripts/template.mjs)
+and the name to [`SkillName`](skills/index.d.mts) for editor completion.
+Check that the package’s `files` list includes the scripts, examples and
+other files each installed skill reads. Keep trial fixtures out of the
+package. They can contain copies of `SKILL.md`.
+
+Run `npm run test:install` to pack the installer and
+[`@visionairy/onboard`](packages/onboard/package.json), install the
+archives in a temporary project and check the commands offline. The
+test uses dependencies from this checkout. `npm test` includes it.
+To inspect both archives without publishing, run the following command.
+
+```sh
+npm pack --dry-run \
+  --workspace @visionairy/skills \
+  --workspace @visionairy/onboard
+```
+
+For a release, match the installer version in the setup dependency.
+Release the installer first so npm can resolve it for setup.
 
 Run `npm test` after changing the plugin manifests. The marketplace tests
 check the shared skill paths and keep the plugin and APM versions aligned

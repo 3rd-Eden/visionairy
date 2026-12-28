@@ -1,5 +1,7 @@
 ---
 name: adversarial
+metadata:
+  visionairy-folder: get-a-second-opinion
 description: Get an independent review when the user asks for a second opinion, asks what another AI thinks, asks a named model to double-check work or requests an independent reviewer. Skip this skill for a personal review, including “give me your own adversarial reading” and “review it yourself”.
 when_to_use: >-
   Use for “ask another AI to challenge this plan” or “have Grok check your answer.”

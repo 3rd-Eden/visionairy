@@ -1,5 +1,7 @@
 ---
 name: verifying-agent-work
+metadata:
+  visionairy-folder: check-build-against-plan
 description: Verify an integrated build against an agreed plan after implementation. Exercise the public result, check the promised tests and return evidence for each requirement. Use for independent acceptance checks or a release audit. Skip implementation, local test writing, design review and review of a patch alone.
 when_to_use: >-
   Invoke for “Check the assembled release against the plan”, “Verify the finished work before sign-off” or “Do the shipped tests cover every promised case?”.

@@ -1,5 +1,7 @@
 ---
 name: walkthrough
+metadata:
+  visionairy-folder: explain-design-decisions
 description: Use for “Walk me through the decisions in this plan”, “Walk me through plan/” or “Help me understand why we chose this design”. Explain the decisions in an existing plan, proposal or completed change through one real example per topic. Use before approval and after implementation, even when the user links a directory or asks for no interview. Skip short summaries, plan edits, execution and build verification.
 when_to_use: >-
   Invoke for “Walk me through the decisions in this plan [plan](plan/)” or “Show me what this API will feel like”.

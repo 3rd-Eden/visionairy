@@ -1,5 +1,7 @@
 ---
 name: executing-agent-work
+metadata:
+  visionairy-folder: run-an-approved-plan
 description: Start or resume an approved plan. Read this skill before inspecting plan files. Never open raw session logs. Use the Instruction Retro prompt extractor only. Delegate implementation to fresh subagents on the cheapest eligible models. Integrate the build, recover failed work, track spend and invoke verifying-agent-work. Use for a saved plan, its GOAL.md or a request to carry out a schedule. Skip planning, a single worker packet, unrelated edits and verification alone.
 when_to_use: >-
   Invoke for “Implement the approved plan”, “Resume these assignments from the progress log” or “Finish the build from plan/reports/GOAL.md”.

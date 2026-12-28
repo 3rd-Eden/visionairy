@@ -52,7 +52,9 @@
     "url": "git+https://github.com/3rd-Eden/visionairy.git"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=3 'skills/*/evals/**/*.test.mjs' scripts/marketplaces.test.mjs scripts/maintenance.test.mjs",
+    "test": "node --test --test-concurrency=3 'skills/*/evals/**/*.test.mjs' 'scripts/*.test.mjs'",
+    "test:install": "node --test scripts/installation.test.mjs",
+    "onboard": "node packages/onboard/cli.mjs",
     "test:discovery": "node --test skills/synthetic-developer-testing/evals/installed.test.mjs",
     "test:dx": "node --test skills/synthetic-developer-testing/evals/examples.test.mjs",
     "eval": "acp-evals"
@@ -60,14 +62,19 @@
   "devDependencies": {
     "@agentclientprotocol/sdk": "1.9.0",
     "@biomejs/biome": "2.6.11",
+    "@lydell/node-pty": "1.2.0-beta.19",
+    "@xterm/headless": "6.0.0",
     "acorn": "8.15.0",
     "acp-evals": "^3.0.0",
     "agent-models": "0.4.0",
     "agent-packages": "0.1.0",
     "esbuild": "0.28.2",
-    "marked": "18.4.1"
+    "marked": "18.4.1",
+    "typescript": "5.9.3"
   },
   "workspaces": [
+    "skills",
+    "packages/onboard",
     "skills/skill-authoring/scripts",
     "skills/project-naming/scripts"
   ]

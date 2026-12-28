@@ -1,5 +1,7 @@
 ---
 name: writing-tests
+metadata:
+  visionairy-folder: check-regressions-and-coverage
 description: Write, review and clean up software tests that verify a release through its public API. Use for integration tests, regression reports, test coverage, flaky suites, parallel execution and deciding whether a failure deserves a test. Skip implementation alone, developer usability studies and agent evaluations.
 when_to_use: >-
   Invoke for “Add a regression test for the last message”, “Do we need a test for this TypeError?”, “Clean up these generated tests” or “Why do these tests only pass in CI?”

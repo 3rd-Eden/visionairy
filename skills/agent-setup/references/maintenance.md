@@ -22,8 +22,12 @@ to confirm code 0. No write occurs without `--repair --apply`.
 ## Inputs
 
 Setup reads project skill directories in `.agents/skills`,
-`.claude/skills`, `.codex/skills` and `skills`. Each recognized
-skill must declare its matching name. Ambiguous sources require review.
+`.claude/skills`, `.codex/skills` and `skills`. It accepts a skill directly
+under each root or one task folder down. For example, both
+`writing-tests/SKILL.md` and `regression-tests/writing-tests/SKILL.md`
+declare `name: writing-tests`. Keep only one copy. Setup skips directories
+inside a skill so it cannot mistake an example for an installed skill.
+Ambiguous sources require review.
 A setup invoked from an installed host catalog can also record its known
 sibling names. Those names are pinned in the baseline. For reproducible
 CI, declare host-only names in a project-relative JSON file, such as

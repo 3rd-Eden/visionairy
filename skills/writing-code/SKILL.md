@@ -1,5 +1,7 @@
 ---
 name: writing-code
+metadata:
+  visionairy-folder: implement-features-and-fixes
 description: Write new code, from a package's first public API to a feature, module, class, function or CLI command. Use for JavaScript and TypeScript implementation, interface design and developer experience. Also use for fixes, refactoring and optimization. Skip independent usability studies, project naming and standalone copy.
 when_to_use: >-
   Invoke for “Build a package from this brief”, “Add offline storage”, “Implement a spinner” or “Simplify this API”.

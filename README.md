@@ -39,7 +39,7 @@ There’s still plenty of room for a bad pun.
 Once we have a name, we start building. I want the next agent to know
 what we decided, even if it missed every one of those conversations.
 
-[Install the full set](#install-the-full-skill-set) · [Browse the skills](#the-skills) · [Make them your own](skills/README.md) · [Try a fresh session](#what-survives-a-new-session)
+[Install the full set](#install-the-full-skill-set) · [Browse the skills](#the-skills) · [Make them your own](skills/README.md#make-them-your-own) · [Try a fresh session](#what-survives-a-new-session)
 
 ## From vision to working software
 
@@ -69,16 +69,55 @@ another look at the API. Then we try the same task again.
 
 ## Install the full skill set
 
-Install the whole set in your project, including [skills in progress](#try-a-skill-in-progress).
-The work determines which skills an agent uses at any given time.
-
 You’ll need Git, npm, Node.js 22.20 or later and an agent that supports
 [Agent Skills](https://agentskills.io/). Review the skills before you install
-them. They run with your agent’s permissions.
+them. They run with your agent’s permissions. The full set includes
+[skills in progress](#try-a-skill-in-progress).
+
+### Choose the paths Codex sees
+
+When [Codex leaves descriptions out](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli),
+the agent still gets each skill’s name and file path. Say you want a
+regression test for a bug you just fixed. Under `.agents/skills/`, give
+the skill a task folder. You can still type `$writing-tests`.
+
+```text
+regression-tests/writing-tests/SKILL.md
+```
+
+[Guided setup](packages/onboard/README.md) is available in this checkout
+ahead of the first npm release. In a fresh Visionairy checkout, replace
+`../my-project` with the path to your existing project.
+
+```sh
+npm ci --omit=dev --ignore-scripts \
+  --workspace @visionairy/onboard
+npm run onboard -- --cwd ../my-project
+```
+
+Press **Enter** to install all 19 skills. To see the names and paths
+first, press **p** and then **Tab**. Press **Esc** to return.
+To try the example above, press **/**, type `coverage` and press
+**Enter**. Press **f** and type
+`regression-tests`. The Codex preview changes as you type. Press
+**Enter** to review your selection.
+
+Press **a** to read the `AGENTS.md` that
+[Agent Setup](skills/agent-setup/README.md) proposes. Its table links to
+the installed files. Setup keeps existing instructions you wrote.
+Start a new session in your project after setup.
+
+Run the second command again to update your selection. Add `--all` to
+include new skills. Keep `.visionairy/skills.json` with the installed files
+so the next run can recognize your folders and protect local edits.
+For scripts and custom tools, use [`@visionairy/skills`](skills/README.md).
+
+### Install from GitHub with the skills CLI
 
 Run this from your project directory. Keep the quotes around `*` so the
 [installer](https://github.com/vercel-labs/skills) selects every skill.
-Choose the agents you use when prompted.
+Choose the agents you use when prompted. This route uses the skill names
+as folders. Use one installer per project to avoid duplicate skills.
 
 ```sh
 npx skills add 3rd-Eden/visionairy \
@@ -93,12 +132,15 @@ can run them.
 ### Check generated instructions in CI
 
 Pin the Agent Setup skill to the release or commit you reviewed. From the
-consumer project root, run the following with the path to that local install.
-Commit the generated `.visionairy/agents.json` alongside `AGENTS.md`.
+consumer project root, use the directory from the `agent-setup` link in
+`AGENTS.md`. This example uses the default task folder. For a flat install,
+use `./.agents/skills/agent-setup`. Commit the generated
+`.visionairy/agents.json` alongside `AGENTS.md`.
 
 ```sh
-agent_setup=./.agents/skills/agent-setup
-node "$agent_setup/scripts/maintain.mjs" --check
+dir=.agents/skills/create-agents-md
+setup=$dir/agent-setup/scripts
+node "$setup/maintain.mjs" --check
 ```
 
 The check exits 0 for current instructions, 1 for repairable drift and 2
@@ -106,9 +148,9 @@ for a conflict or invalid input. It writes nothing. Use the same pinned
 release locally to preview a repair, then explicitly apply it after review.
 
 ```sh
-node "$agent_setup/scripts/maintain.mjs" --repair
-node "$agent_setup/scripts/maintain.mjs" --repair --apply
-node "$agent_setup/scripts/maintain.mjs" --check
+node "$setup/maintain.mjs" --repair
+node "$setup/maintain.mjs" --repair --apply
+node "$setup/maintain.mjs" --check
 ```
 
 A new pinned release can change generated routes and guidance. Until you
@@ -224,6 +266,9 @@ For an existing codebase, try this.
 Review the result. **`VISION.md` records what we decided.**
 **`AGENTS.md` tells each agent how to use those decisions.** If we change
 who owns a responsibility, I want to update that decision in one place.
+
+If guided setup already created `AGENTS.md`, run it again after you save
+`VISION.md` to add the link. If you have no `AGENTS.md`, ask your agent.
 
 > Set up AGENTS.md for this repo.
 

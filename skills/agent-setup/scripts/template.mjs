@@ -28,6 +28,17 @@ export const routes = {
 };
 export const roots = ['.agents/skills', '.claude/skills', '.codex/skills', 'skills'];
 
+/** A task folder adds one portable path component above a stable skill name. */
+export function isTaskFolder(folder) {
+  return (
+    typeof folder === 'string' &&
+    folder.length <= 64 &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(folder) &&
+    !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])$/.test(folder) &&
+    !Object.hasOwn(routes, folder)
+  );
+}
+
 /** Keep a correction separate from a question about a rule. */
 export function handoffRule(source) {
   return [
@@ -75,7 +86,15 @@ export function render(inputs, version = revision) {
       ids.has(c.id) ||
       names.has(c.name) ||
       sources.has(c.source) ||
-      !(roots.some(dir => c.source === dir + '/' + c.name + '/SKILL.md') || c.source === 'host:' + c.name)
+      !(
+        roots.some(function local(dir) {
+          const path = c.source.slice(dir.length + 1).split('/');
+          if (!c.source.startsWith(dir + '/')) return false;
+          if (path.length === 3 && isTaskFolder(path[0])) path.shift();
+
+          return path.length === 2 && path[0] === c.name && path[1] === 'SKILL.md';
+        }) || c.source === 'host:' + c.name
+      )
     )
       throw Error('Invalid catalog identity');
     ids.add(c.id);

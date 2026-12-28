@@ -41,6 +41,12 @@ Tests. “Check whether an agent chose the right parser” leads to Writing
 Agent Evals. A host that shows only names and paths can use the table.
 Setup skips missing documents and skills.
 
+[Guided setup](https://github.com/3rd-Eden/visionairy#choose-the-paths-codex-sees)
+can create this first file when you install the skills. If you choose
+`regression-tests` as a task folder, the table links to
+`.agents/skills/regression-tests/writing-tests/SKILL.md`.
+Run setup again to update generated links after a folder change.
+
 If people start in different directories, check what each session receives.
 For example, a studio override can hide a credit rule that the team still
 needs for translations. Setup reports the affected paths and leaves package

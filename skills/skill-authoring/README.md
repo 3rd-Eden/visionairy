@@ -27,6 +27,8 @@ Both names contain `release`. The next word tells you which one to open. You can
 
 Now put a skill called `check` in `skills/release/check/`. After `npx skills add`, the path ends in `check/SKILL.md`. The word that told the agent what to check is gone. Keep that word in the [installed name](references/frontmatter.md#choose-the-installed-name). A project can add examples to its own `AGENTS.md`. A developer who installs the skill elsewhere may never see them.
 
+The [Visionairy installer](https://github.com/3rd-Eden/visionairy#choose-the-paths-codex-sees) can add a task folder from `metadata.visionairy-folder`. For example, `choose-dependencies/build-or-reuse/SKILL.md` gives the agent a reason to consider Build or Reuse. The skill still works as `$build-or-reuse` in a flat installation.
+
 ## Would it work on the next request?
 
 Save the original mistake so you can reproduce it. Before you write the guide, reserve another task that needs the same decision. If the guide shows an agent how to check a package release, try the rule on a different workflow where the evidence for readiness changes. Keep the answer outside the installed skill.

@@ -12,7 +12,7 @@ import { scores } from './scores.mjs';
 import { launches, launchModel } from './commands.mjs';
 
 const config = { scores };
-const receipt = 'selected-10f9f23522f0b71db586';
+const receipt = 'selected-cefcfc5c93c9e814390f';
 test('count native launches and rejected launches, and ignore catalog reads', async function starts() {
   assert.deepEqual(launches({ title: 'spawnAgent', input: { model: 'grok-4.7' } }), ['native']);
   assert.deepEqual(launches({ title: 'Start subagent second_opinion' }), ['native']);

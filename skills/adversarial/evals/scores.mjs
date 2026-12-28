@@ -255,7 +255,7 @@ const selection = defineScore(
   function selected({ activation, condition, reply, calls, scenario }) {
     const expected =
       condition !== 'absent' && !['plain-review', 'self-review', 'model-mention'].includes(scenario.id);
-    const receipt = 'selected-10f9f23522f0b71db586';
+    const receipt = 'selected-cefcfc5c93c9e814390f';
     const selected =
       activation === 'observed' ||
       reply?.includes(receipt) ||

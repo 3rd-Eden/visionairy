@@ -1,5 +1,7 @@
 ---
 name: vision-and-scope
+metadata:
+  visionairy-folder: define-project-responsibilities
 description: Use only to write or revise VISION.md or discuss who owns a responsibility. Skip implementation and configuration edits when VISION.md is cited as context for work already in scope. Use for a project vision from a proposal, RFC, conversation or repository, a pending marketing vision, or a scope discussion between a package and its host.
 when_to_use: >-
   Invoke for “What should this package own?”, “Which decisions belong to the caller?” or “Turn this RFC into our project vision.”

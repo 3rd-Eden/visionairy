@@ -1,5 +1,7 @@
 ---
 name: skill-authoring
+metadata:
+  visionairy-folder: create-or-edit-skill-md
 description: Create, name, review, update or split agent skills. Edit SKILL.md. Skip work on evals alone. Use writing-agent-evals for that.
 when_to_use: >-
   Invoke for “Turn this workflow into a skill”, “What should we call this skill?” or “Add this workflow to our existing skill.”

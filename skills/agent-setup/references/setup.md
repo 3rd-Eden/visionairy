@@ -8,7 +8,7 @@ route because the current editor already handled the task.
 
 ## Check the handoff
 
-Template revision 4 adds a separate handoff section when the catalog contains both `planning-agent-work` and `instruction-retro`. Use the generated path or installed skill name. Before reading a plan, load the execution skill and keep raw session logs closed. For a completed trial, compare the recorded skill reads with the applicable routes. If the agent skipped a required skill, use Instruction Retro to check whether the route was current. Close the disclosure and check that the planning verdict, plan link, exact command and unresolved work remain visible. In plain text omit routine evidence. An owner section with the same heading needs manual review. See the [comparison](../evals/routing/results.md).
+Template revision 4 adds a separate handoff section when the catalog contains both `planning-agent-work` and `instruction-retro`. Use the generated path or installed skill name. Before reading a plan, load the execution skill and keep raw session logs closed. For a completed trial, compare the recorded skill reads with the applicable routes. If the agent skipped a required skill, use Instruction Retro to check whether the route was current. Close the disclosure and check that the planning verdict, plan link, exact command and unresolved work remain visible. In plain text omit routine evidence. An owner section with the same heading needs manual review. See the [comparison](https://github.com/3rd-Eden/visionairy/blob/main/skills/agent-setup/evals/routing/results.md).
 
 ## Point to the live decision
 
@@ -57,7 +57,7 @@ When the request matches a row, read and follow the matching SKILL.md before sta
 | [writing-agent-evals](.agents/skills/writing-agent-evals/SKILL.md) | Write, repair or compare evaluations of agent behavior. |
 ```
 
-Open each local path and confirm its declared name. For a plugin or
+This example uses a flat install. Keep any task folder in the installed path. Open each local path and confirm its declared name. For a plugin or
 user installation, use the installed skill name and direct the agent to
 its catalog path. Avoid personal paths, versioned cache directories and
 guessed namespace folders. Keep one row per skill. Never add a row for

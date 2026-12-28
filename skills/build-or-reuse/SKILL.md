@@ -1,5 +1,7 @@
 ---
 name: build-or-reuse
+metadata:
+  visionairy-folder: choose-dependencies
 description: Decide what code a project should own. Review build versus reuse decisions, including whether to implement a missing transport or adapter. Use for ownership reviews, cleanup, removing bespoke infrastructure, replacing wrappers, or choosing existing APIs and packages before building a feature or skill. Before giving a design update for a skill that uses packages, model catalogs or subscriptions, use this skill alongside skill-creator. Recheck rejected dependencies for reusable APIs. Keep reviews read-only. Answer simple dependency lookups directly.
 when_to_use: >-
   Invoke for “Do a full ownership review”, “Audit this package for code we can stop maintaining and start the cleanup”, “Review this change for unnecessary wrappers”, “Before we build this, what already solves it?” or “Write a skill that delegates work across subscriptions.”

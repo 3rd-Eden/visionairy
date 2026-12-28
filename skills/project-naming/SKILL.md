@@ -1,5 +1,7 @@
 ---
 name: project-naming
+metadata:
+  visionairy-folder: choose-an-npm-name
 description: Use only when the author asks what to call an unpublished software project or whether to keep a proposed spelling. Suggest names for a new npm package or a sibling in a family. Do not load for discoverability, search trials, usability findings, descriptions or keywords. Questions about finding a package without knowing its name belong to synthetic-developer-testing.
 when_to_use: >-
   Invoke for “Help me name this new project”, “What should we call the next sibling of Timbers?” or “Check this name before I publish.”

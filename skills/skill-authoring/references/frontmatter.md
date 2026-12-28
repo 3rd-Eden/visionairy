@@ -20,6 +20,23 @@ Keep required behavior in the body. If an action needs an explicit request, say 
 2. Use 1–64 lowercase letters or digits with single internal hyphens. Match the directory that contains `SKILL.md` exactly. Keep the namespace out of both. For an OpenAI plugin submission, count the full `plugin-name:skill-name` against 64 characters. The prefix `visionairy:` leaves 53. Use the actual plugin name from the manifest.
 3. Check what someone would type after `$`. The Codex picker can match part of the name or `interface.display_name` in `agents/openai.yaml`. It does not search the description or path. A readable display name helps the person at the picker. The agent can still receive just the identifier and installed path.
 
+In this collection, set `metadata.visionairy-folder` to a short task that
+adds information to the name. For example, Build or Reuse uses this
+frontmatter fragment.
+
+```yaml
+name: build-or-reuse
+metadata:
+  visionairy-folder: choose-dependencies
+```
+
+`@visionairy/skills` reads this preference for a new Codex installation.
+The path ends in `choose-dependencies/build-or-reuse/SKILL.md`.
+Use 1–64 lowercase letters or digits with single internal hyphens.
+Avoid skill names and device names. Quote a value such as `"123"` to
+keep it a string. A user can override the task folder or use a flat
+layout. Other installers can ignore this key.
+
 For this collection, run the following command from the repository root.
 
 ```sh

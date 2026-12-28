@@ -1,5 +1,7 @@
 ---
 name: synthetic-developer-testing
+metadata:
+  visionairy-folder: study-developer-experience
 description: Assess developer experience (DX) through usability studies, developer personas, desk checks or session analysis. Use when the deliverable is a study plan, evidence of friction or recommendations. Skip requests to write or edit a README, even for first use. Assess discovery, guides, API familiarity, editor help, CLI feedback, notifications, reading effort, error recovery, stack traces, customization, generated code and first contributions. Exclude implementation, brand appeal, consumer UX and general agent evals.
 when_to_use: >-
   Invoke for “Can users switch frameworks without relearning our API?”, “What makes our DX awkward?”, “Can developers use the README alone?”, “Can someone find our package without its name?” or “Could developers recover from this error?”

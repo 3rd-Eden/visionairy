@@ -1,5 +1,7 @@
 ---
 name: project-marketing
+metadata:
+  visionairy-folder: write-docs-and-launch-copy
 description: Public marketing of named software, consumer README and npm copy during creation, scaffolding or extraction, and pending vision corrections. Covers discovery through use, credits, keywords, voice, visual identity, GitHub About, topics and previews, GitHub Pages showcases, documentation sites, tweets, articles, launch videos, X threads, automated campaigns and viral reach. Skip naming, README comparisons, developer desk checks and tests, debugging, API design and deployment or scheduler repairs.
 when_to_use: >-
   Skip this skill for “Name this package” (project-naming), “Can a developer use this README alone?” (synthetic-developer-testing) or “Why is the Pages build broken?” (writing-code).

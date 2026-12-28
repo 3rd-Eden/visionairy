@@ -5,6 +5,7 @@ import { homedir, tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { usage as toolUsage } from './usage.mjs';
+import { isTaskFolder } from './template.mjs';
 
 const exec = promisify(execFile);
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -43,16 +44,16 @@ if (plan.baseline && !baseline) throw Error('Missing setup file.');
 for (const [, path] of baseline.matchAll(/\]\(([^)]+)\)/g)) {
   if (!files.includes(path)) throw Error('Keep each setup link available. Missing ' + path);
 }
-for (const [, name] of baseline.matchAll(/^\| `([\w-]+)` \|/gm)) {
-  if (!files.includes('.agents/skills/' + name + '/SKILL.md'))
-    throw Error('Use an isolated host with the installed catalog for ' + name);
-}
 const inputs = new Map();
-const catalogFiles = [];
+const catalogFiles = new Set();
 
 for (const name of files) {
-  const skill = baseline && /^\.agents\/skills\/([\w-]+)\/(SKILL\.md|VISION\.md|(?:scripts|references)\/[\w./-]+)$/.exec(name);
-  if (skill && skill[2] === 'SKILL.md') catalogFiles.push(skill[1]);
+  const skill = baseline && /^\.agents\/skills\/(?:([a-z0-9-]+)\/)?([\w-]+)\/(SKILL\.md|VISION\.md|(?:scripts|references)\/[\w./-]+)$/.exec(name);
+  if (skill && skill[1] && !isTaskFolder(skill[1])) throw Error('Invalid task folder in ' + name);
+  if (skill && skill[3] === 'SKILL.md') {
+    if (catalogFiles.has(skill[2])) throw Error('Ambiguous skill sources: ' + skill[2]);
+    catalogFiles.add(skill[2]);
+  }
   if (!text(name) || name.includes('\\') || name.split('/').slice(skill ? 1 : 0).some(part =>
     !part || part.startsWith('.') || /^(agents(\.override)?\.md(\.evals\.json)?|node_modules)$/i.test(part)))
     throw Error('Expected an ordinary relative project file.');
@@ -61,6 +62,9 @@ for (const name of files) {
   const bytes = await readFile(name);
   if (bytes.includes(0) || !bytes.equals(Buffer.from(bytes.toString()))) throw Error('Use UTF-8 project inputs.');
   inputs.set(name, bytes.toString());
+}
+for (const [, name] of baseline.matchAll(/^\| `([\w-]+)` \|/gm)) {
+  if (!catalogFiles.has(name)) throw Error('Use an isolated host with the installed catalog for ' + name);
 }
 const revision = digest(JSON.stringify([baseline, [...inputs].sort()]));
 if (mode === '--plan') {

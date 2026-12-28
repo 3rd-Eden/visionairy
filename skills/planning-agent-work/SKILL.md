@@ -1,5 +1,7 @@
 ---
 name: planning-agent-work
+metadata:
+  visionairy-folder: prepare-worker-handoffs
 description: Create or revise an implementation plan for agents. Turn a request or design discussion into a schedule, self-contained worker handoffs, model choices and a coordinator prompt in plan/<name>/. Use for work breakdown, dependencies and preparing a fresh session to implement the plan. Skip execution of an approved plan, standalone model lookups and post-build verification.
 when_to_use: >-
   Invoke for “Plan this feature so another agent can take over”, “Break this project into parallel assignments” or “Revise the handoff after our API change”.

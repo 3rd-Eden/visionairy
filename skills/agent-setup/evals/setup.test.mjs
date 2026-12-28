@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { copyFile, glob, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const skills = join(import.meta.dirname, '../..');
@@ -38,8 +38,7 @@ async function project(t) {
 
 test('the first file links the live vision and every shipped skill once', async function full(t) {
   const { cwd, run, install } = await project(t);
-  const names = (await readdir(skills, { withFileTypes: true }))
-    .filter(x => x.isDirectory() && !x.name.startsWith('.')).map(x => x.name);
+  const names = await Array.fromAsync(glob('*/SKILL.md', { cwd: skills }), dirname);
   for (const name of names) await install(name);
   await writeFile(join(cwd, 'VISION.md'), 'A project decision that may change.');
   const preview = run('--plan');
@@ -85,6 +84,29 @@ test('partial install and plugin routes use only available names and portable li
   assert.equal(remote.status, 0, remote.stderr);
   assert.match(remote.stdout, /`writing-code`/); // The invoked host installation supplies its sibling catalog.
   assert.doesNotMatch(remote.stdout, /\.agents\/|unrelated|\/private\//);
+});
+
+test('a task folder keeps the skill name, handoff path and maintenance baseline', async function nested(t) {
+  const { cwd, folder, run, install } = await project(t);
+  const source = 'review-corrections/instruction-retro/SKILL.md';
+  await Promise.all([
+    install('planning-agent-work'),
+    mkdir(join(folder, 'review-corrections/instruction-retro'), { recursive: true })
+  ]);
+  await copyFile(join(skills, 'instruction-retro/SKILL.md'), join(folder, source));
+  const preview = run('--plan');
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.ok(preview.stdout.includes('[instruction-retro](.agents/skills/' + source + ')'));
+  assert.ok(preview.stdout.includes('read .agents/skills/' + source + ' first'));
+  assert.equal(run('--apply').stdout, preview.stdout);
+  const command = [join(scripts, 'maintain.mjs'), '--check'];
+  const current = spawnSync(process.execPath, command, { cwd, encoding: 'utf8' });
+  assert.equal(current.status, 0, current.stdout);
+  await install('instruction-retro');
+  const duplicate = spawnSync(process.execPath, command, { cwd, encoding: 'utf8' });
+  assert.equal(duplicate.status, 2);
+  assert.match(duplicate.stdout, /Ambiguous skill sources: instruction-retro/);
+  assert.equal(await readFile(join(cwd, 'AGENTS.md'), 'utf8'), preview.stdout);
 });
 
 test('missing inputs, overrides, old evidence and links do not invite an overwrite', async function preserve(t) {

@@ -2,7 +2,7 @@ import { isUtf8 } from 'node:buffer';
 import { closeSync, existsSync, fsyncSync, linkSync, lstatSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync, chmodSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { checkScope, discover, encode, render, safePath, validateRecord } from './renderer.mjs';
+import { checkScope, discover, encode, inputsFor, render, safePath, validateRecord } from './renderer.mjs';
 
 export const statePath = '.visionairy/agents.json';
 const agents = 'AGENTS.md', evidence = 'AGENTS.md.evals.json';
@@ -16,10 +16,21 @@ const read = (root, path) => {
   if (!isUtf8(bytes)) throw Error(path + ' contains invalid UTF-8. Preserve the original and check its encoding.');
   return bytes.toString('utf8');
 };
-const writeNew = (file, content, mode = 0o600) => {
+function writeNew(file, content, mode = 0o600) {
   const fd = openSync(file, 'wx', mode);
-  try { writeFileSync(fd, content); fsyncSync(fd); } finally { closeSync(fd); }
-};
+  try {
+    try {
+      writeFileSync(fd, content);
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
+  } catch (error) {
+    // Only the writer that created this journal or staging file can discard it.
+    remove(file);
+    throw error;
+  }
+}
 const remove = file => { try { unlinkSync(file); } catch (e) { if (e.code !== 'ENOENT') throw e; } };
 const snapshot = root => [read(root, agents), read(root, statePath), read(root, evidence)];
 const linesOf = text => (text ?? '').match(/[^\n]*\n|[^\n]+$/g) ?? [];
@@ -176,8 +187,21 @@ export function merge(base, target, local, evidenceBytes = null) {
   }
   return { result: lines.join(''), entries };
 }
+/** Prepare the first project instructions. Only the standalone command includes host skills. */
+export function firstSetup(root, { hostFile = null, placements } = {}) {
+  checkScope(root);
+  for (const name of [agents, statePath, evidence, journal]) {
+    if (lstatSync(safePath(root, name), { throwIfNoEntry: false })) {
+      throw Error(name + ' exists. Use instruction-retro for review or maintain.mjs for a verified baseline.');
+    }
+  }
+  const record = render(inputsFor(root, hostFile, placements === undefined, placements));
+
+  return { before: [null, null, null], after: [record.generated, encode(record), null] };
+}
+
 /** Compare the current instructions with the saved and installed routes. */
-export function plan(root, options = {}) {
+export function plan(root, options = {}, placements = []) {
   checkScope(root);
   if (read(root, journal) !== null) throw Error('Interrupted transaction. Run --repair --apply to recover');
   const before = snapshot(root);
@@ -185,7 +209,7 @@ export function plan(root, options = {}) {
   const base = validateRecord(before[1]);
   const hostFile = options.hostFile ?? base.inputs.hostFile;
   const pinned = hostFile === null ? base.inputs.catalog.filter(c => c.source.startsWith('host:')).map(c => c.name) : [];
-  const discovered = discover(root, hostFile, pinned);
+  const discovered = discover(root, hostFile, pinned, placements);
   if (base.inputs.vision && !lstatSync(safePath(root, 'VISION.md'), { throwIfNoEntry: false })) throw Error('Missing VISION.md; review ownership before repair');
   const removed = new Set(options.remove ?? []), renamed = new Map();
   for (const pair of options.rename ?? []) {
@@ -202,7 +226,8 @@ export function plan(root, options = {}) {
       removed.delete(old.name);
       continue;
     }
-    if (!found || (found.source !== old.source && !renamed.has(old.name))) throw Error('Missing or changed skill source: ' + old.name + '; confirm removal or rename');
+    const moved = placements.some(item => item.name === old.name && item.from + '/SKILL.md' === old.source);
+    if (!found || (found.source !== old.source && !renamed.has(old.name) && !moved)) throw Error('Missing or changed skill source: ' + old.name + '; confirm removal or rename');
     if (renamed.has(old.name)) {
       if (name !== old.name && discovered.some(c => c.name === old.name)) throw Error('Rename source is still present: ' + old.name);
       renamed.delete(old.name);

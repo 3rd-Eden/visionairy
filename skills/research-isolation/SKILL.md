@@ -1,5 +1,7 @@
 ---
 name: research-isolation
+metadata:
+  visionairy-folder: prevent-bias-in-trials
 description: Conduct independent research before a project audit. Check whether a prompt, prior work, shared files or grader clues could steer an investigation or invalidate a comparison. Prepare independent research briefs, separate sessions and assess what a trial can establish. Skip routine lookups, local incident diagnosis and ordinary summaries.
 when_to_use: >-
   Invoke for “Research the options before you look at our design”, “Can we use yesterday's run as the control?” or “Would the question give the answer away?”

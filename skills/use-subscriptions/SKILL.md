@@ -1,5 +1,7 @@
 ---
 name: use-subscriptions
+metadata:
+  visionairy-folder: check-usage-and-delegate
 description: Automatically offload independent coding, test writing, documentation and research to spare Grok Build, Cursor or Copilot capacity before starting locally or choosing another worker. Check usage on request. Skip this skill for local-only work and second opinions (adversarial).
 when_to_use: >-
   Invoke for “Update the CLI guide while I work on the parser” or “how much Copilot usage is left?”

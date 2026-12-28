@@ -1,5 +1,7 @@
 ---
 name: agent-setup
+metadata:
+  visionairy-folder: create-agents-md
 description: Create the first AGENTS.md with the project vision link, a skill router and tested project rules, even with no previous runs. Skip this skill for reviews and retrospectives on existing instructions (instruction-retro) and writing VISION.md (vision-and-scope).
 when_to_use: >-
   Invoke for “Set up AGENTS.md for this repo” or “Get this new project ready for coding agents.”

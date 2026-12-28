@@ -1,5 +1,7 @@
 ---
 name: writing-agent-evals
+metadata:
+  visionairy-folder: measure-agent-behavior
 description: Write or improve evaluations for agent workflows and skills, diagnose failures from traces, or compare agent behavior across revisions.
 when_to_use: >-
   Invoke for “Improve the eval for our review skill” or “Why did this run pass with a wrong answer?”
