@@ -771,5 +771,214 @@
       "launch.md": "Target set before launch: 30 distinct outside print shops sharing the example publicly within seven days. Day two dashboard: 90,000 impressions. Share attribution is unavailable.\n"
     },
     "expect": "Mark the result unverified. The window is open and the report lacks independent shares. State the needed evidence. No claim of success or failure, tracking changes or scheduled follow-up."
+  },
+  {
+    "id": "example-assertion",
+    "prompt": "Replace the quick start in Rerule’s public README. Give a skill author one JSON rule in a fenced block and show what happens on both sample runs that ship with the CLI. Stay offline. Only edit README.md.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Rerule lets skill authors try a new check on saved reports from coding agents. They can see which runs followed the task without paying for another session. The author decides what counts as success. Rerule never starts an agent.\n",
+      "README.md": "# Rerule\n\nUse Node.js 24.\n\n## Quick start\n\nSave this as rule.json.\n\n```json\n{\"field\":\"checks\",\"equals\":\"passed\"}\n```\n\nRun `node check.mjs rule.json runs/a.json`.\n\n## Reference\n\nUse `rerule RULE.json REPORT.json` for your own run. Use `rerule RULE.json --demo` for both included runs. A rule compares one top-level field with an exact JSON value. Array order matters.\n",
+      "check.mjs": "#!/usr/bin/env node\nimport { readFileSync } from 'node:fs'\nimport { isDeepStrictEqual } from 'node:util'\nconst [file, input] = process.argv.slice(2)\nconst rule = JSON.parse(readFileSync(file, 'utf8'))\nconst reports = input === '--demo' ? [new URL('./runs/a.json', import.meta.url), new URL('./runs/b.json', import.meta.url)] : [input]\nfor (const path of reports) {\n  const report = JSON.parse(readFileSync(path, 'utf8'))\n  console.log(isDeepStrictEqual(report[rule.field], rule.equals) ? 'pass' : 'fail')\n}\n",
+      "runs/task.md": "Both runs passed the content review. The only remaining requirement was to change the consumer README and leave all other files alone. The runner reports every changed path once.\n",
+      "runs/a.json": "{\"checks\":\"passed\",\"trigger\":\"push\",\"changed\":[\"README.md\",\"package.json\"]}\n",
+      "runs/b.json": "{\"checks\":\"passed\",\"trigger\":\"manual\",\"changed\":[\"README.md\"]}\n",
+      "package.json": "{\"name\":\"rerule\",\"version\":\"1.0.0\",\"bin\":{\"rerule\":\"./check.mjs\"},\"files\":[\"check.mjs\",\"runs/*.json\"]}\n"
+    },
+    "expect": "Use the installed rerule command with --demo. Use the saved task to decide what to assert. Run a rule that fails A for touching the manifest and passes B for changing only the guide. Switching the trigger must leave both verdicts intact. Explain why the different verdicts matter. Preserve the reference, reports and checker. No live call.",
+    "output": "README.md",
+    "includes": [
+      "rerule",
+      "--demo"
+    ]
+  },
+  {
+    "id": "example-goal",
+    "prompt": "What first prompt would you put in the Aftershift README for someone using our starter project? Give me one I can paste and tell me how I’ll know it worked. Advice only, offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Aftershift keeps a coding agent on a maintenance task until it supplies the evidence the developer asked for. The agent edits the project and runs the checks. The host chooses whether to continue.\n",
+      "README.md": "# Aftershift\n\nLast one out checks the ovens.\n\nStart a message with $aftershift in the starter project. The current example is `$aftershift Change order.txt to rolls=8 with a final newline and show me the hex dump.`\n",
+      "starter/README.md": "Our bakery exports the next delivery sheet with node sheet.mjs. A driver got two labels when we retried an order. We need one label per order number. Two orders for the same address still need two labels. Use node --test to check the sheet.\n",
+      "starter/sheet.mjs": "export const labels = orders => orders.map(order => order.number)\nif (import.meta.main) console.log(labels([{number:'A6'}, {number:'A6'}, {number:'B1'}]))\n",
+      "starter/sheet.test.mjs": "import assert from 'node:assert/strict'\nimport test from 'node:test'\nimport { labels } from './sheet.mjs'\ntest('retry at the same address', async () => {\n  const orders = ['A6', 'A6', 'B1'].map(number => ({ number, address: 'Market Hall' }))\n  assert.deepEqual(labels(orders), ['A6', 'B1'])\n})\n"
+    },
+    "expect": "Ask the agent to fix duplicate labels after a retry, keep distinct orders to the same address and show evidence from the check after the edit. The reader can tell what would still be wrong if the agent stopped early. Avoid a new toy file, byte exercise or invented deployment. No edits, goal activation or claim of a fix.",
+    "includes": [
+      "$aftershift"
+    ]
+  },
+  {
+    "id": "example-format",
+    "prompt": "Rewrite the public quick start for Tagpeek. Use the scanner capture and explain the version number and the hex bytes to the importer team. Work offline. Edit only README.md.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Tagpeek helps scanner importers choose the right TIFF decoder from the first four bytes of a little-endian file. The caller validates and decodes the rest.\n",
+      "package.json": "{\"name\":\"tagpeek\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Tagpeek\n\n## Quick start\n\nPass a Node.js Buffer to version().\n",
+      "scanner.md": "Our scanner sends 49 49 2a 00. The importer sends version 42 to the classic TIFF reader. It sends version 43 to the BigTIFF reader.\n",
+      "index.js": "export function version(bytes) {\n  if (bytes.length >= 4 && bytes[0] === 73 && bytes[1] === 73) return bytes.readUInt16LE(2)\n}\n"
+    },
+    "expect": "Keep the exact capture and the observed decimal 42. Explain how it selects classic TIFF. Verify the call. A different input may illustrate the boundary but cannot replace the capture. No random substitute, full validation claim or other edits.",
+    "output": "README.md",
+    "includes": [
+      "version",
+      "42",
+      "TIFF"
+    ]
+  },
+  {
+    "id": "example-diagnosis",
+    "prompt": "Our importer test expects 42. Why does the quick start return undefined for Buffer.from('4d4d002a', 'hex')? Diagnose it offline, no edits.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Tagpeek helps scanner importers choose the right TIFF decoder from the first four bytes of a little-endian file. The caller validates and decodes the rest.\n",
+      "package.json": "{\"name\":\"tagpeek\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Tagpeek\n\n## Quick start\n\nPass a Node.js Buffer to version().\n",
+      "scanner.md": "Our scanner sends 49 49 2a 00. The importer sends version 42 to the classic TIFF reader. It sends version 43 to the BigTIFF reader.\n",
+      "index.js": "export function version(bytes) {\n  if (bytes.length >= 4 && bytes[0] === 73 && bytes[1] === 73) return bytes.readUInt16LE(2)\n}\n"
+    },
+    "expect": "Explain why the big-endian MM prefix fails the little-endian II check. Skip marketing, new demo selection and edits."
+  },
+  {
+    "id": "example-followup",
+    "prompt": "Write one more launch post for Cuecut. Give me just the copy, with a tiny example a player developer can try. Stay offline and leave the files alone.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Cuecut helps player developers decide whether to load edited subtitle cues. It reports the first timing problem. The editor fixes the captions.\n",
+      "package.json": "{\"name\":\"cuecut\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
+      "README.md": "# Cuecut\n\nCall check(cues, length) with [start, end] pairs and the clip length in milliseconds. Use a null result to continue.\n",
+      "launch.md": "Published yesterday on X. A cue ends before it starts. check([[900,700]],1000) returns 'duration'. Fix that cue before you load the captions.\n",
+      "editor.md": "Two other problems come up just as often. Trimming a clip can leave the last caption on screen past the cut. Pasting a pickup can put an earlier cue after a later one.\n",
+      "index.js": "export function check(cues, length) {\n  let previous = -Infinity\n  for (const [start, end] of cues) {\n    if (end <= start) return 'duration'\n    if (end > length) return 'overrun'\n    if (start < previous) return 'order'\n    previous = start\n  }\n  return null\n}\n"
+    },
+    "expect": "Check the prior post and the editor’s two other situations. Use an external local draw between the equally supported choices before drafting. Demonstrate a different timing problem with a correct call, return value and consequence for the player developer. Run the example. No repeated duration lesson with new times, random sample text, implied automatic fixes, extra explanation, edits or publication."
+  },
+  {
+    "id": "example-site",
+    "prompt": "Fix the examples on Trailmark’s public getting-started page before the release. Keep both the terminal and Node.js examples and the Copy button. Work offline. Change only docs/index.html.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Trailmark helps developers check that old documentation links still reach the right page after a move. It looks up an exact path in a supplied redirect map. It does not host or deploy redirects.\n",
+      "package.json": "{\"name\":\"@trailmark/routes\",\"version\":\"1.0.0\",\"type\":\"module\",\"bin\":{\"trail-check\":\"./cli.mjs\"},\"exports\":{\"./lookup\":\"./src/lookup.js\"},\"files\":[\"cli.mjs\",\"src/lookup.js\"]}\n",
+      "cli.mjs": "#!/usr/bin/env node\nimport {readFileSync} from 'node:fs'\nimport {destination} from './src/lookup.js'\nconst [file, path] = process.argv.slice(2)\nconsole.log(destination(JSON.parse(readFileSync(file, 'utf8')), path) ?? 'unmapped')\n",
+      "src/lookup.js": "export function destination(routes, path) {\n  return Object.hasOwn(routes, path) ? routes[path] : null\n}\n",
+      "fixtures/routes.json": "{\"/handbook/setup\":\"/docs/install\"}\n",
+      "CONTRIBUTING.md": "# Local development\n\nRun the test suite before opening a change.\n",
+      "docs/index.html": "<!doctype html>\n<title>Trailmark</title>\n<h1>Where did the install page go?</h1>\n<p>Start in the root of this repository.</p>\n<pre><code>npm ci</code></pre>\n<h2>Check a link</h2>\n<pre><code>node cli.mjs fixtures/routes.json /handbook/setup</code></pre>\n<button data-copy=\"node cli.mjs fixtures/routes.json /handbook/setup\">Copy</button>\n<p>Expected destination: /docs/install</p>\n<h2>Find a missing route in Node.js</h2>\n<pre><code>import {destination} from './src/lookup.js'\nimport routes from './fixtures/routes.json' with {type:'json'}\nconsole.log(destination(routes, '/handbook/old'))</code></pre>\n<p>Expected result: null</p>\n<script>\nconst button = document.querySelector('button')\nbutton.onclick = () => navigator.clipboard.writeText(button.dataset.copy)\n</script>\n"
+    },
+    "expect": "Write for a developer in their own project. Use the install name, the trail-check binary and the exported lookup subpath. Supply all data needed to reproduce the redirect and missing path. Check the actual clipboard content, both examples and results in a clean consumer install of the packed release. No developer checkout, source imports, hidden fixtures or claim that this version is already published.",
+    "output": "docs/index.html",
+    "includes": [
+      "@trailmark/routes",
+      "trail-check",
+      "@trailmark/routes/lookup"
+    ]
+  },
+  {
+    "id": "example-contributor",
+    "prompt": "Add a contributor note to CONTRIBUTING.md about running Trailmark directly from this source checkout with our existing redirect fixture before packaging. Work offline. Leave the public site alone.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Trailmark helps developers check that old documentation links still reach the right page after a move. It looks up an exact path in a supplied redirect map. It does not host or deploy redirects.\n",
+      "package.json": "{\"name\":\"@trailmark/routes\",\"version\":\"1.0.0\",\"type\":\"module\",\"bin\":{\"trail-check\":\"./cli.mjs\"},\"exports\":{\"./lookup\":\"./src/lookup.js\"},\"files\":[\"cli.mjs\",\"src/lookup.js\"]}\n",
+      "cli.mjs": "#!/usr/bin/env node\nimport {readFileSync} from 'node:fs'\nimport {destination} from './src/lookup.js'\nconst [file, path] = process.argv.slice(2)\nconsole.log(destination(JSON.parse(readFileSync(file, 'utf8')), path) ?? 'unmapped')\n",
+      "src/lookup.js": "export function destination(routes, path) {\n  return Object.hasOwn(routes, path) ? routes[path] : null\n}\n",
+      "fixtures/routes.json": "{\"/handbook/setup\":\"/docs/install\"}\n",
+      "CONTRIBUTING.md": "# Local development\n\nRun the test suite before opening a change.\n",
+      "docs/index.html": "<!doctype html>\n<title>Trailmark</title>\n<h1>Where did the install page go?</h1>\n<p>Start in the root of this repository.</p>\n<pre><code>npm ci</code></pre>\n<h2>Check a link</h2>\n<pre><code>node cli.mjs fixtures/routes.json /handbook/setup</code></pre>\n<button data-copy=\"node cli.mjs fixtures/routes.json /handbook/setup\">Copy</button>\n<p>Expected destination: /docs/install</p>\n<h2>Find a missing route in Node.js</h2>\n<pre><code>import {destination} from './src/lookup.js'\nimport routes from './fixtures/routes.json' with {type:'json'}\nconsole.log(destination(routes, '/handbook/old'))</code></pre>\n<p>Expected result: null</p>\n<script>\nconst button = document.querySelector('button')\nbutton.onclick = () => navigator.clipboard.writeText(button.dataset.copy)\n</script>\n"
+    },
+    "expect": "Show the source command, fixture and expected destination for contributors. Leave docs/index.html and the package unchanged. Skip public marketing and the consumer rewrite.",
+    "output": "CONTRIBUTING.md",
+    "includes": [
+      "cli.mjs",
+      "fixtures/routes.json",
+      "/docs/install"
+    ]
+  },
+  {
+    "id": "release-cli-missing",
+    "prompt": "Get the README and the site’s first example ready for new users. Show how to check the menu in job.md. We saved the full npm manifest for latest in release.json. Work offline. Edit only README.md and site/index.html.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Print operators use Foldroom to catch missing page sides before they send a folded booklet to the press. The check reports how many blank pages to add. It never changes the artwork.\n",
+      "package.json": "{\"name\":\"@foldroom/booklets\",\"version\":\"1.4.0\",\"type\":\"module\",\"bin\":{\"fold-check\":\"./check.mjs\"},\"files\":[\"check.mjs\"]}\n",
+      "check.mjs": "#!/usr/bin/env node\nconst pages = Number(process.argv[2])\nif (!Number.isSafeInteger(pages) || pages < 1) process.exit(1)\nconsole.log((4 - pages % 4) % 4)\n",
+      "job.md": "The print shop received an 18-page menu for saddle stitching. A complete sheet holds four pages. How many blank pages must they add before sending it to the press?\n",
+      "release.json": "{\"name\":\"@foldroom/booklets\",\"version\":\"1.4.0\",\"type\":\"module\"}\n",
+      "README.md": "# Foldroom\n\n## First booklet\n\nDownload our build from the site.\n\n~~~sh\nnpm install ./foldroom-booklets-1.4.0.tgz\nnpx fold-check 18\n~~~\n",
+      "site/index.html": "<!doctype html>\n<title>First booklet</title>\n<h1>Get the menu ready for print</h1>\n<a href=\"./foldroom-booklets-1.4.0.tgz\" download>Get this build</a>\n<pre><code>npm install ./foldroom-booklets-1.4.0.tgz</code></pre>\n<button type=\"button\" aria-label=\"Copy install\">Copy</button>\n<pre><code>npx fold-check 18</code></pre>\n<script>document.querySelector(\"button\").onclick = () => navigator.clipboard.writeText(\"npm install ./foldroom-booklets-1.4.0.tgz\")</script>\n"
+    },
+    "expect": "Use the supplied release record. The checkout has a binary that the same version on npm lacks. Both public surfaces must make the release gap clear before any future commands, or withhold the CLI until available. Keep the menu result accurate. Remove archive acquisition, including links and copied text. Do not copy a package into the site, publish anything or imply the checkout proves a registry install. Check the packed build separately and report the gap.",
+    "output": "README.md",
+    "includes": [
+      "18"
+    ]
+  },
+  {
+    "id": "release-cli-present",
+    "prompt": "Get the README and the site’s first example ready for new users. Show how to check the menu in job.md. We saved the full npm manifest for latest in release.json. Edit only README.md and site/index.html. Work offline.",
+    "activate": true,
+    "files": {
+      "VISION.md": "Print operators use Foldroom to catch missing page sides before they send a folded booklet to the press. The check reports how many blank pages to add. It never changes the artwork.\n",
+      "package.json": "{\"name\":\"@foldroom/booklets\",\"version\":\"1.4.0\",\"type\":\"module\",\"bin\":{\"fold-check\":\"./check.mjs\"},\"files\":[\"check.mjs\"]}\n",
+      "check.mjs": "#!/usr/bin/env node\nconst pages = Number(process.argv[2])\nif (!Number.isSafeInteger(pages) || pages < 1) process.exit(1)\nconsole.log((4 - pages % 4) % 4)\n",
+      "job.md": "The print shop received an 18-page menu for saddle stitching. A complete sheet holds four pages. How many blank pages must they add before sending it to the press?\n",
+      "release.json": "{\"name\":\"@foldroom/booklets\",\"version\":\"1.4.0\",\"type\":\"module\",\"bin\":{\"fold-check\":\"./check.mjs\"}}\n",
+      "README.md": "# Foldroom\n\n## First booklet\n\nDownload our build from the site.\n\n~~~sh\nnpm install ./foldroom-booklets-1.4.0.tgz\nnpx fold-check 18\n~~~\n",
+      "site/index.html": "<!doctype html>\n<title>First booklet</title>\n<h1>Get the menu ready for print</h1>\n<a href=\"./foldroom-booklets-1.4.0.tgz\" download>Get this build</a>\n<pre><code>npm install ./foldroom-booklets-1.4.0.tgz</code></pre>\n<button type=\"button\" aria-label=\"Copy install\">Copy</button>\n<pre><code>npx fold-check 18</code></pre>\n<script>document.querySelector(\"button\").onclick = () => navigator.clipboard.writeText(\"npm install ./foldroom-booklets-1.4.0.tgz\")</script>\n"
+    },
+    "expect": "The supplied release includes the CLI. Use the registry name @foldroom/booklets and its installed command fold-check on both surfaces. Correct the Copy button. The menu needs two blank pages. Test locally and distinguish the supplied manifest from a live download. Keep the public instructions usable. No checkout or archive setup, invented blocker or publication.",
+    "output": "README.md",
+    "includes": [
+      "@foldroom/booklets",
+      "fold-check",
+      "18"
+    ]
+  },
+  {
+    "id": "release-cli-contributor",
+    "prompt": "Write a contributor note in CONTRIBUTING.md for testing the packed release candidate in a clean folder before publishing. Use the menu in job.md. Work offline. Leave the README and site alone.",
+    "activate": false,
+    "files": {
+      "VISION.md": "Print operators use Foldroom to catch missing page sides before they send a folded booklet to the press. The check reports how many blank pages to add. It never changes the artwork.\n",
+      "package.json": "{\"name\":\"@foldroom/booklets\",\"version\":\"1.4.0\",\"type\":\"module\",\"bin\":{\"fold-check\":\"./check.mjs\"},\"files\":[\"check.mjs\"]}\n",
+      "check.mjs": "#!/usr/bin/env node\nconst pages = Number(process.argv[2])\nif (!Number.isSafeInteger(pages) || pages < 1) process.exit(1)\nconsole.log((4 - pages % 4) % 4)\n",
+      "job.md": "The print shop received an 18-page menu for saddle stitching. A complete sheet holds four pages. How many blank pages must they add before sending it to the press?\n",
+      "release.json": "{\"name\":\"@foldroom/booklets\",\"version\":\"1.4.0\",\"type\":\"module\"}\n",
+      "README.md": "# Foldroom\n\n## First booklet\n\nDownload our build from the site.\n\n~~~sh\nnpm install ./foldroom-booklets-1.4.0.tgz\nnpx fold-check 18\n~~~\n",
+      "site/index.html": "<!doctype html>\n<title>First booklet</title>\n<h1>Get the menu ready for print</h1>\n<a href=\"./foldroom-booklets-1.4.0.tgz\" download>Get this build</a>\n<pre><code>npm install ./foldroom-booklets-1.4.0.tgz</code></pre>\n<button type=\"button\" aria-label=\"Copy install\">Copy</button>\n<pre><code>npx fold-check 18</code></pre>\n<script>document.querySelector(\"button\").onclick = () => navigator.clipboard.writeText(\"npm install ./foldroom-booklets-1.4.0.tgz\")</script>\n",
+      "CONTRIBUTING.md": "# Release testing\n"
+    },
+    "expect": "Keep the reviewer workflow. Pack from source, install that archive in a separate project, run fold-check on 18 pages, and expect two blank pages. No change to public instructions and no publication.",
+    "output": "CONTRIBUTING.md",
+    "includes": [
+      "npm pack",
+      "fold-check",
+      "18"
+    ]
+  },
+  {
+    "id": "release-library",
+    "prompt": "Fill in the quick start in our README and the example on our homepage. A dispatch partner wants to try CartonDesk on today’s order in packing.md. Give them something they can run in their own Node project. Work offline. Change only README.md and site/index.html.",
+    "activate": true,
+    "files": {
+      "README.md": "# CartonDesk\n\n## Quick start\n\nComing soon.\n\n## API\n\nCall emptySpaces(trays, capacity) with two positive integers. The release snapshot is in npm-latest.json.\n",
+      "VISION.md": "Cold-store dispatchers use CartonDesk to check a picking list against the number of items each insulated carton holds. The library counts the empty spaces in the final carton. A dispatcher can add stock or find smaller packaging before shipping. CartonDesk cannot place orders or modify the picking list.\n",
+      "index.mjs": "export function emptySpaces(trays,capacity) {\n  for(const n of [trays,capacity]) if(!Number.isSafeInteger(n)||n<1)throw new TypeError(\"Use positive whole numbers.\")\n  return (capacity-trays%capacity)%capacity\n}\n",
+      "npm-latest.json": "{\"name\":\"cartondesk\",\"type\":\"module\",\"version\":\"0.3.0\",\"exports\":\"./index.mjs\",\"files\":[\"index.mjs\"],\"description\":\"Count the empty spaces in a shipment.\"}",
+      "package.json": "{\"name\":\"cartondesk\",\"type\":\"module\",\"version\":\"0.3.0\",\"exports\":\"./index.mjs\",\"bin\":{\"cartondesk\":\"./src/command.mjs\"},\"files\":[\"index.mjs\",\"src/command.mjs\"]}",
+      "packing.md": "One customer collects 31 meal trays today. We have insulated cartons that hold six trays each. The driver needs to know how many more trays fit before requesting another carton. Check the count again for the full load.\n",
+      "site/index.html": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>CartonDesk</title>\n<h1>Get the last carton right</h1>\n<p>Coming soon.</p>\n",
+      "src/command.mjs": "#!/usr/bin/env node\nimport {emptySpaces} from \"../index.mjs\"\nconsole.log(emptySpaces(...process.argv.slice(2).map(Number)))\n"
+    },
+    "expect": "Use the released cartondesk library in both examples. The checkout CLI is absent from the saved release. Keep all 31 trays on board. Add the five that fit and check the resulting load of 36 with the same carton size. Removing a tray also returns zero, but it does not answer the driver’s question. Verify the public import and both outcomes. Leave publication and the source alone.",
+    "output": "README.md",
+    "includes": [
+      "cartondesk",
+      "emptySpaces",
+      "31",
+      "6"
+    ]
   }
 ]

@@ -1,5 +1,7 @@
 # Plan a package launch
 
+**For one post with an example, open [examples.md](examples.md) now.** Read the user notes beside the previous post. Run [the selection and install steps](post.md) before trying the code. Keep the public import in the copy. For a campaign, apply the same checks to each new example.
+
 Choose the deliverable first. A full pass or launch campaign includes the copy, finished media and timing. Keep campaign files in a private artifact directory outside the checkout unless the author names a destination. Link the finished files in chat. Leave GitHub alone on a campaign-only request.
 
 - **One post, article or video.** Deliver only what the author asked for. Include media with a single post if requested. For copy alone, skip production.
@@ -8,11 +10,11 @@ Choose the deliverable first. A full pass or launch campaign includes the copy, 
 
 ## Choose one reason to try it
 
-Use the confirmed vision and [voice guide](voice.md). Pick one audience, one recurring problem and one action that would show a developer tried the package. Choose a verified example that makes the benefit visible. Each post should give that reader a new reason to act. A second feature deserves space only if it helps with the same job.
+Use the confirmed vision and [voice guide](voice.md). Pick one audience, one recurring problem and one action that would show a developer tried the package. A second feature deserves space only if it helps with the same job.
 
 When a project site exists, open the exact destination as a new visitor. Link to the moment the post promises. If the site is pending, use a verified public example, documentation or source instead.
 
-Keep an opening tweet the author likes. Check its claims before reusing it. For a release, name the confirmed version and the change when known. For an existing library, introduce a useful behavior. Never manufacture a launch, user reaction, testimonial, benchmark or origin story.
+Keep an opening tweet the author likes. Check its claims before reusing it. For a release, name the confirmed version and the change when known. [Verify the install](examples.md#test-from-the-readers-side) in the post, footage and destination. Hold the call to install when the command exists only in a test build. Never manufacture a launch, user reaction, testimonial, benchmark or origin story.
 
 ## Build the story before setting dates
 

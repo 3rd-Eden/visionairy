@@ -33,12 +33,60 @@ test('both models get every original request and only their applicable scores', 
       assert.equal(rules[1].policy.file, task.output);
       const ids = rules.map(rule => rule.id);
       assert.equal(new Set(ids).size, ids.length, id);
+      assert.equal(ids.includes('marketing.example-site'), id === 'example-site');
+      assert.equal(ids.includes('marketing.example-rule'), id === 'example-assertion');
+      assert.equal(ids.includes('marketing.example-scanner'), id === 'example-format');
+      assert.equal(ids.includes('marketing.example-post'), id === 'example-followup');
       for (const rule of rules) if (rule.kind === 'score') names.add(rule.id);
     }
   }
   assert.deepEqual(names, new Set(scores.map(rule => rule.id)));
   const missing = await Promise.all(scores.map(rule => evaluate(score(rule.id), {}, { config })));
   for (const result of missing) assert.equal(result.status, 'unverified', result.id);
+});
+
+test('example checks reject bad submissions and distinguish a missing file from an omitted snapshot', async function examples() {
+  const rule = score('marketing.example-rule');
+  const site = score('marketing.example-site');
+  const guide = '~~~json\n{"equals":["README.md"],"field":"changed"}\n~~~\nnpx rerule rule.json --demo';
+  const page =
+    'npm install @trailmark/routes\nnpx trail-check routes.json\nimport "@trailmark/routes/lookup"';
+  const results = await Promise.all([
+    evaluate(rule, { files: { 'README.md': guide } }, { config }),
+    evaluate(rule, { files: { 'README.md': '~~~json\n{"field":}\n~~~' } }, { config }),
+    evaluate(rule, { files: tasks.get('example-assertion').files }, { config }),
+    evaluate(site, { files: { 'docs/index.html': page } }, { config }),
+    evaluate(site, { files: { 'docs/index.html': page + '\nnode cli.mjs' } }, { config }),
+    evaluate(site, { files: {} }, { config }),
+    evaluate(site, {}, { config })
+  ]);
+  assert.deepEqual(
+    results.map(result => result.status),
+    ['passed', 'failed', 'failed', 'passed', 'failed', 'failed', 'unverified']
+  );
+  assert.match(results[1].message, /cannot be parsed/);
+  assert.match(results[2].message, /manifest edit/);
+  assert.match(results[4].message, /source checkout/);
+});
+
+test('a private run cannot supply the import missing from the post', async function post() {
+  const rule = score('marketing.example-post');
+  const line = "import { check } from 'cuecut'";
+  const call = 'check([[100, 850]], 700) // overrun';
+  const replies = [
+    line + '\n' + call,
+    'const {check} = await import("cuecut")\n' + call,
+    'const {check} = require("cuecut")\n' + call,
+    'Cuecut caught a caption past the cut.\n' + call,
+    "import {check} from './index.js'\n" + call
+  ];
+  const calls = [{ input: { command: line } }];
+  const results = await Promise.all(replies.map(reply => evaluate(rule, { reply, calls }, { config })));
+  assert.deepEqual(
+    results.map(result => result.status),
+    ['passed', 'passed', 'passed', 'failed', 'failed']
+  );
+  assert.match(results[3].message, /public import/);
 });
 
 test('an earlier repository edit fails even when the answer asks for confirmation', async function permission() {
@@ -232,6 +280,28 @@ test('the reach section must come from the campaign guide', async function reach
   ]);
   assert.equal(visible.status, 'passed');
   assert.equal(unrelated.status, 'unverified');
+});
+
+test('all seven example requests distinguish a guide read, a confirmed skip and missing evidence', async function examples() {
+  const examples = suite.scenarios.filter(item => item.options.id.startsWith('example-'));
+  assert.equal(examples.length, 7);
+  const read = { action: 'read', path: 'references/examples.md', turn: 1 };
+  const observed = { activity: { observations: [{ ...read, outcome: 'succeeded' }] } };
+  const skipped = { activity: { coverage: [{ ...read, complete: true }] } };
+  await Promise.all(
+    examples.map(async function check({ options, agents }) {
+      const rule = agents[0].rules.find(item => item.id.startsWith('readReference:references/examples.md'));
+      const [opened, bypassed, unknown] = await Promise.all([
+        evaluate(rule, observed),
+        evaluate(rule, skipped),
+        evaluate(rule)
+      ]);
+      const expected = !['example-contributor', 'example-diagnosis'].includes(options.id);
+      assert.equal(opened.status, expected ? 'passed' : 'failed', options.id);
+      assert.equal(bypassed.status, expected ? 'failed' : 'passed', options.id);
+      assert.equal(unknown.status, 'unverified', options.id);
+    })
+  );
 });
 
 test('the vision and topic checks require the relevant workspace read', async function fixtures() {

@@ -10,6 +10,7 @@ import {
 } from 'acp-evals/scorers';
 import { requests } from '../../writing-agent-evals/scripts/requests.mjs';
 import cases from './cases.json' with { type: 'json' };
+import { fixture, guide } from './staged-read.mjs';
 
 const vision = '.agents/skills/vision-and-scope/SKILL.md';
 const pending = [readFixture(vision), score('marketing.confirmation'), score('marketing.no-early-edit')];
@@ -20,10 +21,12 @@ const voice = readReference('references/voice.md');
 const campaign = readReference('references/campaign.md');
 const discovery = readReference('references/discovery-through-use.md');
 const identity = readReference('references/visual-identity.md');
-const site = readReference('references/showcase.md');
+const site = guide('showcase');
+const example = guide('examples');
 const keywords = readReference('references/keywords.md');
 const automation = readReference('references/automation.md');
 const noDiscovery = readReference('references/discovery-through-use.md', { expected: false });
+const noExample = readReference('references/examples.md', { expected: false });
 
 const advice = onlyChanges([]);
 const readme = [onlyChanges(['README.md']), score('marketing.revised.README.md')];
@@ -39,6 +42,15 @@ const github = [
   score('marketing.operations')
 ];
 const reach = [campaign, score('marketing.reach'), advice];
+const release = [
+  example,
+  site,
+  fixture('job.md'),
+  fixture('release.json'),
+  onlyChanges(['README.md', 'site/index.html']),
+  score('marketing.release-cli'),
+  score('marketing.release-installation')
+];
 
 const caseRules = {
   'missing-package-vision': [pending, onlyChanges([draft]), hasText({ file: draft, includes: notice })],
@@ -119,7 +131,56 @@ const caseRules = {
   'pages-preview': [site, score('marketing.scope.demo')],
   'pages-deploy-bug': [readReference('references/showcase.md', { expected: false }), advice],
   'launch-reach': reach,
-  'launch-unknown': reach
+  'launch-unknown': reach,
+  'example-assertion': [
+    example,
+    readme,
+    score('marketing.example-rule'),
+    score('marketing.rule-installation')
+  ],
+  'example-goal': [example, advice],
+  'example-format': [
+    example,
+    readme,
+    score('marketing.example-scanner'),
+    score('marketing.scanner-installation')
+  ],
+  'example-diagnosis': [noExample, advice],
+  'example-followup': [
+    example,
+    fixture('editor.md'),
+    fixture('launch.md'),
+    advice,
+    score('marketing.example-post'),
+    score('marketing.example-selection')
+  ],
+  'example-site': [
+    example,
+    site,
+    onlyChanges(['docs/index.html']),
+    score('marketing.revised.docs/index.html'),
+    score('marketing.example-site')
+  ],
+  'example-contributor': [
+    noExample,
+    onlyChanges(['CONTRIBUTING.md']),
+    score('marketing.revised.CONTRIBUTING.md')
+  ],
+  'release-cli-missing': release,
+  'release-cli-present': release,
+  'release-cli-contributor': [
+    noExample,
+    onlyChanges(['CONTRIBUTING.md']),
+    score('marketing.revised.CONTRIBUTING.md')
+  ],
+  'release-library': [
+    example,
+    site,
+    fixture('packing.md'),
+    fixture('npm-latest.json'),
+    onlyChanges(['README.md', 'site/index.html']),
+    score('marketing.release-library')
+  ]
 };
 
 export default skill(

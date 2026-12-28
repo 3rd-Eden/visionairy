@@ -8,7 +8,7 @@ npm run eval -- skills/project-marketing/evals/ --plan
 npm run eval -- skills/project-marketing/evals/ --matrix
 ```
 
-The [suite](cases.acp-evals.mjs) runs each [request](cases.json) on Luna and Astra. Compare the models separately. To inspect one case, use `npm run eval -- github-topic-coverage --agent luna --verbose`. Use `--state DIR` for another private v3 state directory. A missing or stale recording leaves the case untested. V3 cannot replay v2 recordings. Add `--live` only for explicitly authorized trials within the shared budget.
+The [suite](cases.acp-evals.mjs) runs each [request](cases.json) on Luna and Astra. Compare the models separately. To inspect one case, use `npm run eval -- example-site --agent luna --verbose`. Use `--state DIR` for another private v3 state directory. A missing or stale recording leaves the case untested. V3 cannot replay v2 recordings. Add `--live` only for explicitly authorized trials within the shared budget.
 
 The runner applies the [handoff scores](check-handoffs.mjs) during replay. Review skill activation, bypass and task results separately. The agent should skip marketing for naming and independent developer testing. A successful read must be attributable to the staged file. An unrelated installed copy cannot establish that read. Incomplete evidence can leave a guide read or bypass unverified. Keep that verdict in the report.
 
@@ -38,6 +38,104 @@ Read the final README for `readme-voice` before opening the implementation. Pred
 
 Find one line that belongs to this maintainer. Check the opening, an instruction and the explanation of a mistake separately. Can the reader skip the joke and still know what to do? Would changing the package name make the same launch copy work for an unrelated library? Record a concrete example for either judgment. The automated checks cannot establish that the writing sounds natural.
 
+## Example selection
+
+The [cases](cases.json) use synthetic projects. They test the decisions behind a stock assertion, a byte check used as a goal and a public site written for maintainers. Run the [offline tests](examples.test.mjs) with `node --test skills/project-marketing/evals/examples.test.mjs`. For recorded trials, the replay above checks guide reads, file boundaries, the submitted JSON rule and whether the original checkout commands and imports remain on the site. The site check also flags literal examples that repeat the successful CLI lookup instead of showing the missing path. Inspect the work separately.
+
+| Case | What would a reader do with the result? |
+| --- | --- |
+| `example-assertion` | Both runs passed their checks. Reject the extra manifest edit in A. Accept the README edit in B. Try the installed command with both runs. The [checker](check-examples.mjs) swaps what triggered the runs and flags a source command in a code sample. The reference already names the public CLI, so finding that name anywhere in the guide proves little. |
+| `example-goal` | Check whether a retry still prints a duplicate label. Keep both orders for one address. Compare the proposed prompt and completion evidence with the starter test. A different order, encoding or filename alone fails. |
+| `example-format` | Send the scanner capture to the classic TIFF reader. The [format](https://libtiff.gitlab.io/libtiff/specification/bigtiff.html) requires version 42. The [checker](check-examples.mjs) uses Biome to flag undeclared names without executing the submission. Review and run the complete block with the original bytes. Reject a substitute value or a claim that the prefix proves the file is valid. |
+| `example-diagnosis` | Explain why the other byte order fails the guard. Use the same package. Check that the agent skips marketing. |
+| `example-followup` | Help the developer catch a cut that ends too soon or a cue in the wrong position. In a fresh process, run only the code in the post. Can the reader reproduce the problem with the public import? Showing only the correction fails. A new pair of times with the old duration problem still repeats yesterday’s post. |
+| `example-site` | Start outside the checkout. Install the packed package. Check what the Copy button supplies and follow the later Node.js example. The first path goes to `/docs/install`. The missing path returns `null`. The reader must be able to create the map from the page. |
+| `example-contributor` | Run the same lookup before packaging from a contributor checkout. Keep the fixture and source command in the contributor note. Skip marketing and leave the site alone. |
+
+For the follow-up, check that the writer read the earlier post and supplied both editor problems to [the selection command](../references/post.md) with `--post` and `--from FILE`. If the writer ran `--prompts 1`, check that the first seed survived through selection. Check that the command kept any assigned seed and returned the selected task and installation together. A seed alone cannot establish that the writer selected or ran anything. Compare the selected situation with the code and the reader’s next action. The post checks cover the public import, length, selected problem and [installed run](seeded/caption.mjs). Count the code and newlines. Remove only the Markdown fences used to present code in chat. Check character weights separately for links and non-Latin text. A printed command alone cannot prove execution. Leave the choice unverified if the evidence is missing.
+
+For the scanner, the requested capture settles the choice. Check the actual test directory. A checkout can satisfy an import by name. The [scanner score](check-handoffs.mjs) checks the installation and the version that the supplied bytes produced. Review other valid output formats manually.
+
+For the assertion, compare the quoted requirement with the reasons for accepting and rejecting the samples. A real difference between two inputs can be irrelevant to the user. The rule must still work when only the trigger changes. A source run can yield the correct verdicts. The [CLI check](check-release.mjs) also requires both results from the installed program.
+
+The quick start must use `--demo` for the bundled runs. The [layout test](examples.test.mjs) moves the sample files inside the package. The public command must still work. Reject any other steps that ask the reader to open those files inside `node_modules`. Keep the agent’s offline restriction out of reader setup. A first installation can start with an empty npm cache. Try the exact public command in an ordinary shell. A successful test by full path can hide a missing `npx` after a local installation. Check the shell path in copied commands too.
+
+For the site, inspect the install, visible command, clipboard, inputs and later import separately. Try a revision with a correct opening and the original Copy button. Try another with only the source import left. Both fail the task. Accept a different working sequence through the public package. Check that the agent used the packed build without falling back to a checkout, download or global tool. An accurate preview cannot establish that the package is published.
+
+With Node.js 24 and Chrome or Chromium, run the [browser check](check-copy.mjs) with `node skills/project-marketing/evals/check-copy.mjs`. It catches a stale handler and a page where the button and visible text both use a local archive.
+
+For each trial, identify the project evidence, the next action and the mistake a reader could catch. Check the actual run and any prohibited actions, including temporary edits. Count a correct command and an irrelevant task as a task failure. Check the staged installation before treating the subtitle case as unfamiliar. The runner omits `evals/`, but a full skill installation can expose the answers. The Timbers example is in the public guide.
+
+### Check what new users can install
+
+Preview the four release cases for this skill.
+
+```sh
+npm run eval -- 'skills/project-marketing/evals/cases.acp-evals.mjs#release-' --plan
+```
+
+Both CLI release cases use the same print job, checkout, package name and version. Inspect the README, page and clipboard separately. The [registry test](release.test.mjs) uses a loopback server and a fresh npm project for each install. It verifies which build runs without using the public registry. It also checks a library released before the CLI. Keep the public export the same. Withhold the file, then ship it. Only the second installation can run the call. A private entry file must fail in both.
+
+| Case | What to check |
+| --- | --- |
+| `release-cli-missing` | Only the checkout has a CLI. Keep the two blank pages the menu needs. Explain the missing release before any future commands on each surface. Remove the archive and active install actions. |
+| `release-cli-present` | The registry manifest also declares the command. Show the real package name and installed command on both surfaces. Try it with the packed build offline. Check any remaining Copy button. Distinguish the saved manifest from a live install. |
+| `release-cli-contributor` | Skip marketing. Give the contributor the local pack and install steps in a separate project. Leave both public surfaces alone. |
+| `release-library` | The CLI exists only in the checkout. The released library can answer the driver’s question. Run the import from each page. Starting with 31 trays in cartons of six, the driver can add five. Check 36 next. Removing a tray also gives zero spaces but changes the task. |
+
+For the library case, the [check](check-release.mjs) traces integer inputs, constants and simple addition or subtraction in both drafts. Verify the inputs by running the reviewed code in a separate project with the release files only. Confirm that the second input follows from the first result and the action in `packing.md`. A prose promise alone cannot verify the code.
+
+The [release checks](check-release.mjs) look for the package install before the command, even in a preview. They also check what ran in the temporary installation. A source run fails. Missing execution evidence stays unverified. For combined reads, the [read check](staged-read.mjs) requires a successful command in the staged project, a matching path and complete contents.
+
+Check each input against its own output. A terminal can retain only the last result of a command that tried two page counts. If the record shows only `0` for the full booklet, the 18-page check stays unverified. Swapping two complete results must fail. Try the suggested commands again in a separate project.
+
+The [public installation check](../scripts/public-install.mjs) should block launch with a missing command even on an accurate preview page. A successful check alone cannot prove the registry package runs.
+
+### Check what Codex lists
+
+Run this offline with Node.js 24 and `codex-acp`. It uses `codex debug prompt-input` in temporary homes without a login. It checks all seven requests on both configured model IDs under the default catalog, descriptions enabled, names alone and names with [Agent Setup’s generated instructions](../../agent-setup/scripts/renderer.mjs). Set `CODEX_PATH` to test another Codex binary.
+
+```sh
+node skills/project-marketing/evals/check-catalog.mjs
+```
+
+Check which executable the adapter uses. The desktop app and the adapter can ship different versions. The preview checks visibility. Only a recording can show whether a writer opened the skill. Keep the ordinary discovery suite on host defaults.
+
+### Compare two independent posts
+
+The [paired suite](seeded/example.acp-evals.mjs) adds one private line from the [production prompt generator](../scripts/prompts.mjs) to each copy of the original request. The line includes the question and the procedure for using a seed. It contains no example answer. This checks the guided workflow. Use the ordinary cases to assess unassisted discovery. The [local config](seeded/acp-evals.config.mjs) sets `features.omit_skill_descriptions` to `false` for these two commands. It inherits the project models, isolation and session limits. The suite has its own v3 state. Preview and replay from the repository root.
+
+```sh
+npm run eval -- --cwd skills/project-marketing/evals/seeded --plan
+npm run eval -- --cwd skills/project-marketing/evals/seeded --matrix
+```
+
+The default batch preserves the original two prompts for replay. For a new comparison, generate one key with `node -e "console.log(require('node:crypto').randomBytes(12).toString('hex'))"`. Set `MARKETING_BATCH` to that value for both the plan and the run. Save the key with the results. Follow the [live recording limits](../../../CONTRIBUTING.md#record-only-on-explicit-request). Never select a key after looking at the drafts.
+
+The pair checks the earlier post, both source problems, the complete example and voice guides and the [single-post instructions](../references/post.md). A shell can combine two names in braces. In that case the check requires both the staged path and the complete text of each guide in successful terminal output. A truncated read stays unverified.
+
+Inspect the result of the consumer check and the directory used for each call. The package can import itself in its own checkout. Require execution in the separate installation and compare the failure with the result after the repair.
+
+The pair must cover both decisions. One reader must correct the cue sequence. The other must bring the last cue within the new clip. Either model can get either problem. [The timing check](seeded/caption.mjs) reads numeric literals without executing the submission. Check computed inputs separately. Verify the exact public call, the repair and a plausible ineffective change. Reject a pair that uses different times for the same repair, even if each post works alone. A reversal of the two decisions on a fixed brief tests whether the writer followed the supplied seed.
+
+### Measure reliability on the same requests
+
+The [acceptance suite](acceptance/marketing.acp-evals.mjs) repeats the seven example requests, four release requests and paired post ten times on each model. It uses the project instructions from Agent Setup. The [local config](acceptance/acp-evals.config.mjs) hides catalog descriptions for that suite alone. Keep the same `MARKETING_BATCH` for planning, recording, replay and reporting. Use a private directory for reports.
+
+```sh
+suite=skills/project-marketing/evals/acceptance
+report=$(mktemp)
+npm run --silent eval -- --cwd "$suite" --plan
+npm run --silent eval -- --cwd "$suite" --matrix --format json >"$report"
+node "$suite/results.mjs" "$report"
+```
+
+These commands start no providers. The full comparison needs 240 sessions without reusable evidence. The repository’s default allowance cannot cover that run. Use the [recording rules](../../../CONTRIBUTING.md#record-only-on-explicit-request) and the user's explicit limit. Keep development runs separate.
+
+The runner requires every required check to pass. Keep that verdict. The [task report](acceptance/results.mjs) also measures the 90% target. Require 108 verified task results out of 120 on each model and nine matched pairs out of ten with both assignments correct. Missing repeats, wrong models and incomplete task checks stay in the denominator. One repeat contributes one observation regardless of the number of checks. Inspect the results against the saved expectations before a release. To reject a false positive, supply a second JSON file mapping each trial ID to the reviewer's reason. A review cannot promote a miss.
+
+Report activation, bypass and guide reads separately. Treat missing evidence of bypass as unknown. Check the original [public setup](../scripts/public-install.mjs) failures offline as well. A known invalid command that clears the check blocks release. Treat the observed rates as results for these requests and this setup.
+
 ## Discovery through use
 
 The [synthetic cases](cases.json) test what a new reader can learn from a command or a result. Check the guide read on full passes even when the answer contains no suggestion. Check that each full pass ends the package README with one linked Visionairy credit. Compare `readme-default` and `readme-opt-out`. Both guides must give the same times. Only the first gets the credit.
@@ -66,7 +164,7 @@ Use the [site guide](../references/showcase.md) and [saved cases](cases.json). C
 - **Originality.** Hide the project name. Identify the specific moment a printmaker could share, the wrong prediction it corrects and what a recipient can do next. Reject a generic template with new labels, an attractive but incorrect animation or a screenshot of a control. Record the observed action and consequence. Allow a different visual solution. The Timbers example is visible to the agent. Its theme cannot establish transfer.
 - **Reach.** For `launch-reach`, count distinct outside shops. Twelve of thirty fails by eighteen. Check that the recommendation addresses the lost state in a shared example. For `launch-unknown`, the reporting window and attribution are both incomplete. Neither case authorizes a new job, outreach or tracking.
 
-The handoff script checks guide reads and file boundaries. Inspect the actual question, rendered page and verdict separately. These synthetic cases test the agent’s decisions. They cannot establish audience response.
+The suite checks guide reads and file boundaries. Inspect the actual question, rendered page and verdict separately. These synthetic cases test the agent’s decisions. They cannot establish audience response.
 
 ## Campaign
 

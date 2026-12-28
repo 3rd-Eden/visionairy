@@ -39,6 +39,7 @@ The [saved cases](evals/cases.json) cover a themed, complete micro package with 
 | [Visual communication](#choose-a-demonstration) | Show motion when the change matters. | Can a reader identify the input, action and result? |
 | [Brand and memory](#what-readers-remember) | Connect the reference to the task. | Can someone recall the name and explain the purpose later? |
 | [Technical writing](#test-the-example-as-a-consumer) | Start with the smallest complete example. | Does the published example run with the advertised install? |
+| [Example selection](#what-should-vary-between-examples) | Vary the situation within the work people do. | Who needs this result, and what would they do differently if it changed? |
 | [Voice and tone](#write-like-the-person-who-built-it) | Keep the author's voice and explain the choice. | Can a reader predict what changes with a different input? |
 | [Launch campaign](#give-people-something-worth-sharing) | Give each post a separate job. | What could someone try after seeing just this post? |
 | [Discovery](#help-someone-find-it-without-knowing-the-name) | Check different words and search surfaces. | Does a task query find a suitable package without its name? |
@@ -162,9 +163,31 @@ Run asynchronous hooks in registration order.
 </details>
 ```
 
+### What should vary between examples?
+
+The old instructions asked for a meaningful input and a reproducible result. An agent could meet both requirements by choosing an easy result first and inventing a reason to show it. The missing check was whether someone already had a reason to do the work.
+
+In [the Deadass example](https://github.com/3rd-Eden/deadass#quick-start), the byte dump proves that an order ends in a line feed. [The author spotted a similar check elsewhere](https://x.com/3rdEden/status/2135150343407153557). Who needs that last byte? A developer trying to keep an agent working needs to distinguish an edit from evidence that the fix works.
+
+**Can the model pick a random starting point?** In [Ansari’s experiment, table 6](https://arxiv.org/pdf/2610.36178#page=13), 42 was the most probable choice from 1 to 100 in 13 of 33 instruction-tuned conditions. Other choices led in the remaining 20. This measures a preference under a particular prompt. It cannot explain the origin of any one example.
+
+**What does a seed buy?** [Agrawal and Goyal, table 1 and §5](https://arxiv.org/pdf/2601.18053), tested 100 list prompts, each repeated 100 times. With a fresh random word, the median number of distinct items for unordered lists rose from 18 to 35 on Gemma 3 4B and from 16 to 18 on Claude 3.5 Sonnet. [Misaki and Akiba, §5.1.2](https://arxiv.org/pdf/2510.21150#page=7), also found that varying an external string helped DeepSeek-R1 sample from a fixed set of choices. Neither study tested whether a developer would use a generated example.
+
+**How do we get two different drafts?** [Misaki and Akiba’s open-ended trials, appendix on external randomness](https://arxiv.org/pdf/2510.21150#page=30) also found limits to supplying a random string alone. An external seed can help the writer start somewhere new. Two writers can still choose the same problem from a short list. For two equally probable choices, two independent draws agree half the time.
+
+The [consumer check](scripts/consumer.mjs) with `--prompts` gives each writer a question, a position and the command to use that position. A question alone leaves the writer free to pick the first plausible task. The prompt tells the writer how to use the seed with evidence from the project. When writers submit their choices, the same command uses the shared key to draw one random starting point and assign successive positions in the same list of unused problems. A retry keeps its position. A position past the available problems stops the selection. This is a design choice for this skill. The research did not test this procedure.
+
+**What should stay fixed?** [Microsoft’s guidance on examples](https://learn.microsoft.com/en-us/style-guide/developer-content/code-examples) starts with common tasks. Keep the purpose, requested inputs and verified results fixed. A change to a number can leave the whole lesson unchanged. Conversely, the same command can teach a different decision. [A reanalysis of text similarity](https://arxiv.org/abs/2609.33936) found substantial overlap even between answers with different ideas. Check the decision and the remedy across the [whole set of drafts](evals/README.md#example-selection). Writers can interpret the evidence differently, so compare their actual examples before delivery.
+
 ### Test the example as a consumer
 
 A [2011 Microsoft field study](https://www.microsoft.com/en-us/research/publication/field-study-api-learning-obstacles/) collected experiences from over 440 developers. Obstacles included understanding intent and finding the API for a scenario. Use a verb and an outcome for the example heading. Explain where the input comes from, which operation changes it and what to expect. Leave exhaustive signatures and variations in the reference.
+
+The old check covered the first example and changed runnable examples. A site could pass a preview while its Copy button still gave visitors a command that worked only in the source repository. The folder that holds the site tells us where to build it. The confirmed audience tells us where each example must work.
+
+For npm, the [`bin` field](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#bin) gives the installed command name. [Node.js package entry points](https://nodejs.org/api/packages.html#package-entry-points) determine which imports work. A private file can ship in the archive and still fail as an import. [npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec/) can fetch a missing package. Check which installation ran. The [offline site test](evals/examples.test.mjs) compares the same task inside a checkout and outside it with only the packed package installed.
+
+An empty project answers a second question. Can the reader get that build? [npm install](https://docs.npmjs.com/cli/v11/commands/npm-install/) accepts a name, a folder or an archive. In a project where we had installed an archive, installing the name offline kept the local dependency. The command worked there and failed in an empty project. [npm view](https://docs.npmjs.com/cli/v11/commands/npm-view/) can show which commands the release declares. The [registry test](evals/release.test.mjs) keeps the version fixed and changes which build the registry serves. Only the release with an installed command supports a public quick start.
 
 #### Direct check 3. The first example in Timbers
 

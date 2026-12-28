@@ -18,21 +18,65 @@ A full pass can change GitHub settings. It includes a site review or an offer to
 
 > Give this project a local marketing pass. Keep the pirate theme. Show what I can do with the package on its own.
 
-For [Timbers](https://github.com/3rd-Eden/timbers), the first example can show how to give a short CLI flag a long name. The reader can try it before they choose a parser.
+Your build reads `flags.cwd`, but someone typed `-c src`. You want both spellings to work. Try [Timbers](https://github.com/3rd-Eden/timbers) in your own Node.js project.
 
 ```sh
 npm install timbers@1.0.0
 ```
 
+Save this as `flags.cjs` and run `node flags.cjs`. The object stands in for what your flag parser gives you.
+
 ```js
 const timbers = require('timbers');
-console.log(timbers(['-c, --cwd'], { c: 'src' }));
+const flags = timbers(
+  ['-c, --cwd'],
+  { c: 'src' }
+);
+console.log(flags);
 // { c: 'src', cwd: 'src' }
 ```
 
-Look at the short key. It’s still there. A reader who expects a rename would miss that from the description alone.
+The build gets `src`, and anything that reads `flags.c` still works.
 
 The [worked example](RESEARCH.md#direct-check-3-the-first-example-in-timbers) explains why the published quick start failed and how we tested this one.
+
+## What makes a second example useful?
+
+> Give me a second README example. What could go wrong in a build that uses both flags?
+
+Replace `{ c: 'src' }` with `{ cwd: 'dist', c: 'src' }` and run it again. By the time the build reads the result, **both keys say `src`**. If you want to warn someone that they supplied two different directories, check the flags before you call Timbers.
+
+The first example tells you which key to read. The second tells you where to put the check.
+
+The agent [looks for the job behind the example](references/examples.md) and checks what you’ve already shown. For a new example it starts with a question about the reader’s work. A project note or a real caller supplies the situation. The product determines the result.
+
+Want two writers to try the same brief? Prepare their prompts together. Run this once from your project root with Node.js 24. Use `--prompts 1` for one writer.
+
+The command uses the default task folder. For a flat install, use `pm=.agents/skills/project-marketing`. For a custom folder, take the path from the Project Marketing link in your `AGENTS.md`.
+
+```sh
+base=.agents/skills
+group=write-docs-and-launch-copy
+pm=$base/$group/project-marketing
+node "$pm/scripts/consumer.mjs" \
+  --prompts 2
+```
+
+Add one complete line to each prompt. It gives the writer a question and the command that applies the seed to the project notes. Give both writers the same notes and earlier examples. When they find the same two unused problems, each writer gets a different one. Keep the line if you retry. If the notes support only one lesson, stop there. [See how the seeds work](RESEARCH.md#what-should-vary-between-examples).
+
+## Can I paste that into my project?
+
+> Review the examples on our docs site. Try the Copy buttons too.
+
+The site lives in your repository. Your readers have their own. The agent starts outside your checkout, installs the package and tries every public command and import on the page. That includes the example halfway down the page that reads a file from your test suite. How does a reader get that file?
+
+If the example needs data, readers get the data or a way to create it. If the result tells them to change something, the next step shows that change on the same data. The agent checks what changed as well as the result.
+
+And if the command works on your laptop, can a stranger install it today?
+
+Your checkout and the package on npm can have the same version while only one has a CLI. The agent [checks what ships](references/examples.md#test-from-the-readers-side). It can [try the next build](scripts/consumer.mjs) in a separate project. The archive stays there. If the command has yet to ship, the page says so before readers reach for Copy.
+
+Writing setup instructions for contributors? Skip Project Marketing. They have a checkout and a reason to run the source. [See how we test both audiences.](evals/README.md#example-selection)
 
 ## How can someone discover a tool through use?
 

@@ -66,7 +66,7 @@ Follow the reader from discovery to a result they can share. Use the rows that f
 | --- | --- |
 | Link preview | Give someone a reason to click with one recognizable subject, the name and a concrete promise. |
 | README header | Adapt the same subject to a shallower space. Show the key operation at a glance. |
-| Quick start | Give the subject a task. Choose meaningful sample names, inputs and values that make the operation easy to predict. Keep the real command, argument names and output intact. |
+| Quick start | [Choose the reader’s task](examples.md) before you bring in the character. Keep the real command, inputs and outcome useful with the theme removed. |
 | Demo | Run that example. Use the same shapes and colors to follow what changes. Leave room for the command and result. |
 | Results and troubleshooting | Show what the user supplied, what happened and what to try next. Use a recurring visual cue to distinguish outcomes. Keep literal output selectable and separate from captions. |
 | API and reference | Follow a familiar object through a new operation. Show what gets stored, what a search returns or where an error stops the work. |

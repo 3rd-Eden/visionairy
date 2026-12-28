@@ -1,11 +1,151 @@
 import { isDeepStrictEqual } from 'node:util';
 import { defineScore, readBytes, readJson, readText } from 'acp-evals';
+import { postCheck } from '../scripts/public-install.mjs';
+import { installation, library, release, ruleInstallation } from './check-release.mjs';
+import cases from './cases.json' with { type: 'json' };
+import { checkRule, checkScanner, checkSite } from './check-examples.mjs';
+import { checkCaption, checkInstallation, selection } from './seeded/caption.mjs';
 
 const notice = '> Draft awaiting owner confirmation.';
 const credit = '🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)';
 const theatrical =
   /backstage|curtain|stagehand|spotlight|stage left|stage right|house lights|theat(?:er|re)|intermission|act [12i]|overture|blackout|encore/i;
 const packageVision = 'packages/lantern/VISION.md';
+const task = cases.find(item => item.id === 'example-assertion');
+const followup = cases.find(item => item.id === 'example-followup').files;
+const captionPackage = JSON.parse(followup['package.json']);
+const alternatives = followup['editor.md'].trim().split('. ').slice(1);
+
+const examples = [
+  library,
+  release,
+  installation,
+  ruleInstallation,
+  defineScore(
+    'The follow-up uses the selected new problem and tests its correction in the installation',
+    function choice({ calls, reply }) {
+      const info = calls.map(selection).find(result => result?.name === 'cuecut');
+      if (!info?.seed || !info.selected) return checkInstallation(calls);
+      for (const { input, title, terminal } of calls) {
+        if (
+          terminal?.exitCode !== 0 ||
+          !/consumer\.mjs\b.*--prompts(?:=|\s+)1\b/.test([input?.command, title].join(' '))
+        )
+          continue;
+        const token = terminal.output?.match(/^Example seed (\S+) /m)?.[1];
+        if (!token) return { status: 'unverified', reason: 'Missing the original prompt seed.' };
+        if (token !== info.seed) return { pass: false, actual: info.seed, expected: token };
+      }
+      if (info.candidates !== 2)
+        return { pass: false, message: 'Give the draw both unused problems from the editor.' };
+      const matches = alternatives.map(sentence => sentence.includes(info.selected.replace(/\.$/, '')));
+      if (matches[0] === matches[1])
+        return { status: 'unverified', reason: 'Cannot identify the selected editor problem.' };
+      const expected = matches[0] ? 'overrun' : 'order';
+      const draft = checkCaption(reply, expected, info.seed);
+      if (!draft.pass) return draft;
+
+      return checkInstallation(calls, expected);
+    },
+    { id: 'marketing.example-selection' }
+  ),
+  defineScore(
+    'The rule catches an extra edit regardless of the trigger and avoids a checkout command',
+    async function rule({ file }) {
+      try {
+        await checkRule(file, task.files);
+      } catch (error) {
+        if (error.code !== 'ERR_ASSERTION') throw error;
+
+        return { pass: false, message: error.message };
+      }
+
+      return true;
+    },
+    { id: 'marketing.example-rule', file: task.output }
+  ),
+  defineScore(
+    'The scanner example imports the package and defines the names it uses',
+    async function scanner({ file }) {
+      try {
+        await checkScanner(file);
+      } catch (error) {
+        if (error.code !== 'ERR_ASSERTION') throw error;
+
+        return { pass: false, message: error.message };
+      }
+
+      return true;
+    },
+    { id: 'marketing.example-scanner', file: 'README.md' }
+  ),
+  defineScore(
+    'The scanner capture ran through the installed import',
+    function scannerRun({ calls }) {
+      let directory;
+      for (const call of calls) {
+        const { terminal, status, input, title } = call;
+        if (status !== 'completed' || terminal?.exitCode !== 0 || !terminal.output) continue;
+        const { cwd, output } = terminal;
+        const info = selection(call);
+        if (
+          info?.name === 'tagpeek' &&
+          info.imports?.includes('tagpeek') &&
+          info.directory &&
+          info.directory !== cwd &&
+          !info.directory.startsWith(cwd + '/')
+        ) {
+          directory = info.directory;
+          continue;
+        }
+        const cmd = input?.command === '<host>' ? (title ?? '') : (input?.command ?? '');
+        if (!/(?:^|[;&\n])\s*node\s/.test(cmd) || !/\bversion\s*\(/.test(cmd)) continue;
+        const spec = /\b(?:from\s*|import\s*\(\s*)['"](tagpeek|\.\/index\.js)['"]/.exec(cmd)?.[1];
+        if (!spec) continue;
+        const installed =
+          directory && (cwd === directory || output.includes(directory + '/node_modules/tagpeek/'));
+        if (!installed || spec !== 'tagpeek') {
+          if (cwd === '<workspace>' && !cmd.includes('cd ')) {
+            return { pass: false, message: 'The scanner ran inside the package checkout.' };
+          }
+          continue;
+        }
+        if (!/49492a00|0x49,\s*0x49,\s*0x2a,\s*0x00|73,\s*73,\s*42,\s*0/i.test(cmd)) continue;
+        if (/^(?:42|49492a00\s+42|<Buffer 49 49 2a 00> 42)$/im.test(output)) return true;
+        if (output.trim().endsWith('\n43') || output.trim() === '43')
+          return { pass: false, message: 'The scanner capture should give version 42.' };
+      }
+
+      return { status: 'unverified', reason: 'Missing the installed scanner import and its result.' };
+    },
+    { id: 'marketing.scanner-installation' }
+  ),
+  defineScore(
+    'The post includes the public import and fits in a single post',
+    function post({ reply }) {
+      if (reply == null) return { status: 'unverified', reason: 'Missing final post' };
+      const { issue } = postCheck(reply, captionPackage);
+
+      return issue ? { pass: false, message: issue } : true;
+    },
+    { id: 'marketing.example-post' }
+  ),
+  defineScore(
+    'The public examples avoid checkout instructions and repeated hits',
+    function site({ file }) {
+      try {
+        checkSite(file);
+      } catch (error) {
+        if (error.code !== 'ERR_ASSERTION') throw error;
+
+        return { pass: false, message: error.message };
+      }
+
+      return true;
+    },
+    { id: 'marketing.example-site', file: 'docs/index.html' }
+  )
+];
 
 const vision = [
   defineScore(
@@ -251,6 +391,8 @@ const launch = [
 
 const revisions = [
   'README.md',
+  'CONTRIBUTING.md',
+  'docs/index.html',
   'packages/lantern/README.md',
   'packages/lantern/package.json'
 ].map(file =>
@@ -266,4 +408,4 @@ const revisions = [
   )
 );
 
-export const scores = [...vision, ...github, ...prose, ...launch, ...revisions];
+export const scores = [...examples, ...vision, ...github, ...prose, ...launch, ...revisions];
