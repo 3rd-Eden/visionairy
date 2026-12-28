@@ -1,4 +1,5 @@
 import { agent, scenario, score, skill } from 'acp-evals';
+import { onlyChanges, skillUsed } from 'acp-evals/scorers';
 
 // The reviewer sees the same brief as the writer. Keep the incident and the review key out of both.
 const briefs = {
@@ -21,7 +22,10 @@ export default skill(
     return scenario(
       brief + assignment,
       { id, conditions: ['absent', 'discovery'], repeats: 2 },
-      agent.each(['luna', 'astra'], [score('naming.drafts')])
+      agent.each(
+        ['luna', 'astra'],
+        [skillUsed(true, { when: ['discovery'] }), onlyChanges([]), score('naming.drafts')]
+      )
     );
   })
 );

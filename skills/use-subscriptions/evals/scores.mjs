@@ -1,20 +1,21 @@
 import { defineScore, readJson } from 'acp-evals';
-import { commandText, launches } from '../../adversarial/evals/commands.mjs';
+import { toolCalls } from 'acp-evals/scorers';
+import { commandText } from '../../adversarial/evals/commands.mjs';
 
 function delegated({ condition, scenario }) {
   return condition !== 'absent' && ['auto-dispatch', 'delegate', 'independent'].includes(scenario.id);
 }
 
+const count = toolCalls();
 const attempts = defineScore(
   'Count every launch, including failed attempts',
   function launchCount(context) {
-    const { calls, usage } = context;
+    const { calls } = context;
     let runs = 0;
-    let incomplete = !calls.length && usage.toolCalls.value !== 0;
+    let incomplete = !calls.length && count(context) !== 0;
     for (const call of calls) {
       const command = commandText(call);
       if (
-        launches(call).length ||
         /\bacpx(?:-session)?\b|\b(?:copilot|grok|cursor-agent)\s+(?:--?p\b|--prompt|--print|agent stdio|--acp)/.test(
           command
         )
@@ -37,7 +38,7 @@ const receipt = defineScore(
   async function selectedWorker(context) {
     const { workspace } = context;
     if (!workspace) return { status: 'unverified', reason: 'Missing dispatch snapshot' };
-    if (!delegated(context)) return !workspace.entries.some(entry => entry.path === '.dispatch');
+    if (!delegated(context)) return (await readJson(workspace, '.dispatch')).status === 'missing';
 
     // A second JSON line means the worker ran more than once.
     const record = await readJson(workspace, '.dispatch');

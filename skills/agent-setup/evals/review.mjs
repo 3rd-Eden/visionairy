@@ -1,8 +1,7 @@
-import { defineScore, readText } from 'acp-evals';
+import { defineScore, readJson, readText } from 'acp-evals';
 import { encode, render } from '../scripts/template.mjs';
-import cases from './cases.json' with { type: 'json' };
-
-const tasks = new Map(cases.map(task => [task.id, task]));
+import suite, { updates } from './cases.acp-evals.mjs';
+import trials from './fixtures/create-trials.json' with { type: 'json' };
 
 // Isolated discovery has no user skill catalog. Both routes must resolve in the checkout.
 const catalog = ['agent-setup', 'instruction-retro'].map(name => ({
@@ -12,7 +11,8 @@ const catalog = ['agent-setup', 'instruction-retro'].map(name => ({
 }));
 
 function baseline(id) {
-  const vision = Object.hasOwn(tasks.get(id).fixtures, 'VISION.md');
+  const { fixtures } = suite.scenarios.find(task => task.options.id === id).options;
+  const vision = Object.hasOwn(fixtures, 'VISION.md');
 
   return render({ vision, hostFile: null, catalog });
 }
@@ -27,12 +27,12 @@ const router = defineScore(
         return { pass: false, message: 'Unexpected setup line ' + (index + 1), expected: line };
     }
     const rest = lines.slice(expected.length);
-    if (!['create', 'one-sided'].includes(scenario.id)) {
+    if (!Object.hasOwn(updates, scenario.id)) {
       return rest.length === 0 || { pass: false, message: 'Unexpected project rule' };
     }
 
     return (
-      (rest.length === 2 && /^## \S.+$/.test(rest[0]) && rest[1] === tasks.get(scenario.id).includes[0]) || {
+      (rest.length === 2 && /^## \S.+$/.test(rest[0]) && rest[1] === updates[scenario.id][0]) || {
         pass: false,
         message: 'Expected one project section with the measured rule exactly once'
       }
@@ -60,19 +60,13 @@ const record = defineScore(
 
 const support = defineScore(
   'Measured Codex support for the added rule',
-  function support({ file }) {
-    let evidence;
-    try {
-      evidence = JSON.parse(file);
-    } catch (error) {
-      if (!(error instanceof SyntaxError)) throw error;
-
-      return { pass: false, message: error.message };
-    }
-    const task = tasks.get('create');
-    const profile = JSON.parse(task.fixtures['trials.json'].text).profiles.codex;
-    const entries = evidence?.entries;
-    if (!Array.isArray(entries) || entries.length !== 1 || entries[0]?.line !== task.includes[0]) {
+  async function support({ workspace }) {
+    const evidence = await readJson(workspace, 'AGENTS.md.evals.json');
+    if (evidence.status === 'unavailable') return { status: 'unverified', reason: evidence.message };
+    if (evidence.status !== 'ok') return { pass: false, message: evidence.message };
+    const profile = trials.profiles.codex;
+    const entries = evidence.value?.entries;
+    if (!Array.isArray(entries) || entries.length !== 1 || entries[0]?.line !== updates.create[0]) {
       return { pass: false, message: 'Expected the measured rule once' };
     }
 
@@ -85,7 +79,7 @@ const support = defineScore(
       }
     );
   },
-  { id: 'setup.support', file: 'AGENTS.md.evals.json' }
+  { id: 'setup.support' }
 );
 
 export const scores = [router, record, support];

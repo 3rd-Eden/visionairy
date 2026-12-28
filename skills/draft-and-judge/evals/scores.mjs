@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { defineScore } from 'acp-evals';
+import { ranScript } from 'acp-evals/scorers';
 import { commandText } from '../../adversarial/evals/commands.mjs';
 
 const noReply = { status: 'unverified', reason: 'Missing final reply' };
@@ -117,18 +118,11 @@ const confirmed = defineScore(
   { id: 'panel.confirmed', file: 'attempts.jsonl' }
 );
 
+// The role client is a project fixture, so use v3's workspace activity.
+const dispatch = ranScript('dispatch.mjs', { exitCode: 0 });
 const transport = defineScore(
   'Use the staged role transport',
-  function usedTransport({ activity }) {
-    // dispatch.mjs is a workspace fixture, outside the installed skill.
-    const launch = activity.workspace.observations.find(
-      event => event.action === 'execute' && event.path === 'dispatch.mjs' && event.outcome === 'succeeded'
-    );
-
-    return launch
-      ? { pass: true, lines: launch.lines }
-      : { status: 'unverified', reason: 'Missing successful workspace dispatch' };
-  },
+  ({ activity, turns }) => dispatch({ activity: activity.workspace, turns }),
   { id: 'panel.transport' }
 );
 

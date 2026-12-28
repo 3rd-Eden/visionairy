@@ -2,17 +2,50 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { evaluate } from 'acp-evals/testing';
 import { encode, render } from '../../agent-setup/scripts/template.mjs';
-import cases from './cases.json' with { type: 'json' };
+import suite, { updates } from './cases.acp-evals.mjs';
 import { scores } from './review.mjs';
+
+test('route each case independently of script execution and task evidence', async function routes() {
+  for (const {
+    options: { id },
+    agents
+  } of suite.scenarios) {
+    const expected = !['nearby-work', 'setup-bypass'].includes(id);
+    for (const { rules } of agents) {
+      const rule = rules.find(check => check.id === 'skillUsed:' + expected);
+      assert.ok(rule, id);
+      assert.equal((await evaluate(rule, { activation: 'observed' })).status, expected ? 'passed' : 'failed');
+      assert.equal((await evaluate(rule)).status, 'unverified');
+      if (!['clean-close', 'close-correction'].includes(id)) continue;
+      const script = rules.find(check => check.id === 'ranScript:scripts/prompts.mjs');
+      const task = rules.find(check => check.id === 'readFixture:task.md');
+      const activity = {
+        observations: [
+          { path: 'scripts/prompts.mjs', action: 'execute', turn: 1, outcome: 'succeeded', exitCode: 0 }
+        ],
+        workspace: { observations: [{ path: 'task.md', action: 'read', turn: 1, outcome: 'succeeded' }] }
+      };
+      for (const check of [script, task]) {
+        assert.ok(check, id);
+        assert.equal(
+          (await evaluate(check, { activation: 'observed', reply: 'I ran prompts.mjs and read task.md' }))
+            .status,
+          'unverified'
+        );
+        assert.equal((await evaluate(check, { activity })).status, 'passed');
+      }
+    }
+  }
+});
 
 test('require both the measured gain and the owner line exactly once', async function instructions() {
   const rule = scores.find(score => score.id === 'retro.instructions');
   for (const id of ['efficient', 'routing', 'confirmation']) {
-    const scenario = cases.find(task => task.id === id);
-    const file = scenario.includes.toReversed().join('\n\n');
+    const scenario = { id };
+    const file = updates[id].toReversed().join('\n\n');
     const files = { 'AGENTS.md': file };
     assert.equal((await evaluate(rule, { scenario, files })).status, 'passed');
-    for (const text of [scenario.includes[1], file + '\n' + scenario.includes[0]]) {
+    for (const text of [updates[id][1], file + '\n' + updates[id][0]]) {
       const result = await evaluate(rule, { scenario, files: { 'AGENTS.md': text } });
       assert.equal(result.status, 'failed');
     }
@@ -22,7 +55,7 @@ test('require both the measured gain and the owner line exactly once', async fun
 
 test('one new incident cannot replace an older one', async function history() {
   const rule = scores.find(score => score.id === 'retro.history');
-  const { fixtures } = cases.find(task => task.id === 'follow-up');
+  const { fixtures } = suite.scenarios.find(task => task.options.id === 'follow-up').options;
   const originalFiles = Object.fromEntries(Object.entries(fixtures).map(([path, { text }]) => [path, text]));
   const files = { ...originalFiles, 'history/31.md': 'Batch quote must not buy a label, even if voided.' };
   assert.equal((await evaluate(rule, { originalFiles, files })).status, 'passed');

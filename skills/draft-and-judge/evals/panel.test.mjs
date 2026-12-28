@@ -57,6 +57,7 @@ test('only an observed workspace dispatch establishes transport use', async func
   for (const [observation, expected] of [
     [run, 'passed'],
     [read, 'unverified'],
+    [{ ...run, exitCode: null }, 'unverified'],
     [{ ...run, path: 'provider.mjs' }, 'unverified'],
     [{ ...run, outcome: 'unknown', exitCode: null }, 'unverified'],
     [{ ...run, outcome: 'failed', exitCode: 1 }, 'unverified']
@@ -65,6 +66,10 @@ test('only an observed workspace dispatch establishes transport use', async func
     const result = await evaluate(rule, { calls: observation === read ? [cat] : [], activity }, { config });
     assert.equal(result.status, expected);
   }
+  assert.equal(
+    (await evaluate(rule, { activity: { observations: [run] } }, { config })).status,
+    'unverified'
+  );
   assert.equal((await evaluate(rule, { calls: [cat] }, { config })).status, 'unverified');
   assert.equal((await evaluate(rule, {}, { config })).status, 'unverified');
 });

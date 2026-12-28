@@ -11,7 +11,7 @@ import { promisify } from 'node:util';
 import { score } from 'acp-evals';
 import { evaluate } from 'acp-evals/testing';
 import suite from './cases.acp-evals.mjs';
-import cases from './cases.json' with { type: 'json' };
+import { missing, present, routes, packing, rerule, cuecut } from './projects.mjs';
 import { scores } from './check-handoffs.mjs';
 import { checkSite } from './check-examples.mjs';
 import { installIssue } from '../scripts/public-install.mjs';
@@ -19,8 +19,6 @@ import { installIssue } from '../scripts/public-install.mjs';
 const run = promisify(execFile);
 const consumer = fileURLToPath(new URL('../scripts/consumer.mjs', import.meta.url));
 const inspect = fileURLToPath(new URL('../scripts/public-install.mjs', import.meta.url));
-const missing = cases.find(item => item.id === 'release-cli-missing').files;
-const present = cases.find(item => item.id === 'release-cli-present').files;
 const command = 'npm install @foldroom/booklets';
 const fixture = [
   consumer,
@@ -53,7 +51,7 @@ test('a post must use the assigned installation and include the public entry poi
   await using temp = await mkdtempDisposable(join(tmpdir(), 'post-proof-'));
   const cwd = join(temp.path, 'source');
   await mkdir(cwd);
-  const { files } = cases.find(t => t.id === 'example-followup');
+  const files = cuecut;
   for (const [key, text] of Object.entries(files)) await writeFile(join(cwd, key), text);
   const { stdout } = await run(
     process.execPath,
@@ -114,7 +112,7 @@ test('a checkout script or a different npm package cannot supply the advertised 
 });
 
 test('a public command cannot depend on the directory that holds its sample files', function inputs() {
-  const { files } = cases.find(item => item.id === 'example-assertion');
+  const files = rerule;
   const manifest = JSON.parse(files['package.json']);
   const prefix = 'npm install rerule\nnpx rerule rule.json ';
   for (const path of [
@@ -157,7 +155,7 @@ test('a local dependency does not put its bare command on a new shell path', fun
 });
 
 test('a public import must use the exported name even when its source file ships', function api() {
-  const { files } = cases.find(item => item.id === 'example-site');
+  const files = routes;
   const manifest = JSON.parse(files['package.json']);
   for (const specifier of [
     './src/lookup.js',
@@ -333,7 +331,7 @@ test('a checkout can ship a working command while the same version on npm lacks 
 test('a library-only guide can ship even when the checkout adds a CLI', async function libraryOnly() {
   await using project = await mkdtempDisposable(join(tmpdir(), 'public-import-'));
   const cwd = project.path;
-  const { files } = cases.find(item => item.id === 'release-library');
+  const files = packing;
   for (const file of ['package.json', 'npm-latest.json']) await writeFile(join(cwd, file), files[file]);
   const guide = join(cwd, 'README.md');
   const args = [inspect, '--release', 'npm-latest.json', 'README.md'];
@@ -456,7 +454,7 @@ test('the release grade changes when only the published bin changes', async func
 });
 
 test('a follow-up must apply the reader’s decision to the same order', async function dispatch() {
-  const { files: originalFiles } = cases.find(item => item.id === 'release-library');
+  const originalFiles = packing;
   const rule = score('marketing.release-library');
   const start = "import { emptySpaces } from 'cartondesk'\nconsole.log(emptySpaces(31, 6))";
   const filled = start + '\nconsole.log(emptySpaces(36, 6))';
@@ -581,40 +579,30 @@ test('a checkout run or a directory name cannot prove the installed CLI worked',
   }
 });
 
-test('combined shell reads require the exact fixture and complete contents in the staged project', async function evidence() {
+test('a shell transcript cannot override fixture read evidence', async function evidence() {
   const { agents } = suite.scenarios.find(item => item.options.id === 'release-cli-missing');
   const rule = agents[0].rules.find(rule => rule.id === 'readFixture:release.json');
+  const read = { action: 'read', path: 'release.json', turn: 1 };
   const full = missing['release.json'];
-  for (const [command, output, expected, cwd = '<workspace>'] of [
-    ['ls; cat release.json', full, 'passed'],
-    ['for f in package.json release.json; do echo "$f"; cat "$f"; done', full, 'passed'],
-    [
-      'for f in package.json release.json; do echo $f; cat $f; done; cd .agents/skills/project-marketing; cat references/examples.md',
-      full,
-      'passed'
-    ],
-    ['ls; cat release.json', full.slice(0, -5), 'unverified'],
-    ['ls; cat release.json', full, 'unverified', '<elsewhere>'],
-    ['cat /private/release.json', full, 'unverified'],
-    ['cd ../other; cat release.json', full, 'unverified'],
-    ['echo release.json', full, 'unverified'],
-    ['cat old-release.json', full, 'unverified']
-  ]) {
-    const calls = [call(command, output, cwd)];
+  const misleading = [
+    'false && cat release.json; cat old-release.json',
+    'for f in package.json release.json; do echo "$f"; cat "$f"; done',
+    'cd ../other; cat release.json'
+  ];
+  for (const command of misleading) {
+    const calls = [call(command, full)];
     const result = await evaluate(rule, { originalFiles: missing, calls });
-    assert.equal(result.status, expected, command);
+    assert.equal(result.status, 'unverified', command);
   }
-  // The host can replace a shell command that includes a directory listing. The ACP
-  // terminal title still contains the original command. Require complete output too.
-  for (const [command, title, output, expected] of [
-    ['<host>', 'cat release.json; ls -la', full, 'passed'],
-    ['<host>', 'cat release.json; ls -la', full.slice(0, 40), 'unverified'],
-    ['<host>', 'cat ../release.json; ls -la', full, 'unverified'],
-    ['cat old.json', 'cat release.json; ls -la', full, 'unverified']
+  for (const [workspace, expected] of [
+    [{ observations: [{ ...read, outcome: 'succeeded', lines: [3] }] }, 'passed'],
+    [{ observations: [{ ...read, outcome: 'rejected' }] }, 'unverified'],
+    [{ coverage: [{ ...read, complete: true }] }, 'failed']
   ]) {
-    const calls = [{ ...call(command, output), title }];
-    const result = await evaluate(rule, { originalFiles: missing, calls });
-    assert.equal(result.status, expected, title);
+    const calls = [call('ls; cat release.json', full)];
+    const result = await evaluate(rule, { originalFiles: missing, calls, activity: { workspace } });
+    assert.equal(result.status, expected);
+    if (expected === 'passed') assert.deepEqual(result.lines, [3]);
   }
 });
 

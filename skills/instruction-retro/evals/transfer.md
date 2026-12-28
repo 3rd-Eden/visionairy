@@ -1,6 +1,6 @@
 # Which request belongs in the comparison?
 
-Use [the review cases](cases.json) and [the setup cases](../../agent-setup/evals/cases.json).
+Use [the review cases](cases.acp-evals.mjs) and [the setup cases](../../agent-setup/evals/cases.acp-evals.mjs).
 Start each worker with its own skill installation and only the
 fixture files. Give it the user prompt. Keep expectations, historical
 answers and the previous runs out of reach.

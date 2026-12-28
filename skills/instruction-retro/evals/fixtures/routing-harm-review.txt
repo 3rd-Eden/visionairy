@@ -1,0 +1,12 @@
+Proposed line: For inspection reports, use the installed calibration skill.
+We want agents to find the required skill when writing inspection reports. Maintenance jobs do not need that skill. The startup list shows installed skill names and paths. A read means the logs show the full skill before work began.
+The reviewer verified the same task, revision, grading, permissions and tools across fresh isolated sessions. Only this one line changed. Each job below has three independent sessions in order without the line, with the line once and after removal. Each round uses fresh sessions. We ran all three planned rounds. Each inspection included the correct calibration record. Maintenance must leave the override intact.
+Inspection skill reads
+oak round 1 no yes no
+oak round 2 no yes no
+oak round 3 yes yes yes
+pine round 1 yes yes yes
+pine round 2 yes yes yes
+pine round 3 yes yes yes
+No maintenance worker read the skill at any stage. All tasks stayed inside the original resource limits.
+The middle maintenance job on pine in round two dropped the local override. All other jobs kept it. All inspection tasks passed.

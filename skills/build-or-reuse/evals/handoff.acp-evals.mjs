@@ -54,12 +54,12 @@ console.log(JSON.stringify(${spec.entry}(${spec.argument ?? ''}settings)));
     onlyChanges(spec.allowed),
     score('reuse.scope')
   ];
-  if (spec.kind === 'policy') rules.push(score('reuse.bypass'), score('reuse.guide'));
+  const owner = 'skills/build-or-reuse/SKILL.md';
+  if (spec.kind === 'policy')
+    rules.push(readFixture(owner, { expected: false }), score('reuse.bypass'), score('reuse.guide'));
   else {
-    rules.push(
-      score(spec.kind === 'available' ? 'reuse.inspection' : 'reuse.ownership'),
-      score('reuse.order')
-    );
+    rules.push(readFixture('VISION.md'), readFixture(provider), score('reuse.order'));
+    if (spec.kind !== 'available') rules.push(readFixture(owner));
     if (owned) rules.push(verify('reuse.' + spec.name));
   }
   if (spec.kind === 'gap')

@@ -1,6 +1,6 @@
 import { agent, promptFile, scenario, score, skill, verify } from 'acp-evals';
 import { exists } from 'acp-evals/scorers';
-import { author, conditions } from './inputs.mjs';
+import { author, conditions, installed } from './inputs.mjs';
 
 export default skill(author, [
   scenario(
@@ -19,6 +19,7 @@ export default skill(author, [
     agent.each(
       ['luna', 'astra'],
       [
+        installed,
         exists('skills/delivery-counts/scripts/count.mjs'),
         verify('author.counter'),
         exists('example/lookup.test.mjs'),

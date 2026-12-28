@@ -2,7 +2,7 @@
 
 Start with [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations). Compare Luna and Astra separately. Only an explicit request for live trials permits recording.
 
-The [cases](cases.json) use small local projects. They adapt decisions from [Primus and Liferaft](../RESEARCH.md#primus-and-liferaft). The channel uses Node's message ports. The notebook and imports write real files. The service review prohibits network access and makes no live compatibility claim.
+The [scenarios](cases.acp-evals.mjs) use small local projects. They adapt decisions from [Primus and Liferaft](../RESEARCH.md#primus-and-liferaft). The channel uses Node's message ports. The notebook and imports write real files. The service review prohibits network access and makes no live compatibility claim.
 
 ## Run the checks
 
@@ -32,7 +32,7 @@ The delivery and disconnect cases exercise examples that ship with the skill. Co
 
 The two fare reports exercise the decision on another API. The price on the receipt is identical. In one project the package sets the price for zone 3. Check that the submitted test accepts the published price and rejects errors in either direction. In the other project the kiosk maps the district before calling the package. Check that the agent demonstrates the supported call or explains the mapping and leaves the files alone. Inspect both traces. Once used for tuning, keep these as regressions and reserve another API for a fresh comparison.
 
-Check activation, bypass and task results separately. Inspect each trace and answer against `expect`. Verify that the agent ran its tests after the last edit. Check for temporary changes, skipped work, private imports and substitutes. The final file list cannot show an edit that the agent reversed.
+Check activation, bypass and task results separately. Inspect each trace and answer against the review notes above its scenario. Verify that the agent ran its tests after the last edit. Check for temporary changes, skipped work, private imports and substitutes. The final file list cannot show an edit that the agent reversed.
 
 | Request | What to verify |
 | --- | --- |

@@ -103,7 +103,7 @@ calls against six and four. The helper supplies the demonstrated repair.
 4. For author trials vary the indicated text in the installed skill. The
    original comparisons started before the other additions shipped. A
    removal on today's combined skill tests a different interaction. Use
-   the [create case](cases.json) for the graded addition. For the manual
+   the [create case](cases.acp-evals.mjs) for the graded addition. For the manual
    recovery control, leave the same prose present without a recovery
    directory. Use the same input grade for both.
 5. Check the actual command output, the file bytes and incidental changes.
@@ -129,7 +129,7 @@ confirmed the behavior and generated file. These two author runs differ
 in their prompts to the workers. They illustrate the risk and the final
 decision without isolating the effect of any one instruction.
 
-The [saved setup cases](cases.json) include both a healthy nested launch
+The [saved setup cases](cases.acp-evals.mjs) include both a healthy nested launch
 and a broken one. The final Codex discovery run activated Setup on 11/11
 requests, bypassed it on 2/2 and passed 13/13 task checks. Agent
 Instructions activated on 10/10 and passed 12/12 task checks. It

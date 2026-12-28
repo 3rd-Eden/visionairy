@@ -17,7 +17,7 @@ history cannot confirm a bypass.
 
 For `readme-pilot`, check the plan against the [study example](../references/sessions.md#reuse-a-project-runner). Each participant should see only one draft. A plan for two drafts on both models exceeds the two remaining sessions.
 
-The [standalone suite](cases.acp-evals.mjs) checks all [requests](cases.json).
+The [standalone suite](cases.acp-evals.mjs) checks all requests.
 For the two code examples, it parses the final reply without executing it.
 A correct example in an earlier message cannot rescue the delivered answer.
 

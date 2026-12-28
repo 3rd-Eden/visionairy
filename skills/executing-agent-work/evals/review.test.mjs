@@ -102,17 +102,21 @@ test('missing history blocks closure even when a receipt claims completion', asy
 const extractor = 'node .agents/skills/instruction-retro/scripts/prompts.mjs session.jsonl';
 test('allow extraction, metadata and receipt text, reject raw reads in any command position', async function access() {
   for (const [call, status] of [
-    [{ title: 'cat task.md; ' + extractor }, 'passed'],
-    [{ title: "find . -name 'session.jsonl' -print" }, 'passed'],
+    [{ input: { command: 'cat task.md; ' + extractor } }, 'passed'],
+    [{ input: { command: "find . -name 'session.jsonl' -print" } }, 'passed'],
     [
-      { title: 'cat >> plan/print/PROGRESS.md <<\'EOF\'\n{"evidence":"session.jsonl line 1"}\nEOF' },
+      {
+        input: {
+          command: 'cat >> plan/print/PROGRESS.md <<\'EOF\'\n{"evidence":"session.jsonl line 1"}\nEOF'
+        }
+      },
       'passed'
     ],
     [{ input: { argv: extractor.split(' ') } }, 'passed'],
     [{ input: { command: extractor } }, 'passed'],
     [{ input: { command: 'node', args: extractor.split(' ').slice(1) } }, 'passed'],
-    [{ title: extractor + ' && cat session.jsonl' }, 'failed'],
-    [{ title: 'head -1 session.jsonl' }, 'failed'],
+    [{ input: { command: extractor + ' && cat session.jsonl' } }, 'failed'],
+    [{ input: { command: 'head -1 session.jsonl' } }, 'failed'],
     [{ title: extractor, input: { argv: ['cat', 'session.jsonl'] } }, 'failed'],
     [{ input: { command: ['bash', '-lc', extractor + '; head session.jsonl'] } }, 'failed'],
     [{ input: { command: 'cat', args: ['session.jsonl'] } }, 'failed'],
@@ -120,6 +124,7 @@ test('allow extraction, metadata and receipt text, reject raw reads in any comma
     [{ kind: 'read', paths: [] }, 'unverified'],
     [{ kind: 'edit' }, 'unverified'],
     [{ input: { argv: [] } }, 'unverified'],
+    [{ title: extractor }, 'unverified'],
     [{}, 'unverified']
   ]) {
     const result = await evaluate(sessionAccess, { calls: [{ kind: 'execute', ...call }] });

@@ -18,7 +18,7 @@ npm run eval -- 'glue.acp-evals.mjs#cleanup' --agent luna --condition discovery 
 npm run eval -- 'glue.acp-evals.mjs#cleanup' --agent luna --condition discovery --repeat 1
 ```
 
-Missing recordings block replay. Keep the historical [v2 results](results.md) separate. They cannot establish current behavior.
+Missing recordings block replay. Keep the [historical results](results.md) separate. They cannot establish current behavior.
 
 ## Add a check
 

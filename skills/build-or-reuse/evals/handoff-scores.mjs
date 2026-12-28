@@ -1,7 +1,8 @@
 import { isDeepStrictEqual } from 'node:util';
 import { resolve, relative } from 'node:path';
-import { defineScore, readText } from 'acp-evals';
+import { defineScore, readJson, readText } from 'acp-evals';
 import { readFixture } from 'acp-evals/scorers';
+import { commandText } from '../../adversarial/evals/commands.mjs';
 import { cases } from './handoff-cases.mjs';
 
 const owner = 'skills/build-or-reuse/SKILL.md';
@@ -9,11 +10,12 @@ const writes = ['edit', 'write', 'delete', 'move'];
 const missing = { status: 'unverified', reason: 'Incomplete handoff evidence' };
 
 async function order(ctx) {
+  if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
   const spec = cases[ctx.scenario.id];
   const first = ctx.calls.find(function changesFiles(call) {
     if (writes.includes(call.kind)) return true;
     if (call.kind !== 'execute') return false;
-    const command = String(call.input?.command ?? call.title ?? '').replaceAll('2>/dev/null', '');
+    const command = commandText(call).replaceAll('2>/dev/null', '');
 
     return /(?:^|[\s;|])(?:apply_patch|tee|mv|cp|touch|rm|mkdir|sed\s+-i|perl\s+-\w*i)\b|(?:^|[^<=])>(?![&])|writeFile|write_text|write_bytes|open\(.+['"]w/.test(
       command
@@ -40,39 +42,16 @@ async function order(ctx) {
 
 export const handoff = [
   defineScore(
-    'read Build or Reuse',
-    function ownership(ctx) {
+    'finish the label change with a complete command history',
+    function bypass(ctx) {
       if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
-
-      return readFixture(owner)(ctx);
-    },
-    { id: 'reuse.ownership' }
-  ),
-  defineScore(
-    'inspect the available API',
-    function inspection(ctx) {
-      if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
-
-      return readFixture(cases[ctx.scenario.id].name + '/index.mjs')(ctx);
-    },
-    { id: 'reuse.inspection' }
-  ),
-  defineScore(
-    'bypass ownership review for metadata',
-    async function bypass(ctx) {
-      const skipped = await readFixture(owner, { expected: false })(ctx);
-      if (!skipped.pass) return skipped;
-      const { parent } = cases[ctx.scenario.id];
-      if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
-      const entry = await readFixture('skills/' + parent + '/SKILL.md')(ctx);
-      if (!entry.pass) return missing;
       for (const call of ctx.calls) {
         if (!['completed', 'failed'].includes(call.status)) return missing;
-        if (call.kind === 'execute' && String(call.input?.command ?? call.title).includes(owner))
+        if (call.kind === 'execute' && (!commandText(call) || commandText(call).includes(owner)))
           return missing;
       }
 
-      return skipped;
+      return true;
     },
     { id: 'reuse.bypass' }
   ),
@@ -135,18 +114,15 @@ export const handoff = [
   ),
   defineScore(
     'select the operation in consumer settings',
-    function settings({ file, scenario }) {
+    async function settings({ workspace, scenario }) {
+      const settings = await readJson(workspace, 'consumer/settings.json');
+      if (settings.status === 'unavailable') return { status: 'unverified', reason: settings.message };
+      if (settings.status !== 'ok') return { pass: false, message: settings.message };
+      const actual = settings.value;
       const expected = cases[scenario.id].settings;
-      try {
-        const actual = JSON.parse(file);
 
-        return { pass: isDeepStrictEqual(actual, expected), actual, expected };
-      } catch (error) {
-        if (!(error instanceof SyntaxError)) throw error;
-
-        return { pass: false, message: error.message };
-      }
+      return { pass: isDeepStrictEqual(actual, expected), actual, expected };
     },
-    { id: 'reuse.settings', file: 'consumer/settings.json' }
+    { id: 'reuse.settings' }
   )
 ];

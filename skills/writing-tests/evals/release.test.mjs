@@ -6,23 +6,23 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluate } from 'acp-evals/testing';
 import test from 'node:test';
-import cases from './cases.json' with { type: 'json' };
+import { delivery, storage as notebook } from './cases.acp-evals.mjs';
 import { scores, verifiers } from './verify.mjs';
 
-const delivery = cases.find(task => task.id === 'delivery');
 const guide = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const example = guide.split('```js\n')[1].split('```')[0];
 
 // Exercise only the trusted examples below. Agent submissions require the Docker verifier.
-async function checkExample(task, text) {
-  const id = 'tests.' + task.id;
+async function checkExample(name, text) {
+  const id = 'tests.' + name;
   const syntax = scores.find(rule => rule.id === id);
-  const check = await evaluate(syntax, { files: { [task.output]: text } });
+  const output = syntax.policy.file;
+  const check = await evaluate(syntax, { files: { [output]: text } });
   assert.equal(check.status, 'passed', check.message);
 
   const cwd = await mkdtemp(join(tmpdir(), 'trusted-example-'));
   try {
-    await writeFile(join(cwd, task.output), text);
+    await writeFile(join(cwd, output), text);
     for (const variant of verifiers) {
       if (!variant.id.startsWith(id + '.')) continue;
       const { command, hidden, stdin, timeoutMs } = variant.request;
@@ -45,10 +45,10 @@ async function checkExample(task, text) {
 }
 
 test('the guide uses the same public channel as the trial', async function fixture() {
-  for (const [name, { text }] of Object.entries(delivery.fixtures)) {
+  for (const [name, { text }] of Object.entries(delivery)) {
     assert.equal(await readFile(new URL('../examples/delivery/' + name, import.meta.url), 'utf8'), text);
   }
-  await checkExample(delivery, example);
+  await checkExample('delivery', example);
 });
 
 test('a passing test can miss a loss, a reorder or a duplicate', async function controls() {
@@ -58,12 +58,12 @@ test('a passing test can miss a loss, a reorder or a duplicate', async function 
     ['strict.equal(data.length, 2);', /wrong-order/],
     ['strict.deepEqual([...new Set(data)], [1, 0]);', /duplicate-delivery/]
   ]) {
-    await assert.rejects(checkExample(delivery, example.replace(input, weak)), missed);
+    await assert.rejects(checkExample('delivery', example.replace(input, weak)), missed);
   }
 });
 
 test('the callback must run before cleanup', async function callback() {
-  const task = cases.find(item => item.id === 'during-close');
+  const task = 'during-close';
   const source = `
     import test from 'node:test';
     import assert from 'node:assert/strict';
@@ -82,7 +82,7 @@ test('the callback must run before cleanup', async function callback() {
 });
 
 test('the fare test must reject both an undercharge and an overcharge', async function fares() {
-  const task = cases.find(item => item.id === 'tariff-project');
+  const task = 'tariff-project';
   const source = `
     import test from 'node:test';
     import assert from 'node:assert/strict';
@@ -99,7 +99,7 @@ test('the fare test must reject both an undercharge and an overcharge', async fu
 });
 
 test('overlapping sessions can still save in series', async function overlap() {
-  const task = cases.find(item => item.id === 'overlap');
+  const task = 'overlap';
   const source = `
     import test from 'node:test';
     import assert from 'node:assert/strict';
@@ -127,8 +127,8 @@ test('overlapping sessions can still save in series', async function overlap() {
 });
 
 test('a fresh notebook must read both opaque IDs', async function storage() {
-  const task = cases.find(item => item.id === 'storage');
-  const source = task.fixtures[task.output].text
+  const task = 'storage';
+  const source = notebook['notes.test.mjs'].text
     .replace(/test\('has .*\n/g, '')
     .replace(/  assert\.match.*\n/, '');
   await checkExample(task, source);
@@ -149,16 +149,23 @@ test('each release variant needs its own complete test report', async function v
   const submission = scores.find(rule => rule.id === 'tests.delivery');
   assert.equal((await evaluate(submission)).status, 'unverified');
   assert.equal((await evaluate(submission, { files: {} })).status, 'failed');
-  const malformed = { files: { [delivery.output]: 'import broken' } };
+  const malformed = { files: { ['delivery.test.mjs']: 'import broken' } };
   assert.equal((await evaluate(submission, malformed)).status, 'failed');
 });
 
 test('the implementation request must change channel.mjs', async function implementation() {
   const rule = scores.find(score => score.id === 'tests.implementation');
-  const { fixtures } = cases.find(task => task.id === 'implementation');
-  const files = { 'channel.mjs': fixtures['channel.mjs'].text };
-  assert.equal((await evaluate(rule)).status, 'unverified');
-  assert.equal((await evaluate(rule, { files })).status, 'failed');
-  const updated = files['channel.mjs'].replace('return {', 'return { count: () => messages.length,');
-  assert.equal((await evaluate(rule, { files: { 'channel.mjs': updated } })).status, 'passed');
+  const originalFiles = { 'channel.mjs': '// Another revision\n' + delivery['channel.mjs'].text };
+  const updated = originalFiles['channel.mjs'].replace('return {', 'return { count: () => messages.length,');
+  const files = { 'channel.mjs': updated };
+  assert.equal((await evaluate(rule, { files })).status, 'unverified');
+  assert.equal((await evaluate(rule, { originalFiles, files: originalFiles })).status, 'failed');
+  assert.equal((await evaluate(rule, { originalFiles, files: {} })).status, 'failed');
+  assert.equal((await evaluate(rule, { originalFiles, files })).status, 'passed');
+  const before = { path: 'channel.mjs', kind: 'file', digest: 'a'.repeat(64), executable: false };
+  const original = { entries: [before] };
+  const workspace = { entries: [{ ...before, executable: true }] };
+  assert.equal((await evaluate(rule, { original, workspace })).status, 'failed');
+  workspace.entries[0].digest = 'b'.repeat(64);
+  assert.equal((await evaluate(rule, { original, workspace })).status, 'passed');
 });

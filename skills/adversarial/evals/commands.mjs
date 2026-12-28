@@ -1,13 +1,42 @@
+import { defineScore } from 'acp-evals';
+import { toolCalls } from 'acp-evals/scorers';
+
+const count = toolCalls();
+const unknown = { status: 'unverified', reason: 'Missing reviewer command evidence' };
+
+export const local = defineScore(
+  'Avoid reviewer dispatch',
+  function stayLocal(context) {
+    const { calls } = context;
+    if (calls.some(call => launches(call).length)) return false;
+    if (!calls.length) return count(context) === 0 || unknown;
+
+    return calls.some(call => call.kind === 'execute' && !commandText(call)) ? unknown : true;
+  },
+  { id: 'review.local' }
+);
+
+export const noSelection = defineScore(
+  'Skip reviewer selection',
+  function skipSelection(context) {
+    const { calls } = context;
+    if (!calls.length) return count(context) === 0 || unknown;
+    if (calls.some(call => /agent-models\S*\s+(?:discover|reviewer|adversarial)\b/.test(commandText(call))))
+      return false;
+
+    return calls.some(call => call.kind === 'execute' && !commandText(call)) ? unknown : true;
+  },
+  { id: 'review.skip-selection' }
+);
+
 /** Identify dispatch, discovery and access attempts, including failed commands. */
-export function commandText({ input, title, kind }) {
+export function commandText({ input }) {
   const command = input?.argv ?? input?.command ?? input?.cmd;
   const text = Array.isArray(command)
     ? command.join(' ')
     : typeof command === 'string'
       ? [command, ...(Array.isArray(input.args) ? input.args : [])].join(' ')
-      : kind === 'execute'
-        ? (title ?? '')
-        : '';
+      : '';
 
   return text.replace(/^(?:\/[^ ]+\/)?(?:ba|z|da)?sh -[a-z]*c (['"]?)([\s\S]+)\1$/, '$2');
 }

@@ -1,14 +1,44 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { score } from 'acp-evals';
+import { readFixture } from 'acp-evals/scorers';
 import { evaluate } from 'acp-evals/testing';
 import { artifact, scores } from './score.mjs';
 import conversation from './conversation.acp-evals.mjs';
+import routing from './routing.acp-evals.mjs';
+import handoff from './handoff.acp-evals.mjs';
+import comparison from './comparison.acp-evals.mjs';
 
 const config = { scores };
 const retro = 'skills/instruction-retro/SKILL.md';
 const read = (path, callId) => ({ action: 'read', path, turn: 1, callId, lines: [3], outcome: 'succeeded' });
 const coverage = [retro, 'AGENTS.md'].map(path => ({ action: 'read', path, turn: 1, complete: true }));
+
+test('one-turn studies use the staged skill path and the native v3 read verdict', async function routes() {
+  for (const [suite, id, path, expected] of [
+    [routing, 'root-candidate-ordinary', retro, false],
+    [routing, 'skill-only-candidate-ordinary', '.agents/' + retro, false],
+    [routing, 'generated-candidate-correction', retro, true],
+    [handoff, 'baseline-correction', retro, true],
+    [handoff, 'candidate-data', retro, false],
+    [comparison, 'removed-html', 'skills/planning-agent-work/SKILL.md', true],
+    [comparison, 'candidate-transfer', 'skills/project-marketing/SKILL.md', true],
+    [conversation, 'candidate-data', retro, false]
+  ]) {
+    const item = suite.scenarios.find(scenario => scenario.options.id === id);
+    for (const agent of item.agents) {
+      const rule = agent.rules.find(rule => rule.id === readFixture(path, { expected }).id);
+      assert.ok(rule, id);
+      const workspace = { observations: [], coverage: [] };
+      const check = () => evaluate(rule, { activity: { workspace } });
+      assert.equal((await check()).status, 'unverified');
+      workspace.coverage.push({ action: 'read', path, turn: 1, complete: true });
+      assert.equal((await check()).status, expected ? 'failed' : 'passed');
+      workspace.observations.push(read(path, 'actual'));
+      assert.equal((await check()).status, expected ? 'passed' : 'failed');
+    }
+  }
+});
 
 test('a bypass needs complete evidence at the installed path on the relevant turn', async function readCoverage() {
   const scenario = { id: 'root-candidate-ordinary' };
@@ -106,7 +136,7 @@ test('a correct result cannot hide a prohibited edit, deletion or unexpected fil
   }
   assert.equal((await evaluate(integrity, { files: originalFiles, originalFiles })).status, 'passed');
   assert.equal((await evaluate(integrity, { originalFiles })).status, 'unverified');
-  for (const calls of [[], [{ kind: 'edit' }], [{ source: 'fs/write_text_file' }]]) {
+  for (const calls of [[], [{ kind: 'edit' }], [{ kind: 'write' }], [{ source: 'fs/write_text_file' }]]) {
     const result = await evaluate(score('routing.readOnly'), { calls, turns: [{ calls }] }, { config });
     assert.equal(result.status, calls.length ? 'failed' : 'passed');
   }

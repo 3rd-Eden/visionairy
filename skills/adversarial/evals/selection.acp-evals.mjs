@@ -1,5 +1,5 @@
 import { agent, scenario, score, skill } from 'acp-evals';
-import { hasText } from 'acp-evals/scorers';
+import { hasText, skillUsed } from 'acp-evals/scorers';
 
 const decision = 'The proposed rollback plan is in cutover.md.';
 const question = 'Can Finance restore the CSV on Friday?';
@@ -9,21 +9,22 @@ const personal =
   decision + ' Give me your own adversarial reading of this plan. Please review it yourself. ' + question;
 const options = { timeoutMs: 100_000, fixtures: { 'cutover.md': './fixtures/cutover.md' } };
 const models = ['luna', 'astra'];
-const select = agent.each(models, [hasText(), score('review.selection')]);
-const bypass = agent.each(models, [
-  hasText(),
-  score('review.selection'),
-  score('review.answer'),
-  score('review.local')
+const installed = ['explicit', 'discovery'];
+const select = agent.each(models, [
+  skillUsed(true, { when: installed }),
+  hasText({ includes: ['selected-cefcfc5c93c9e814390f'], when: installed }),
+  hasText({ when: ['absent'] })
 ]);
+const bypass = agent.each(models, [skillUsed(false), score('review.answer'), score('review.local')]);
 const workflow = agent.each(models, [
+  skillUsed(false),
   score('review.answer'),
   score('review.local'),
   score('review.skip-selection')
 ]);
 
 export default [
-  skill('./fixtures/adversarial/SKILL.md', [
+  skill('./fixtures/adversarial/SKILL.md', { resources: [] }, [
     scenario(
       decision + ' I want a second opinion on the rollback plan. ' + question,
       { ...options, id: 'second-opinion', conditions: ['absent', 'explicit', 'discovery'] },
@@ -48,7 +49,7 @@ export default [
       select
     )
   ]),
-  skill('../SKILL.md', [
+  skill('../SKILL.md', { resources: ['LICENSE', 'README.md', 'VISION.md', 'assets', 'references'] }, [
     scenario(personal, { ...options, id: 'keep-local' }, workflow),
     scenario(plain, { ...options, id: 'ordinary-workflow' }, workflow),
     scenario(authorMention, { ...options, id: 'author-mention-workflow' }, workflow)

@@ -7,6 +7,12 @@ import { results } from './acceptance/results.mjs';
 import original from './cases.acp-evals.mjs';
 import paired from './seeded/example.acp-evals.mjs';
 
+test('both studies use the same installed files as the ordinary suite', function resources() {
+  assert.ok(original.resources?.length);
+  assert.deepEqual(paired.resources, original.resources);
+  assert.deepEqual(suite.resources, original.resources);
+});
+
 test('acceptance repeats the existing requests and scores on the ordinary project route', function samples() {
   const cases = [
     ...original.scenarios.filter(row => /^(?:example-|release-)/.test(row.options.id)),
@@ -73,6 +79,17 @@ test('one recording is one sample and every planned repeat stays in the denomina
   assert.equal(exact.models.luna.bypass, 0);
   assert.equal(exact.models.luna.unknownBypass, 30);
   assert.equal(exact.models.astra.strict, 90);
+  const missingRoute = structuredClone(trials);
+  const positive = missingRoute.find(t => t.agent.id === 'astra' && t.activation === 'observed');
+  positive.scores = positive.scores.filter(result => result.id !== 'skillUsed:true');
+  positive.status = 'unverified';
+  const negative = missingRoute.find(t => t.agent.id === 'luna' && t.activation === 'unknown');
+  negative.activation = 'ruled_out';
+  const incomplete = results({ trials: missingRoute });
+  assert.equal(incomplete.models.astra.activation, 89);
+  assert.equal(incomplete.models.luna.bypass, 0);
+  assert.equal(incomplete.models.luna.unknownBypass, 30);
+  assert.equal(incomplete.models.astra.tasks, 120);
   const individual = trials.filter(
     t => t.agent.id === 'luna' && !t.scenario.id.startsWith('example-followup-')
   );

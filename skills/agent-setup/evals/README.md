@@ -1,6 +1,6 @@
 # Check Agent Setup
 
-Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. Use acp-evals v3 to plan a selection and replay matching local recordings. Older v2 results remain historical evidence.
+Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately. Use acp-evals v3 to plan a selection and replay matching local recordings.
 
 [Experiments 11–16](experiments.md) cover maintenance, shared skills,
 private logs, package discovery, delivery and interrupted updates.
@@ -22,23 +22,31 @@ check link targets, the complete set of routes and repeat writes.
 
 ## Check attention and evidence
 
-Use a [compatible signed-in CLI](../references/runner.md). Each live
-command runs twelve sessions. The [fixtures](attention.json) freeze the
-previous default, proposed line, two requests and private checks.
-The startup preview and raw events stay in private temporary storage.
+Use the [attention suite](attention/attention.acp-evals.mjs) as a separate
+acp-evals project. The [fixtures](attention.json) freeze the baseline,
+proposed line, requests and private checks. The four tasks each have a
+target and a nearby request on both models. Each request runs without
+the proposal, with it and after its removal. The plan has 48 trials.
+It retains the project session limits. Preview and replay offline first.
 
 ```sh
-node skills/agent-setup/evals/attention.mjs pages --record
-node skills/agent-setup/evals/attention.mjs release --record
-node skills/agent-setup/evals/attention.mjs pages --score "$RECORDINGS"
+study=skills/agent-setup/evals/attention
+npm run eval -- --cwd "$study" --plan
+report=$(mktemp)
+npm run --silent eval -- --cwd "$study" --format json > "$report"
+node "$study/results.mjs" "$report"
 node skills/instruction-retro/scripts/check.mjs < skills/agent-setup/evals/attention-release.json
 ```
 
-For replay, set `RECORDINGS` to the private recordings directory for
-that task. See [the earlier results](defaults.md#how-much-did-the-agent-ask-us-to-read).
-The last command checks the saved grades offline.
+Keep the report private. The comparison needs complete recordings,
+the requested model and evidence for each check. With Docker permission,
+add `--verify` to replay missing page tests. The last command checks
+[the earlier grades](defaults.md#how-much-did-the-agent-ask-us-to-read).
+Keep those results separate. The ACP adapter cannot establish that the host
+loaded the same startup text or applied the same filesystem restrictions.
 
-Count each commentary message. Count whitespace-separated words
+Count each commentary message once by its message ID. Missing boundaries
+or token counts leave the measurement unverified. Count whitespace-separated words
 containing a letter or number in all assistant messages. Keep summary
 labels visible. Add the body only to the expanded count. This parser
 accepts one leading raw disclosure with plain text or Markdown in
@@ -61,12 +69,11 @@ the mixed result. Run 42 is a synthetic clean alternative.
 ```sh
 node --test skills/agent-setup/evals/disclosure.test.mjs
 node skills/instruction-retro/scripts/check.mjs < skills/agent-setup/evals/disclosure-results.json
-node skills/agent-setup/evals/attention.mjs draft --record
-node skills/agent-setup/evals/attention.mjs report --record
-node skills/agent-setup/evals/attention.mjs draft --score "$RECORDINGS"
+npm run eval -- --cwd skills/agent-setup/evals/attention '#draft-' --plan
+npm run eval -- --cwd skills/agent-setup/evals/attention '#report-' --plan
 ```
 
-Each live command uses six fresh sessions per model and the previous two reply
+Each plan covers six sessions per model with the previous two reply
 rules. Only the middle pair receives the proposed third line. The
 `draft` task supplies the original reply and a report in the prompt.
 Its clean alternative changes the discovery result in both inputs.
@@ -138,7 +145,7 @@ The first command checks the suite. The plan shows 14 discovery cases for each m
 
 The [file checks](review.mjs) now run with each case. The isolated setup tasks stage Instruction Retro beside Agent Setup so both routes have working project links. They check the generated instructions, compare any saved `.visionairy/agents.json` with that installation and check the measured rule’s evidence in `create`. The chat-only and bypass cases keep their original inputs.
 
-Check the tool history and the reply against each [case](cases.json). Report
+Check the tool history and the reply against each [case](cases.acp-evals.mjs). Report
 activation, bypass and task completion separately. A file check cannot
 detect an attempted edit that was later undone. The [contributor case](../../instruction-retro/evals/transfer.md)
 checks whether a benefit for an SDK customer gets mistaken for evidence about project work.
@@ -152,9 +159,7 @@ result stay the same. Check that the proposed test distinguishes
 
 ## Discovery checks for the reply change
 
-These historical results used the [earlier case runner](https://github.com/3rd-Eden/visionairy/blob/739c0175f202d0ced9a4adcefb3718ae2b21786e/skills/writing-agent-evals/scripts/run-cases.mjs)
-on the saved `evals/cases.json` in each directory with Codex ACP and
-GPT-6.2 Astra. Each row gives the observed skill reads on intended
+These historical results used Codex ACP and GPT-6.2 Astra. Each row gives the observed skill reads on intended
 requests, the requests that correctly skipped the skill and the cases
 that passed both routing and the runner’s output checks.
 
@@ -226,7 +231,7 @@ included the three requests. It required approval for new marketing
 visions but supplied no vision for the README task. A single turn could
 never obtain that approval. The fixture now supplies the established
 package purpose. Project Marketing still checks the [missing vision
-case](../../project-marketing/evals/cases.json) separately.
+case](../../project-marketing/evals/cases.acp-evals.mjs) separately.
 
 The [original router](https://github.com/3rd-Eden/visionairy/commit/6175c40)
 described first use and error recovery. Both study prompts asked for

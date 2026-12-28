@@ -3,7 +3,6 @@ import test from 'node:test';
 import { evaluate } from 'acp-evals/testing';
 import { scores } from './discovery.mjs';
 import study from './cases.acp-evals.mjs';
-import cases from './cases.json' with { type: 'json' };
 import { checkExample } from './examples.mjs';
 
 const rule = 'contributor-reading';
@@ -123,10 +122,7 @@ test('grade the last reply even when an earlier example was complete', async fun
 });
 
 test('keep the standalone study separate from the installed router', async function discovery() {
-  assert.deepEqual(
-    study.scenarios.map(item => item.options.id),
-    cases.map(task => task.id)
-  );
+  assert.equal(new Set(study.scenarios.map(item => item.options.id)).size, 35);
   for (const {
     options: { id, fixtures },
     agents

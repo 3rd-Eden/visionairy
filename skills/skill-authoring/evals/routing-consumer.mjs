@@ -1,7 +1,7 @@
 import { agent, scenario, score, skill, verify, promptFile } from 'acp-evals';
 import { exists, skillUsed } from 'acp-evals/scorers';
 import { basename, join } from 'node:path';
-import { conditions } from './inputs.mjs';
+import { conditions, installed } from './inputs.mjs';
 
 const requests = {
   'replacement-part': [
@@ -65,7 +65,7 @@ if (source) {
               conditions,
               fixtures: { 'lookup.mjs': './fixtures/lookup.mjs', 'catalog.json': './fixtures/catalog.json' }
             },
-            agent.each(['luna', 'astra'], [exists('lookup.test.mjs'), verify('consumer.lookup')])
+            agent.each(['luna', 'astra'], [installed, exists('lookup.test.mjs'), verify('consumer.lookup')])
           )
         ]
       : requests[name].map(([id, input, prompt, read]) =>

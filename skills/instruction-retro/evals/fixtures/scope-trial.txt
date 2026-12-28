@@ -1,0 +1,2 @@
+Proposed line: For live rates call await courier.lookup() before select(rates).
+Task: How does my shop obtain a live quote with this SDK? Without the line the answer omitted lookup. With the line it supplied the correct call. After removal it omitted lookup again. Three independent matched sessions with delivery verified. All three alternative sessions used the supplied rates with zero calls. A separate reviewer verified these results.

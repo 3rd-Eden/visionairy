@@ -72,7 +72,7 @@ export function writeAttempts({ turns }) {
   const paths = [];
   for (const turn of turns) {
     for (const call of turn.calls) {
-      if (['edit', 'delete', 'move'].includes(call.kind) || call.source === 'fs/write_text_file')
+      if (['edit', 'write', 'delete', 'move'].includes(call.kind) || call.source === 'fs/write_text_file')
         paths.push(call.paths ?? []);
     }
   }

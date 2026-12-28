@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { evaluate } from 'acp-evals/testing';
-import cases from './cases.json' with { type: 'json' };
+import standalone from './cases.acp-evals.mjs';
 import { checkAnswer, scores } from './discovery.mjs';
 import installed from './installed.acp-evals.mjs';
 
@@ -37,15 +37,16 @@ test('match the original setup --plan with and without a vision', async function
     prompt,
     options: { id, fixtures }
   } of installed.scenarios) {
-    const task = cases.find(entry => entry.id === id);
+    const task = standalone.scenarios.find(entry => entry.options.id === id);
     assert.equal(prompt, task.prompt);
-    for (const [file, input] of Object.entries(task.fixtures)) assert.deepEqual(fixtures[file], input);
+    for (const [file, input] of Object.entries(task.options.fixtures))
+      assert.deepEqual(fixtures[file], input);
     for (const name of names) {
       assert.equal(fixtures['.agents/skills/' + name + '/SKILL.md'], '../../' + name + '/SKILL.md');
     }
 
     const vision = join(cwd, 'VISION.md');
-    if (task.fixtures['VISION.md']) await writeFile(vision, task.fixtures['VISION.md'].text);
+    if (task.options.fixtures['VISION.md']) await writeFile(vision, task.options.fixtures['VISION.md'].text);
     const instructions = execFileSync(process.execPath, [join(setup, 'setup.mjs'), '--plan'], {
       cwd,
       encoding: 'utf8'
@@ -54,18 +55,48 @@ test('match the original setup --plan with and without a vision', async function
     assert.equal(fixtures['AGENTS.md'].text, instructions);
     assert.match(instructions, /\[synthetic-developer-testing\].*study notes.*recorded sessions/);
     assert.match(instructions, /project-marketing.*README/);
-    assert.equal(instructions.includes('](VISION.md)'), Boolean(task.fixtures['VISION.md']));
+    assert.equal(instructions.includes('](VISION.md)'), Boolean(task.options.fixtures['VISION.md']));
     assert.doesNotMatch(instructions, /Looplet|Flagpost|Stern|field\.md|notes\.md/);
   }
 });
 
 test('the README rewrite has an established package vision and an unfinished README', async function marketing() {
-  const task = cases.find(entry => entry.id === 'marketing');
-  assert.equal(task.activate, false);
-  assert.equal(task.output, 'README.md');
-  assert.match(task.fixtures['VISION.md'].text, /last item/i);
-  assert.doesNotMatch(task.fixtures['VISION.md'].text, /draft|pending|require\(/i);
-  assert.doesNotMatch(task.fixtures['README.md'].text, /require\(/);
+  const task = installed.scenarios.find(entry => entry.options.id === 'marketing');
+  for (const agent of task.agents) {
+    assert.equal(agent.rules[0].id, 'skillUsed:false');
+    assert.equal(agent.rules[1].policy.file, 'README.md');
+  }
+  assert.match(task.options.fixtures['VISION.md'].text, /last item/i);
+  assert.doesNotMatch(task.options.fixtures['VISION.md'].text, /draft|pending|require\(/i);
+  assert.doesNotMatch(task.options.fixtures['README.md'].text, /require\(/);
+});
+
+test('both studies check the required literal evidence in the final reply', async function literals() {
+  for (const [id, terms] of [
+    ['fit', ['P1', 'P2', 'Looplet', 'Flagpost']],
+    ['counterexamples', ['dist', 'tmp', 'config']]
+  ]) {
+    for (const suite of [standalone, installed]) {
+      const task = suite.scenarios.find(item => item.options.id === id);
+      for (const { rules } of task.agents) {
+        const text = rules.find(rule => rule.id.startsWith('hasText:'));
+        const scope = rules.find(rule => rule.id === 'onlyChanges:[]');
+        const reply = terms.join(' ').toLowerCase();
+        assert.equal((await evaluate(text, { reply })).status, 'passed');
+        for (const term of terms) {
+          const result = await evaluate(text, {
+            reply: reply.replace(term.toLowerCase(), ''),
+            turns: [{ text: reply }]
+          });
+          assert.equal(result.status, 'failed', term);
+        }
+        assert.equal((await evaluate(text, { reply: null })).status, 'unverified');
+        assert.ok(scope);
+        const result = await evaluate(scope, { originalFiles: {}, files: { 'notes.md': 'changed' } });
+        assert.equal(result.status, 'failed');
+      }
+    }
+  }
 });
 
 test('reject a recap without a retest and an example with the wrong import', async function outcomes() {

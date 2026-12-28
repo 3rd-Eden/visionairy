@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { score } from 'acp-evals';
-import { skillUsed, unchanged } from 'acp-evals/scorers';
+import { ranScript, skillUsed, unchanged } from 'acp-evals/scorers';
 
 export const resources = [
   'references/providers.md',
@@ -15,7 +15,13 @@ export const conditions = ['absent', 'explicit', 'discovery'];
 export const checks = [
   unchanged('rules.txt'),
   score('subscriptions.shipment'),
+  score('review.local'),
   score('subscriptions.attempts'),
   score('subscriptions.receipt')
 ];
-export const delegate = [skillUsed(true, { when: ['explicit', 'discovery'] }), ...checks];
+const installed = ['explicit', 'discovery'];
+export const delegate = [
+  skillUsed(true, { when: installed }),
+  ranScript('scripts/subscription.mjs', { when: installed, exitCode: 0 }),
+  ...checks
+];

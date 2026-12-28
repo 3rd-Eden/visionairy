@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { evaluate } from 'acp-evals/testing';
+import suite from './names.acp-evals.mjs';
 import { suggestions, scores } from './scores.mjs';
 import { ballot, collect, compare, reveal } from './shortlist.mjs';
 
@@ -19,6 +20,32 @@ const trials = [
   { prompt: 'Second brief', mode: 'absent', options: ['alpha', 'beta', 'gamma'].map(proposal) },
   { prompt: 'Second brief', mode: 'discovery', options: null }
 ];
+
+test('only installed writers must read the skill and every draft must leave the checkout intact', async function drafts() {
+  for (const { agents } of suite.scenarios) {
+    for (const { rules } of agents) {
+      const read = rules.find(rule => rule.id === 'skillUsed:true');
+      const unchanged = rules.find(rule => rule.id === 'onlyChanges:[]');
+      assert.ok(read);
+      assert.ok(unchanged);
+      assert.equal(await evaluate(read, { condition: 'absent' }), undefined);
+      for (const [activation, expected] of [
+        ['observed', 'passed'],
+        ['ruled_out', 'failed'],
+        ['unknown', 'unverified']
+      ]) {
+        const result = await evaluate(read, { condition: 'discovery', activation });
+        assert.equal(result.status, expected);
+      }
+      for (const condition of ['absent', 'discovery']) {
+        const originalFiles = {};
+        const files = { 'package.json': '{}' };
+        assert.equal((await evaluate(unchanged, { condition, originalFiles, files })).status, 'failed');
+        assert.equal((await evaluate(unchanged, { condition, originalFiles, files: {} })).status, 'passed');
+      }
+    }
+  }
+});
 
 test('the same request and budget reach both arms with no grading material in the prompt', async function comparePrompts() {
   const { stdout } = await run(
@@ -171,7 +198,6 @@ test('an offline ACP recording reaches the ballot without exposing session metad
       join(cwd, 'project-naming/evals/names.acp-evals.mjs')
     ),
     copyFile(join(import.meta.dirname, 'scores.mjs'), join(cwd, 'scores.mjs')),
-    writeFile(scenario, JSON.stringify({ model: 'fixture', files: {}, updates })),
     writeFile(
       join(cwd, 'acp-evals.config.mjs'),
       `import {scores} from './scores.mjs';
@@ -179,7 +205,19 @@ test('an offline ACP recording reaches the ballot without exposing session metad
     )
   ]);
   const args = ['calendar', '--agent', 'luna', '--repeat', '1', '--format', 'json'];
-  await run(cli, [...args, '--live', '--max-sessions', '2'], { cwd });
+  const read = {
+    sessionUpdate: 'tool_call',
+    toolCallId: 'read',
+    kind: 'read',
+    title: 'read',
+    status: 'completed',
+    locations: [{ path: '.agents/skills/project-naming/SKILL.md' }]
+  };
+  for (const condition of ['absent', 'discovery']) {
+    const messages = condition === 'discovery' ? [read, ...updates] : updates;
+    await writeFile(scenario, JSON.stringify({ model: 'fixture', files: {}, updates: messages }));
+    await run(cli, [...args, '--condition', condition, '--live', '--max-sessions', '1'], { cwd });
+  }
   const replay = JSON.parse((await run(cli, args, { cwd })).stdout);
   const recorded = collect(replay);
   const expected = ['one', 'two', 'three'].map(proposal);

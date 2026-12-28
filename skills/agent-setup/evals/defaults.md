@@ -71,7 +71,7 @@ these runs only.
 ### Find the review skill
 
 We varied the Agent Instructions row and held the rest of the table
-fixed. GPT-6 Luna received the [batch correction and direct question](../../instruction-retro/evals/cases.json)
+fixed. GPT-6 Luna received the [batch correction and direct question](../../instruction-retro/evals/cases.acp-evals.mjs)
 from the first two cases. Each file also retained its original project rule.
 
 | Check after the final revision | Without | With | Removed |

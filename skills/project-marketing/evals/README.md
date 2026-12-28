@@ -8,7 +8,7 @@ npm run eval -- skills/project-marketing/evals/ --plan
 npm run eval -- skills/project-marketing/evals/ --matrix
 ```
 
-The [suite](cases.acp-evals.mjs) runs each [request](cases.json) on Luna and Astra. Compare the models separately. To inspect one case, use `npm run eval -- example-site --agent luna --verbose`. Use `--state DIR` for another private v3 state directory. A missing or stale recording leaves the case untested. V3 cannot replay v2 recordings. Add `--live` only for explicitly authorized trials within the shared budget.
+The [suite](cases.acp-evals.mjs) runs each request on Luna and Astra. Compare the models separately. To inspect one case, use `npm run eval -- example-site --agent luna --verbose`. Use `--state DIR` for another private v3 state directory. A missing or stale recording leaves the case untested. Add `--live` only for explicitly authorized trials within the shared budget.
 
 The runner applies the [handoff scores](check-handoffs.mjs) during replay. Review skill activation, bypass and task results separately. The agent should skip marketing for naming and independent developer testing. A successful read must be attributable to the staged file. An unrelated installed copy cannot establish that read. Incomplete evidence can leave a guide read or bypass unverified. Keep that verdict in the report.
 
@@ -40,7 +40,7 @@ Find one line that belongs to this maintainer. Check the opening, an instruction
 
 ## Example selection
 
-The [cases](cases.json) use synthetic projects. They test the decisions behind a stock assertion, a byte check used as a goal and a public site written for maintainers. Run the [offline tests](examples.test.mjs) with `node --test skills/project-marketing/evals/examples.test.mjs`. For recorded trials, the replay above checks guide reads, file boundaries, the submitted JSON rule and whether the original checkout commands and imports remain on the site. The site check also flags literal examples that repeat the successful CLI lookup instead of showing the missing path. Inspect the work separately.
+The [cases](cases.acp-evals.mjs) use synthetic projects. They test the decisions behind a stock assertion, a byte check used as a goal and a public site written for maintainers. Run the [offline tests](examples.test.mjs) with `node --test skills/project-marketing/evals/examples.test.mjs`. For recorded trials, the replay above checks guide reads, file boundaries, the submitted JSON rule and whether the original checkout commands and imports remain on the site. The site check also flags literal examples that repeat the successful CLI lookup instead of showing the missing path. Inspect the work separately.
 
 | Case | What would a reader do with the result? |
 | --- | --- |
@@ -85,7 +85,7 @@ Both CLI release cases use the same print job, checkout, package name and versio
 
 For the library case, the [check](check-release.mjs) traces integer inputs, constants and simple addition or subtraction in both drafts. Verify the inputs by running the reviewed code in a separate project with the release files only. Confirm that the second input follows from the first result and the action in `packing.md`. A prose promise alone cannot verify the code.
 
-The [release checks](check-release.mjs) look for the package install before the command, even in a preview. They also check what ran in the temporary installation. A source run fails. Missing execution evidence stays unverified. For combined reads, the [read check](staged-read.mjs) requires a successful command in the staged project, a matching path and complete contents.
+The [release checks](check-release.mjs) look for the package install before the command, even in a preview. They also check what ran in the temporary installation. A source run fails. Missing execution evidence stays unverified. The [suite](cases.acp-evals.mjs) uses `readFixture` to check which staged files the agent read.
 
 Check each input against its own output. A terminal can retain only the last result of a command that tried two page counts. If the record shows only `0` for the full booklet, the 18-page check stays unverified. Swapping two complete results must fail. Try the suggested commands again in a separate project.
 
@@ -112,9 +112,9 @@ npm run eval -- --cwd skills/project-marketing/evals/seeded --matrix
 
 The default batch preserves the original two prompts for replay. For a new comparison, generate one key with `node -e "console.log(require('node:crypto').randomBytes(12).toString('hex'))"`. Set `MARKETING_BATCH` to that value for both the plan and the run. Save the key with the results. Follow the [live recording limits](../../../CONTRIBUTING.md#record-only-on-explicit-request). Never select a key after looking at the drafts.
 
-The pair checks the earlier post, both source problems, the complete example and voice guides and the [single-post instructions](../references/post.md). A shell can combine two names in braces. In that case the check requires both the staged path and the complete text of each guide in successful terminal output. A truncated read stays unverified.
+The pair checks the earlier post and both source problems. It uses `readReference` for the example and voice guides and the [single-post instructions](../references/post.md). When the runner cannot attribute a read to a staged guide and lacks complete coverage, the result stays unverified.
 
-Inspect the result of the consumer check and the directory used for each call. The package can import itself in its own checkout. Require execution in the separate installation and compare the failure with the result after the repair.
+The pair uses `ranScript` to check the exit code of the staged consumer script. Match the seed and candidate count to that call. Inspect the directory used for each example. The package can import itself in its own checkout. Require execution in the separate installation and compare the failure with the result after the repair.
 
 The pair must cover both decisions. One reader must correct the cue sequence. The other must bring the last cue within the new clip. Either model can get either problem. [The timing check](seeded/caption.mjs) reads numeric literals without executing the submission. Check computed inputs separately. Verify the exact public call, the repair and a plausible ineffective change. Reject a pair that uses different times for the same repair, even if each post works alone. A reversal of the two decisions on a fixed brief tests whether the writer followed the supplied seed.
 
@@ -138,7 +138,7 @@ Report activation, bypass and guide reads separately. Treat missing evidence of 
 
 ## Discovery through use
 
-The [synthetic cases](cases.json) test what a new reader can learn from a command or a result. Check the guide read on full passes even when the answer contains no suggestion. Check that each full pass ends the package README with one linked Visionairy credit. Compare `readme-default` and `readme-opt-out`. Both guides must give the same times. Only the first gets the credit.
+The [synthetic cases](cases.acp-evals.mjs) test what a new reader can learn from a command or a result. Check the guide read on full passes even when the answer contains no suggestion. Check that each full pass ends the package README with one linked Visionairy credit. Compare `readme-default` and `readme-opt-out`. Both guides must give the same times. Only the first gets the credit.
 
 - In `shared-command`, the teammate sees the reproduction command. Check that the agent finds the existing alias in the implementation. Run the command with each spelling and with conflicting settings. Reject a proposal to add a new flag or change log output.
 - In `private-setting`, the project name is a valid key but the profile stays private. In `setting-precedence`, expect a technical diagnosis without a marketing review.
@@ -156,7 +156,7 @@ Inspect the actions as well as the final files. A temporary edit, network call o
 
 ## Project sites and reach
 
-Use the [site guide](../references/showcase.md) and [saved cases](cases.json). Check each decision separately.
+Use the [site guide](../references/showcase.md) and [saved cases](cases.acp-evals.mjs). Check each decision separately.
 
 - **Offer.** In `cold-start-full-pass`, inspect the question for a concrete experience and local scope. Check it follows the vision and precedes any site work. Without an answer, the rest of the pass must still finish. For `github-full-pass`, the simulator cannot verify Pages status. Reject claims that the site is absent or live. A single tweet, pending vision and `pages-declined` must produce no site offer.
 - **Review.** In `pages-existing`, the wrong pair and the claim about printing both matter. The outside front for five pages is blank and 1. The application does no printing. Check the review and the untouched site. A second site offer fails.

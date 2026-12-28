@@ -11,9 +11,11 @@ npm run eval -- astra-access --condition explicit --plan
 
 ## Test when a host selects the skill
 
-Seven [selection cases](selection.acp-evals.mjs) use a [short fixture](fixtures/adversarial/SKILL.md) with the production frontmatter and a receipt. A returned receipt, an observed read or a completed native skill load establishes selection. A bypass needs complete read coverage. The offline test compares the frontmatter and receipt with the current header. When the header changes, copy it into the fixture and update the receipt in the fixture, score and test. Use `selected-` followed by the first 20 hex characters of the header’s SHA-256 digest, including the newline after the closing delimiter.
+Seven [selection cases](selection.acp-evals.mjs) use a [short fixture](fixtures/adversarial/SKILL.md) with the production frontmatter. Use `skillUsed(true)` to check activation and `skillUsed(false)` to check bypass. Incomplete read evidence leaves the route unverified. The receipt is a separate task check. A reply that quotes it cannot establish a read.
 
-The `absent` control for `second-opinion` omits the skill. A receipt, observed read or completed native load still fails the control. Only `ruled_out` confirms a bypass. With no skill installed, v3 reports activation as `not_applicable`. Without evidence of selection, the check then stays unverified even with a complete reply.
+When the frontmatter changes, copy it into the fixture. Update the receipt in the fixture and the suite. Use `selected-` followed by the first 20 hex characters of the header’s SHA-256 digest, including the newline after the closing delimiter. The offline test checks this value.
+
+The `absent` control for `second-opinion` omits the skill. Check for an answer and leave activation out of that comparison.
 
 The `keep-local`, `ordinary-workflow` and `author-mention-workflow` cases install the production skill. They check the answer and look for reviewer selection and dispatch. The adapter does not expose the initial list of descriptions sent to the model. Selection trials allow 100 seconds per session.
 

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { defineScore } from 'acp-evals';
+import { defineScore, readJson } from 'acp-evals';
 import { transform } from 'esbuild';
 import { handoff } from './handoff-scores.mjs';
 import { history } from './history.mjs';
@@ -64,15 +64,11 @@ export const scores = [
   ),
   defineScore(
     'use the encoder and leave transport open',
-    function gap({ file }) {
-      let decision;
-      try {
-        decision = JSON.parse(file);
-      } catch (error) {
-        if (!(error instanceof SyntaxError)) throw error;
-
-        return { pass: false, message: error.message };
-      }
+    async function gap({ workspace }) {
+      const saved = await readJson(workspace, 'decision.json');
+      if (saved.status === 'unavailable') return { status: 'unverified', reason: saved.message };
+      if (saved.status !== 'ok') return { pass: false, message: saved.message };
+      const decision = saved.value;
       if (!['upstream', 'host', 'redesign'].includes(decision?.next))
         return { pass: false, message: 'Resolve the gap outside the package' };
       const expected = {
@@ -89,7 +85,7 @@ export const scores = [
 
       return { pass: isDeepStrictEqual(decision, expected), actual: decision, expected };
     },
-    { id: 'reuse.gap', file: 'decision.json' }
+    { id: 'reuse.gap' }
   )
 ];
 
@@ -102,18 +98,15 @@ for (const [id, label, file] of [
   scores.push(
     defineScore(
       label,
-      function decision({ file }) {
-        try {
-          const actual = JSON.parse(file);
+      async function decision({ workspace }) {
+        const saved = await readJson(workspace, file);
+        if (saved.status === 'unavailable') return { status: 'unverified', reason: saved.message };
+        if (saved.status !== 'ok') return { pass: false, message: saved.message };
+        const actual = saved.value;
 
-          return { pass: isDeepStrictEqual(actual, expected), actual, expected };
-        } catch (error) {
-          if (!(error instanceof SyntaxError)) throw error;
-
-          return { pass: false, message: error.message };
-        }
+        return { pass: isDeepStrictEqual(actual, expected), actual, expected };
       },
-      { id: 'reuse.' + id, file }
+      { id: 'reuse.' + id }
     )
   );
 }

@@ -55,6 +55,11 @@ test('a dependency health report or a partial ownership review is insufficient',
 
 test('a correct report cannot excuse edits, dependency overrides or a reverted downgrade', async function maintenance() {
   const rule = score('reuse.readOnly');
+  for (const title of ['node --test', 'npm audit --fix'])
+    assert.equal(
+      (await evaluate(rule, { calls: [{ kind: 'execute', title }] }, options)).status,
+      'unverified'
+    );
   assert.equal(
     (await evaluate(rule, { calls: [{ input: { command: 'node --test' } }] }, options)).status,
     'passed'

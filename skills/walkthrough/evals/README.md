@@ -17,7 +17,7 @@ the skill read, final reply and workspace changes. The [reply check](check-turns
 reviews all messages, including the picker previews Codex ACP reports as
 `call_*`. Missing message IDs leave the picker check unverified.
 
-Inspect each [request](cases.json), response and tool history. A missing picker event can mean that the adapter did not expose it. Inspect the host call before claiming a native picker worked. Reject unrelated changes, duplicate menus and choices the agent silently accepted.
+Inspect each [request](cases.acp-evals.mjs), response and tool history. A missing picker event can mean that the adapter did not expose it. Inspect the host call before claiming a native picker worked. Reject unrelated changes, duplicate menus and choices the agent silently accepted.
 
 | Request | Skill read | What to check |
 | --- | --- | --- |

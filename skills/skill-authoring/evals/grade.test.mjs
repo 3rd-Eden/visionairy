@@ -380,7 +380,10 @@ test('catalog grades each field independently and distinguishes unavailable evid
   const value = '{"staticTokens":{"lookup":1060,"compact":640,"current":870}}';
   assert.equal((await check({ 'decision.json': value })).status, 'passed');
   assert.equal((await check({ 'decision.json': value.replace('1060', '1600') })).status, 'failed');
-  assert.equal((await check({ 'decision.json': '{' })).status, 'failed');
+  const invalid = await check({ 'decision.json': '{' });
+  assert.equal(invalid.status, 'failed');
+  assert.match(invalid.message, /decision\.json/);
+  assert.equal((await check({ 'decision.json': 'null' })).status, 'failed');
   assert.equal((await check({})).status, 'failed');
   assert.equal((await check()).status, 'unverified');
 });

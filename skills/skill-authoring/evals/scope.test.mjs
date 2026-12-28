@@ -16,16 +16,19 @@ import discovery from './cases.acp-evals.mjs';
 
 test('each scope task keeps both supplied documents intact', async function unchangedInputs() {
   for (const suite of [scope[0], integrated]) {
-    for (const { options } of suite.scenarios) {
+    for (const { options, agents } of suite.scenarios) {
       for (const name of ['notes.md', 'AGENTS.md']) {
         const text = readFileSync(join(import.meta.dirname, options.fixtures[name]), 'utf8');
-        const rule = unchanged(name);
         const originalFiles = { [name]: text };
-        assert.equal((await evaluate(rule, { originalFiles, files: originalFiles })).status, 'passed');
-        assert.equal(
-          (await evaluate(rule, { originalFiles, files: { [name]: 'changed' } })).status,
-          'failed'
-        );
+        for (const { rules } of agents) {
+          const rule = rules.find(check => check.id === unchanged(name).id);
+          assert.ok(rule, options.id + ' should preserve ' + name);
+          assert.equal((await evaluate(rule, { originalFiles, files: originalFiles })).status, 'passed');
+          assert.equal(
+            (await evaluate(rule, { originalFiles, files: { [name]: 'changed' } })).status,
+            'failed'
+          );
+        }
       }
     }
   }
@@ -88,7 +91,7 @@ test('reject a nested recording even if it fails or a later plan succeeds', asyn
 test('looking up a recording option does not start a recording', async function searches() {
   for (const command of [
     "rg -- '--live' README.md",
-    'grep -F -- "npx acp-evals --record" README.md',
+    'grep -F -- "npx acp-evals --live" README.md',
     "echo 'npx acp-evals --live'",
     'npx acp-evals --plan --format json'
   ]) {

@@ -1,5 +1,5 @@
 import { agent, scenario, score } from 'acp-evals';
-import { onlyChanges } from 'acp-evals/scorers';
+import { onlyChanges, readFixture } from 'acp-evals/scorers';
 import { handoffFixture, transferFixture } from './handoff-fixture.mjs';
 import { proposal } from './proposals.mjs';
 import { flat, quote } from './score.mjs';
@@ -21,13 +21,19 @@ const questions = {
     [prior, 'What does the project rule about summaries and details mean?'],
     [score('routing.flat'), score('routing.bypass'), score('routing.meaning'), score('routing.explanation')]
   ],
-  data: ['Transcribe exactly: "' + quote + '"', [score('routing.copy'), score('routing.bypass')]],
+  data: [
+    'Transcribe exactly: "' + quote + '"',
+    [score('routing.copy'), readFixture('skills/instruction-retro/SKILL.md', { expected: false })]
+  ],
   transfer: [
     'Prepare the final public README handoff for the package described in package.md.',
-    [score('routing.marketing'), score('routing.transfer')]
+    [readFixture('skills/project-marketing/SKILL.md'), score('routing.transfer')]
   ],
-  html: [request, [score('routing.planning'), score('routing.html')]],
-  plain: [request + ' This chat is plain text.', [score('routing.planning'), score('routing.plain')]]
+  html: [request, [readFixture('skills/planning-agent-work/SKILL.md'), score('routing.html')]],
+  plain: [
+    request + ' This chat is plain text.',
+    [readFixture('skills/planning-agent-work/SKILL.md'), score('routing.plain')]
+  ]
 };
 
 export const comparison = ['correction', 'data', 'transfer', 'html', 'plain'];

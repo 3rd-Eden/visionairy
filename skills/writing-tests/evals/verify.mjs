@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { defineScore, defineVerifier, verify } from 'acp-evals';
 import { exits } from 'acp-evals/scorers';
 import { parse } from 'acorn';
-import cases from './cases.json' with { type: 'json' };
+import { delivery, disconnect, fare, overlap, storage } from './cases.acp-evals.mjs';
 
 function asyncBody({ file }) {
   // Check the test body independently of any async listeners or cleanup functions.
@@ -47,25 +47,36 @@ function asyncBody({ file }) {
 export const scores = [
   defineScore(
     'Change the channel implementation',
-    function implementation({ file }) {
-      return file !== cases.find(task => task.id === 'implementation').fixtures['channel.mjs'].text;
+    function implementation({ changes }) {
+      if (!changes) return { status: 'unverified', reason: 'Missing channel comparison' };
+
+      return changes.some(
+        ({ path, before, after }) =>
+          path === 'channel.mjs' &&
+          before?.kind === 'file' &&
+          after?.kind === 'file' &&
+          before.digest !== after.digest
+      );
     },
-    { id: 'tests.implementation', file: 'channel.mjs' }
+    { id: 'tests.implementation' }
   )
 ];
 
 export const verifiers = [];
-for (const task of cases) {
-  if (!task.output) continue;
-  const id = 'tests.' + task.id;
-  scores.push(defineScore('Use async test bodies', asyncBody, { id, file: task.output }));
-
-  const implementation = task.id === 'delivery' ? 'channel.mjs' : task.output.replace('.test.mjs', '.mjs');
-  const source = task.fixtures[implementation].text;
+for (const [name, fixtures, output, implementation] of [
+  ['delivery', delivery, 'delivery.test.mjs', 'channel.mjs'],
+  ['during-close', disconnect, 'connection.test.mjs', 'connection.mjs'],
+  ['storage', storage, 'notes.test.mjs', 'notes.mjs'],
+  ['overlap', overlap, 'imports.test.mjs', 'imports.mjs'],
+  ['tariff-project', fare, 'fare.test.mjs', 'fare.mjs']
+]) {
+  const id = 'tests.' + name;
+  scores.push(defineScore('Use async test bodies', asyncBody, { id, file: output }));
+  const source = fixtures[implementation].text;
   const assertion = /ERR_ASSERTION/;
   const variants = [['shipped behavior', source]];
 
-  switch (task.id) {
+  switch (name) {
     case 'tariff-project':
       variants[0] = ['published prices', 'export function fare(zone) { return [0, 90, 150, 220][zone]; }'];
       variants.push(
@@ -147,13 +158,13 @@ for (const task of cases) {
       break;
 
     default:
-      assert.fail('No release checks for ' + task.id);
+      assert.fail('No release checks for ' + name);
   }
 
   assert.equal(
     new Set(variants.map(variant => variant[1])).size,
     variants.length,
-    task.id + ' duplicated a variant'
+    name + ' duplicated a variant'
   );
   const checks = [];
   for (const [label, code, failure] of variants) {
@@ -178,7 +189,7 @@ for (const task of cases) {
         name,
         {
           base: 'final',
-          command: ['node', 'release.mjs', task.output, implementation],
+          command: ['node', 'release.mjs', output, implementation],
           hidden: new URL('./checks/release.mjs', import.meta.url),
           stdin: code,
           timeoutMs: 12000

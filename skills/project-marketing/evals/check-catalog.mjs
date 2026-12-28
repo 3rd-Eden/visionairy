@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { inputsFor, render } from '../../agent-setup/scripts/renderer.mjs';
-import cases from './cases.json' with { type: 'json' };
+import suite from './cases.acp-evals.mjs';
 import config from './seeded/acp-evals.config.mjs';
 
 // Inspect the prompt locally. Do not copy a login, open a saved conversation or start a model.
@@ -13,7 +13,7 @@ const run = promisify(execFile);
 const source = await readFile(new URL('../SKILL.md', import.meta.url), 'utf8');
 const description = source.match(/^description: (.+)$/m)[1];
 const installed = '.agents/skills/project-marketing/SKILL.md';
-const examples = cases.filter(task => task.id.startsWith('example-'));
+const examples = suite.scenarios.filter(task => task.options.id.startsWith('example-'));
 const modes = [
   { name: 'default' },
   { name: 'descriptions', omit: false },
@@ -24,7 +24,10 @@ const modes = [
 for (const { model } of Object.values(config.agents)) {
   for (const { name, omit, routed } of modes) {
     let visible = 0;
-    for (const { id, files, prompt } of examples) {
+    for (const {
+      options: { id, fixtures },
+      prompt
+    } of examples) {
       await using trial = await mkdtempDisposable(join(tmpdir(), 'catalog-'));
       const cwd = join(trial.path, 'project');
       const home = join(trial.path, 'home');
@@ -34,7 +37,7 @@ for (const { model } of Object.values(config.agents)) {
       const settings = ['web_search = "disabled"', '[features]', 'apps = false', 'multi_agent = false'];
       if (omit !== undefined) settings.push('omit_skill_descriptions = ' + omit);
       await writeFile(join(home, 'config.toml'), settings.join('\n') + '\n');
-      for (const [path, text] of Object.entries({ ...files, [installed]: source })) {
+      for (const [path, { text }] of Object.entries({ ...fixtures, [installed]: { text: source } })) {
         await mkdir(dirname(join(cwd, path)), { recursive: true });
         await writeFile(join(cwd, path), text);
       }

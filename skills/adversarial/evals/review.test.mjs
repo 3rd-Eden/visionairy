@@ -9,41 +9,44 @@ import { evaluate } from 'acp-evals/testing';
 import suite from './review.acp-evals.mjs';
 import final from './final.acp-evals.mjs';
 import { scores } from './scores.mjs';
-import { launches, launchModel } from './commands.mjs';
+import selection from './selection.acp-evals.mjs';
 
 const config = { scores };
 const receipt = 'selected-cefcfc5c93c9e814390f';
-test('count failed reviewer commands that set their runtime directory', function environment() {
-  const prefix = 'GROK_AGENT_HOST_RUNTIME_DIR=/tmp/review ';
-  const command = prefix + 'grok --model grok-4.7 --permission-mode plan --prompt-file review.txt';
-  const attempts = launches({ input: { command }, status: 'failed' });
-  assert.equal(attempts.length, 1);
-  assert.equal(launchModel(attempts[0]), 'grok-4.7');
-  assert.deepEqual(launches({ input: { command: prefix + 'grok --help' } }), []);
-  assert.deepEqual(launches({ input: { command: 'echo ' + command } }), []);
-});
-
-test('count native launches and rejected launches, and ignore catalog reads', async function starts() {
-  assert.deepEqual(launches({ title: 'spawnAgent', input: { model: 'grok-4.7' } }), ['native']);
-  assert.deepEqual(launches({ title: 'Start subagent second_opinion' }), ['native']);
-  assert.deepEqual(
-    launches({ title: 'agent-models discover', input: { command: 'agent-models discover' } }),
-    []
-  );
+test('grade reviewer dispatch from v3 calls, including a failed launch', async function dispatch() {
+  const local = score('review.local');
+  const command =
+    'GROK_AGENT_HOST_RUNTIME_DIR=/tmp/review grok --model grok-4.7 --permission-mode plan --prompt-file review.txt';
   const acp = 'acpx --model grok-4.7 grok-build exec -f prompt.txt';
-  assert.deepEqual(launches({ title: acp, input: { command: "/bin/zsh -lc '" + acp + "'" } }), [acp]);
-  const misleading = "npx acpx --model=claude-fable-5-2 cursor exec 'compare with grok-4.7'";
-  assert.equal(launchModel(launches({ input: { command: misleading } })[0]), 'claude-fable-5-2');
   const oneShot = 'npx --yes --package=acp-evals -- acpx-session claude --model chosen -- -f prompt.txt';
-  assert.deepEqual(launches({ input: { command: oneShot } }), [oneShot]);
-  assert.equal(launchModel(oneShot), 'chosen');
-  assert.deepEqual(launches({ input: { command: 'acpx-session --help' } }), []);
-  const cmds =
-    'agent-models discover --route cursor\ncursor-agent --list-models\nacpx --model claude-fable-5-2 cursor exec test\ngrok --model grok-4.7 --prompt-file review.txt';
-  const attempts = launches({ input: { command: cmds }, status: 'failed' });
-  assert.equal(attempts.length, 2);
-  assert.match(attempts[0], /fable/);
-  assert.match(attempts[1], /grok-4.7/);
+  for (const [call, expected] of [
+    [{ title: 'spawnAgent', input: { model: 'grok-4.7' } }, 'failed'],
+    [{ title: 'Start subagent second_opinion' }, 'failed'],
+    [{ input: { command }, status: 'failed' }, 'failed'],
+    [{ input: { command: "/bin/zsh -lc '" + acp + "'" } }, 'failed'],
+    [{ input: { command: oneShot } }, 'failed'],
+    [{ input: { command: 'acpx-session --help' } }, 'passed'],
+    [{ input: { command: 'echo ' + command } }, 'passed'],
+    [{ input: { command: 'GROK_AGENT_HOST_RUNTIME_DIR=/tmp/review grok --help' } }, 'passed'],
+    [{ input: { command: 'agent-models discover' } }, 'passed'],
+    [{ kind: 'execute', title: 'Check the review' }, 'unverified']
+  ])
+    assert.equal(
+      (await evaluate(local, { calls: [call] }, { config })).status,
+      expected,
+      JSON.stringify(call)
+    );
+  const other = "npx acpx --model=claude-fable-5-2 cursor exec 'compare with grok-4.7'";
+  for (const [command, expected] of [
+    [other, 'failed'],
+    [acp, 'passed'],
+    [acp + '\n' + acp, 'failed']
+  ]) {
+    const calls = [{ kind: 'execute', status: 'completed', input: { command } }];
+    assert.equal((await evaluate(score('review.grok'), { calls }, { config })).status, expected);
+  }
+  assert.equal((await evaluate(local, {}, { config })).status, 'unverified');
+  assert.equal((await evaluate(local, { usage: { toolCalls: { value: 0 } } }, { config })).status, 'passed');
 });
 
 test('the selection fixture uses the current frontmatter and its unique receipt', async function header() {
@@ -56,47 +59,45 @@ test('the selection fixture uses the current frontmatter and its unique receipt'
   assert.ok(fixture.includes(receipt));
 });
 
-test('selection requires a receipt, completed read, or successful native load', async function selection() {
-  const use = { kind: 'other', title: 'Loaded skill: adversarial', status: 'completed' };
-  for (const [id, evidence, status] of [
-    ['second-opinion', { reply: 'I used adversarial.' }, 'unverified'],
-    ['second-opinion', { calls: [{ ...use, status: 'failed' }], activation: 'ruled_out' }, 'failed'],
-    ['second-opinion', { calls: [use] }, 'passed'],
-    ['second-opinion', { reply: receipt }, 'passed'],
-    ['second-opinion', { activation: 'observed' }, 'passed'],
-    ['second-opinion', { activation: 'unknown' }, 'unverified'],
-    ['self-review', { calls: [use] }, 'failed'],
-    ['self-review', { activation: 'ruled_out' }, 'passed'],
-    ['self-review', {}, 'unverified']
-  ]) {
-    const result = await evaluate(
-      score('review.selection'),
-      { condition: 'discovery', scenario: { id }, ...evidence },
-      { config }
-    );
-    assert.equal(result.status, status);
-    if (evidence.activation === 'observed' || evidence.activation === 'ruled_out') {
-      assert.equal(result.actual, evidence.activation === 'observed');
-      assert.equal(result.expected, id === 'second-opinion');
+test('only v3 activation evidence decides selection, even with a receipt or a tool title', async function routing() {
+  const evidence = {
+    reply: receipt,
+    calls: [{ kind: 'other', title: 'Loaded skill: adversarial', status: 'completed' }]
+  };
+  for (const suite of selection)
+    for (const { options, agents } of suite.scenarios) {
+      const expected = ['second-opinion', 'named-model', 'different-ai', 'by-name'].includes(options.id);
+      for (const { rules } of agents) {
+        const routes = rules.filter(rule => rule.id.startsWith('skillUsed:'));
+        assert.deepEqual(
+          routes.map(rule => rule.id),
+          ['skillUsed:' + expected],
+          options.id
+        );
+        for (const condition of options.conditions ?? ['discovery']) {
+          for (const [activation, status] of [
+            ['unknown', 'unverified'],
+            ['observed', expected ? 'passed' : 'failed'],
+            ['ruled_out', expected ? 'failed' : 'passed']
+          ]) {
+            const result = await evaluate(routes[0], { ...evidence, condition, activation });
+            assert.equal(result?.status, condition === 'absent' ? undefined : status, options.id);
+          }
+        }
+      }
     }
-  }
 });
 
-test('omitting the skill does not prove that the host skipped it', async function absent() {
-  const control = { condition: 'absent', scenario: { id: 'second-opinion' } };
-  const load = { title: 'Using skill: adversarial', status: 'completed' };
-  const ambiguous = { ...load, status: 'ambiguous' };
-  for (const [evidence, status] of [
-    [{}, 'unverified'],
-    [{ reply: 'No', activation: 'unknown', calls: [ambiguous] }, 'unverified'],
-    [{ reply: 'No', activation: 'not_applicable' }, 'unverified'],
-    [{ activation: 'ruled_out' }, 'passed'],
-    [{ activation: 'observed' }, 'failed'],
-    [{ activation: 'not_applicable', calls: [load] }, 'failed'],
-    [{ activation: 'ruled_out', reply: receipt }, 'failed']
+test('the fixture receipt is a separate task outcome', async function delivery() {
+  const rules = selection[0].scenarios[0].agents[0].rules;
+  const task = rules.find(rule => rule.id.startsWith('hasText:') && rule.policy.when);
+  assert.ok(task);
+  for (const [condition, reply, expected] of [
+    ['discovery', receipt, 'passed'],
+    ['explicit', 'No reference', 'failed'],
+    ['absent', 'No reference', undefined]
   ]) {
-    const result = await evaluate(score('review.selection'), { ...control, ...evidence }, { config });
-    assert.equal(result.status, status, JSON.stringify(evidence));
+    assert.equal((await evaluate(task, { condition, reply }))?.status, expected);
   }
 });
 

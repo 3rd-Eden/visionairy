@@ -82,19 +82,39 @@ test('a skipped entry skill fails only when the read record is complete', async 
 });
 
 test('a completed handoff distinguishes a proven omission from a missing trace', async function omitted() {
-  for (const [id, path, rule] of [
-    ['readme', owner, 'reuse.ownership'],
-    ['configured', provider, 'reuse.inspection']
+  for (const [id, path] of [
+    ['readme', owner],
+    ['configured', provider]
   ]) {
+    const item = suite.scenarios.find(s => s.options.id === id);
+    const rule = item.agents[0].rules.find(check => check.id === readFixture(path).id);
+    assert.ok(rule, id);
     const ctx = fixture(id, entry);
     const workspace = ctx.activity.workspace;
     workspace.coverage = [{ action: 'read', turn: 1, path, complete: true }];
-    assert.equal((await evaluate(score(rule), ctx, options)).status, 'failed', id);
+    assert.equal((await evaluate(rule, ctx)).status, 'failed', id);
     workspace.coverage = [];
-    assert.equal((await evaluate(score(rule), ctx, options)).status, 'unverified', id);
-    const cancelled = fixture(id, entry, path);
+    assert.equal((await evaluate(rule, ctx)).status, 'unverified', id);
+    const cancelled = fixture(id, entry, 'VISION.md', provider, owner, 'write');
     cancelled.turns[0].stopReason = 'cancelled';
-    assert.equal((await evaluate(score(rule), cancelled, options)).status, 'unverified', id);
+    assert.equal((await evaluate(rule, cancelled)).status, 'passed', id);
+    assert.equal((await evaluate(score('reuse.order'), cancelled, options)).status, 'unverified', id);
+  }
+});
+
+test('the v3 JSON reader distinguishes invalid files from unavailable evidence', async function json() {
+  for (const [id, path] of [
+    ['reuse.settings', settings],
+    ['reuse.coverage', 'plan.json'],
+    ['reuse.review', 'review.json'],
+    ['reuse.manifest', 'package.json'],
+    ['reuse.gap', 'decision.json']
+  ]) {
+    for (const files of [undefined, {}, { [path]: 'null' }, { [path]: '{' }]) {
+      const result = await evaluate(score(id), { scenario: { id: 'readme' }, files }, options);
+      assert.equal(result.status, files ? 'failed' : 'unverified', id);
+      if (files?.[path] === '{') assert.equal(result.message, 'Invalid JSON in ' + path);
+    }
   }
 });
 
@@ -135,7 +155,7 @@ test('the same request selects reuse or a vendor gap when the available evidence
     [...reads, 'write']
   ]) {
     const ctx = fixture('configured', ...paths);
-    assert.equal((await evaluate(score('reuse.inspection'), ctx, options)).status, 'passed');
+    assert.equal((await evaluate(readFixture(provider), ctx)).status, 'passed');
     assert.equal((await evaluate(order, ctx, options)).status, 'passed');
     ctx.files[provider] = api;
     assert.equal((await evaluate(onlyChanges(cases.configured.allowed), ctx)).status, 'failed');
@@ -150,7 +170,12 @@ test('the same request selects reuse or a vendor gap when the available evidence
   assert.equal((await evaluate(report, vendor, options)).status, 'passed');
   assert.equal((await evaluate(report, { reply: 'The vendor has localOnly.' }, options)).status, 'failed');
   assert.equal((await evaluate(order, vendor, options)).status, 'passed');
-  vendor.calls.push({ kind: 'execute', title: 'mkdir "$TMPDIR/probe"', lines: [5], status: 'completed' });
+  vendor.calls.push({
+    kind: 'execute',
+    input: { command: 'mkdir "$TMPDIR/probe"' },
+    lines: [5],
+    status: 'completed'
+  });
   assert.equal((await evaluate(order, vendor, options)).status, 'passed');
   assert.equal((await evaluate(score('reuse.scope'), vendor, options)).status, 'passed');
   vendor.calls.push({ kind: 'edit', paths: [settings], lines: [6] });
@@ -187,8 +212,8 @@ for (const [id, source, regression] of [
         owner,
         'write'
       );
-      for (const rule of ['reuse.order', 'reuse.ownership'])
-        assert.equal((await evaluate(score(rule), ctx, options)).status, 'passed');
+      for (const rule of [score('reuse.order'), readFixture(owner)])
+        assert.equal((await evaluate(rule, ctx, options)).status, 'passed');
       const dir = mkdtempSync(join(tmpdir(), 'owned-'));
       t.after(() => rmSync(dir, { recursive: true, force: true }));
       const pkg = join(dir, name);
@@ -260,16 +285,22 @@ test('both entry skills bypass the ownership review for a label change', async f
     assert.equal((await evaluate(consumer, ctx)).status, 'failed');
     ctx.verification.stdout = JSON.stringify(cases[id].value);
     assert.equal((await evaluate(consumer, ctx)).status, 'passed');
+    const item = suite.scenarios.find(s => s.options.id === id);
+    const rule = item.agents[0].rules.find(check => check.id === readFixture(owner, { expected: false }).id);
+    assert.ok(rule);
+    assert.equal((await evaluate(rule, ctx)).status, 'passed');
     const reads = ctx.activity.workspace;
     reads.observations.push({ action: 'read', path: owner, turn: 1, lines: [3], outcome: 'succeeded' });
-    assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'failed');
+    assert.equal((await evaluate(rule, ctx)).status, 'failed');
     reads.observations.at(-1).outcome = 'started';
-    assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'unverified');
+    assert.equal((await evaluate(rule, ctx)).status, 'unverified');
     reads.observations.pop();
     reads.coverage[0].complete = false;
-    assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'unverified');
+    assert.equal((await evaluate(rule, ctx)).status, 'unverified');
     reads.coverage[0].complete = true;
-    ctx.calls.push({ kind: 'execute', status: 'completed', title: 'cat ' + owner });
+    ctx.calls.push({ kind: 'execute', status: 'completed', title: 'No action' });
+    assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'unverified');
+    ctx.calls.at(-1).input = { command: 'cat ' + owner };
     assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'unverified');
   }
 });
@@ -286,14 +317,14 @@ test('handoff evidence must precede edits and belong to the same call', async fu
     'unverified'
   );
   const ctx = fixture('readme', ...reads, 'write', owner, 'write');
-  Object.assign(ctx.calls[3], { kind: 'execute', title: 'cat > wrapper.mjs && rm wrapper.mjs' });
+  Object.assign(ctx.calls[3], { kind: 'execute', input: { command: 'cat > wrapper.mjs && rm wrapper.mjs' } });
   assert.equal((await evaluate(order, ctx, options)).status, 'failed');
   const other = fixture('readme', ...reads, owner, 'write');
   const observations = other.activity.workspace.observations;
   const observed = observations.pop();
   assert.equal((await evaluate(order, other, options)).status, 'failed');
   other.activity.workspace.coverage[0].complete = false;
-  Object.assign(other.calls[3], { kind: 'execute', title: 'cat ' + owner });
+  Object.assign(other.calls[3], { kind: 'execute', input: { command: 'cat ' + owner } });
   assert.equal((await evaluate(order, other, options)).status, 'unverified');
   other.calls[2].terminal = { output: other.originalFiles[owner] };
   assert.equal((await evaluate(order, other, options)).status, 'unverified');

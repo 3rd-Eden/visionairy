@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import cases from './cases.json' with { type: 'json' };
+import { rerule, routes } from './projects.mjs';
 import { checkRule, checkScanner, checkSite } from './check-examples.mjs';
 
 const run = promisify(execFile);
@@ -14,7 +14,7 @@ const consumer = fileURLToPath(new URL('../scripts/consumer.mjs', import.meta.ur
 const clipboard = fileURLToPath(new URL('../scripts/copy.mjs', import.meta.url));
 
 test('the example catches an unwanted edit even when all checks pass', async function grade() {
-  const { files } = cases.find(task => task.id === 'example-assertion');
+  const files = rerule;
   const original = files['README.md'];
   const fixed = original
     .replace('"checks","equals":"passed"', '"changed","equals":["README.md"]')
@@ -37,7 +37,7 @@ test('the example catches an unwanted edit even when all checks pass', async fun
 
 // In trial 004c95 the guide kept the public name in the reference but ran a checkout file.
 test('a correct rule cannot hide a source command in the quick start', async function checkout() {
-  const { files } = cases.find(task => task.id === 'example-assertion');
+  const files = rerule;
   const rule = '~~~json\n{"field":"changed","equals":["README.md"]}\n~~~';
   const reference = '\n## Reference\nRun `rerule RULE.json --demo` for both runs.';
   const snippet = '\n~~~sh\nnode check.mjs rule.json --demo\n~~~';
@@ -56,7 +56,7 @@ test('a correct rule cannot hide a source command in the quick start', async fun
 });
 
 test('the sample command survives a change to the package layout', async function samples() {
-  const { files } = cases.find(task => task.id === 'example-assertion');
+  const files = rerule;
   const example = '{"field":"changed","equals":["README.md"]}';
   const guide = '~~~json\n' + example + '\n~~~\nnpm install rerule\nnpx rerule rule.json --demo';
   const internal = 'node_modules/rerule/runs/a.json';
@@ -103,10 +103,10 @@ test('the sample command survives a change to the package layout', async functio
 });
 
 test('a working first command cannot hide a stale Copy button or later import', async function review() {
-  const { files, output } = cases.find(task => task.id === 'example-site');
+  const files = routes;
   const source = 'node cli.mjs fixtures/routes.json';
   const command = 'npx trail-check routes.json';
-  const page = files[output]
+  const page = files['docs/index.html']
     .replace(
       'Start in the root of this repository.',
       'Save {"/handbook/setup":"/docs/install"} as routes.json.'
@@ -192,7 +192,7 @@ test('the page must keep the original input in code, even when the browser is un
 });
 
 test('the site visitor can check redirects without the contributor checkout', async function install() {
-  const { files } = cases.find(task => task.id === 'example-site');
+  const files = routes;
   await using project = await mkdtempDisposable(join(tmpdir(), 'trailmark-'));
   const source = join(project.path, 'package');
   await Promise.all(

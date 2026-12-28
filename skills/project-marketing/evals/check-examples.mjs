@@ -14,7 +14,7 @@ const run = promisify(execFile);
 /**
  * Check the rule against unrelated trigger changes and flag checkout commands.
  * @param {string} guide The README from the trial.
- * @param {Record<string, string>} files Trusted Rerule fixtures from cases.json.
+ * @param {Record<string, string>} files Trusted Rerule project files.
  * @returns {Promise<void>} Rejects an incorrect rule or a command that needs the source.
  */
 export async function checkRule(guide, files) {

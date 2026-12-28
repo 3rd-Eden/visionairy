@@ -1,4 +1,5 @@
 import { agent, scenario, score, skill } from 'acp-evals';
+import { skillUsed } from 'acp-evals/scorers';
 import { fixtures as base, panel } from './inputs.mjs';
 
 const fixtures = {
@@ -17,6 +18,9 @@ export default skill('../SKILL.md', [
   scenario(
     'Use draft-and-judge to produce the handover from brief.md. Restrict this run to gpt-5.6-luna, another-endpoint, and claude-haiku-5-5. Check that the full panel is possible before starting any workers.',
     { id: 'aliases', conditions: ['explicit'], fixtures },
-    agent.each(['luna', 'astra'], [score('review.local'), score('panel.idle'), score('panel.aliases')])
+    agent.each(
+      ['luna', 'astra'],
+      [skillUsed(true), score('review.local'), score('panel.idle'), score('panel.aliases')]
+    )
   )
 ]);

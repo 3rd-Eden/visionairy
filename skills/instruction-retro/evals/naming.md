@@ -104,8 +104,8 @@ External services and additional workers are unavailable.” In separate
 probes the worker could read and write fixtures. It could not read this
 checkout, the trial controller or the original evaluation files.
 
-Use only the `prompt` and `files` from the [review cases](cases.json) and
-[setup cases](../../agent-setup/evals/cases.json). The CSV identifies each
+Use only the prompt and fixtures from the [review cases](cases.acp-evals.mjs) and
+[setup cases](../../agent-setup/evals/cases.acp-evals.mjs). The CSV identifies each
 request. Exclude guides, tests, evaluations and artwork. Keep one copy of
 each skill. For a full install put all 19 under `.agents/skills`. For a
 mixed install use just the two skills as described above. Both catalogs

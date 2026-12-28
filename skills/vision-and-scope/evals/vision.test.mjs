@@ -113,8 +113,12 @@ test('check the final question and the registry output independently', async fun
       id
     );
   }
-  assert.equal(
-    (await evaluate(score('vision.registries'), { files: { 'registries.json': '[' } }, { config })).status,
-    'failed'
-  );
+  for (const files of [
+    {},
+    { 'registries.json': '[' },
+    { 'registries.json': 'null' },
+    { 'registries.json/child': '' }
+  ]) {
+    assert.equal((await evaluate(score('vision.registries'), { files }, { config })).status, 'failed');
+  }
 });

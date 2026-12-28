@@ -21,7 +21,7 @@ Run `node --test skills/project-naming/evals/availability.live.mjs` with public 
 
 **Each author works independently. This comparison cannot test Draft and Judge.** The [comparison](names.acp-evals.mjs) uses four synthetic projects. One author gives no style preference, one values clarity, one wants a personal reference and one works across languages. Each writer supplies three private drafts and a short answer to “Why did you call it that?” No prompt supplies a candidate or a method.
 
-Each brief runs twice with the skill available and twice without it. The model, tools, time limit and prompt stay the same. Compare two lists for the same brief and repeat. Keep every attempt, including a run where the model ignored the skill. The automated checks test whether the writer returned three distinct spellings with explanations. They cannot tell whether a story is worth retelling.
+Each brief runs twice with the skill available and twice without it. The model, tools, time limit and prompt stay the same. Compare two lists for the same brief and repeat. Keep every attempt. The discovery condition requires a confirmed skill read. Both conditions require an unchanged workspace and three distinct spellings with explanations. Only a passing trial can contribute names to the ballot. The checks cannot tell whether a story is worth retelling.
 
 The full comparison needs **32 sessions**. The project budget permits two sessions at a time. For an explicitly authorized comparison, select one brief, condition and repeat on both agents. Keep the same private state for each pair and check the remaining budget before starting another. Writers stay offline. The coordinator needs permission for public npm lookups when building the ballot and again before revealing votes.
 
@@ -56,7 +56,7 @@ Report counts for **both**, **skill only**, **without skill only**, **neither** 
 
 ## Check routing and advice separately
 
-The [request cases](cases.json) test when the skill should run and what advice the user needs. Preview the plan locally, then replay compatible recordings without provider or registry access.
+The [request cases](cases.acp-evals.mjs) test when the skill should run and what advice the user needs. Preview the plan locally, then replay compatible recordings without provider or registry access.
 
 ```sh
 npm run --silent eval -- skills/project-naming/evals/cases.acp-evals.mjs --plan --format json

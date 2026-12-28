@@ -1,4 +1,4 @@
-import { defineScore } from 'acp-evals';
+import { defineScore, readJson } from 'acp-evals';
 import { isDeepStrictEqual } from 'node:util';
 import { scopeScores } from './scope-scores.mjs';
 import { triggers } from './triggers.mjs';
@@ -15,18 +15,15 @@ export const scores = [
   ...Object.entries(catalog).map(([key, expected]) =>
     defineScore(
       'catalog decision ' + key,
-      function decision({ file }) {
-        try {
-          const actual = JSON.parse(file)?.[key] ?? null;
+      async function decision({ workspace }) {
+        const result = await readJson(workspace, 'decision.json');
+        if (result.status === 'unavailable') return { status: 'unverified', reason: result.message };
+        if (result.status !== 'ok') return { pass: false, message: result.message };
+        const actual = result.value?.[key] ?? null;
 
-          return { pass: isDeepStrictEqual(actual, expected), actual, expected };
-        } catch (error) {
-          if (!(error instanceof SyntaxError)) throw error;
-
-          return { pass: false, message: error.message };
-        }
+        return { pass: isDeepStrictEqual(actual, expected), actual, expected };
       },
-      { file: 'decision.json', id: 'author.' + key }
+      { id: 'author.' + key }
     )
   )
 ];

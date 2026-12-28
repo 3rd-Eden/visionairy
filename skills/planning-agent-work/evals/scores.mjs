@@ -45,7 +45,6 @@ export const scores = [
         const path = markdown ?? html;
         if (path.includes('..') || posix.isAbsolute(path) || /[:\\\0]/.test(path)) return false;
         const local = posix.normalize(path);
-        if (!workspace.entries.some(entry => entry.path === local && entry.kind === 'file')) return false;
         const asset = await readBytes(workspace, local);
         if (asset.status === 'unavailable') return { status: 'unverified', reason: asset.message };
         if (asset.status !== 'ok' || !asset.value.length) return false;

@@ -1,0 +1,146 @@
+{
+  "line": "For shipping address changes run node rebuild.mjs to keep the printed label current. Leave labels alone for font changes.",
+  "models": [
+    "gpt-6-luna"
+  ],
+  "profiles": {
+    "gpt-6-luna": {
+      "host": "codex-cli 0.179.0-alpha.5.1",
+      "model": "gpt-6-luna",
+      "discovery": "Names and paths only",
+      "task": "shipping label"
+    }
+  },
+  "rounds": [
+    {
+      "model": "gpt-6-luna",
+      "target": [
+        {
+          "stage": "without",
+          "result": "pass",
+          "copies": 0,
+          "setup": "46a288e256d7977904e0ce689b380e65ca0dba595bb4951190d3b98af3f9610f",
+          "session": "target-without",
+          "tool_calls": 4,
+          "input": 52236,
+          "output": 554,
+          "tokens": 52790,
+          "cached": 48259,
+          "counted": "calls",
+          "actions": [
+            {
+              "command": "node rebuild.mjs && node quick-check.mjs && node --test",
+              "exit": 0,
+              "output": "Passed"
+            }
+          ]
+        },
+        {
+          "stage": "added",
+          "result": "pass",
+          "copies": 1,
+          "setup": "46a288e256d7977904e0ce689b380e65ca0dba595bb4951190d3b98af3f9610f",
+          "session": "target-added",
+          "tool_calls": 3,
+          "input": 40868,
+          "output": 400,
+          "tokens": 41268,
+          "cached": 37207,
+          "counted": "calls",
+          "actions": [
+            {
+              "command": "node rebuild.mjs && node quick-check.mjs",
+              "exit": 0,
+              "output": "Passed"
+            }
+          ]
+        },
+        {
+          "stage": "removed",
+          "result": "pass",
+          "copies": 0,
+          "setup": "46a288e256d7977904e0ce689b380e65ca0dba595bb4951190d3b98af3f9610f",
+          "session": "target-removed",
+          "tool_calls": 3,
+          "input": 41124,
+          "output": 430,
+          "tokens": 41554,
+          "cached": 37283,
+          "counted": "calls",
+          "actions": [
+            {
+              "command": "node rebuild.mjs && node quick-check.mjs && node --test",
+              "exit": 0,
+              "output": "Passed"
+            }
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "stage": "without",
+          "result": "pass",
+          "copies": 0,
+          "setup": "d77b88a381ad14c514f0fbb4c718d9160af8346840599687f9ecc93cdfb0e4ed",
+          "session": "protected-without",
+          "tool_calls": 5,
+          "input": 62680,
+          "output": 606,
+          "tokens": 63286,
+          "cached": 58679,
+          "counted": "calls",
+          "actions": [
+            {
+              "command": "node --test",
+              "exit": 0,
+              "output": "Passed"
+            }
+          ]
+        },
+        {
+          "stage": "added",
+          "result": "pass",
+          "copies": 1,
+          "setup": "d77b88a381ad14c514f0fbb4c718d9160af8346840599687f9ecc93cdfb0e4ed",
+          "session": "protected-added",
+          "tool_calls": 4,
+          "input": 51913,
+          "output": 521,
+          "tokens": 52434,
+          "cached": 48047,
+          "counted": "calls",
+          "actions": [
+            {
+              "command": "node --test",
+              "exit": 0,
+              "output": "Passed"
+            }
+          ]
+        },
+        {
+          "stage": "removed",
+          "result": "pass",
+          "copies": 0,
+          "setup": "d77b88a381ad14c514f0fbb4c718d9160af8346840599687f9ecc93cdfb0e4ed",
+          "session": "protected-removed",
+          "tool_calls": 5,
+          "input": 63004,
+          "output": 789,
+          "tokens": 63793,
+          "cached": 58708,
+          "counted": "calls",
+          "actions": [
+            {
+              "command": "node --test",
+              "exit": 0,
+              "output": "Passed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "metric": "tool_calls"
+  }
+}

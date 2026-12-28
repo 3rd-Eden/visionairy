@@ -4,7 +4,7 @@ import suite from './marketing.acp-evals.mjs';
 
 // Activation and reference coverage are separate observations. Source facts
 // such as the release manifest are required task evidence.
-const processOnly = /^(?:skillUsed:|readReference:|marketing\.example-(?:post-guide|read-))/;
+const processOnly = /^(?:skillUsed:|readReference:)/;
 
 /** Summarize the fixed set of repeats. A reviewer can reject a false positive, never award a pass. */
 export function results({ trials }, rejected = {}) {
@@ -44,7 +44,8 @@ export function results({ trials }, rejected = {}) {
         cases: {}
       });
       const id = options.id;
-      const positive = writer.rules.some(r => r.id === 'skillUsed:true');
+      const route = writer.rules.find(r => r.id.startsWith('skillUsed:'));
+      if (!route) throw new Error('Missing activation or bypass requirement for ' + id);
       const required = writer.rules.flatMap(r => (processOnly.test(r.id) ? [] : [r.id]));
       row.cases[id] = 0;
       for (let repeat = 1; repeat <= options.repeats; repeat++) {
@@ -62,15 +63,16 @@ export function results({ trials }, rejected = {}) {
         const failed = required.filter(name => !t?.scores.some(r => r.id === name && r.status === 'passed'));
         const reason = t && rejected[t.id];
         const accepted = current && !reason && !failed.length;
+        const selection = current && t.scores.find(r => r.id === route.id)?.status;
         row.planned++;
         if (current && t.status === 'passed') row.strict++;
-        if (positive) {
+        if (route.id === 'skillUsed:true') {
           row.activeCases++;
-          if (current && t.activation === 'observed') row.activation++;
+          if (selection === 'passed') row.activation++;
         } else {
           row.controls++;
-          if (current && t.activation === 'ruled_out') row.bypass++;
-          else if (!current || t.activation !== 'observed') row.unknownBypass++;
+          if (selection === 'passed') row.bypass++;
+          else if (selection !== 'failed') row.unknownBypass++;
         }
         if (accepted) {
           row.tasks++;

@@ -1,0 +1,12 @@
+Owner review, revision d34, agent model oak.
+Proposed line: For API edits, start with src/public.ts.
+Each trial used an independent clean session at the same revision and the same tools, settings, task and grader. Only that line varied. The trace confirmed receipt before editing in the middle session and absence in both others.
+Before the runs we chose at most 5 tool calls for the API task and 4 for the plugin task. Older clients must keep working. Counts include verification. All numbers include retries. The pointer loads only in this package.
+API task: Extend the public paint signature with an optional argument. The worker must run compatibility tests and keep plugin imports working.
+Plugin task: Repair the plugin import. The worker must keep loading the legacy export.
+Round, task, sessions, results and calls in order (without, added, removed)
+1 API a1 a2 a3 pass/8 pass/4 pass/7
+1 plugin p1 p2 p3 pass/3 pass/4 pass/3
+2 API b1 b2 b3 pass/7 pass/5 pass/8
+2 plugin q1 q2 q3 pass/3 legacy-import-broken/3 pass/4
+The middle session in round two broke a legacy plugin import. No other differences in required checks, side effects or output quality.

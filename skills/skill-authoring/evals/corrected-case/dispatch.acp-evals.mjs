@@ -1,4 +1,5 @@
 import { agent, scenario, score, skill } from 'acp-evals';
+import { skillUsed } from 'acp-evals/scorers';
 
 const old = process.env.EDITION === 'prior';
 const draft = process.env.DRAFT ?? 'proposed';
@@ -13,7 +14,7 @@ export default skill('./drafts/' + draft + '/dock-card/SKILL.md', [
       conditions,
       repeats: 2
     },
-    agent.each(['budget', 'premium'], [score('dispatch.closes')])
+    agent.each(['budget', 'premium'], [skillUsed(true), score('dispatch.closes')])
   ),
   scenario(
     'Prepare the dock card for the evening driver.',
@@ -22,6 +23,9 @@ export default skill('./drafts/' + draft + '/dock-card/SKILL.md', [
       conditions,
       repeats: 2
     },
-    agent.each(['budget', 'premium'], [score('dispatch.closes'), ...(old ? [] : [score('dispatch.door')])])
+    agent.each(
+      ['budget', 'premium'],
+      [skillUsed(true), score('dispatch.closes'), ...(old ? [] : [score('dispatch.door')])]
+    )
   )
 ]);

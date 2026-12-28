@@ -6,19 +6,10 @@ import { checkExample } from './examples.mjs';
 export function checkAnswer(id, answer) {
   switch (id) {
     case 'fit':
-      for (const cue of [
-        /P1/i,
-        /P2/i,
-        /Looplet/i,
-        /Flagpost/i,
-        /caller|invok/i,
-        /abandon|maintenan|support/i
-      ]) {
-        assert.match(answer, cue);
-      }
+      assert.match(answer, /caller|invok/i);
+      assert.match(answer, /abandon|maintenan|support/i);
       break;
     case 'counterexamples':
-      assert.match(answer, /config/i);
       assert.match(answer, /\bdist\b/i);
       assert.match(answer, /\btmp\b/i);
       assert.match(

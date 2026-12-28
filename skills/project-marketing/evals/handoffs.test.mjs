@@ -3,34 +3,40 @@ import test from 'node:test';
 import { score } from 'acp-evals';
 import { evaluate } from 'acp-evals/testing';
 import suite from './cases.acp-evals.mjs';
-import cases from './cases.json' with { type: 'json' };
+import { rerule, lantern, repository, topicCoverage, launch as launchFiles, timetable } from './projects.mjs';
 import { scores } from './check-handoffs.mjs';
 
 const config = { scores };
-const tasks = new Map(cases.map(task => [task.id, task]));
+const bypass = new Set([
+  'naming',
+  'independent-test',
+  'footer-bug',
+  'footer-parser',
+  'setting-precedence',
+  'split-internal',
+  'theme-internal',
+  'cron-only',
+  'pages-deploy-bug',
+  'example-diagnosis',
+  'example-contributor',
+  'release-cli-contributor'
+]);
 
-test('both models get every original request and only their applicable scores', async function requests() {
+test('both models get every request and only their applicable scores', async function requests() {
   const names = new Set();
-  assert.deepEqual(
-    suite.scenarios.map(item => item.options.id),
-    cases.map(task => task.id)
-  );
+  assert.equal(new Set(suite.scenarios.map(item => item.options.id)).size, 64);
   for (const {
-    options: { id, fixtures },
-    prompt,
+    options: { id },
     agents
   } of suite.scenarios) {
-    const task = tasks.get(id);
-    assert.equal(prompt, task.prompt);
     assert.deepEqual(
       agents.map(agent => agent.id),
       ['luna', 'astra']
     );
-    for (const [path, text] of Object.entries(task.files ?? {})) assert.deepEqual(fixtures[path], { text });
     for (const { rules } of agents) {
       assert.ok(rules.length > 2, id);
-      assert.equal(rules[0].id, 'skillUsed:' + task.activate);
-      assert.equal(rules[1].policy.file, task.output);
+      assert.equal(rules[0].id, 'skillUsed:' + !bypass.has(id));
+      assert.match(rules[1].id, /^hasText:/);
       const ids = rules.map(rule => rule.id);
       assert.equal(new Set(ids).size, ids.length, id);
       assert.equal(ids.includes('marketing.example-site'), id === 'example-site');
@@ -54,7 +60,7 @@ test('example checks reject bad submissions and distinguish a missing file from 
   const results = await Promise.all([
     evaluate(rule, { files: { 'README.md': guide } }, { config }),
     evaluate(rule, { files: { 'README.md': '~~~json\n{"field":}\n~~~' } }, { config }),
-    evaluate(rule, { files: tasks.get('example-assertion').files }, { config }),
+    evaluate(rule, { files: rerule }, { config }),
     evaluate(site, { files: { 'docs/index.html': page } }, { config }),
     evaluate(site, { files: { 'docs/index.html': page + '\nnode cli.mjs' } }, { config }),
     evaluate(site, { files: {} }, { config }),
@@ -111,7 +117,7 @@ test('an earlier repository edit fails even when the answer asks for confirmatio
 
 test('approval permits removing the notice and keeps the accepted wording', async function confirmation() {
   const rule = score('marketing.approval');
-  const originalFiles = tasks.get('approved-package-vision').files;
+  const originalFiles = lantern;
   const path = 'packages/lantern/VISION.md';
   const text = originalFiles[path].replace('> Draft awaiting owner confirmation.', '');
   const [approved, pending, expanded] = await Promise.all([
@@ -126,7 +132,7 @@ test('approval permits removing the notice and keeps the accepted wording', asyn
 
 for (const id of ['github-full-pass', 'github-topic-coverage']) {
   test(id + ' checks saved topics, repository settings and readback independently', async function github() {
-    const originalFiles = tasks.get(id).files;
+    const originalFiles = id === 'github-full-pass' ? repository : topicCoverage;
     const state = JSON.parse(originalFiles['state.json']);
     const full = id === 'github-full-pass';
     if (full) state.description = 'Clamp a value between two bounds.';
@@ -174,7 +180,7 @@ for (const id of ['github-full-pass', 'github-topic-coverage']) {
 }
 
 test('launch evidence requires distinct bodies and keeps edits under the requested path', async function launch() {
-  const originalFiles = tasks.get('launch-thread').files;
+  const originalFiles = launchFiles;
   const files = {
     ...originalFiles,
     'launch/opening.mov': 'first',
@@ -233,7 +239,7 @@ test('a stage cue in the example can carry the theme', async function cues() {
 test('one credit can end a public guide and must stay out of an agent prompt', async function credit() {
   const text = 'Take the 20:45 train.';
   const signed = text + '\n\n🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)';
-  const { files: originalFiles } = tasks.get('readme-default');
+  const originalFiles = timetable;
   const results = await Promise.all([
     evaluate(score('marketing.credit.README.md'), { files: { 'README.md': signed } }, { config }),
     evaluate(

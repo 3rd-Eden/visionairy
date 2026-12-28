@@ -1,11 +1,11 @@
 import { defineScore, readText } from 'acp-evals';
 import { encode, render } from '../../agent-setup/scripts/template.mjs';
-import cases from './cases.json' with { type: 'json' };
+import { updates } from './cases.acp-evals.mjs';
 
 const instructions = defineScore(
   'Keep the owner line and add only the measured instruction',
   function instructions({ scenario, file }) {
-    const expected = cases.find(task => task.id === scenario.id).includes.toSorted();
+    const expected = updates[scenario.id].toSorted();
     const actual = file
       .split('\n')
       .filter(line => line.trim())

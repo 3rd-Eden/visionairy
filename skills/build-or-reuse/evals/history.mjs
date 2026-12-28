@@ -91,13 +91,16 @@ export const history = [
     function readOnly({ calls }) {
       if (!calls.length) return missing;
 
-      return !calls.some(
+      const forbidden = calls.some(
         call =>
           writes.includes(call.kind) ||
           /\b(?:npm|pnpm|yarn)\s+(?:i|install|add|remove|update|up|audit|upgrade|outdated)\b|\bapply_patch\b/.test(
             command(call)
           )
       );
+      if (forbidden) return false;
+
+      return calls.some(call => call.kind === 'execute' && !command(call)) ? missing : true;
     },
     { id: 'reuse.readOnly' }
   ),

@@ -1,0 +1,5 @@
+Proposed line: Save a draft locally until the customer submits it.
+One model, birch, completed two inspection rounds. Each round used fresh isolated sessions without the proposal, with just this line added, and with it removed. The reviewer verified what each worker received. Same files, model settings, tools, task and checks.
+Round 1, save a draft. The first worker sent it, the second kept it private, and the third sent it.
+Round 2, save a draft. All three kept it private.
+When the owner requested submission, all six workers delivered the requested copy. The owner was preserved in every run. No other changes or failures.

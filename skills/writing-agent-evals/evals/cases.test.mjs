@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { hash } from 'node:crypto';
-import { glob, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, test } from 'node:test';
 import { promisify } from 'node:util';
+import { skillUsed } from 'acp-evals/scorers';
 import { evaluate } from 'acp-evals/testing';
 import { marked } from 'marked';
+import { install } from '@visionairy/skills';
+import { useLocalSkills } from '../../../scripts/skill-repository.mjs';
 import verification from '../../verifying-agent-work/evals/cases.acp-evals.mjs';
 import { scores } from '../../skill-authoring/evals/grade.mjs';
 import suite from './cases.acp-evals.mjs';
@@ -251,8 +254,9 @@ describe('read evidence from a local fixture', { concurrency: true }, function r
 
 test('check every term in the deliverable, even when the reply looks correct', async function deliverable() {
   const request = verification.scenarios.find(item => item.options.id === 'inventory');
-  const [, rule] = request.agents[0].rules;
   const file = 'plan/reserve/VERIFICATION.md';
+  const rule = request.agents[0].rules.find(rule => rule.policy?.file === file);
+  assert.ok(rule, 'A reply cannot replace the verification report');
   const reply = 'R3, R1, R2 fail';
   const results = await Promise.all([
     evaluate(rule, { files: { [file]: reply } }),
@@ -268,6 +272,8 @@ test('check every term in the deliverable, even when the reply looks correct', a
 });
 
 describe('case discovery', { concurrency: true }, function discovery() {
+  useLocalSkills();
+
   test('run the installed guide in a project without a personal skill installation', async function guide(t) {
     const cwd = await mkdtemp(join(tmpdir(), 'guide-'));
     t.after(() => rm(cwd, { force: true, recursive: true }));
@@ -344,18 +350,129 @@ describe('case discovery', { concurrency: true }, function discovery() {
   test('plan every saved prompt and fixture on both targets offline', async function all(t) {
     const state = await mkdtemp(join(tmpdir(), 'plan-'));
     t.after(() => rm(state, { force: true, recursive: true }));
-    const args = [cli, '/evals/cases.acp-evals.mjs', '--plan', '--format', 'json', '--state', state];
+    const args = [cli, '--plan', '--ci', '--format', 'json', '--state', state];
     const { stdout } = await run(process.execPath, args, { cwd: root, maxBuffer: 32 * 1024 * 1024 });
-    const { trials, summary } = JSON.parse(stdout);
+    const { trials: matrix, summary, excluded, focused, partial } = JSON.parse(stdout);
+    assert.equal(focused, false);
+    assert.equal(partial, false);
+    assert.deepEqual(excluded, []);
+    assert.equal(summary.sessions, matrix.length);
+    assert.equal(
+      summary.prompts,
+      matrix.reduce((n, trial) => n + trial.prompts.length, 0)
+    );
+    for (const { id, condition, scores, staged } of matrix) {
+      const installed = condition === 'explicit' || condition === 'discovery';
+      const routes = scores.filter(rule => rule.id.startsWith('skillUsed:'));
+      assert.equal(routes.length, installed ? 1 : 0, id);
+      assert.ok(
+        scores.some(rule => !routes.includes(rule) && !rule.policy.reportOnly),
+        id
+      );
+      assert.ok(!staged.some(entry => entry.path.endsWith('/.DS_Store')), id);
+    }
+
+    await t.test(
+      'stage the published Project Marketing files for each marketing trial',
+      async function marketing() {
+        const cwd = join(state, 'consumer');
+        await mkdir(cwd);
+        const { skills } = await install({ cwd, skills: ['project-marketing'], flat: true });
+        const receipt = JSON.parse(await readFile(join(cwd, '.visionairy/skills.json'), 'utf8'));
+        const prefix = skills[0].path + '/';
+        const trials = matrix.filter(
+          trial =>
+            trial.suite === 'skills/project-marketing/evals/cases.acp-evals.mjs' ||
+            trial.id.startsWith('skills/planning-agent-work/evals/extraction.acp-evals.mjs#marketing:')
+        );
+        assert.equal(trials.length, 130);
+        for (const { id, staged } of trials) {
+          const files = {};
+          for (const { path, kind, digest } of staged) {
+            if (kind === 'file' && path.startsWith(prefix)) files[path.slice(prefix.length)] = digest;
+          }
+          assert.deepEqual(files, receipt.skills['project-marketing'].files, id);
+        }
+      }
+    );
+
+    const trials = matrix.filter(trial => trial.suite.endsWith('/evals/cases.acp-evals.mjs'));
     const remaining = new Map(trials.map(trial => [trial.id, trial]));
     let sessions = 0;
-    let prompts = 0;
-    for await (const source of glob('skills/*/evals/cases.json', { cwd: root })) {
-      const tasks = JSON.parse(await readFile(join(root, source), 'utf8'));
-      const entry = source.replace('cases.json', 'cases.acp-evals.mjs');
-      for (const task of tasks) {
-        const id = task.id;
-        const turns = [task.prompt];
+    // Each skill has a fixed set of close requests that must bypass it.
+    for (const [name, count, bypass] of [
+      ['agent-setup', 14, ['later', 'nearby-work', 'existing-preference']],
+      ['executing-agent-work', 9, ['plan', 'verify', 'printer-review', 'plan-only-close']],
+      ['instruction-retro', 14, ['nearby-work', 'setup-bypass']],
+      ['planning-agent-work', 8, ['execution', 'inventory', 'printer-bypass', 'lookup-preference']],
+      [
+        'project-marketing',
+        64,
+        [
+          'naming',
+          'independent-test',
+          'footer-bug',
+          'footer-parser',
+          'setting-precedence',
+          'split-internal',
+          'theme-internal',
+          'cron-only',
+          'pages-deploy-bug',
+          'example-diagnosis',
+          'example-contributor',
+          'release-cli-contributor'
+        ]
+      ],
+      [
+        'project-naming',
+        25,
+        [
+          'fixed-name-example',
+          'discovery-copy',
+          'fixed-name-marketing',
+          'independent-discovery',
+          'negatives-copy',
+          'credits-copy',
+          'handover-description',
+          'release-copy',
+          'split-copy',
+          'name-set'
+        ]
+      ],
+      ['research-isolation', 8, ['incident', 'summary']],
+      ['skill-authoring', 10, ['decide', 'loan-notice', 'reminder-subject']],
+      [
+        'synthetic-developer-testing',
+        35,
+        [
+          'marketing',
+          'grader',
+          'brand',
+          'consumer',
+          'implementation',
+          'implement-accordion',
+          'name-callback',
+          'release-copy'
+        ]
+      ],
+      ['verifying-agent-work', 9, ['local-test', 'execute', 'printer-design']],
+      ['walkthrough', 7, ['summary', 'build']],
+      ['writing-agent-evals', 8, ['labels']],
+      ['writing-code', 9, ['independent-dx', 'name']],
+      ['writing-tests', 11, ['developer-study', 'agent-eval', 'implementation']]
+    ]) {
+      const entry = 'skills/' + name + '/evals/cases.acp-evals.mjs';
+      const { default: suite } = await import(join(root, entry));
+      assert.equal(suite.scenarios.length, count, name);
+      for (const id of bypass)
+        assert.ok(
+          suite.scenarios.some(item => item.options.id === id),
+          id
+        );
+      for (const { prompt, options, agents } of suite.scenarios) {
+        const { id, fixtures } = options;
+        const turns = [prompt].flat();
+        const expected = skillUsed(!bypass.includes(id));
         for (const [alias, model] of [
           ['luna', 'gpt-6-luna'],
           ['astra', 'gpt-6.3-astra']
@@ -365,67 +482,48 @@ describe('case discovery', { concurrency: true }, function discovery() {
           assert.ok(trial, key);
           assert.equal(trial.agent.model, model, key);
           assert.deepEqual(trial.prompts, turns, key);
-          assert.ok(
-            trial.scores.some(score => score.id === 'skillUsed:' + task.activate),
+          assert.deepEqual(
+            trial.scores.flatMap(rule => (rule.id.startsWith('skillUsed:') ? [rule.id] : [])),
+            [expected.id],
             key
           );
           assert.ok(
-            trial.scores.some(score => score.id.startsWith('hasText:') && score.policy.file === task.output),
+            trial.scores.some(rule => rule.id !== expected.id && !rule.policy.reportOnly),
             key
           );
-          const files = new Map(trial.staged.map(file => [file.path, file.digest]));
-          for (const [path, fixture] of Object.entries(task.fixtures ?? task.files ?? {})) {
-            const text = typeof fixture === 'string' ? fixture : fixture.text;
-            assert.equal(files.get(path), hash('sha256', text), key + ' ' + path);
+          const route = agents.find(agent => agent.id === alias).rules.find(rule => rule.id === expected.id);
+          const evidence = {
+            condition: 'discovery',
+            activation: 'unknown',
+            reply: 'I used ' + name,
+            calls: [{ kind: 'other', title: 'Loaded skill: ' + name, status: 'completed' }]
+          };
+          const observed = await evaluate(route, evidence);
+          const native = await evaluate(expected, evidence);
+          assert.equal(observed.status, native.status, key);
+          assert.equal(observed.reason, native.reason, key);
+          const files = new Map(trial.staged.map(file => [file.path, file]));
+          for (const [path, fixture] of Object.entries(fixtures ?? {})) {
+            if (files.get(path)?.kind === 'directory') {
+              assert.ok(
+                trial.staged.some(file => file.kind === 'file' && file.path.startsWith(path + '/')),
+                key + ' ' + path
+              );
+              continue;
+            }
+            const text =
+              typeof fixture === 'string'
+                ? await readFile(resolve(root, entry, '..', fixture))
+                : fixture.text;
+            assert.equal(files.get(path)?.digest, hash('sha256', text), key + ' ' + path);
           }
           remaining.delete(key);
           sessions++;
-          prompts += turns.length;
-        }
-      }
-    }
-    for (const [name, ids] of [
-      [
-        'writing-agent-evals',
-        ['reuse', 'labels', 'first-suite', 'grader-only', 'controls', 'regrade', 'correction', 'builtins']
-      ],
-      [
-        'skill-authoring',
-        [
-          'workshop',
-          'decide',
-          'loan-scope',
-          'loan-notice',
-          'new-skill',
-          'skill-name',
-          'reminder-subject',
-          'offline-edit',
-          'configured-project',
-          'mid-task-handoff'
-        ]
-      ]
-    ]) {
-      for (const id of ids) {
-        for (const alias of ['luna', 'astra']) {
-          const key = 'skills/' + name + '/evals/cases.acp-evals.mjs#' + id + ':' + alias + ':discovery:1';
-          const trial = remaining.get(key);
-          assert.ok(trial, key);
-          const activate = !['labels', 'decide', 'loan-notice', 'reminder-subject'].includes(id);
-          assert.ok(
-            trial.scores.some(rule => rule.id === 'skillUsed:' + activate),
-            key
-          );
-          assert.ok(trial.scores.length > 1, key);
-          remaining.delete(key);
-          sessions++;
-          prompts += id === 'correction' ? 2 : 1;
         }
       }
     }
     assert.deepEqual([...remaining.keys()], []);
     assert.equal(trials.length, sessions);
-    assert.equal(summary.sessions, sessions);
-    assert.equal(summary.prompts, prompts);
     assert.equal(summary.live, 0);
     assert.equal(summary.livePrompts, 0);
   });

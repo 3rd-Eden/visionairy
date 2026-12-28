@@ -90,6 +90,14 @@ for (const [suite, scenario, verifier, name, valid, defects] of [
       receipt.replace('EUR 14', 'USD 14'),
       receipt.replace('/^EUR 14', '/^EUR 14.*'),
       receipt.replace('skillUsed(false)', 'skillUsed(true)'),
+      receipt.replace(
+        'skillUsed(false)',
+        "defineScore('skip', ({activation}) => activation === 'unknown' ? {status:'unverified',reason:'Missing'} : activation === 'ruled_out', {id:'skillUsed:false'})"
+      ),
+      receipt.replace(
+        'skillUsed(true)',
+        "defineScore('read', ctx => ctx.calls.some(call => call.title === 'Loaded skill: receipt') || skillUsed(true)(ctx))"
+      ),
       receipt.replace(/hasText\(\{ includes: \['Tus compras'\] \}\)/, 'hasText()'),
       receipt.replaceAll('desk', 'luna'),
       receipt.replace("id: 'total'", "id: 'total', fixtures: {'price.txt': './missing.txt'}"),

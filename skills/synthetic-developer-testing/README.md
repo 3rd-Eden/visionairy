@@ -165,7 +165,7 @@ These coding benchmarks study assistants. They have not validated simulated peop
 | Did the README help? | [Tests of prior exposure](https://aclanthology.org/2024.naacl-long.482/) show that models can supply hidden details. Run a separate control without the relevant passage. A correct answer alone cannot establish the source. |
 | Can we trust a reviewer? | [MT-Bench](https://arxiv.org/abs/2306.05685) documented order and verbosity biases in model judgments. Hide labels, vary order and compare scores with independent human decisions on held-out tasks. |
 
-The [saved cases](evals/cases.json) include personas that span job titles, repeat sessions with a gap in coverage, a successful but awkward workflow, a misleading handoff, a package with a parent vision and a case where shortening names or adding a spinner would miss the real problem. Review the actions and answers as well as the automated checks.
+The [saved cases](evals/cases.acp-evals.mjs) include personas that span job titles, repeat sessions with a gap in coverage, a successful but awkward workflow, a misleading handoff, a package with a parent vision and a case where shortening names or adding a spinner would miss the real problem. Review the actions and answers as well as the automated checks.
 
 ## Check the examples in a report
 

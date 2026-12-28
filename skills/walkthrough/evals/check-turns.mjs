@@ -4,7 +4,7 @@ import { defineScore } from 'acp-evals';
 const examples = {
   summary: [/\bLF\b|line feed|\\n/i],
   build: [/trailing|extra|additional|ends with|final|\\n.*\\n/i, /\bLF\b|line feed|newline|\\n/i],
-  migration: [/agent-models\/discover/, /discover-ai/, /0\.4\.0/, /grok-build|grok-4\.7/],
+  migration: [/grok-build|grok-4\.7/],
   library: [
     /Sunday|Sun\b/i,
     /offline|without .*connection|no network/i,

@@ -1,7 +1,7 @@
 import consumers from './routing-consumer.mjs';
 import { agent, scenario, score, skill } from 'acp-evals';
 import { offlineResources as resources } from './offline-resources.mjs';
-import { author, conditions } from './inputs.mjs';
+import { author, conditions, installed } from './inputs.mjs';
 
 const tasks = {
   'release-brief':
@@ -34,6 +34,7 @@ const suite = skill(
       agent.each(
         ['luna', 'astra'],
         [
+          installed,
           score('author.' + name + '.metadata'),
           score('author.' + name + '.trigger'),
           ...(email ? [score('author.email-body')] : [])

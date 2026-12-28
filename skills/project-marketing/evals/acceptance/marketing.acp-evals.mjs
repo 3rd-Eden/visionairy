@@ -27,6 +27,7 @@ const { generated } = render({
 
 export default skill(
   '../../SKILL.md',
+  { resources: original.resources },
   [...rows, ...paired.scenarios].map(function repeat(row) {
     const fixtures = { ...row.options.fixtures, 'AGENTS.md': { text: generated } };
 

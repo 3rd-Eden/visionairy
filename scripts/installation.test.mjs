@@ -4,14 +4,14 @@ import { EventEmitter, once } from 'node:events';
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs';
 import { appendFile, cp, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
-import { after, before, describe, test } from 'node:test';
-import { pathToFileURL } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+import { describe, test } from 'node:test';
 import { promisify } from 'node:util';
 import pty from '@lydell/node-pty';
 import xterm from '@xterm/headless';
 import { parse } from 'yaml';
 import { install, list, skillPath } from '@visionairy/skills';
+import { mirror, repository, saveSkills, useLocalSkills } from './skill-repository.mjs';
 
 const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
@@ -20,66 +20,8 @@ const names = globSync('*/SKILL.md', { cwd: join(root, 'skills') })
   .map(dirname)
   .sort();
 const installAll = new RegExp('Install ' + names.length + ' skills');
-const upstream = 'https://github.com/3rd-Eden/visionairy.git';
 
-// Use a real local main branch. Forbid network access even if the installer uses the wrong URL.
-function mirror(directory) {
-  return {
-    GIT_ALLOW_PROTOCOL: 'file',
-    GIT_CONFIG_NOSYSTEM: '1',
-    GIT_CONFIG_GLOBAL: join(directory, 'no-global-config'),
-    GIT_CONFIG_COUNT: '1',
-    GIT_CONFIG_KEY_0: 'url.' + pathToFileURL(directory).href + '.insteadOf',
-    GIT_CONFIG_VALUE_0: upstream
-  };
-}
-
-async function saveSkills(cwd) {
-  const options = { cwd, env: { PATH: process.env.PATH, ...mirror(cwd) } };
-  await exec('git', ['add', '--force', 'skills'], options);
-  await exec(
-    'git',
-    [
-      '-c',
-      'user.name=Installer test',
-      '-c',
-      'user.email=test@example.org',
-      'commit',
-      '-qm',
-      'Update the skills'
-    ],
-    options
-  );
-
-  return (await exec('git', ['rev-parse', 'HEAD'], options)).stdout.trim();
-}
-
-async function repository(directory) {
-  const options = { cwd: directory, env: { PATH: process.env.PATH, ...mirror(directory) } };
-  await exec('git', ['init', '--quiet', '--template=', '--initial-branch=main'], options);
-  await exec('git', ['config', 'uploadpack.allowFilter', 'true'], options);
-  await cp(join(root, 'skills'), join(directory, 'skills'), {
-    recursive: true,
-    filter: path => !['node_modules', '.acp-evals'].includes(basename(path))
-  });
-
-  return saveSkills(directory);
-}
-
-const directory = await mkdtemp(join(tmpdir(), 'Visionairy Git '));
-const settings = mirror(directory);
-const previous = { ...process.env };
-before(async function localGit() {
-  Object.assign(process.env, settings);
-  await repository(directory);
-});
-after(async function cleanup() {
-  for (const key of Object.keys(settings)) {
-    if (key in previous) process.env[key] = previous[key];
-    else delete process.env[key];
-  }
-  await rm(directory, { recursive: true, force: true });
-});
+useLocalSkills();
 
 async function project(t) {
   const cwd = await realpath(await mkdtemp(join(tmpdir(), 'Visionairy project ')));

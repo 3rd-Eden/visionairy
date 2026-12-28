@@ -1,7 +1,7 @@
 import { agent, scenario, score, skill } from 'acp-evals';
-import { hasText, onlyChanges, readFixture, skillUsed } from 'acp-evals/scorers';
+import { onlyChanges, readFixture } from 'acp-evals/scorers';
 import { render, routes } from '../../agent-setup/scripts/template.mjs';
-import cases from './cases.json' with { type: 'json' };
+import standalone from './cases.acp-evals.mjs';
 
 // Match setup --plan from the original mixed installation. Isolated Codex resolves the
 // unlinked host names through the same public skills installed in this project.
@@ -40,24 +40,29 @@ for (const { name } of catalog) {
   for (const part of parts) installed['.agents/skills/' + name + '/' + part] = '../../' + name + '/' + part;
 }
 
-const selected = cases.filter(task => ['fit', 'marketing', 'counterexamples'].includes(task.id));
+const selected = standalone.scenarios.filter(task =>
+  ['fit', 'marketing', 'counterexamples'].includes(task.options.id)
+);
 export default skill(
   '../SKILL.md',
   { resources: ['VISION.md', 'references', 'scripts'] },
-  selected.map(function discovery(task) {
-    const { id, prompt, activate, output, includes } = task;
-    const vision = Object.hasOwn(task.fixtures, 'VISION.md');
+  selected.map(function discovery({ options, prompt, agents }) {
+    const vision = Object.hasOwn(options.fixtures, 'VISION.md');
     const { generated } = render({ vision, hostFile: null, catalog });
-    const fixtures = { ...installed, ...task.fixtures, 'AGENTS.md': { text: generated } };
-    const rules = [
-      skillUsed(activate),
-      hasText({ file: output, includes, ignoreCase: true }),
-      onlyChanges(output ? [output] : [])
-    ];
-    if (id === 'marketing') {
-      rules.push(readFixture('.agents/skills/project-marketing/SKILL.md'), score('dx.guide'));
-    } else rules.push(score('dx.study'));
+    const fixtures = { ...installed, ...options.fixtures, 'AGENTS.md': { text: generated } };
+    const checks =
+      options.id === 'marketing'
+        ? [
+            onlyChanges(['README.md']),
+            readFixture('.agents/skills/project-marketing/SKILL.md'),
+            score('dx.guide')
+          ]
+        : [score('dx.study')];
 
-    return scenario(prompt, { id, fixtures }, agent.each(['luna', 'astra'], rules));
+    return scenario(
+      prompt,
+      { ...options, fixtures },
+      agents.map(writer => agent(writer.id, [writer.rules, checks]))
+    );
   })
 );

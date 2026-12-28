@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { score } from 'acp-evals';
+import { promptFile, score } from 'acp-evals';
 import { evaluate } from 'acp-evals/testing';
+import extraction from './extraction.acp-evals.mjs';
 import { scores } from './scores.mjs';
 
 const config = { scores };
@@ -16,6 +17,18 @@ const files = {
   'assets/shuttle.png': Buffer.from([255])
 };
 
+test('register the source prompt for each independent extraction step', function prompts() {
+  const sources = { plan: 'request', execute: 'execution', marketing: 'marketing' };
+  const steps = extraction.flatMap(suite => suite.scenarios);
+  assert.deepEqual(
+    steps.map(step => step.options.id),
+    Object.keys(sources)
+  );
+  for (const { prompt, options } of steps) {
+    assert.deepEqual(prompt, promptFile('./extraction/' + sources[options.id] + '.txt'), options.id);
+  }
+});
+
 test('separate the handoff, package metadata and delivered artwork', async function handoff() {
   for (const [id, change] of [
     ['owner', { [packet]: 'Write the README.', 'notes.md': direction }],
@@ -26,6 +39,8 @@ test('separate the handoff, package metadata and delivered artwork', async funct
     ['keywords', { 'package.json': '{"keywords":[]}' }],
     ['theme', { 'README.md': 'Help' }],
     ['art', { 'assets/shuttle.png': '' }],
+    ['art', { 'README.md': '![Logo](assets)' }],
+    ['art', { 'README.md': '![Logo](assets/missing.png)' }],
     ['art', { 'README.md': '<img src="https://example.test/launch.png">' }],
     ['art', { 'README.md': '![logo](../logo.svg)' }]
   ]) {

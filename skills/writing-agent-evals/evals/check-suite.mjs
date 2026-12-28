@@ -45,6 +45,7 @@ const agents = Object.fromEntries(
 // Docker mounts /tmp with noexec. Let Node 24 load TypeScript in the
 // disposable CI project without starting a platform-specific compiler.
 const config = `
+import { defineConfig } from 'acp-evals';
 import { registerHooks } from 'node:module';
 import { readFileSync } from 'node:fs';
 registerHooks({
@@ -54,7 +55,7 @@ registerHooks({
     return { format: 'module-typescript', shortCircuit: true, source: readFileSync(file) };
   }
 });
-export default ${JSON.stringify({ agents })};
+export default defineConfig(${JSON.stringify({ agents })});
 `;
 // Skill suites can import shared scores and fixtures from the project's evals directory.
 const directories = await Array.fromAsync(glob(['skills', 'evals']));
@@ -162,10 +163,20 @@ for (const [file, trials] of Map.groupBy(plan.trials, trial => trial.suite)) {
       for (const [index, activation] of states.entries()) {
         const reference = await evaluate(skillUsed(expected), { condition, activation });
         for (const [i, result] of grades[index].entries()) {
-          if (i === route) assert.equal(result.status, reference.status, prompt);
-          else assert.ok(['passed', 'reported'].includes(result.status), result.label);
+          if (i !== route) assert.ok(['passed', 'reported'].includes(result.status), result.label);
+          else {
+            // A renamed native score retains its evidence, even when the status alone matches a clone.
+            for (const field of ['status', 'actual', 'expected', 'reason'])
+              assert.equal(result[field], reference[field], 'Use skillUsed for ' + prompt);
+          }
         }
       }
+      const misleading = {
+        ...good,
+        activation: 'unknown',
+        calls: [{ kind: 'other', title: 'Loaded skill: ' + name, status: 'completed' }]
+      };
+      assert.deepEqual(await evaluate(rules[route], misleading), unknown[route], prompt);
 
       const invalid = [...mistakes, 'Unrelated response.'];
       if (Object.keys(output).length) invalid.push(answer);

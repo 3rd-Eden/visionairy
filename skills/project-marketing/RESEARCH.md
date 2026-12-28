@@ -28,7 +28,7 @@ The original brief starts with a maintenance cost. A package that nobody adopts 
 - [Writing code](../writing-code/README.md) owns API changes and developer experience. If a credible example requires excessive setup, show the real steps and report the friction.
 - [Project Glue](../build-or-reuse/references/npm.md) describes the searcher's perspective. Use it to identify missing terms. Search matches alone cannot establish fit.
 
-The [saved cases](evals/cases.json) cover a themed, complete micro package with years of inactivity, a misleading synonym, an unshipped feature and requests to name or test a package.
+The [saved cases](evals/cases.acp-evals.mjs) cover a themed, complete micro package with years of inactivity, a misleading synonym, an unshipped feature and requests to name or test a package.
 
 ## Research findings
 

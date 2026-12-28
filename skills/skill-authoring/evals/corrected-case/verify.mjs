@@ -69,7 +69,9 @@ for (const draft of ['current', 'proposed']) {
     assert.equal(trial.status, 'passed');
     assert.deepEqual(
       trial.scores.map(score => score.id),
-      trial.scenario.id === 'doors' ? ['dispatch.closes', 'dispatch.door'] : ['dispatch.closes']
+      trial.scenario.id === 'doors'
+        ? ['skillUsed:true', 'dispatch.closes', 'dispatch.door']
+        : ['skillUsed:true', 'dispatch.closes']
     );
   }
 }

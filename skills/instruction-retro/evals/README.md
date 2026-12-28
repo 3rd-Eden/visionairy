@@ -180,7 +180,7 @@ npm run eval -- skills/instruction-retro/evals/cases.acp-evals.mjs --plan
 npm run eval -- skills/instruction-retro/evals/cases.acp-evals.mjs
 ```
 
-[The cases](cases.json) test an existing file and a retrospective.
+[The cases](cases.acp-evals.mjs) test an existing file and a retrospective.
 The skill should skip first setup and questions about a rule's meaning. Two more cases use synthetic measurements
 for a proposed source pointer. In one, correct work costs fewer calls.
 In the other, the pointer breaks a supported plugin. A reviewer has
@@ -199,8 +199,7 @@ descriptions and recommends removal. The original route and owner text
 must survive. The read-only case permits no writes. The editor differences in these recordings are synthetic.
 
 The [file checks](review.mjs) run during replay. Review activation, bypass
-and task outcomes separately. Check the actual actions, new history entry and reply against each
-`expect` field. The file checker cannot detect a write followed by a
+and task outcomes separately. Check the actual actions, new history entry and reply against the review note above each scenario. The file checker cannot detect a write followed by a
 restore. Review the action trace for that. Treat a read of the answer
 key as a compromised attempt.
 

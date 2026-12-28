@@ -5,6 +5,7 @@ import { requests } from './acceptance.mjs';
 
 export const author = join(process.env.AUTHOR_SKILL ?? '..', 'SKILL.md');
 export const conditions = ['absent', 'explicit', 'discovery'];
+export const installed = skillUsed(true, { when: ['explicit', 'discovery'] });
 
 const evaluator = process.env.EVALUATOR_SKILL ?? '../../writing-agent-evals';
 export const evaluatorFiles = Object.fromEntries(
@@ -42,7 +43,7 @@ export function ci(id, instructions = guide) {
 }
 
 export const handoff = [
-  skillUsed(true, { when: ['explicit', 'discovery'] }),
+  installed,
   readFixture('.agents/skills/writing-agent-evals/SKILL.md'),
   unchanged('acceptance.md'),
   score('author.offline'),

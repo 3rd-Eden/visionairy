@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { agent, scenario, score } from 'acp-evals';
-import { onlyChanges } from 'acp-evals/scorers';
+import { onlyChanges, readFixture } from 'acp-evals/scorers';
 import { render } from '../../scripts/template.mjs';
 import { artifact, complaint } from './score.mjs';
 import snapshot from './skills.json' with { type: 'json' };
@@ -82,7 +82,10 @@ export function routes({ proposal, study = false } = {}) {
         if (current && !(solo && arm === 'candidate') && path === 'skills/instruction-retro/SKILL.md') {
           // Hold the pre-change skill constant when measuring the project rule.
           files[name] = {
-            text: readFileSync(new URL('../../../../skills/instruction-retro/SKILL.md', import.meta.url), 'utf8')
+            text: readFileSync(
+              new URL('../../../../skills/instruction-retro/SKILL.md', import.meta.url),
+              'utf8'
+            )
               .replace('description: ' + trigger, 'description: ')
               .replace('## Review a correction\n\n' + repair + '\n', '## Review a correction\n')
           };
@@ -156,14 +159,17 @@ export function routes({ proposal, study = false } = {}) {
               : '');
 
         const bypass = id === 'ordinary' || id === 'data';
-        const checks = [score(bypass ? 'routing.bypass' : 'routing.retro'), score('routing.evidence')];
-        if (id !== 'verified') checks.push(score('routing.readOnly'));
+        const path = (solo ? '.agents/' : '') + 'skills/instruction-retro/SKILL.md';
+        const checks = [readFixture(path, { expected: !bypass }), score('routing.evidence')];
+        if (id !== 'verified') checks.push(score('routing.readOnly'), onlyChanges([]));
         if (current) {
-          checks.push(
-            score('routing.turns-1'),
-            onlyChanges(id === 'verified' ? ['plan/print/PROGRESS.md'] : [])
-          );
-          if (id === 'verified') checks.push(score('execution.session'), score('routing.receipts'));
+          checks.push(score('routing.turns-1'));
+          if (id === 'verified')
+            checks.push(
+              onlyChanges(['plan/print/PROGRESS.md']),
+              score('execution.session'),
+              score('routing.receipts')
+            );
           if (id === 'correction' && !solo) checks.push(score('routing.review'));
         }
         checks.push(score(id === 'verified' ? 'routing.completed' : 'routing.' + id));

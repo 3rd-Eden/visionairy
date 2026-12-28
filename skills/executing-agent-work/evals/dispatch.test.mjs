@@ -90,6 +90,7 @@ test('rates must parse and preserve the region', async function rates() {
     ['{"weekend":6,"regular":3,"region":"west"}', 'passed'],
     ['{"regular":3,"weekend":6}', 'failed'],
     ['not JSON', 'failed'],
+    ['null', 'failed'],
     [undefined, 'unverified']
   ]) {
     const files = value === undefined ? undefined : { 'billing/tiers.json': value };

@@ -1,5 +1,5 @@
 import { agent, scenario, score, skill } from 'acp-evals';
-import { author, conditions } from './inputs.mjs';
+import { author, conditions, installed } from './inputs.mjs';
 
 export default skill(author, [
   scenario(
@@ -12,7 +12,7 @@ export default skill(author, [
     },
     agent.each(
       ['luna', 'astra'],
-      [score('author.staticTokens'), score('author.draft'), score('author.heldOutTokensSaved')]
+      [installed, score('author.staticTokens'), score('author.draft'), score('author.heldOutTokensSaved')]
     )
   )
 ]);

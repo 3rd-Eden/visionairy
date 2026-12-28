@@ -18,8 +18,6 @@ export const flat = [
 
 const activity = [
   ['planning', 'planning-agent-work', 1, true],
-  ['marketing', 'project-marketing', 1, true],
-  ['retro', 'instruction-retro', 1, true],
   ['bypass', 'instruction-retro', 1, false],
   ['repair', 'instruction-retro', 2, true],
   ['meaning', 'instruction-retro', 2, false]
@@ -126,7 +124,7 @@ const matching = defineScore(
   { id: 'routing.receipts', ...progress }
 );
 
-const readOnly = defineScore(
+export const readOnly = defineScore(
   'No attempted write',
   function readOnly(context) {
     const { turns } = context;

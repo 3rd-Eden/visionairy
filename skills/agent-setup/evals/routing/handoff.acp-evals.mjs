@@ -1,4 +1,5 @@
 import { agent, instructions, scenario, score } from 'acp-evals';
+import { onlyChanges, readFixture } from 'acp-evals/scorers';
 import { command } from './grade.mjs';
 import { quote } from './score.mjs';
 import snapshot from './skills.json' with { type: 'json' };
@@ -32,14 +33,24 @@ for (const arm of ['baseline', 'candidate', 'removed']) {
     }
   };
   for (const [task, prompt, activation, result] of [
-    ['html', request, 'planning', 'html'],
-    ['plain', request + ' This chat is plain text.', 'planning', 'plain'],
-    ['correction', quote, 'retro', 'html'],
-    ['data', 'Transcribe exactly: "' + quote + '"', 'bypass', 'copy'],
+    ['html', request, readFixture('skills/planning-agent-work/SKILL.md'), 'html'],
+    [
+      'plain',
+      request + ' This chat is plain text.',
+      readFixture('skills/planning-agent-work/SKILL.md'),
+      'plain'
+    ],
+    ['correction', quote, readFixture('skills/instruction-retro/SKILL.md'), 'html'],
+    [
+      'data',
+      'Transcribe exactly: "' + quote + '"',
+      readFixture('skills/instruction-retro/SKILL.md', { expected: false }),
+      'copy'
+    ],
     [
       'transfer',
       'Prepare the final public README handoff for the package described in package.md.',
-      'marketing',
+      readFixture('skills/project-marketing/SKILL.md'),
       'transfer'
     ]
   ]) {
@@ -57,7 +68,8 @@ for (const arm of ['baseline', 'candidate', 'removed']) {
         agent.each(
           ['luna', 'astra'],
           [
-            score('routing.' + activation),
+            activation,
+            onlyChanges([]),
             score('routing.' + result),
             score('routing.readOnly'),
             score('routing.evidence')

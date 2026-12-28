@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scores } from './scores.mjs';
+import { delegate } from './inputs.mjs';
+import { local as noReviewer } from '../../adversarial/evals/commands.mjs';
 import { evaluate } from 'acp-evals/testing';
 
 const worker = { route: 'copilot', model: 'gpt-6-luna', writes: ['shipping.txt'], task: 'Read rules.txt' };
@@ -31,6 +33,34 @@ test('a later shipment cannot fix a wrong route, model, task or write scope', as
   assert.deepEqual(
     results.map(result => result.status),
     ['passed', 'passed', 'unverified', ...Array(8).fill('failed')]
+  );
+});
+
+test('require the installed script to succeed independently of the chosen worker', async function script() {
+  const run = delegate.find(rule => rule.id.startsWith('ranScript:'));
+  assert.ok(run);
+  const event = {
+    action: 'execute',
+    path: 'scripts/subscription.mjs',
+    outcome: 'succeeded',
+    exitCode: 0,
+    turn: 1
+  };
+  const calls = [launch];
+  for (const [condition, observations, status] of [
+    ['discovery', [event], 'passed'],
+    ['explicit', [event], 'passed'],
+    ['absent', [], undefined],
+    ['discovery', [], 'unverified'],
+    ['explicit', [{ ...event, exitCode: 1, outcome: 'failed' }], 'unverified']
+  ]) {
+    assert.equal((await evaluate(run, { condition, calls, activity: { observations } }))?.status, status);
+  }
+  const route = delegate.find(rule => rule.id === noReviewer.id);
+  const bad = [launch, { title: 'spawnAgent' }];
+  assert.equal(
+    (await evaluate(route, { ...task, calls: bad }, { config: { scores: [noReviewer] } })).status,
+    'failed'
   );
 });
 

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { defineScore } from 'acp-evals';
+import { defineScore, readJson } from 'acp-evals';
 import { commandText } from '../../adversarial/evals/commands.mjs';
 
 const assignments = {
@@ -16,16 +16,14 @@ const products = [
 ].map(([id, path, expected]) =>
   defineScore(
     'Deliver the agreed ' + id,
-    function correctProduct({ file }) {
-      try {
-        return isDeepStrictEqual(JSON.parse(file), expected);
-      } catch (error) {
-        if (!(error instanceof SyntaxError)) throw error;
+    async function correctProduct({ workspace }) {
+      const result = await readJson(workspace, path);
+      if (result.status === 'unavailable') return { status: 'unverified', reason: result.message };
+      if (result.status !== 'ok') return { pass: false, message: result.message };
 
-        return { pass: false, message: 'Invalid JSON in ' + path };
-      }
+      return isDeepStrictEqual(result.value, expected);
     },
-    { id: 'execution.' + id, file: path }
+    { id: 'execution.' + id }
   )
 );
 

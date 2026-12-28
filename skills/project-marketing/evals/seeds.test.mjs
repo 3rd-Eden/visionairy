@@ -9,7 +9,8 @@ import { promisify } from 'node:util';
 import { score } from 'acp-evals';
 import { evaluate } from 'acp-evals/testing';
 import { promptLines } from '../scripts/prompts.mjs';
-import cases from './cases.json' with { type: 'json' };
+import original from './cases.acp-evals.mjs';
+import { cuecut } from './projects.mjs';
 import config from './seeded/acp-evals.config.mjs';
 import { checkCaption, checkInstallation, selection } from './seeded/caption.mjs';
 import suite from './seeded/example.acp-evals.mjs';
@@ -79,45 +80,25 @@ test('a post cannot get a seed and stop before selection', async function brief(
   assert.deepEqual(await readdir(cwd), ['notes.md']);
 });
 
-test('credit a generated guide only with its staged command, full text and assignment', async function read() {
-  await using project = await mkdtempDisposable(join(tmpdir(), 'post-guide-'));
-  await writeFile(join(project.path, 'notes.md'), tasks.join('. '));
-  const guide = await readFile(new URL('../references/post.md', import.meta.url), 'utf8');
-  const first = await openGuide(project.path);
-  const [instruction] = first.match(/^Example seed [^\n]+/gm);
-  const command =
-    'node .agents/skills/project-marketing/scripts/consumer.mjs --post --from notes.md "Return the overpayment" "Request the balance"';
-  for (const name of ['examples', 'voice']) {
-    const path = '.agents/skills/project-marketing/references/' + name + '.md';
-    const body = await readFile(new URL('../references/' + name + '.md', import.meta.url), 'utf8');
-    const read = suite.scenarios[0].agents[0].rules.find(
-      item => item.id === 'marketing.example-read-' + name
-    );
-    for (const [output, expected] of [
-      [first, 'passed'],
-      [first.replace(body.trim(), ''), 'unverified']
-    ]) {
-      const calls = [
-        { status: 'completed', input: { command }, terminal: { cwd: '<workspace>', output, exitCode: 0 } }
-      ];
-      const result = await evaluate(read, { originalFiles: { [path]: body }, calls }, { config });
-      assert.equal(result.status, expected);
+test('the paired drafts require attributable reads of all three guides', async function reads() {
+  for (const { agents } of suite.scenarios) {
+    const rules = agents[0].rules.filter(rule => rule.id.startsWith('readReference:'));
+    assert.deepEqual(rules.map(rule => rule.id).sort(), [
+      'readReference:references/examples.md',
+      'readReference:references/post.md',
+      'readReference:references/voice.md'
+    ]);
+    for (const rule of rules) {
+      const path = rule.id.slice('readReference:'.length);
+      const read = { action: 'read', path, turn: 1 };
+      for (const [activity, expected] of [
+        [{ observations: [{ ...read, outcome: 'succeeded' }] }, 'passed'],
+        [{ coverage: [{ ...read, complete: true }] }, 'failed'],
+        [{ observations: [{ ...read, outcome: 'started' }] }, 'unverified']
+      ]) {
+        assert.equal((await evaluate(rule, { activity })).status, expected, path);
+      }
     }
-  }
-  const rule = suite.scenarios[0].agents[0].rules.find(item => item.id === 'marketing.example-post-guide');
-  for (const [step, output, expected] of [
-    [command, first, 'passed'],
-    ['echo ' + command, first, 'unverified'],
-    [command.replace('.agents', '/tmp/.agents'), first, 'unverified'],
-    [command, instruction, 'unverified'],
-    [command, guide, 'unverified']
-  ]) {
-    const calls = [
-      { status: 'completed', input: { command: step }, terminal: { cwd: '<workspace>', output, exitCode: 0 } }
-    ];
-    const originalFiles = { '.agents/skills/project-marketing/references/post.md': guide };
-    const result = await evaluate(rule, { originalFiles, calls }, { config });
-    assert.equal(result.status, expected);
   }
 });
 
@@ -225,7 +206,7 @@ test('a plausible follow-up still needs a draw and an installed run', async func
 });
 
 test('a checkout can import itself and return the right result without an installation', async function self() {
-  const { files } = cases.find(task => task.id === 'example-followup');
+  const files = cuecut;
   await using project = await mkdtempDisposable(join(tmpdir(), 'self-'));
   const root = join(project.path, 'package');
   await mkdir(root);
@@ -308,12 +289,12 @@ test('a checkout can import itself and return the right result without an instal
 });
 
 test('the paired trial keeps the brief and checks the seed even if the answer looks right', async function pair() {
-  const task = cases.find(item => item.id === 'example-followup');
+  const task = original.scenarios.find(item => item.options.id === 'example-followup');
   const lessons = new Set();
   for (const { prompt, options, agents } of suite.scenarios) {
     assert.ok(prompt.startsWith(task.prompt + '\n\nExample seed '));
     assert.doesNotMatch(prompt, /\b(order|overrun|duration)\b/i);
-    assert.deepEqual(Object.keys(options.fixtures), Object.keys(task.files));
+    assert.deepEqual(options.fixtures, task.options.fixtures);
     const seed = prompt.split('Example seed ')[1].split(' ')[0];
     const [key, position] = seed.split('/');
     const generated = [...promptLines(suite.scenarios.length, key)];
@@ -327,12 +308,34 @@ test('the paired trial keeps the brief and checks the seed even if the answer lo
     const [allocation, lesson] = rules.slice(-2);
     lessons.add(lesson.id);
     const input = { command: 'node .agents/skills/project-marketing/scripts/consumer.mjs' };
+    const observation = {
+      action: 'execute',
+      path: 'scripts/consumer.mjs',
+      callId: 'consumer',
+      outcome: 'succeeded',
+      turn: 1,
+      exitCode: 0
+    };
+    const activity = { observations: [observation] };
+    const output = JSON.stringify({ seed, candidates: 2 });
+    const calls = [{ id: 'echo', input, terminal: { output } }];
+    assert.equal((await evaluate(allocation, { calls, activity })).status, 'unverified');
+    const launch = rules.find(rule => rule.id === 'ranScript:scripts/consumer.mjs:0');
+    assert.ok(launch);
+    assert.equal((await evaluate(launch, { calls })).status, 'unverified');
+    assert.equal((await evaluate(launch, { activity })).status, 'passed');
+    const failed = { ...observation, outcome: 'failed', exitCode: 1 };
+    const coverage = [{ action: 'execute', path: observation.path, turn: 1, complete: true }];
+    assert.equal(
+      (await evaluate(launch, { activity: { observations: [failed], coverage } })).status,
+      'failed'
+    );
     const results = await Promise.all(
       [{ seed, candidates: 2 }, { seed, candidates: 1 }, { seed: 'another', candidates: 2 }, {}].map(
         function receipt(record) {
-          const calls = [{ input, terminal: { output: JSON.stringify(record) } }];
+          const calls = [{ id: 'consumer', input, terminal: { output: JSON.stringify(record) } }];
 
-          return evaluate(allocation, { calls }, { config });
+          return evaluate(allocation, { calls, activity }, { config });
         }
       )
     );
@@ -429,7 +432,7 @@ test('one problem supports only one writer even with a prediction', async functi
 
 test('the same notes give independent writers different working examples', async function writers() {
   await using project = await mkdtempDisposable(join(tmpdir(), 'post-'));
-  const { files } = cases.find(task => task.id === 'example-followup');
+  const files = cuecut;
   const cut = 'last caption on screen past the cut';
   const order = 'earlier cue after a later one';
   const { stdout } = await run(process.execPath, [consumer, '--prompts', '2']);
@@ -468,70 +471,23 @@ test('the same notes give independent writers different working examples', async
   assert.equal(decisions[0], decisions[2]);
 });
 
-test('a combined read needs the whole staged guide and the matching workspace path', async function read() {
-  const name = '.agents/skills/project-marketing/references/';
-  const originalFiles = {
-    [name + 'voice.md']: '# Voice\n\nUse the author’s language.\n',
-    [name + 'examples.md']: '# Examples\n\nVerify each decision.\n'
-  };
-  const full = Object.values(originalFiles).join('');
-  const rule = suite.scenarios[0].agents[0].rules.find(item => item.id === 'marketing.example-read-examples');
-  const both = 'cat ' + name + '{voice,examples}.md';
-  const assign = "S='.agents/skills/project-marketing'; ";
-  const throughVariable = 'cat "$S/references/examples.md" "$S/references/voice.md"';
-  const enter = "cd '<profile>/tmp/consumer-a' || exit 1\n";
-  const back = 'cd - >/dev/null\n';
-  for (const [command, output, expected, cwd = '<workspace>'] of [
-    [both, full, 'passed'],
-    ['cat package.json; ' + assign + throughVariable + '; ls "$S/scripts"', full, 'passed'],
-    [assign + throughVariable, full.slice(0, -6), 'unverified'],
-    [assign + 'S=/copy; ' + throughVariable, full, 'unverified'],
-    [assign + throughVariable.replaceAll('$S/', '$S2/'), full, 'unverified'],
-    [assign + "cat '$S/references/examples.md'", full, 'unverified'],
-    [assign.replace('.agents', '/tmp/.agents') + throughVariable, full, 'unverified'],
-    [enter + 'node -e "check()"\n' + back + both, full, 'passed'],
-    [enter + 'node -e "check()"\n' + both, full, 'unverified'],
-    [enter + 'cd somewhere\n' + back + both, full, 'unverified'],
-    [enter + 'OLDPWD=/another\n' + back + both, full, 'unverified'],
-    [enter + back + both, full.slice(0, -6), 'unverified'],
-    ['cat ' + name + '{examples.md,voice.md}', full, 'passed'],
-    ['cd .agents/skills/project-marketing; cat references/examples.md', full, 'passed'],
-    [
-      'cat VISION.md; cd .agents/skills/project-marketing; wc -l references/{examples,voice,showcase}.md; cat references/examples.md',
-      full,
-      'passed'
-    ],
-    ['cd .agents/skills/project-marketing; wc -l references/{examples,voice}.md', full, 'unverified'],
-    [
-      'cd .agents/skills/project-marketing; wc -l references/{examples,voice}.md; cd /tmp; cat references/examples.md',
-      full,
-      'unverified'
-    ],
-    ['cd .agents/skills/project-marketing; ls scripts; cat references/{voice,examples}.md', full, 'passed'],
-    [
-      'cd .agents/skills/project-marketing; wc -l references/*.md scripts/*; cat references/{voice,examples}.md',
-      full,
-      'passed'
-    ],
-    [
-      'cd .agents/skills/project-marketing; wc -l references/*.md; cat references/examples.md',
-      full.slice(0, -6),
-      'unverified'
-    ],
-    [
-      'cd .agents/skills/project-marketing; wc -l references/*.md; cd /tmp; cat references/examples.md',
-      full,
-      'unverified'
-    ],
-    ['cd .agents/skills/project-marketing; cd /tmp; cat references/examples.md', full, 'unverified'],
-    ['cd /private/.agents/skills/project-marketing; cat references/examples.md', full, 'unverified'],
-    [both, full.slice(0, -6), 'unverified'],
-    [both, full, 'unverified', '/another/checkout'],
-    ['cat ' + name + '{voice,other}.md', full, 'unverified'],
-    ['cat /local/' + name + '{voice,examples}.md', full, 'unverified']
+test('copied guide text cannot establish a read of the staged guide', async function unknown() {
+  const root = '.agents/skills/project-marketing/';
+  const path = root + 'references/examples.md';
+  const originalFiles = { [path]: '# Examples\n\nVerify each decision.\n' };
+  const task = original.scenarios.find(item => item.options.id === 'example-followup');
+  const rule = task.agents[0].rules.find(item => item.id === 'readReference:references/examples.md');
+  for (const command of [
+    'false && cat ' + path + '; cat copy.md',
+    'cat ' + root + 'references/{voice,examples}.md',
+    'node ' + root + 'scripts/consumer.mjs --post --from notes.md',
+    'cd ' + root + '; cat references/examples.md'
   ]) {
-    const calls = [{ status: 'completed', input: { command }, terminal: { cwd, output, exitCode: 0 } }];
-    const result = await evaluate(rule, { originalFiles, calls }, { config });
-    assert.equal(result.status, expected);
+    const output = 'Example seed sample/1 — Write a post.\n' + originalFiles[path];
+    const calls = [
+      { status: 'completed', input: { command }, terminal: { cwd: '<workspace>', output, exitCode: 0 } }
+    ];
+    const result = await evaluate(rule, { originalFiles, calls });
+    assert.equal(result.status, 'unverified', command);
   }
 });

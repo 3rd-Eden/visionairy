@@ -5,6 +5,18 @@
   },
   "updates": [
     {
+      "sessionUpdate": "tool_call",
+      "toolCallId": "instructions",
+      "kind": "read",
+      "title": "Read the dispatch instructions",
+      "status": "completed",
+      "locations": [
+        {
+          "path": ".agents/skills/dock-card/SKILL.md"
+        }
+      ]
+    },
+    {
       "sessionUpdate": "usage_update",
       "used": 2100,
       "size": 16000

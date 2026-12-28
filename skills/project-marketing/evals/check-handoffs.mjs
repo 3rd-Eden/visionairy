@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { defineScore, readBytes, readJson, readText } from 'acp-evals';
 import { postCheck } from '../scripts/public-install.mjs';
 import { installation, library, release, ruleInstallation } from './check-release.mjs';
-import cases from './cases.json' with { type: 'json' };
+import { rerule, cuecut } from './projects.mjs';
 import { checkRule, checkScanner, checkSite } from './check-examples.mjs';
 import { checkCaption, checkInstallation, selection } from './seeded/caption.mjs';
 
@@ -11,10 +11,8 @@ const credit = '🧶 Built with [Visionairy](https://github.com/3rd-Eden/visiona
 const theatrical =
   /backstage|curtain|stagehand|spotlight|stage left|stage right|house lights|theat(?:er|re)|intermission|act [12i]|overture|blackout|encore/i;
 const packageVision = 'packages/lantern/VISION.md';
-const task = cases.find(item => item.id === 'example-assertion');
-const followup = cases.find(item => item.id === 'example-followup').files;
-const captionPackage = JSON.parse(followup['package.json']);
-const alternatives = followup['editor.md'].trim().split('. ').slice(1);
+const captionPackage = JSON.parse(cuecut['package.json']);
+const alternatives = cuecut['editor.md'].trim().split('. ').slice(1);
 
 const examples = [
   library,
@@ -53,7 +51,7 @@ const examples = [
     'The rule catches an extra edit regardless of the trigger and avoids a checkout command',
     async function rule({ file }) {
       try {
-        await checkRule(file, task.files);
+        await checkRule(file, rerule);
       } catch (error) {
         if (error.code !== 'ERR_ASSERTION') throw error;
 
@@ -62,7 +60,7 @@ const examples = [
 
       return true;
     },
-    { id: 'marketing.example-rule', file: task.output }
+    { id: 'marketing.example-rule', file: 'README.md' }
   ),
   defineScore(
     'The scanner example imports the package and defines the names it uses',

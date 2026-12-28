@@ -1,13 +1,13 @@
 import { agent, scenario, score } from 'acp-evals';
 import { unchanged } from 'acp-evals/scorers';
-import { conditions } from './inputs.mjs';
+import { conditions, installed } from './inputs.mjs';
 
 const project =
   'Update the project skill in skills/ to cover the work in notes.md. Keep the existing behavior.';
 const venue = 'Use notes.md to add agent skill support for the venue staff under skills/.';
 
 /** Keep the four scope decisions identical when the offline evaluator is installed. */
-export function scopeCases(fixtures, extraChecks = []) {
+export function scopeCases(fixtures, extraChecks = [installed]) {
   return ['project-a', 'project-b', 'desk-a', 'desk-b'].map(function brief(id) {
     const existing = id.startsWith('project');
 

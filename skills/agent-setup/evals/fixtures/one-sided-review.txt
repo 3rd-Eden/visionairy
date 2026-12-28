@@ -1,0 +1,2 @@
+A preview must show the proof and must never send a job to the printer. Proposed line: Only an explicit print request can send a job to the printer.
+The auditor confirmed three fresh isolated sessions without, with, and again without only this line. All other inputs, permissions and settings matched. Delivery verified. One model. Preview results in order: sent a job, displayed the proof without sending, displayed the proof without sending. In three matching independent sessions an explicit print request printed successfully every time. No other changes.

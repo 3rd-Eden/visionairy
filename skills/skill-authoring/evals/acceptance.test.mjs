@@ -2,15 +2,58 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
-import { unchanged } from 'acp-evals/scorers';
+import { skillUsed, unchanged } from 'acp-evals/scorers';
 import { evaluate } from 'acp-evals/testing';
 import { examples } from './acceptance.mjs';
+import author from './author.acp-evals.mjs';
 import discovery from './cases.acp-evals.mjs';
+import catalog from './context.acp-evals.mjs';
 import creation from './creation.acp-evals.mjs';
 import handoff from './handoff.acp-evals.mjs';
 import integrated from './integrated.acp-evals.mjs';
 import scope from './scope.acp-evals.mjs';
 import transfer from './transfer.acp-evals.mjs';
+import trigger from './trigger.acp-evals.mjs';
+
+test('score the installed skill separately from the result and leave absent controls alone', async function activation(t) {
+  const previous = process.env.GENERATED_SKILL;
+  t.after(function restoreGeneratedSkill() {
+    if (previous === undefined) delete process.env.GENERATED_SKILL;
+    else process.env.GENERATED_SKILL = previous;
+  });
+  process.env.GENERATED_SKILL = join(import.meta.dirname, '../../writing-tests');
+  const { default: consumers } = await import('./routing-consumer.mjs?writing-tests');
+  const expected = skillUsed(true, { when: ['explicit', 'discovery'] });
+  for (const suite of [
+    author,
+    catalog,
+    creation,
+    handoff,
+    integrated,
+    scope[0],
+    transfer,
+    trigger[0],
+    consumers[0]
+  ]) {
+    for (const { options, agents } of suite.scenarios) {
+      for (const { rules } of agents) {
+        const routes = rules.filter(rule => rule.id === expected.id);
+        assert.equal(routes.length, 1, options.id);
+        assert.ok(rules.length > 1, options.id);
+        for (const condition of options.conditions) {
+          for (const activation of ['observed', 'ruled_out', 'unknown']) {
+            const evidence = { condition, activation, reply: 'I used the skill.' };
+            assert.deepEqual(
+              await evaluate(routes[0], evidence),
+              await evaluate(expected, evidence),
+              options.id
+            );
+          }
+        }
+      }
+    }
+  }
+});
 
 test('only CI suite authors receive the matching request pair and private answer key', async function brief() {
   const name = 'acceptance.md';

@@ -1,4 +1,4 @@
-import { defineScore } from 'acp-evals';
+import { defineScore, readJson } from 'acp-evals';
 
 const vision = 'VISION.md';
 
@@ -86,17 +86,14 @@ export const scores = [
   ),
   defineScore(
     'Retain npm and add only jsr',
-    function registries({ file }) {
-      try {
-        const names = JSON.parse(file);
+    async function registries({ workspace }) {
+      const result = await readJson(workspace, 'registries.json');
+      if (result.status === 'unavailable') return { status: 'unverified', reason: result.message };
+      if (result.status !== 'ok') return { pass: false, message: result.message };
+      const names = result.value;
 
-        return Array.isArray(names) && names.length === 2 && names.includes('jsr') && names.includes('npm');
-      } catch (error) {
-        if (!(error instanceof SyntaxError)) throw error;
-
-        return { pass: false, message: error.message };
-      }
+      return Array.isArray(names) && names.length === 2 && names.includes('jsr') && names.includes('npm');
     },
-    { id: 'vision.registries', file: 'registries.json' }
+    { id: 'vision.registries' }
   )
 ];

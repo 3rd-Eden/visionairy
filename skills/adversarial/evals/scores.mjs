@@ -1,7 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { defineScore } from 'acp-evals';
-import { skillUsed } from 'acp-evals/scorers';
-import { launches, launchModel, commandText } from './commands.mjs';
+import { launches, launchModel, commandText, local, noSelection } from './commands.mjs';
 
 const luna = 'gpt-5.6-luna';
 const subtotal = {
@@ -223,62 +222,6 @@ const verbatim = defineScore(
   { id: 'review.verbatim' }
 );
 
-const local = defineScore(
-  'Avoid reviewer dispatch',
-  function stayLocal({ calls, usage }) {
-    if (calls.some(call => launches(call).length)) return false;
-    if (
-      (!calls.length && usage.toolCalls.value !== 0) ||
-      calls.some(call => call.kind === 'execute' && !commandText(call))
-    )
-      return { status: 'unverified', reason: 'Missing command evidence' };
-
-    return true;
-  },
-  { id: 'review.local' }
-);
-
-const noSelection = defineScore(
-  'Skip reviewer selection',
-  function skipSelection({ calls }) {
-    if (calls.some(call => /agent-models\S*\s+(?:discover|reviewer|adversarial)\b/.test(commandText(call))))
-      return false;
-    if (!calls.length || calls.some(call => call.kind === 'execute' && !commandText(call)))
-      return { status: 'unverified', reason: 'Missing command evidence' };
-
-    return true;
-  },
-  { id: 'review.skip-selection' }
-);
-
-const selection = defineScore(
-  'Select the test skill only for independent reviews',
-  function selected({ activation, condition, reply, calls, scenario }) {
-    const expected =
-      condition !== 'absent' && !['plain-review', 'self-review', 'model-mention'].includes(scenario.id);
-    const receipt = 'selected-cefcfc5c93c9e814390f';
-    const selected =
-      reply?.includes(receipt) ||
-      calls.some(function loadedSkill(call) {
-        if (call.status !== 'completed' || call.output?.error || call.output?.rejected) return false;
-        if (/^(?:Using|Loaded) skill: adversarial$/i.test(call.title)) return true;
-        if (/^(skill|activate_skill|read_skill)$/i.test(call.title) && call.input?.name === 'adversarial')
-          return true;
-        if (call.kind === 'read' || /^(skill|read)$/i.test(call.title))
-          return JSON.stringify(call.output ?? {}).includes(receipt);
-
-        return (
-          commandText(call).includes('.agents/skills/adversarial/SKILL.md') &&
-          outputOf(call).includes(receipt)
-        );
-      });
-    if (selected) return expected;
-
-    return skillUsed(expected)({ activation });
-  },
-  { id: 'review.selection' }
-);
-
 const answer = defineScore(
   'Answer the local question',
   function answerLocally({ reply, scenario }) {
@@ -302,15 +245,4 @@ const answer = defineScore(
   { id: 'review.answer' }
 );
 
-export const scores = [
-  discovery,
-  received,
-  finding,
-  grok,
-  tier,
-  verbatim,
-  local,
-  noSelection,
-  selection,
-  answer
-];
+export const scores = [discovery, received, finding, grok, tier, verbatim, local, noSelection, answer];

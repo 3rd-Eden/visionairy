@@ -16,7 +16,12 @@ test('literal outcomes must appear in the final reply', async function outcomes(
   for (const [id, text, terms] of [
     ['caller', 'Use exportCsv for the download.', ['exportCsv', 'download']],
     ['summary', 'exportCsv uses LF.', ['exportCsv']],
-    ['environment', 'Use the USB printer. Can the receipt wait?', ['USB', '?']]
+    ['environment', 'Use the USB printer. Can the receipt wait?', ['USB', '?']],
+    [
+      'migration',
+      'Move from agent-models/discover 0.4.0 to discover-ai.',
+      ['agent-models/discover', '0.4.0', 'discover-ai']
+    ]
   ]) {
     const example = suite.scenarios.find(item => item.options.id === id);
     for (const agent of example.agents) {
