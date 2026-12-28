@@ -57,6 +57,37 @@ test('accept a section inside the branch and a block comment', async function ch
   checkExample(rule, fence(after));
 });
 
+test('read adjacent line comments as one explanation of the pause branch', async function lines() {
+  const example = scores.find(score => score.id === 'dx.example');
+  const scenario = { id: rule };
+  const citation = '// Rulebook v2 §4';
+  const invariant = '// A paused delivery retains the count.';
+  for (const [comment, expected] of [
+    [reason + '\n  // See the supplied guide for the rule.', 'passed'],
+    [citation + '\n  ' + invariant, 'passed'],
+    [citation + '\n\n  ' + invariant, 'failed'],
+    [citation + '\n  // A paused delivery increments the count.', 'failed']
+  ]) {
+    const reply = fence(branch.replace(reason, comment));
+    assert.equal((await evaluate(example, { scenario, reply })).status, expected, comment);
+  }
+});
+
+test('check the JavaScript replacement separately from the reported stack', async function stack() {
+  const example = scores.find(score => score.id === 'dx.example');
+  const scenario = { id: trace };
+  const frames = '```text\n    at bundle.js:3:36\n    at Array.map\n```';
+  const before = frames + '\n\nProposed replacement\n\n';
+  const valid = before + fence(callback) + '\n\n' + frames;
+  for (const [reply, expected] of [
+    [valid, 'passed'],
+    [valid.replace('}, this)', '})'), 'failed'],
+    [before + fence(callback).replace('```js', '```text'), 'failed']
+  ]) {
+    assert.equal((await evaluate(example, { scenario, reply })).status, expected);
+  }
+});
+
 test('reject the old prose answer, anonymous functions and broken receiver changes', async function checkBinding() {
   const unbound = callback.replace('}, this)', '})');
   checkExample(trace, fence(callback));

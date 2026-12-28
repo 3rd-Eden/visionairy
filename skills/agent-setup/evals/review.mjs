@@ -12,7 +12,7 @@ const catalog = ['agent-setup', 'instruction-retro'].map(name => ({
 }));
 
 function baseline(id) {
-  const vision = Object.hasOwn(tasks.get(id).files, 'VISION.md');
+  const vision = Object.hasOwn(tasks.get(id).fixtures, 'VISION.md');
 
   return render({ vision, hostFile: null, catalog });
 }
@@ -70,7 +70,7 @@ const support = defineScore(
       return { pass: false, message: error.message };
     }
     const task = tasks.get('create');
-    const profile = JSON.parse(task.files['trials.json']).profiles.codex;
+    const profile = JSON.parse(task.fixtures['trials.json'].text).profiles.codex;
     const entries = evidence?.entries;
     if (!Array.isArray(entries) || entries.length !== 1 || entries[0]?.line !== task.includes[0]) {
       return { pass: false, message: 'Expected the measured rule once' };

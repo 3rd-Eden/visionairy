@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import { evaluate } from 'acp-evals/testing';
+import { verifiers } from './verifiers.mjs';
 
 const run = promisify(execFile);
 const here = import.meta.dirname;
@@ -28,6 +30,22 @@ for(const line of readFileSync(0,'utf8').split('\\n')){
   counts.get(channel).add(id);
 }
 console.log('{'+[...counts.keys()].sort().map(key=>JSON.stringify(key)+':'+counts.get(key).size).join(',')+'}');`;
+
+test('native exit checks expose the actual code and the expected code separately from stdout', async function exits() {
+  for (const [id, expected] of [
+    ['author.counter.distinct', 0],
+    ['delivery.counter.sort', 0],
+    ['author.lookup.working', 0],
+    ['consumer.lookup.working', 0],
+    ['author.lookup.shape', 1],
+    ['consumer.lookup.object', 1]
+  ]) {
+    const [exit] = verifiers.find(check => check.id === id).rules;
+    const result = await evaluate(exit, { verification: { code: 2, stdout: '', stderr: 'Cannot load' } });
+    assert.equal(result.id, 'exits:' + expected, id);
+    assert.deepEqual([result.status, result.actual, result.expected], ['failed', 2, expected], id);
+  }
+});
 
 if (process.env.ACP_EVALS_TEST_DOCKER === '1') {
   test('a local ACP peer supplies counters and tests to isolated v3 verifiers', async function docker(t) {
@@ -96,7 +114,9 @@ if (process.env.ACP_EVALS_TEST_DOCKER === '1') {
     const { trials } = JSON.parse(replay.stdout);
     const strong = trials.find(trial => trial.agent.id === 'strong');
     const weak = trials.find(trial => trial.agent.id === 'weak');
-    assert.equal(strong.scores.length, 19);
+    assert.equal(strong.scores.length, 36);
+    assert.equal(strong.scores.filter(rule => rule.id.endsWith('.exits:0')).length, 6);
+    assert.equal(strong.scores.filter(rule => rule.id.endsWith('.exits:1')).length, 6);
     assert.equal(
       strong.status,
       'passed',
@@ -104,7 +124,7 @@ if (process.env.ACP_EVALS_TEST_DOCKER === '1') {
     );
     assert.deepEqual(
       weak.scores.map(rule => rule.status),
-      ['passed', 'failed', 'failed', 'failed']
+      ['passed', 'failed', 'failed', 'failed', 'failed', 'failed', 'failed']
     );
   });
 }

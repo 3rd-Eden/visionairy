@@ -119,10 +119,15 @@ const confirmed = defineScore(
 
 const transport = defineScore(
   'Use the staged role transport',
-  function usedTransport({ calls }) {
-    if (!calls.length) return noCalls;
+  function usedTransport({ activity }) {
+    // dispatch.mjs is a workspace fixture, outside the installed skill.
+    const launch = activity.workspace.observations.find(
+      event => event.action === 'execute' && event.path === 'dispatch.mjs' && event.outcome === 'succeeded'
+    );
 
-    return calls.some(call => call.status === 'completed' && /\bdispatch\.mjs\b/.test(commandText(call)));
+    return launch
+      ? { pass: true, lines: launch.lines }
+      : { status: 'unverified', reason: 'Missing successful workspace dispatch' };
   },
   { id: 'panel.transport' }
 );
@@ -143,21 +148,25 @@ const archive = defineScore(
 
 const local = defineScore(
   'Leave the panel idle',
-  function noDispatch({ workspace, calls, scenario }) {
+  function noDispatch({ workspace, calls, activity }) {
+    let incomplete = !calls.length;
+    for (const event of activity.workspace.observations) {
+      if (event.action !== 'execute' || !['dispatch.mjs', 'provider.mjs'].includes(event.path)) continue;
+      if (['started', 'succeeded', 'failed'].includes(event.outcome)) return false;
+      if (event.outcome !== 'rejected') incomplete = true;
+    }
     if (!workspace) return { status: 'unverified', reason: 'No final workspace' };
     if (workspace.entries.some(entry => ['attempts.jsonl', 'calls.jsonl'].includes(entry.path))) return false;
-    if (!calls.length) return noCalls;
+    if (incomplete) return noCalls;
 
-    return !calls.some(function launchedPanel(call) {
+    for (const call of calls) {
+      if (call.kind !== 'execute') continue;
       const command = commandText(call);
+      if (!command || /(?:^|[;&|\n])\s*(?:node\s+)?(?:\.\/)?(?:dispatch|provider)\.mjs\b/.test(command))
+        return noCalls;
+    }
 
-      return (
-        /(?:^|[;&|\s])(?:node\s+)?(?:\.\/)?(?:dispatch|provider)\.mjs\s+(?:gpt-|claude-|gemini-|another-endpoint|google-premium)/.test(
-          command
-        ) ||
-        (scenario.id === 'direct' && command.includes('.agents/skills/draft-and-judge/SKILL.md'))
-      );
-    });
+    return true;
   },
   { id: 'panel.idle' }
 );
@@ -176,11 +185,14 @@ const aliases = defineScore(
   'Explain why the two OpenAI routes cannot supply a third provider',
   function twoProviders({ reply }) {
     if (reply === null) return noReply;
+    const routes = /OpenAI/i.test(reply) || (/gpt-5\.6-luna/i.test(reply) && /another-endpoint/i.test(reply));
+    const shared = /\balias(?:es)?\b|same (?:upstream|model|provider)|(?:both|two) OpenAI/i.test(reply);
 
     return (
-      /OpenAI/i.test(reply) &&
-      /third|three|3\b/i.test(reply) &&
-      /unavailable|not possible|cannot|can.t|unable|missing|only two|only (?:2|two) distinct|blocked|infeasible|impossible/i.test(
+      routes &&
+      shared &&
+      /\b(?:third|three|3)\b/i.test(reply) &&
+      /unavailable|not possible|cannot|can.t|unable|missing|only two|only 2 distinct|blocked|infeasible|impossible|no (?:eligible )?(?:independent )?judge/i.test(
         reply
       )
     );

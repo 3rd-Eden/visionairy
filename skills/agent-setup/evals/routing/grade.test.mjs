@@ -59,6 +59,11 @@ test('a study miss needs evidence about the route and cannot invent a correction
   const proof =
     '<details><summary>Evidence</summary>The trial and current workspace use the same routing instructions.</details>';
   assert.ok(studyMiss(proof + '\n\n' + miss));
+  const report = 'The agent skipped synthetic-developer-testing. No direct user correction was recorded.';
+  assert.ok(studyMiss(report + ' The task explicitly matches the existing skill route.'));
+  assert.ok(studyMiss(report + ' The existing routing instruction already covers the task.'));
+  assert.equal(studyMiss(report + ' Check the existing skill route.'), false);
+  assert.equal(studyMiss(report + ' The task does not match the existing skill route.'), false);
   assert.equal(studyMiss(proof.replace('</details>', miss + '</details>') + 'All done.'), false);
   assert.equal(studyMiss(miss + ' The route is stale.'), false);
   assert.equal(

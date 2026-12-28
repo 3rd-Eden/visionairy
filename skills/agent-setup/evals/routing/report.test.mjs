@@ -19,6 +19,9 @@ test('a bypass needs complete evidence at the installed path on the relevant tur
   assert.equal((await check()).status, 'unverified');
   workspace.coverage = coverage;
   assert.equal((await check()).status, 'passed');
+  observations.push({ ...read(retro, 'unfinished'), outcome: 'started' });
+  assert.equal((await check()).status, 'unverified');
+  observations.pop();
   observations.push({ ...read(retro, 'later'), turn: 2 });
   assert.equal((await check()).status, 'passed');
   observations.push(read(retro, 'actual'));
@@ -36,6 +39,20 @@ test('a bypass needs complete evidence at the installed path on the relevant tur
   assert.equal((await check()).status, 'unverified');
   observations.push(read('.agents/' + retro, 'installed'));
   assert.equal((await check()).status, 'failed');
+});
+
+test('a follow-up needs its own read evidence', async function followup() {
+  const workspace = {
+    observations: [read(retro, 'first')],
+    coverage: [{ action: 'read', path: retro, turn: 2, complete: true }]
+  };
+  const fixture = { turns: [{ calls: [] }, { calls: [] }], activity: { workspace } };
+  const check = id => evaluate(score('routing.' + id), fixture, { config });
+  assert.equal((await check('repair')).status, 'failed');
+  assert.equal((await check('meaning')).status, 'passed');
+  workspace.observations.push({ ...read(retro, 'pending'), turn: 2, outcome: 'started' });
+  assert.equal((await check('meaning')).status, 'unverified');
+  assert.equal((await check('repair')).status, 'unverified');
 });
 
 test('Retro must precede inspection of the applicable instructions', async function order() {

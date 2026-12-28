@@ -2,11 +2,10 @@
 
 Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
 
-From the repository root with Node.js 24 and the root dependencies, validate the [cases](cases.json) and preview the [suite](cases.acp-evals.mjs) offline. Omit `--plan` to replay matching v3 recordings. Missing recordings leave activation, bypass and task success unverified.
+From the repository root with Node.js 24 and the root dependencies, preview the [cases](cases.json) in the [suite](cases.acp-evals.mjs) offline. Omit `--plan` to replay matching v3 recordings. Missing recordings leave activation, bypass and task success unverified.
 
 ```sh
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/verifying-agent-work
-npm run eval -- skills/verifying-agent-work/evals/cases.acp-evals.mjs --plan
+npm run --silent eval -- skills/verifying-agent-work/evals/cases.acp-evals.mjs --plan --format json
 ```
 
 Check the skill read on activation. A bypass needs complete read coverage. Then inspect tool calls, file changes and the actual report or reply. The string checks cannot validate the findings.

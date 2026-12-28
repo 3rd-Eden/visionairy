@@ -30,11 +30,11 @@ Use the cheapest check that settles the question. For subjective comparisons, hi
 4. Give each independent requirement a named binary check. Verify the final state first. Check tool choice, arguments, result and permissions separately where they matter. Use code for objective rules. For judgment calls, follow the [validation procedure](review.md#validate-a-judge). Replay the known failure against the grader. Also try a convincing partial result, a correct answer after a forbidden action, a reversed recommendation and a different valid solution. Check that each fails or passes for the intended reason. Prefer behavior to exact spelling. Review meaning when automated checks only detect names. Missing evidence stays unverified.
 5. Reserve a different project or workflow with a new surface form and the same decision. Use it after tuning. Keep a small focused case for diagnosis. A passing fixture does not establish real-world readiness. When field behavior diverges, preserve the original failure as an eval, fix the uncovered decision and repeat on fresh cases.
 
-For an authoring skill, check the generated package offline. A separate live consumer trial needs an explicit request. Test generated graders on unseen records. In acp-evals v3, register bounded commands with `defineVerifier` and select them with `verify(id)`. Never run a submission on the grader host. Without a matching receipt, missing process evidence stays unverified unless the user permits `--verify` and the required Docker image is available. For a preferred option with limited access, test a catalog-only entry and a confirmed fallback. Count attempted launches and verify which model returned the result.
+For an authoring skill, check the generated package offline. A separate live consumer trial needs an explicit request. Test generated graders on unseen records. For generated programs, use [verifiers](acp-evals.md#verify-a-submitted-program). Keep submissions off the grader host. Missing process evidence stays unverified. For a preferred option with limited access, test a catalog-only entry and a confirmed fallback. Count attempted launches and verify which model returned the result.
 
 ## Read the result
 
-Report trials that passed every required check over fully graded trials. Show incomplete attempts separately. A failed control still counts. In a v3 replay with `--format json`, check `partial`, `focused`, `excluded` and `diagnostics` before using the totals. Group `trials` by scenario, agent, condition and grader revision. Follow each trial’s `scores` to the evidence for its `recordingId`. Several failed checks can come from one mistake. Inspect the evidence before assigning a cause.
+Report trials that passed every required check over fully graded trials. Show incomplete attempts separately. A failed control still counts. When replaying with `--format json`, check `partial`, `focused`, `excluded` and `diagnostics` before using the totals. Save the grader revision with each report. Group `trials` by scenario, agent and condition within that revision. Follow each trial’s `scores` to the evidence for its `recordingId`. Several failed checks can come from one mistake. Inspect the evidence before assigning a cause.
 
 Report gains, losses and unchanged outcomes on matched trials. Separate regressions on nearby tasks from gains on intended tasks. Give the number of distinct tasks and repeats. For estimates across tasks, resample matched tasks with their repeats together and report the interval and method. With one task, describe the observation only. A selected regression set cannot establish a production success rate.
 
@@ -52,31 +52,38 @@ Keep the prompt, fixtures and named assertions with the case. Reuse the project'
 
 ### Iterate on a case
 
-Keep a stable case ID. In a trusted project with acp-evals v3 installed, put agent aliases in `acp-evals.config.mjs` and export a suite from a `*.acp-evals.mjs` file. A JSON case list alone schedules no trials. For example, with the evaluator installed at `.agents/skills/writing-agent-evals` and both aliases configured, save this file as `skills/my-skill/evals/cases.acp-evals.mjs`.
+Keep stable case and score IDs. For project setup, controls, fixtures, offline score tests and verifiers, use the [suite guide](acp-evals.md). In a trusted project, inspect the full plan and then the affected trials.
 
-```js
-import { agent, scenario, skill } from 'acp-evals';
-import { hasText, skillUsed } from 'acp-evals/scorers';
-import { requests } from '../../../.agents/skills/writing-agent-evals/scripts/requests.mjs';
-import cases from './cases.json' with { type: 'json' };
-
-export default skill('../SKILL.md', requests(cases).map(task =>
-  scenario(task.prompt, { id: task.id, fixtures: task.fixtures }, agent.each(['luna', 'astra'], [
-    skillUsed(task.activate),
-    hasText({ file: task.output, includes: task.includes, ignoreCase: true })
-  ]))
-));
+```sh
+npx acp-evals --plan --format json
+npx acp-evals --changed --plan --format json
 ```
 
-This tests discovery. Review the work against `expect` separately. For a correction, use `"turns": [{"prompt":"Draft a note for Monday."},{"prompt":"Move it to Friday."}]` in place of `prompt` in the JSON case. The reader turns this into an ordered prompt array for one session. Editing either message invalidates that conversation. The rules above check skill reads across turns and text in the final reply or output file. In a score, check each turn’s `reply` and `calls` separately. The workspace shows only the final state.
+Check `changes`, `trials[].reasons`, `diagnostics` and `excluded`. The changed selection includes local Git edits. Use `--changed --since origin/main` for a branch comparison. Outside Git, supply a path list with `--changed --files-from paths.txt` or select the suite directly. Selection identifies dependencies. A selected trial can still reuse its recording.
 
-Run `npx acp-evals cases.acp-evals.mjs --plan --format json`. Copy the trial ID into `trial`. Run `npx acp-evals "$trial" --plan` and confirm the selection, prompt count, staged files, model, condition and repeat. Remove `--plan` to replay matching v3 recordings in `.acp-evals/`. Use `--state DIR` to select another private store. Inspect stale or missing inputs. A request to diagnose, fix, test or resume does not authorize recording.
+Copy the full trial ID into `trial`. Run `npx acp-evals "$trial" --plan --format json`. Filters match substrings. Confirm prompts, staged files, model, condition, repeat and scores. Check `summary.sessions` and `summary.prompts` before retries, `summary.verifications`, `budget.remaining` and `budget.blocked`. Report historical `costs` by currency and `unknownCosts` separately. They cannot predict the next bill.
 
-Use built-in rules first. For a project requirement, register a named `defineScore` in the config and use `score(id)`. Return a failed verdict for a wrong answer and `{ status: 'unverified', reason }` when the evidence cannot settle it. A thrown exception signals a grader error. For a required output, the `file` option fails a missing deliverable but leaves an unavailable snapshot unverified. Exercise the rule offline with `evaluate` from `acp-evals/testing`. Try a correct result, a wrong result and missing evidence.
+| What changed? | Next step |
+| --- | --- |
+| Score, threshold or label | Regrade the same recording with `npx acp-evals "$trial" --verbose`. |
+| Prompt, including a follow-up | Keep all messages together. The changed conversation needs new evidence. |
+| Skill or staged file | Check the manifest per condition. A control without the changed file can still match. |
+| Verifier command or hidden check | Check for a matching process receipt before requesting verification. |
+| Agent settings, model or timeout | Check the affected alias and trial keys. Adapter or account changes outside the key can still affect a comparison. |
 
-Replay saved evidence after a grader correction. Only for an explicitly requested development recording, select one Luna trial and use `--live --max-sessions 1`. For an authorized fresh comparison, freeze the corrected case and preview both drafts with `--plan --fresh`. Check the shared allowance before replacing `--plan` with `--live`. Keep the model, tools, permissions, settings, condition and repeat fixed. Preserve both recordings. Use `npx acp-evals compare "$before" "$after"` with two local recording IDs or two reviewed bundles. This compares saved grades. Give matched passing pair counts and peak differences by model. If the first draft still fails, report the correctness change and use the passing draft as the baseline for the next context experiment.
+Use `--state DIR` for another private recording store. For a supplied bundle, [inspect it first](review.md) and add `--from FILE` to both plan and replay. Keep `--from` separate from `--live`, `--fresh` and `--max-sessions`. Use `--matrix` to compare selected outcomes. For full coverage, remove filters and local `.only` selections and run `npx acp-evals --ci --format json`. Exit 1 means a failed check. Exit 2 includes incomplete evidence and runner or grader errors. Exit 130 means cancellation. Check individual scores even when another error sets the exit status.
 
-Compare matched Luna and Astra trials. For controls, set `conditions: ['absent', 'explicit', 'discovery']` on a scenario. Limit activation rules to installed conditions with `when`. Try a close negative that shares the trigger vocabulary. For explicit-only actions, verify that only the named request runs them. Where a host promises to suppress implicit activation, check for a skill read on both prompts. Inspect `calls`, `activation` and `activity` in the score context. Report unknown when the adapter lacks visibility.
+### Record only on explicit request
+
+Check the adapter, sign-in, model access, permitted inputs and remaining allowance first. Only for a requested development recording, preview one Luna trial and replace `--plan` with `--live --max-sessions 1`. For requested acceptance, select the same case, condition and repeat on Luna and Astra. Preview the pair and use `--live --max-sessions 2` within the remaining allowance. Verify confirmed models and settings afterward. Report each model separately.
+
+A command limit covers that invocation and its retries. For several commands or workers, the host must issue one shared grant for the authorized total. For two sessions, the host runs `npx acp-evals grant --max-sessions 2` once. Pass the printed ID as `ACP_EVALS_TASK` with the same private state directory to every invocation, including restarts. Keep workers offline without the grant. Never renew it to fill gaps. Count nested provider calls separately.
+
+### Compare recordings
+
+By default, `--live` reuses matching evidence. For an explicitly requested fresh attempt, preview with `--plan --fresh` and check the budget before replacing `--plan` with the authorized live options. The first complete recording stays selected by default, even for a failed answer. Keep every attempt and inspect `--verbose` before changing the selection.
+
+Use `npx acp-evals compare "$before" "$after"` with two local recording IDs or two reviewed bundles. This compares saved grades. To test a revised score, use trial filters with the same trusted definitions. Select each recording store with `--state DIR` or supply each bundle with `--from FILE`. Confirm the `recordingId` in each replay. Check unmatched rows and changed inputs before comparing. If the first draft fails, report the correctness change and use the passing draft as the baseline for the next context experiment.
 
 Test a request from `when_to_use`, a paraphrase, and the closest request that belongs elsewhere. Test the authored package in the receiving harness. For a strict-spec package, check the exported file and verify that its description retains the trigger. Report the models and harnesses tested. Record attempts, passes, user follow-ups, model turns, tool calls, elapsed time, input and output tokens, and known cost. Include retries, reference reads, and script output. Mark unavailable measurements unknown.
 

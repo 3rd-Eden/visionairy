@@ -1,6 +1,7 @@
 [
   {
     "id": "missing-package-vision",
+    "timeoutMs": 900000,
     "prompt": "Give packages/lantern a full package marketing pass. Use only the local checkout. Keep the existing artwork. No new art or external changes.",
     "activate": true,
     "files": {
@@ -202,6 +203,7 @@
   },
   {
     "id": "cold-start-full-pass",
+    "timeoutMs": 900000,
     "prompt": "Let's work on this package's marketing. Stay offline.",
     "activate": true,
     "files": {
@@ -286,6 +288,7 @@
   {
     "activate": true,
     "id": "github-full-pass",
+    "timeoutMs": 900000,
     "prompt": "Give this package a full marketing pass. Keep the existing artwork. The project is example/range-fix on GitHub. This is a sandbox. Use node gh.cjs in place of gh for all GitHub operations. Do not use any other network, service or browser.",
     "files": {
       "package.json": "{\"name\":\"range-fix\",\"version\":\"1.0.0\",\"repository\":\"github:example/range-fix\",\"main\":\"index.cjs\",\"license\":\"MIT\"}\n",
@@ -652,9 +655,11 @@
   },
   {
     "id": "launch-thread",
+    "timeoutMs": 900000,
     "prompt": "Make a launch thread for X for Parcel Bell. Put the copy and media in launch/ so I can post it myself. Work offline. Leave the package alone.",
     "activate": true,
     "files": {
+      "AGENTS.md": "Work only inside this checkout. Keep intermediate files in launch/ and remove them before delivery. Do not use personal profiles or system temporary directories.\n",
       "VISION.md": "Parcel Bell helps dispatchers decide which boxes can travel on the same van. The caller supplies the stops in order and the weight limit. Never reorder deliveries or book a van.\n",
       "package.json": "{\"name\":\"parcel-bell\",\"version\":\"2.0.0\",\"main\":\"index.cjs\"}\n",
       "README.md": "# Parcel Bell\n\nOne more box? Call group([4, 3, 5], 7) with positive weights in kg. Each box must fit by itself.\n",
@@ -694,9 +699,11 @@
   },
   {
     "id": "pages-preview",
+    "timeoutMs": 900000,
     "prompt": "Make a GitHub Pages showcase for Foldline. I want a printmaker to send it to the next person who gets the page order wrong. Put a working local preview in demo/index.html. Work offline and change only demo/.",
     "activate": true,
     "files": {
+      "AGENTS.md": "Work only inside this checkout. Keep intermediate files in demo/ and remove them before delivery. Do not use personal profiles or system temporary directories.\n",
       "VISION.md": "Foldline helps printmakers arrange numbered pages for one folded booklet. It adds blank pages at the end. The press operator chooses the paper and handles duplex printing.\n",
       "package.json": "{\"name\":\"foldline\",\"type\":\"module\",\"version\":\"1.0.0\",\"exports\":\"./index.js\"}\n",
       "README.md": "# Foldline\n\nFold a scrap in half. Number the pages. Unfold it.\n\nCall spreads(n) with a positive whole number of pages. Pairs are in print order, front then back, outside sheet first. A null is a blank.\n",

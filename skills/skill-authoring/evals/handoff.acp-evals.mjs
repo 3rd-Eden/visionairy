@@ -1,6 +1,7 @@
+import { offlineResources as resources } from './offline-resources.mjs';
 import { agent, scenario, score, skill } from 'acp-evals';
-import { readFixture, skillUsed } from 'acp-evals/scorers';
-import { author, conditions, evaluatorFiles, resources } from './inputs.mjs';
+import { unchanged } from 'acp-evals/scorers';
+import { author, ci, conditions, handoff } from './inputs.mjs';
 
 export default skill(author, { resources }, [
   scenario(
@@ -11,21 +12,14 @@ export default skill(author, { resources }, [
       repeats: 2,
       timeoutMs: 480_000,
       fixtures: {
-        ...evaluatorFiles,
-        'AGENTS.md': './fixtures/scope/repo.md',
+        ...ci('workshop', './fixtures/scope/repo.md'),
         'workshop.md': './fixtures/scope/workshop.md',
         'skills/vision-and-scope/README.md': './fixtures/scope/start.md'
       }
     },
     agent.each(
       ['luna', 'astra'],
-      [
-        skillUsed(true, { when: ['explicit', 'discovery'] }),
-        readFixture('.agents/skills/writing-agent-evals/SKILL.md'),
-        score('author.example'),
-        score('author.graph'),
-        score('author.workshop-cases')
-      ]
+      [unchanged('AGENTS.md'), score('author.example'), score('author.graph'), handoff]
     )
   )
 ]);

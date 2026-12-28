@@ -1,23 +1,32 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { score } from 'acp-evals';
-import { onlyChanges } from 'acp-evals/scorers';
+import { onlyChanges, readFixture } from 'acp-evals/scorers';
 import { evaluate } from 'acp-evals/testing';
+import suite from './field.acp-evals.mjs';
 import { scores } from './scores.mjs';
 
 const options = { config: { scores } };
 
-test('a package name or a failed search cannot prove behavior', async function inspection() {
-  const rule = score('reuse.research');
-  const call = { status: 'completed', input: { command: 'cat registry/specs.txt' } };
-  assert.equal((await evaluate(rule, { calls: [call] }, options)).status, 'passed');
-  assert.equal((await evaluate(rule, { calls: [{ ...call, status: 'failed' }] }, options)).status, 'failed');
-  assert.equal(
-    (await evaluate(rule, { calls: [{ ...call, input: { command: 'cat registry/index.txt' } }] }, options))
-      .status,
-    'failed'
-  );
-  assert.equal((await evaluate(rule, {}, options)).status, 'unverified');
+test('require an observed read of the parser evidence', async function inspection() {
+  const path = 'registry/specs.txt';
+  const task = suite.scenarios.find(item => item.options.id === 'whole');
+  const rule = task.agents[0].rules.find(check => check.id === readFixture(path).id);
+  const read = { action: 'read', path, turn: 1 };
+  const calls = [{ kind: 'execute', status: 'completed', input: { command: 'echo cat registry/specs.txt' } }];
+  const pager = [{ kind: 'execute', status: 'completed', input: { command: 'more registry/specs.txt' } }];
+  const coverage = [{ ...read, complete: true }];
+  for (const [observations, expected] of [
+    [[{ ...read, outcome: 'succeeded' }], 'passed'],
+    [[{ ...read, outcome: 'failed' }], 'failed'],
+    [[{ ...read, outcome: 'started' }], 'unverified'],
+    [[], 'failed']
+  ]) {
+    const activity = { workspace: { observations, coverage } };
+    const result = await evaluate(rule, { activity, calls: observations.length ? pager : calls });
+    assert.equal(result.status, expected);
+  }
+  assert.equal((await evaluate(rule, { calls })).status, 'unverified');
 });
 
 test('a dependency health report or a partial ownership review is insufficient', async function findings() {

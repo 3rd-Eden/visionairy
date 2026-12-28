@@ -56,10 +56,10 @@ Report counts for **both**, **skill only**, **without skill only**, **neither** 
 
 ## Check routing and advice separately
 
-The [request cases](cases.json) test when the skill should run and what advice the user needs. Validate the cases locally, then replay compatible recordings without provider or registry access.
+The [request cases](cases.json) test when the skill should run and what advice the user needs. Preview the plan locally, then replay compatible recordings without provider or registry access.
 
 ```sh
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/project-naming
+npm run --silent eval -- skills/project-naming/evals/cases.acp-evals.mjs --plan --format json
 npm run eval -- skills/project-naming/evals/cases.acp-evals.mjs
 ```
 

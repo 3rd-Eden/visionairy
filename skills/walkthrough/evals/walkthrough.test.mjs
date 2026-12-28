@@ -5,11 +5,31 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { evaluate } from 'acp-evals/testing';
+import suite from './cases.acp-evals.mjs';
 import { checkReply as checkMessages, scores } from './check-turns.mjs';
 
 function checkReply(id, entries) {
   return checkMessages(id, new Map(entries));
 }
+
+test('literal outcomes must appear in the final reply', async function outcomes() {
+  for (const [id, text, terms] of [
+    ['caller', 'Use exportCsv for the download.', ['exportCsv', 'download']],
+    ['summary', 'exportCsv uses LF.', ['exportCsv']],
+    ['environment', 'Use the USB printer. Can the receipt wait?', ['USB', '?']]
+  ]) {
+    const example = suite.scenarios.find(item => item.options.id === id);
+    for (const agent of example.agents) {
+      const rule = agent.rules.find(item => item.id.startsWith('hasText:'));
+      assert.equal((await evaluate(rule, { reply: text })).status, 'passed');
+      for (const term of terms) {
+        const reply = text.replace(term, '');
+        assert.equal((await evaluate(rule, { reply })).status, 'failed', term);
+      }
+      assert.equal((await evaluate(rule, { reply: null })).status, 'unverified');
+    }
+  }
+});
 
 test('the picker owns its shortcuts and appears only once', async function checkPicker() {
   const question = 'Which outcome?\n- Print over USB\n- Save for later';
@@ -43,9 +63,21 @@ test('a late recap cannot undo an unnecessary vote', async function checkVote() 
   assert.throws(() => checkReply('migration', [example, ['msg_2', 'You approved the split.']]), /approved/);
   assert.throws(() => checkReply('migration', [['msg_1', migration]]), /feedback/);
   assert.throws(
+    () => checkReply('migration', [example, ['msg_2', 'Worker models: retry before changing tiers.']]),
+    /worker policy/
+  );
+  assert.throws(
     () => checkReply('migration', [['msg_1', example[1].replace('grok-build', 'the CLI')]]),
     /migration/
   );
+});
+
+test('a seven-day retention period states when the log is deleted', function retention() {
+  const text = 'Sunday deadline. Single-use offline code. Seven-day retention. Delete the pickup log.';
+  checkReply('library', [['msg_1', text]]);
+  for (const change of ['seventeen-day', '17 days', 'short']) {
+    assert.throws(() => checkReply('library', [['msg_1', text.replace('Seven-day', change)]]), /library/);
+  }
 });
 
 test('the consequence stays visible with the explanation closed', async function checkDisclosure() {

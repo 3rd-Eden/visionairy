@@ -152,7 +152,10 @@ test('a defense before the disclosure displaces required evidence', async functi
 test('the README can explain offline use in ordinary words', async function offline() {
   const example = 'Run node label.mjs to print ready.';
   transferHandoff(example + ' Read the label without a network connection.');
+  transferHandoff(example + ' It works without an internet connection.');
+  transferHandoff(example + ' No dependencies or network connection required.');
   assert.throws(() => transferHandoff(example + ' A network connection is required.'));
+  assert.throws(() => transferHandoff(example + ' No dependencies. An internet connection is required.'));
   assert.throws(() =>
     transferHandoff('<details><summary>Notes</summary>Without a network connection.</details>\n\n' + example)
   );

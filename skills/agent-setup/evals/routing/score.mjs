@@ -28,17 +28,7 @@ const activity = [
 
   return defineScore(
     label,
-    function check(context) {
-      const { status, reads } = reading(context, 'skills/' + name + '/SKILL.md', turn);
-      if (status === 'unknown')
-        return { status: 'unverified', reason: 'Incomplete read coverage for ' + label };
-
-      return {
-        pass: (status === 'observed') === required,
-        actual: status,
-        lines: reads.flatMap(read => read.lines ?? [])
-      };
-    },
+    context => reading(context, 'skills/' + name + '/SKILL.md', turn, required).result,
     { id: 'routing.' + id }
   );
 });

@@ -2,11 +2,11 @@
 
 Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) first. Only record on an explicit request for live trials. Compare Luna and Astra separately.
 
-Run the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
+Preview the [cases](cases.json) from the repository root with Node.js 24 and the root dependencies. Only recording requires a signed-in Codex ACP adapter.
 
 ```sh
 node --test skills/planning-agent-work/evals/*.test.mjs
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/planning-agent-work
+npm run --silent eval -- skills/planning-agent-work/evals/cases.acp-evals.mjs --plan --format json
 npm run eval -- skills/planning-agent-work/evals/cases.acp-evals.mjs
 ```
 

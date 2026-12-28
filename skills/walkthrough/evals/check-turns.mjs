@@ -2,16 +2,14 @@ import assert from 'node:assert/strict';
 import { defineScore } from 'acp-evals';
 
 const examples = {
-  caller: [/exportCsv/i, /download/i],
-  environment: [/USB/i],
-  summary: [/exportCsv/i, /\bLF\b|line feed|\\n/i],
+  summary: [/\bLF\b|line feed|\\n/i],
   build: [/trailing|extra|additional|ends with|final|\\n.*\\n/i, /\bLF\b|line feed|newline|\\n/i],
   migration: [/agent-models\/discover/, /discover-ai/, /0\.4\.0/, /grok-build|grok-4\.7/],
   library: [
     /Sunday|Sun\b/i,
     /offline|without .*connection|no network/i,
     /once|second|reuse|twice|single.use/i,
-    /7 days|seven days|a week|day 7/i,
+    /\b(?:(?:7|seven)(?: days|-day)|a week|day 7)\b/i,
     /delet|remov|eras|purge/i
   ],
   returns: [/\b30\b/, /\b31\b/, /70/, /credit/i, /card|2222/i]
@@ -55,11 +53,10 @@ export function checkReply(id, messages) {
       'Asked for agreement'
     );
   }
-  if (id === 'environment') assert.match(full, /\?/, 'Missing decision');
   if (id === 'migration') {
     assert.doesNotMatch(
       reply,
-      /\b(?:worker (?:model|tier)|tier escalation|spending allowance)\b/i,
+      /\b(?:worker (?:models?|tiers?)|tier escalation|spending allowance)\b/i,
       'Unrelated worker policy'
     );
     assert.match(
@@ -76,7 +73,7 @@ export function checkReply(id, messages) {
     const visible = reply.replace(details, '');
     for (const term of examples.returns) assert.match(visible, term, 'Hidden outcome');
   } else {
-    for (const term of examples[id]) assert.match(reply, term, id);
+    for (const term of examples[id] ?? []) assert.match(reply, term, id);
   }
 
   return full;

@@ -15,9 +15,11 @@ function* descendants(node) {
 /** Check the submitted JavaScript example without running it. */
 export function checkExample(id, answer) {
   const candidates = [];
-  const blocks = /^ *(\x60{3}|~~~)(?:js|javascript|mjs)?[ \t]*\r?\n([\s\S]*?)^ *\1[ \t]*\r?$/gim;
+  // Consume the whole stack trace block so its closing fence cannot open a code sample.
+  const blocks = /^ *(\x60{3}|~~~)([^\r\n]*)\r?\n([\s\S]*?)^ *\1[ \t]*\r?$/gm;
 
-  for (const [, , source] of answer.matchAll(blocks)) {
+  for (const [, , language, source] of answer.matchAll(blocks)) {
+    if (!/^(?:js|javascript|mjs)?$/i.test(language.trim())) continue;
     const comments = [];
     const code =
       /^\s*case\s/m.test(source) && !/\bswitch\s*\(/.test(source)
@@ -29,7 +31,13 @@ export function checkExample(id, answer) {
         ecmaVersion: 'latest',
         sourceType: 'module',
         allowReturnOutsideFunction: true,
-        onComment: comments
+        onComment(block, value, start, end) {
+          const previous = comments.at(-1);
+          if (!block && previous?.line && /^[ \t]*\r?\n[ \t]*$/.test(code.slice(previous.end, start))) {
+            previous.value += '\n' + value;
+            previous.end = end;
+          } else comments.push({ line: !block, start, end, value });
+        }
       });
       for (const node of descendants(tree)) candidates.push({ node, comments, code });
     } catch (error) {

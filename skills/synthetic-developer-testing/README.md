@@ -54,7 +54,7 @@ flowchart TD
     C --> R[Test one change with a fresh participant]
 ```
 
-For a comparison, supply both README drafts and one release, or both builds and the same starting project. Independent trials need fresh sessions or auditable recordings. Ask for a plan to get the participant briefs and private checks. Ask for a desk check to trace supplied material without running trials.
+For a comparison, supply both README drafts and one release, or both builds and the same starting project. Independent trials need fresh sessions or auditable recordings. Ask for a plan to get the participant briefs and private checks. Ask for a desk check to trace supplied material without running trials. The [acp-evals v3 example](references/sessions.md#reuse-a-project-runner) gives each participant one draft. Check whether they opened it and whether the command they proposed works.
 
 ## What did the developer work out for the package?
 
@@ -62,7 +62,7 @@ The quick start shows a correct call. A colleague opens that call a month later.
 
 A broad review now [looks for avoidable work](references/experience.md#find-avoidable-work) even when every trial succeeds. It compares the request, the artifact and the outcome. It asks which decisions belong to the caller and which steps only translate those decisions into the package’s internal format. It tests a simpler expression against an existing caller and a case where guessing would change the result.
 
-This applies [Blackwell and Green’s work on notation](https://www.lri.fr/~mbl/ENS/FONDIHM/2013/papers/BlackwellGreen-CDsChapter.pdf) to the distance between the developer’s task and the code they must write. [Clarke and Becker](https://www.ppig.org/files/2003-PPIG-15th-clarke.pdf) examined the work developers have to do just to prepare an API call. The [handoff test](references/sessions.md#test-the-handoff-of-a-successful-result) checks both directions. Can someone express the requirement directly? Can another developer recover it from the result?
+This applies [Blackwell and Green’s work on notation](https://www.cl.cam.ac.uk/~afb21/publications/CarrollChapter.pdf) to the distance between the developer’s task and the code they must write. [Clarke and Becker](https://www.ppig.org/files/2003-PPIG-15th-clarke.pdf) examined the work developers have to do just to prepare an API call. The [handoff test](references/sessions.md#test-the-handoff-of-a-successful-result) checks both directions. Can someone express the requirement directly? Can another developer recover it from the result?
 
 ## How much does a developer have to read?
 
@@ -122,7 +122,7 @@ The attempt with a Svelte example and the attempt without a prior example both w
 
 We [followed a failure through to recovery](references/errors.md) on Node 24.9.0. In a local checkout, calling `createManager` with a factory and a TTL of zero or minus one produced the same reference, `#ED0D39`. The message named `@mcp-layer/manager` and `normalize`. The next frame identified the public export, `createManager`. The [linked section](https://github.com/3rd-Eden/mcp-layer/blob/main/packages/manager/README.md#error-ed0d39) explained the condition and gave a fix. We verified the published anchor and created a manager with the example value of `300000`. This checked initialization. Session expiration needs a separate test.
 
-The [error implementation](https://github.com/3rd-Eden/mcp-layer/blob/main/packages/error/src/index.js) and [@bento/error 0.1.1](https://www.npmjs.com/package/@bento/error/v/0.1.1) use the message template in the hash. In a separate probe, changing the substituted name kept the same reference. Changing the final punctuation in the template changed the reference. Keep an old trace in the release checks. Can its owner still get help after a copy edit? [Node’s error codes](https://nodejs.org/api/errors.html#errorcode) illustrate another approach to keeping identity stable. [Rust’s E0382 explanation](https://doc.rust-lang.org/error_codes/E0382.html) shows how a short reference can lead to examples of what went wrong and what to do next.
+The [error implementation](https://github.com/3rd-Eden/mcp-layer/blob/main/packages/error/src/index.js) and [@bento/error 0.1.1](https://unpkg.com/@bento/error@0.1.1/dist/index.cjs) use the message template in the hash. In a separate probe, changing the substituted name kept the same reference. Changing the final punctuation in the template changed the reference. Keep an old trace in the release checks. Can its owner still get help after a copy edit? [Node’s error codes](https://nodejs.org/api/errors.html#errorcode) illustrate another approach to keeping identity stable. [Rust’s E0382 explanation](https://doc.rust-lang.org/error_codes/E0382.html) shows how a short reference can lead to examples of what went wrong and what to do next.
 
 We also threw the same error from three callbacks. The inline arrow gave only a location. The assigned arrow showed the binding name. The explicitly named function showed its own name. Prefer a meaningful function name and check the delivered stack. [Node describes how V8 finds frame names](https://nodejs.org/api/errors.html#errorstack). Repeat the check after bundling.
 

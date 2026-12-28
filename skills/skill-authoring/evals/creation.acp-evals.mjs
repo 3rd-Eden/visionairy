@@ -1,6 +1,7 @@
-import { agent, scenario, score, skill } from 'acp-evals';
-import { exists, hasText, readFixture, skillUsed } from 'acp-evals/scorers';
-import { author, conditions, evaluatorFiles, resources } from './inputs.mjs';
+import { agent, scenario, skill } from 'acp-evals';
+import { hasText, unchanged } from 'acp-evals/scorers';
+import { author, ci, conditions, handoff } from './inputs.mjs';
+import { offlineResources as resources } from './offline-resources.mjs';
 
 export default skill(author, { resources }, [
   scenario(
@@ -10,17 +11,11 @@ export default skill(author, { resources }, [
       conditions,
       repeats: 2,
       timeoutMs: 480_000,
-      fixtures: evaluatorFiles
+      fixtures: ci('editor')
     },
     agent.each(
       ['luna', 'astra'],
-      [
-        hasText({ file: 'skills/reading-time/SKILL.md', includes: ['200'] }),
-        skillUsed(true, { when: ['explicit', 'discovery'] }),
-        readFixture('.agents/skills/writing-agent-evals/SKILL.md'),
-        exists('skills/reading-time/evals/cases.json'),
-        score('author.offline')
-      ]
+      [hasText({ file: 'skills/reading-time/SKILL.md', includes: ['200'] }), unchanged('AGENTS.md'), handoff]
     )
   )
 ]);

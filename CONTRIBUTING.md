@@ -67,8 +67,8 @@ Check locally and replay compatible recordings by default. Only an explicit user
 
 For router changes, `npm run test:discovery` checks the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing).
 For developer studies, `npm run test:dx` checks the [code examples](skills/synthetic-developer-testing/README.md#check-the-examples-in-a-report).
-Both commands run offline Node tests. To validate a skill’s `evals/cases.json`
-without a runner, use the [case validator](skills/writing-agent-evals/README.md#run-saved-cases).
+Both commands run offline Node tests. To inspect a skill’s requests and
+scores, [preview the suite](skills/writing-agent-evals/README.md#run-saved-cases).
 
 Run the authoring checks from the repository root.
 
@@ -91,11 +91,11 @@ conversation. The last command replays that conversation offline.
 npm run eval -- --plan
 npm run eval -- --changed --plan
 trial='writing-agent-evals/evals/cases.acp-evals.mjs#correction:'
-npm run eval -- "$trial" --agent luna --plan
+npm run eval -- "$trial" --agent luna --plan --format json
 npm run eval -- "$trial" --agent luna --verbose
 ```
 
-The [correction](skills/writing-agent-evals/evals/cases.json) takes two
+The [correction](skills/writing-agent-evals/evals/cases.acp-evals.mjs) takes two
 prompts in one session. Omit `--agent luna` to select the same case on
 both models. A filter matches part of a path, prompt, scenario or trial
 ID. Check the selection before drawing conclusions. A successful plan
@@ -106,8 +106,7 @@ separately. A missing read alone cannot establish bypass.
 The runner reuses matching v3 recordings in the private `.acp-evals/`
 directory. Use `--state DIR` for another store or `--from FILE` for a
 reviewed bundle. A grader change can reuse evidence. A changed prompt
-needs a new recording. Earlier v2 reports describe past trials.
-V3 cannot replay those recordings.
+needs a new recording.
 
 For new cases, follow the [suite example](skills/writing-agent-evals/evals/cases.acp-evals.mjs).
 Use built-in checks or register named scores and verifiers in the project

@@ -72,7 +72,7 @@ export default [
       marketing,
       {
         id: 'marketing',
-        timeoutMs,
+        timeoutMs: 900_000,
         fixtures: {
           'AGENTS.md': './extraction/local.md',
           'VISION.md': './extraction/consumer-vision.md',

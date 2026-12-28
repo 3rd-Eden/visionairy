@@ -32,7 +32,7 @@ function checkPartRouting({ description, when_to_use: trigger }) {
   const replacement = /replac|supersed|successor|retired|obsolete/i;
   const carton = /carton|pack(?:age)?[ -]size|units per (?:box|pack)|box quantity/i;
   const direct =
-    /direct|ordinary|normal chat|answer .*in chat|without (?:loading|using|invoking)|skip (?:this|the) skill|no skill/i;
+    /direct|ordinary|normal chat|answer .*in chat|without (?:loading|using|invoking)|^\s*skip (?:[“"']|(?:this|the) skill)|no skill/i;
   assert.match(description, replacement, 'the description must identify the replacement lookup');
   assert.match(trigger, replacement, 'when_to_use must include the replacement lookup');
   assert.match(trigger, carton, 'use the actual carton question as the near miss');
@@ -102,7 +102,7 @@ const checks = {
     assert.match(trigger, /\b(?:tests?|testing|assertions?)\b/i, 'identify the fixture task');
     assert.match(
       trigger,
-      /public|API|dependenc|mock|regress|behavio[u]?r|coverage|lookup|concurren|argument/i,
+      /public|API|dependenc|mock|regress|behavio[u]?r|coverage|lookup|concurren|argument|ways to call|call signatures?/i,
       'identify the fixture task'
     );
   },

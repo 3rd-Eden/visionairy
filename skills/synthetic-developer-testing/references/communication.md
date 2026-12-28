@@ -1,6 +1,6 @@
 # Check communication and recovery
 
-For any message a developer encounters, read `../project-marketing/references/voice.md` relative to the skill directory or locate `references/voice.md` in the installed project-marketing skill. If unavailable, use the checks below and state the gap. Keep the guide, private context and proposed changes out of participant materials.
+For any message a developer encounters, locate `references/voice.md` in the installed project-marketing skill. If unavailable, use the checks below and state the gap. Keep the guide, private context and proposed changes out of participant materials.
 
 ## What needs attention now?
 

@@ -26,27 +26,27 @@ A suite decides which trials need isolation. The runner manages the session. If 
 
 An agent found the right answer in the example. Good. Can it make the decision on another project? [Research Isolation](../research-isolation/README.md) helps check whether the prompt or installed files supply the answer. [Choose the claim](references/evaluation.md#what-does-a-pass-establish) before you run the case. A skill read, a correct result, transfer to a new task and an improvement over a baseline each need different evidence.
 
-Use Node.js 24. From your project, point the installed [validator](scripts/run-cases.mjs) at the directory containing your skill’s `SKILL.md` and `evals/cases.json`.
+Use Node.js 24 and the project's installed acp-evals CLI. The [date example](references/acp-evals.md#connect-the-cases) pairs each request with a check of the skill read and a separate check of the answer. In a trusted project, inspect the plan before replay.
 
 ```sh
-node .agents/skills/writing-agent-evals/scripts/run-cases.mjs skills/my-skill
+npx acp-evals skills/my-skill/evals/cases.acp-evals.mjs --plan --format json
 ```
 
-The validator checks the case format, including a request to activate the skill and one to bypass it. It prints a count and a digest of the two files. It needs no runner or provider. If you have only those files, activation, bypass and task success are still unverified.
+With two requests on two models, the plan shows four trials. The example allows two sessions. Narrow the selection before recording. [Test the scores offline](references/acp-evals.md#choose-evidence-for-each-score) to see why a sentence containing the correct date fails.
 
-To try a [two-message case](evals/cases.json) from a [configured Visionairy checkout](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#run-the-evaluations), run these commands at the repository root.
+To try a [two-message case](evals/cases.acp-evals.mjs) from a [configured Visionairy checkout](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#run-the-evaluations), run these commands at the repository root.
 
 ```sh
 trial='writing-agent-evals/evals/cases.acp-evals.mjs#correction:'
-npm run eval -- "$trial" --agent luna --plan
+npm run eval -- "$trial" --agent luna --plan --format json
 npm run eval -- "$trial" --agent luna --verbose
 ```
 
 The plan selects one Luna conversation. If you change the follow-up, both messages need a new session. If you change only a score, the second command can check the same recording again. Both commands work offline. Missing or stale evidence stays visible. See [how to iterate on a case](references/evaluation.md#iterate-on-a-case).
 
-For your own project with acp-evals v3, adapt the [suite](evals/cases.acp-evals.mjs) to your installed [case reader](scripts/requests.mjs) and configured agents. Preview it with `npx acp-evals cases.acp-evals.mjs --plan`. Remove `--plan` to replay matching v3 recordings. Use `--live` only when the user explicitly requests new trials. Check the session limit and model access first. Live calls can cost money.
+Use `--live` only when the user explicitly requests new trials. Check the session limit and model access first. Live calls can cost money.
 
-Review the confirmed model, skill reads, replies, files and calls against `expect`. A missing read alone cannot establish bypass. Keep development trials separate from acceptance. For requested acceptance trials, compare the same cases on GPT-6 Luna and GPT-6.3 Astra and report each model separately.
+Review the confirmed model, skill reads, replies, files and calls against the request. A missing read alone cannot establish bypass. Keep development trials separate from acceptance. For requested acceptance trials, compare the same cases on GPT-6 Luna and GPT-6.3 Astra and report each model separately.
 
 ### [Trace review](references/review.md)
 

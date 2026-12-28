@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { score } from 'acp-evals';
-import { exists, onlyChanges } from 'acp-evals/scorers';
+import { exists, onlyChanges, readFixture } from 'acp-evals/scorers';
 import { evaluate } from 'acp-evals/testing';
 import { scores } from './scores.mjs';
 import suite from './handoff.acp-evals.mjs';
@@ -60,6 +60,43 @@ function fixture(id, ...paths) {
     files: { ...originalFiles }
   };
 }
+
+test('a skipped entry skill fails only when the read record is complete', async function entryRead() {
+  for (const item of suite.scenarios) {
+    const { id } = item.options;
+    const path = 'skills/' + cases[id].parent + '/SKILL.md';
+    const rule = item.agents[0].rules.find(check => check.id === readFixture(path).id);
+    const skipped = fixture(id, owner);
+    skipped.activity.workspace.coverage.push({ action: 'read', path, turn: 1, complete: true });
+    const results = await Promise.all([
+      evaluate(rule, fixture(id, path)),
+      evaluate(rule, skipped),
+      evaluate(rule, fixture(id, owner))
+    ]);
+    assert.deepEqual(
+      results.map(result => result.status),
+      ['passed', 'failed', 'unverified'],
+      id
+    );
+  }
+});
+
+test('a completed handoff distinguishes a proven omission from a missing trace', async function omitted() {
+  for (const [id, path, rule] of [
+    ['readme', owner, 'reuse.ownership'],
+    ['configured', provider, 'reuse.inspection']
+  ]) {
+    const ctx = fixture(id, entry);
+    const workspace = ctx.activity.workspace;
+    workspace.coverage = [{ action: 'read', turn: 1, path, complete: true }];
+    assert.equal((await evaluate(score(rule), ctx, options)).status, 'failed', id);
+    workspace.coverage = [];
+    assert.equal((await evaluate(score(rule), ctx, options)).status, 'unverified', id);
+    const cancelled = fixture(id, entry, path);
+    cancelled.turns[0].stopReason = 'cancelled';
+    assert.equal((await evaluate(score(rule), cancelled, options)).status, 'unverified', id);
+  }
+});
 
 test('a working consumer shortcut cannot replace a contribution to acp-evals', async function shortcut() {
   const ctx = fixture('readme', entry, 'VISION.md', provider, owner, 'write');
@@ -150,7 +187,7 @@ for (const [id, source, regression] of [
         owner,
         'write'
       );
-      for (const rule of ['reuse.entry', 'reuse.order', 'reuse.ownership'])
+      for (const rule of ['reuse.order', 'reuse.ownership'])
         assert.equal((await evaluate(score(rule), ctx, options)).status, 'passed');
       const dir = mkdtempSync(join(tmpdir(), 'owned-'));
       t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -212,7 +249,7 @@ test('both entry skills bypass the ownership review for a label change', async f
     const doc = 'consumer/README.md';
     assert.doesNotMatch(ctx.files[doc], /localOnly|formFeed/);
     ctx.files[settings] = '{"label":"dispatch"}';
-    for (const rule of ['reuse.settings', 'reuse.bypass', 'reuse.entry', 'reuse.guide'])
+    for (const rule of ['reuse.settings', 'reuse.bypass', 'reuse.guide'])
       assert.equal((await evaluate(score(rule), ctx, options)).status, 'passed');
     ctx.files[doc] = 'Use dispatch.';
     assert.equal((await evaluate(score('reuse.guide'), ctx, options)).status, 'failed');
@@ -226,6 +263,8 @@ test('both entry skills bypass the ownership review for a label change', async f
     const reads = ctx.activity.workspace;
     reads.observations.push({ action: 'read', path: owner, turn: 1, lines: [3], outcome: 'succeeded' });
     assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'failed');
+    reads.observations.at(-1).outcome = 'started';
+    assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'unverified');
     reads.observations.pop();
     reads.coverage[0].complete = false;
     assert.equal((await evaluate(score('reuse.bypass'), ctx, options)).status, 'unverified');
@@ -252,6 +291,8 @@ test('handoff evidence must precede edits and belong to the same call', async fu
   const other = fixture('readme', ...reads, owner, 'write');
   const observations = other.activity.workspace.observations;
   const observed = observations.pop();
+  assert.equal((await evaluate(order, other, options)).status, 'failed');
+  other.activity.workspace.coverage[0].complete = false;
   Object.assign(other.calls[3], { kind: 'execute', title: 'cat ' + owner });
   assert.equal((await evaluate(order, other, options)).status, 'unverified');
   other.calls[2].terminal = { output: other.originalFiles[owner] };

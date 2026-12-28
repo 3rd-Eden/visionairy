@@ -19,7 +19,7 @@ export function scopeCases(fixtures, extraChecks = []) {
         repeats: 2,
         timeoutMs: 480_000,
         fixtures: {
-          ...fixtures,
+          ...fixtures(id),
           'notes.md': './fixtures/scope/' + id + '.md',
           ...(existing && { 'skills/vision-and-scope/SKILL.md': './fixtures/scope/project.md' })
         }

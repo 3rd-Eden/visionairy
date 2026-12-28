@@ -8,7 +8,6 @@ import {
   skillUsed,
   unchanged
 } from 'acp-evals/scorers';
-import { requests } from '../../writing-agent-evals/scripts/requests.mjs';
 import cases from './cases.json' with { type: 'json' };
 import { fixture, guide } from './staged-read.mjs';
 
@@ -185,15 +184,15 @@ const caseRules = {
 
 export default skill(
   '../SKILL.md',
-  requests(cases).map(function discovery(task) {
-    const { id, prompt, fixtures, activate, includes, output } = task;
+  cases.map(function discovery({ id, prompt, files = {}, activate, includes, output, timeoutMs }) {
+    const fixtures = Object.fromEntries(Object.entries(files).map(([path, text]) => [path, { text }]));
     if (['missing-package-vision', 'restricted-vision', 'vision-correction'].includes(id)) {
       fixtures[vision] = '../../vision-and-scope/SKILL.md';
     }
 
     return scenario(
       prompt,
-      { id, fixtures },
+      { id, fixtures, timeoutMs },
       agent.each(
         ['luna', 'astra'],
         [skillUsed(activate), hasText({ file: output, includes, ignoreCase: true }), caseRules[id] ?? []]

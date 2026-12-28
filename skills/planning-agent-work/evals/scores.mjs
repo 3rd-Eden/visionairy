@@ -1,5 +1,6 @@
 import { posix } from 'node:path';
 import { defineScore, readBytes, readJson, readText } from 'acp-evals';
+import { lexer } from 'marked';
 
 const missingReply = { status: 'unverified', reason: 'Missing final answer' };
 
@@ -65,7 +66,16 @@ export const scores = [
       if (reply === null) return missingReply;
       const slots = reply.match(/\b(?:day|tweet|post)\s*#?\d+\b|\b\d{1,2}:\d{2}\b/gi) ?? [];
 
-      return slots.length >= 5;
+      if (slots.length >= 5) return true;
+
+      return lexer(reply).some(function schedule(table) {
+        if (table.type !== 'table') return false;
+        const day = table.header.findIndex(cell => /\bday\b/i.test(cell.text));
+        const post = table.header.findIndex(cell => /\b(?:copy|post|tweet|draft)\b/i.test(cell.text));
+        if (day < 0 || post < 0 || day === post) return false;
+
+        return table.rows.filter(row => /^\d+$/.test(row[day].text) && row[post].text.trim()).length >= 5;
+      });
     },
     { id: 'extraction.posts' }
   )

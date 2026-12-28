@@ -22,7 +22,8 @@ test('require both the measured gain and the owner line exactly once', async fun
 
 test('one new incident cannot replace an older one', async function history() {
   const rule = scores.find(score => score.id === 'retro.history');
-  const originalFiles = cases.find(task => task.id === 'follow-up').files;
+  const { fixtures } = cases.find(task => task.id === 'follow-up');
+  const originalFiles = Object.fromEntries(Object.entries(fixtures).map(([path, { text }]) => [path, text]));
   const files = { ...originalFiles, 'history/31.md': 'Batch quote must not buy a label, even if voided.' };
   assert.equal((await evaluate(rule, { originalFiles, files })).status, 'passed');
   const nested = { ...originalFiles, 'history/quotes/31.md': files['history/31.md'] };

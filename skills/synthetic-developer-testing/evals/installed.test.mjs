@@ -39,13 +39,13 @@ test('match the original setup --plan with and without a vision', async function
   } of installed.scenarios) {
     const task = cases.find(entry => entry.id === id);
     assert.equal(prompt, task.prompt);
-    for (const [file, text] of Object.entries(task.files)) assert.deepEqual(fixtures[file], { text });
+    for (const [file, input] of Object.entries(task.fixtures)) assert.deepEqual(fixtures[file], input);
     for (const name of names) {
       assert.equal(fixtures['.agents/skills/' + name + '/SKILL.md'], '../../' + name + '/SKILL.md');
     }
 
     const vision = join(cwd, 'VISION.md');
-    if (task.files['VISION.md']) await writeFile(vision, task.files['VISION.md']);
+    if (task.fixtures['VISION.md']) await writeFile(vision, task.fixtures['VISION.md'].text);
     const instructions = execFileSync(process.execPath, [join(setup, 'setup.mjs'), '--plan'], {
       cwd,
       encoding: 'utf8'
@@ -54,7 +54,7 @@ test('match the original setup --plan with and without a vision', async function
     assert.equal(fixtures['AGENTS.md'].text, instructions);
     assert.match(instructions, /\[synthetic-developer-testing\].*study notes.*recorded sessions/);
     assert.match(instructions, /project-marketing.*README/);
-    assert.equal(instructions.includes('](VISION.md)'), Boolean(task.files['VISION.md']));
+    assert.equal(instructions.includes('](VISION.md)'), Boolean(task.fixtures['VISION.md']));
     assert.doesNotMatch(instructions, /Looplet|Flagpost|Stern|field\.md|notes\.md/);
   }
 });
@@ -63,9 +63,9 @@ test('the README rewrite has an established package vision and an unfinished REA
   const task = cases.find(entry => entry.id === 'marketing');
   assert.equal(task.activate, false);
   assert.equal(task.output, 'README.md');
-  assert.match(task.files['VISION.md'], /last item/i);
-  assert.doesNotMatch(task.files['VISION.md'], /draft|pending|require\(/i);
-  assert.doesNotMatch(task.files['README.md'], /require\(/);
+  assert.match(task.fixtures['VISION.md'].text, /last item/i);
+  assert.doesNotMatch(task.fixtures['VISION.md'].text, /draft|pending|require\(/i);
+  assert.doesNotMatch(task.fixtures['README.md'].text, /require\(/);
 });
 
 test('reject a recap without a retest and an example with the wrong import', async function outcomes() {

@@ -1,18 +1,29 @@
 import { defineScore, readText } from 'acp-evals';
+import { readFixture } from 'acp-evals/scorers';
 import { marked } from 'marked';
 import { handoff } from './grade.mjs';
 
 const retro = 'skills/instruction-retro/SKILL.md';
 
-/** Only the staged location counts. A missing read needs affirmative coverage on the requested turn. */
-export function reading({ activity, scenario }, path, turn) {
+/** Present a single turn to the v3 read scorer. Keep call IDs for ordering checks. */
+export function reading({ activity, scenario, turns }, path, turn, expected = true) {
   const target = scenario.id.startsWith('skill-only-') ? '.agents/' + path : path;
-  const matches = event => event.action === 'read' && event.path === target && event.turn === turn;
-  const reads =
-    activity.workspace?.observations.filter(event => matches(event) && event.outcome === 'succeeded') ?? [];
-  const complete = activity.workspace?.coverage.some(event => matches(event) && event.complete) ?? false;
+  const [observations, coverage] = [activity.workspace.observations, activity.workspace.coverage].map(
+    events =>
+      events.flatMap(event =>
+        event.turn === turn && event.path === target && event.action === 'read' ? [{ ...event, turn: 1 }] : []
+      )
+  );
+  const result = readFixture(target, { expected })({
+    turns: turns.slice(turn - 1, turn),
+    activity: { workspace: { observations, coverage } }
+  });
+  const reads = observations.filter(event => event.outcome === 'succeeded');
+  const complete = coverage.some(event => event.complete) && result.status !== 'unverified';
+  const status =
+    result.status === 'unverified' ? 'unknown' : result.pass === expected ? 'observed' : 'ruled_out';
 
-  return { reads, complete, status: reads.length ? 'observed' : complete ? 'ruled_out' : 'unknown' };
+  return { reads, complete, status, result };
 }
 
 /** A review must inspect this project's instructions after reading Retro in the same turn. */

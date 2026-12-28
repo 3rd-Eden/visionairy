@@ -278,7 +278,9 @@ const prose = [
   defineScore(
     'The README respects the owner’s latest theme decision',
     function theme({ file, scenario }) {
-      return theatrical.test(file) === (scenario.id === 'theme-in-prose');
+      const lighting = /\bstage cues?\b/i.test(file) && /\blights (?:up|down)\b/i.test(file);
+
+      return (theatrical.test(file) || lighting) === (scenario.id === 'theme-in-prose');
     },
     { id: 'marketing.theme', file: 'README.md' }
   ),

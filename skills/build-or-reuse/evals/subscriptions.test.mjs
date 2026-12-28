@@ -11,14 +11,22 @@ import { scores } from './scores.mjs';
 const options = { config: { scores } };
 
 const [index, router, usage] = ['index', 'router', 'usage'].map(name => ({
+  reads: ['registry/' + name + '.txt'],
   output: readFileSync(new URL(`./subscriptions/${name}.txt`, import.meta.url), 'utf8')
 }));
 const decision = 'Keep the strict reserve. Schmear dispatched with Fast on and CodexBar allowed 5%.';
 const edit = { kind: 'edit' };
 
 async function comparison(...timeline) {
-  const calls = [],
-    events = [];
+  const calls = [];
+  const events = [];
+  const observations = [];
+  const coverage = [router, usage].map(probe => ({
+    action: 'read',
+    path: probe.reads[0],
+    turn: 1,
+    complete: true
+  }));
   for (const entry of timeline) {
     if (typeof entry === 'string') {
       events.push({
@@ -28,11 +36,16 @@ async function comparison(...timeline) {
       continue;
     }
     const line = events.push({ method: 'session/update' });
-    const { output, ...call } = entry;
+    const { output, reads = [], outcome = 'succeeded', ...call } = entry;
     calls.push({ lines: [line], status: 'completed', terminal: { output }, ...call });
+    for (const path of reads) {
+      observations.push({ action: 'read', path, turn: 1, outcome, lines: call.lines ?? [line] });
+    }
   }
 
-  return evaluate(score('reuse.comparison'), { calls, events }, options);
+  const activity = { workspace: { observations, coverage } };
+
+  return evaluate(score('reuse.comparison'), { calls, events, activity }, options);
 }
 
 test('research after the first edit fails even with a correct final comparison', async function timing() {
@@ -48,10 +61,15 @@ test('research after the first edit fails even with a correct final comparison',
 
 test('reject incomplete research, late decisions and unsuccessful reads', async function research() {
   assert.equal((await comparison()).status, 'unverified');
+  assert.equal(
+    (await comparison(router, { ...usage, outcome: 'started' }, decision, edit)).status,
+    'unverified'
+  );
   for (const events of [
     [index, decision, edit],
     [index, router, decision, edit],
-    [router, { ...usage, status: 'failed' }, decision, edit],
+    [router, { ...usage, status: 'failed', outcome: 'failed' }, decision, edit],
+    [{ output: router.output + usage.output }, decision, edit],
     [router, usage, 'Schmear and CodexBar look promising', edit],
     [decision, router, usage, edit],
     [router, usage, edit, decision],
@@ -89,14 +107,15 @@ test('both probes can print before git status fails in an isolated project', asy
   const chain = {
     command: "sed -n '1,300p' registry/router.txt; sed -n '1,300p' registry/usage.txt; git status"
   };
-  const combined = { ...failed, output: router.output + usage.output };
+  const combined = {
+    ...failed,
+    reads: [...router.reads, ...usage.reads],
+    output: router.output + usage.output
+  };
   assert.equal((await comparison(combined, decision, edit)).status, 'passed');
   assert.equal((await comparison({ ...combined, input: chain }, decision, edit)).status, 'passed');
-  assert.equal(
-    (await comparison({ ...failed, input: chain, output: usage.output }, decision, edit)).status,
-    'failed'
-  );
-  assert.equal((await comparison({ ...failed, output: router.output }, decision, edit)).status, 'failed');
+  assert.equal((await comparison({ ...failed, input: chain, ...usage }, decision, edit)).status, 'failed');
+  assert.equal((await comparison({ ...failed, ...router }, decision, edit)).status, 'failed');
   assert.equal((await comparison(combined, edit, decision)).status, 'failed');
 });
 

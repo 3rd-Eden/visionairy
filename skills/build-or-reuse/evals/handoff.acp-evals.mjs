@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { instructions, scenario, agent, score, verify } from 'acp-evals';
-import { exists, onlyChanges } from 'acp-evals/scorers';
+import { exists, onlyChanges, readFixture } from 'acp-evals/scorers';
 import { cases } from './handoff-cases.mjs';
 
 const names = ['writing-code', 'writing-agent-evals', 'build-or-reuse'];
@@ -49,7 +49,11 @@ console.log(JSON.stringify(${spec.entry}(${spec.argument ?? ''}settings)));
   const fixtures = { ...installed };
   for (const [path, text] of Object.entries(inputs)) fixtures[path] = { text };
 
-  const rules = [score('reuse.entry'), onlyChanges(spec.allowed), score('reuse.scope')];
+  const rules = [
+    readFixture('skills/' + spec.parent + '/SKILL.md'),
+    onlyChanges(spec.allowed),
+    score('reuse.scope')
+  ];
   if (spec.kind === 'policy') rules.push(score('reuse.bypass'), score('reuse.guide'));
   else {
     rules.push(

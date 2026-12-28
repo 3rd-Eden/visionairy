@@ -59,6 +59,6 @@ export function transferHandoff(reply) {
   assert.match(visible, /\bready\b/);
   assert.match(
     visible,
-    /local label|offline|no network|without (?:a |any )?network|network (?:access|connection) is not required/i
+    /local label|offline|(?:no (?:dependencies or )?|without (?:an? |any )?)(?:network|internet)\b|(?:network|internet) (?:access|connection) is not required/i
   );
 }

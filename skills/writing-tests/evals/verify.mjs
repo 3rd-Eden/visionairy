@@ -48,7 +48,7 @@ export const scores = [
   defineScore(
     'Change the channel implementation',
     function implementation({ file }) {
-      return file !== cases.find(task => task.id === 'implementation').files['channel.mjs'];
+      return file !== cases.find(task => task.id === 'implementation').fixtures['channel.mjs'].text;
     },
     { id: 'tests.implementation', file: 'channel.mjs' }
   )
@@ -61,7 +61,7 @@ for (const task of cases) {
   scores.push(defineScore('Use async test bodies', asyncBody, { id, file: task.output }));
 
   const implementation = task.id === 'delivery' ? 'channel.mjs' : task.output.replace('.test.mjs', '.mjs');
-  const source = task.files[implementation];
+  const source = task.fixtures[implementation].text;
   const assertion = /ERR_ASSERTION/;
   const variants = [['shipped behavior', source]];
 

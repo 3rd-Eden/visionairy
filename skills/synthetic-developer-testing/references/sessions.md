@@ -1,6 +1,6 @@
 # Run a usability session
 
-Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested live trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
+Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For an explicitly requested development recording, select one Luna trial. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
 
 Use the [developer personas](personas.md) selected for the study. A participant can be a person, a model simulating a developer or a coding agent acting for itself. Record which one. Keep the study designer, participant and independent evaluator separate.
 
@@ -40,8 +40,22 @@ Ask the teammate what the artifact will do. Save the prediction before running i
 
 ## Reuse a project runner
 
-No runner is required. In a trusted acp-evals v3 project, use an `instructions` suite with `conditions: ['absent']` on each scenario for a README-only comparison. Map one draft per opaque case ID to `README.md` in `fixtures`. Use a source path for a file or `{ text }` for literal content. Keep this skill, the checks and the version key outside participant workspaces. Confirm the staged files in the plan.
+No runner is required. In a trusted acp-evals v3 project, use one `instructions` suite per draft. Save the drafts as `a01/README.md` and `b02/README.md` beside the suite. The default `present` condition stages each file as `README.md`. This works without an `AGENTS.md`. Keep the version key, grading rules and study skill outside participant workspaces.
 
-Set `suite` to the study’s `*.acp-evals.mjs` path. Run `npx acp-evals "$suite" --plan` or, from the Visionairy root, `npm run eval -- "$suite" --plan`. Remove `--plan` to replay matching v3 recordings. Check the agent, condition, repeat and session limit. Visionairy uses an isolated Codex profile. Verify workspace and tool access separately. The installed routing study tests the agent’s choice of skill. Keep it separate from a developer’s use of a README.
+```js
+import { agent, instructions, scenario } from 'acp-evals';
+import { hasText, readFixture } from 'acp-evals/scorers';
 
-Use the score context to inspect prompts, turns, calls, activity and the final workspace. Match case IDs to the private key after review. Report new drafts as untested until compatible evidence exists. Only add `--live` for an explicitly requested recording within the shared allowance. For suite construction, trace analysis or judge validation, use writing-agent-evals.
+const brief = 'How do I keep the original file when I convert a document? Give the command.';
+export default ['a01', 'b02'].map(function draft(id) {
+  return instructions('./' + id + '/README.md', [
+    scenario(brief, { id }, agent.each(['luna', 'astra'], [readFixture('README.md'), hasText()]))
+  ]);
+});
+```
+
+Use the study's actual task and configured aliases. Set `suite` to the `*.acp-evals.mjs` path. Run `npx acp-evals "$suite" --plan`. Confirm the same prompt and one README per trial. Two drafts on two models need four sessions with no recordings. If the remaining allowance is two, report the gap. Never compare one draft on Luna with the other on Astra.
+
+Remove `--plan` to replay compatible evidence. `readFixture` checks exposure. A missing read with incomplete coverage stays unverified. `hasText` only checks for a nonblank reply. Verify the proposed command independently against the pinned release in an isolated consumer project. Inspect `turns`, `calls` and `activity.workspace` for other sources of help. Match IDs to the private key after review.
+
+The installed routing study checks which skill the agent chose. Keep that result separate from use of a README. For suite construction, trace analysis or judge validation, use writing-agent-evals.

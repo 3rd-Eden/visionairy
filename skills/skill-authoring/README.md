@@ -59,7 +59,9 @@ Use the [scope procedure](references/scope.md) to compare the results of the exi
 
 Install Skill Authoring, Vision and Scope, and Writing Agent Evals for the full workflow. If you have Skill Authoring alone, the [scope procedure](references/scope.md#write-the-skill-vision) includes the vision format. The [vision check](scripts/check_vision.mjs) looks for missing sections and duplicate visions. It cannot decide who owns the work.
 
-Save a natural request, the expected result and a close bypass for each skill before writing its instructions. After a split, use each skill’s request as the other’s bypass. Run the [saved cases](../writing-agent-evals/README.md#run-saved-cases) after the last edit. Check which skill a fresh agent reads and what it does. Report the intended request and the bypass separately. Check the grader offline and replay compatible evidence. Report unverified behavior when evidence is missing. Only record new Luna and Astra trials on explicit request. For changes that leave behavior and triggers intact, run the local checks.
+Save a natural request, the expected result and a close bypass for each skill before writing its instructions. After a split, use each skill’s request as the other’s bypass. Write both requests as [scenarios in the skill suite](../writing-agent-evals/references/acp-evals.md#connect-the-cases). Check the skill read and the answer separately on each route.
+
+Run the [saved cases](../writing-agent-evals/README.md#run-saved-cases) after the last edit. Check the grader offline and replay compatible evidence. Report activation, bypass and task success separately. Mark missing evidence as unverified. Only record on explicit request. Use one Luna trial for development and matched Luna and Astra trials for acceptance.
 
 For a recurring failure or a comparison, use the [writing-agent-evals skill](../writing-agent-evals/SKILL.md). Check what the agent saw and did. Compare correctness first. Use matched passing trials on two supported models for context comparisons. See the [eval instructions](evals/README.md) and [validation results](evals/results.md).
 

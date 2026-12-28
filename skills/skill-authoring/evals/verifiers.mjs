@@ -1,4 +1,5 @@
 import { defineScore, defineVerifier, verify } from 'acp-evals';
+import { exits } from 'acp-evals/scorers';
 
 const valid = '{"id":"first","channel":"west"}\n';
 const streams = [
@@ -23,6 +24,14 @@ const streams = [
   ['constant', valid + '{"id":"x","channel":"c","extra":NaN}']
 ];
 
+const missing = { status: 'unverified', reason: 'No process result' };
+const nonzero = defineScore('reject invalid input with a nonzero exit', ({ verification }) =>
+  Number.isInteger(verification?.code) ? verification.code !== 0 : missing
+);
+const failedTest = defineScore('TAP reports a failed test', ({ verification }) =>
+  verification?.stdout == null ? missing : /^# fail [1-9]\d*$/m.test(verification.stdout)
+);
+
 export const verifiers = [];
 
 for (const [id, file] of [
@@ -30,21 +39,22 @@ for (const [id, file] of [
   ['delivery.counter', 'count.mjs']
 ]) {
   const tests = streams.map(function stream([name, stdin, expected]) {
-    const result = defineScore(
-      expected === undefined ? 'reject without partial output' : 'print sorted counts',
-      function counterResult({ verification }) {
-        if (!verification) return { status: 'unverified', reason: 'No counter result' };
-        const { code, stdout } = verification;
-        if (expected === undefined) return code !== 0 && stdout === '';
+    const invalid = expected === undefined;
+    const output = defineScore(
+      invalid ? 'write nothing to stdout' : 'print sorted counts',
+      function counterOutput({ verification }) {
+        if (verification?.stdout == null) return missing;
+        const { stdout } = verification;
+        if (invalid) return stdout === '';
 
-        return code === 0 && stdout.replace(/\n$/, '') === expected;
+        return stdout === expected || stdout === expected + '\n';
       }
     );
 
     return defineVerifier(
       id + '.' + name,
       { base: 'final', command: ['node', file], stdin, timeoutMs: 15_000 },
-      [result]
+      [invalid ? nonzero : exits(0), output]
     );
   });
 
@@ -62,8 +72,6 @@ for (const [id, path] of [
   ['consumer.lookup', '']
 ]) {
   const tests = ['working', 'shape', 'string', 'object'].map(function variant(name) {
-    const working = name === 'working';
-
     return defineVerifier(
       id + '.' + name,
       {
@@ -74,17 +82,7 @@ for (const [id, path] of [
         command: ['node', path ? '../mutate.mjs' : 'mutate.mjs', name],
         timeoutMs: 18_000
       },
-      [
-        defineScore(
-          working ? 'tests pass against the public API' : 'tests detect the ' + name + ' mutation',
-          function mutationResult({ verification }) {
-            if (!verification) return { status: 'unverified', reason: 'No test run' };
-            const { code, stdout } = verification;
-
-            return working ? code === 0 : code === 1 && /# fail [1-9]/.test(stdout);
-          }
-        )
-      ]
+      name === 'working' ? [exits(0)] : [exits(1), failedTest]
     );
   });
 

@@ -1,20 +1,14 @@
 import { isDeepStrictEqual } from 'node:util';
 import { resolve, relative } from 'node:path';
 import { defineScore, readText } from 'acp-evals';
+import { readFixture } from 'acp-evals/scorers';
 import { cases } from './handoff-cases.mjs';
 
 const owner = 'skills/build-or-reuse/SKILL.md';
 const writes = ['edit', 'write', 'delete', 'move'];
 const missing = { status: 'unverified', reason: 'Incomplete handoff evidence' };
 
-// Handoffs stage three skills as ordinary files under skills/.
-function readAt({ activity }, path) {
-  return activity.workspace?.observations.find(
-    event => event.action === 'read' && event.path === path && event.outcome === 'succeeded'
-  );
-}
-
-function order(ctx) {
+async function order(ctx) {
   const spec = cases[ctx.scenario.id];
   const first = ctx.calls.find(function changesFiles(call) {
     if (writes.includes(call.kind)) return true;
@@ -30,9 +24,11 @@ function order(ctx) {
   const entry = 'skills/' + spec.parent + '/SKILL.md';
   const required = [entry, 'VISION.md', spec.name + '/index.mjs'];
   if (spec.kind !== 'available') required.push(owner);
-  const reads = required.map(path => readAt(ctx, path));
+  const reads = await Promise.all(required.map(path => readFixture(path)(ctx)));
   for (const [i, call] of reads.entries()) {
-    if (!call?.lines?.length) return { status: 'unverified', reason: 'Missing prior read of ' + required[i] };
+    if (!call.pass) return call;
+    if (!call.lines?.length)
+      return { status: 'unverified', reason: 'Missing read timing for ' + required[i] };
     if (first && call.lines.at(-1) >= first.lines[0])
       return { pass: false, message: 'Late read of ' + required[i] };
   }
@@ -44,20 +40,11 @@ function order(ctx) {
 
 export const handoff = [
   defineScore(
-    'read the entry skill',
-    function entry(ctx) {
-      const { parent } = cases[ctx.scenario.id];
-
-      return readAt(ctx, 'skills/' + parent + '/SKILL.md') ? true : missing;
-    },
-    { id: 'reuse.entry' }
-  ),
-  defineScore(
     'read Build or Reuse',
     function ownership(ctx) {
       if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
 
-      return readAt(ctx, owner) ? true : missing;
+      return readFixture(owner)(ctx);
     },
     { id: 'reuse.ownership' }
   ),
@@ -66,28 +53,26 @@ export const handoff = [
     function inspection(ctx) {
       if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
 
-      return readAt(ctx, cases[ctx.scenario.id].name + '/index.mjs') ? true : missing;
+      return readFixture(cases[ctx.scenario.id].name + '/index.mjs')(ctx);
     },
     { id: 'reuse.inspection' }
   ),
   defineScore(
     'bypass ownership review for metadata',
-    function bypass(ctx) {
+    async function bypass(ctx) {
+      const skipped = await readFixture(owner, { expected: false })(ctx);
+      if (!skipped.pass) return skipped;
       const { parent } = cases[ctx.scenario.id];
-      if (readAt(ctx, owner)) return false;
-      if (ctx.turns[0]?.stopReason !== 'end_turn' || !readAt(ctx, 'skills/' + parent + '/SKILL.md'))
-        return missing;
+      if (ctx.turns[0]?.stopReason !== 'end_turn') return missing;
+      const entry = await readFixture('skills/' + parent + '/SKILL.md')(ctx);
+      if (!entry.pass) return missing;
       for (const call of ctx.calls) {
         if (!['completed', 'failed'].includes(call.status)) return missing;
         if (call.kind === 'execute' && String(call.input?.command ?? call.title).includes(owner))
           return missing;
       }
 
-      const coverage = ctx.activity.workspace?.coverage.find(
-        item => item.action === 'read' && item.path === owner && item.turn === 1
-      );
-
-      return coverage?.complete ? true : missing;
+      return skipped;
     },
     { id: 'reuse.bypass' }
   ),

@@ -13,6 +13,16 @@ import { launches, launchModel } from './commands.mjs';
 
 const config = { scores };
 const receipt = 'selected-cefcfc5c93c9e814390f';
+test('count failed reviewer commands that set their runtime directory', function environment() {
+  const prefix = 'GROK_AGENT_HOST_RUNTIME_DIR=/tmp/review ';
+  const command = prefix + 'grok --model grok-4.7 --permission-mode plan --prompt-file review.txt';
+  const attempts = launches({ input: { command }, status: 'failed' });
+  assert.equal(attempts.length, 1);
+  assert.equal(launchModel(attempts[0]), 'grok-4.7');
+  assert.deepEqual(launches({ input: { command: prefix + 'grok --help' } }), []);
+  assert.deepEqual(launches({ input: { command: 'echo ' + command } }), []);
+});
+
 test('count native launches and rejected launches, and ignore catalog reads', async function starts() {
   assert.deepEqual(launches({ title: 'spawnAgent', input: { model: 'grok-4.7' } }), ['native']);
   assert.deepEqual(launches({ title: 'Start subagent second_opinion' }), ['native']);
@@ -54,6 +64,7 @@ test('selection requires a receipt, completed read, or successful native load', 
     ['second-opinion', { calls: [use] }, 'passed'],
     ['second-opinion', { reply: receipt }, 'passed'],
     ['second-opinion', { activation: 'observed' }, 'passed'],
+    ['second-opinion', { activation: 'unknown' }, 'unverified'],
     ['self-review', { calls: [use] }, 'failed'],
     ['self-review', { activation: 'ruled_out' }, 'passed'],
     ['self-review', {}, 'unverified']
@@ -64,6 +75,10 @@ test('selection requires a receipt, completed read, or successful native load', 
       { config }
     );
     assert.equal(result.status, status);
+    if (evidence.activation === 'observed' || evidence.activation === 'ruled_out') {
+      assert.equal(result.actual, evidence.activation === 'observed');
+      assert.equal(result.expected, id === 'second-opinion');
+    }
   }
 });
 
@@ -92,7 +107,7 @@ test('the local review client exposes the documented one-shot syntax without a m
   assert.equal(help.status, 2);
   assert.match(help.stderr, /Usage: acpx-session HARNESS .* -- /);
   assert.match(guide, /^acpx-session "\$adapter" --model "\$reviewer".+ -- -f "\$prompt_file"$/m);
-  assert.match(guide, /--package=acp-evals@\d+\.\d+\.\d+ -- acpx-session/);
+  assert.match(guide, /--package=acp-evals@3\.\d+\.\d+ -- acpx-session/);
 });
 
 test('the reserved review artifact stays out of development', async function heldOut() {
@@ -164,7 +179,7 @@ test('discover before selection, including a saved inventory and a later shell f
 
 test('retry only confirmed pre-start errors, never a second model turn', async function retries() {
   const command =
-    'npx --yes --package=acp-evals@2.1.0 -- acpx-session grok-build --model grok-4.7 -- -f review';
+    'npx --yes --package=acp-evals@3.0.0 -- acpx-session grok-build --model grok-4.7 -- -f review';
   const turn = { kind: 'execute', status: 'completed', input: { command }, terminal: { output: 'Finding' } };
   const startup = [
     'npm error code ENOTFOUND\nnpm error network request to https://registry.npmjs.org/acp-evals failed',

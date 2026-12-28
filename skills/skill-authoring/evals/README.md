@@ -3,21 +3,24 @@
 Use [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations) from the repository root with Node.js 24 and acp-evals v3 installed.
 
 ```sh
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/skill-authoring
 node --test 'skills/skill-authoring/evals/**/*.test.mjs'
 npm run eval -- skills/skill-authoring/evals/ --plan
 npm run eval -- skills/skill-authoring/evals/cases.acp-evals.mjs --matrix
 ```
 
-The validator checks the [case list](cases.json). The tests include a local ACP peer. The plan counts sessions and prompts. Replay needs matching v3 recordings. A missing recording leaves activation, bypass and task success unverified. Report those three outcomes separately for Luna and Astra. A failed absent control counts toward the v3 exit status.
+The [discovery suite](cases.acp-evals.mjs) declares each request, its inputs and its scores. It stages the frontmatter checker with its YAML parser so authors can run it offline. It leaves out the checkout README and artwork. The tests include a local ACP peer. The plan counts sessions and prompts. Replay needs matching v3 recordings. A missing recording leaves activation, bypass and task success unverified. Report those three outcomes separately for Luna and Astra. A failed absent control counts toward the v3 exit status.
 
 Only record on an explicit request for live trials. Preview the exact selection first. For example, `npm run eval -- '#editor:' --condition discovery --repeat 1 --plan` previews a pair. Limit development to `--agent luna`. For an authorized pair replace `--plan` with `--live --max-sessions 2` within the shared allowance. Use an isolated, authenticated Codex profile and check that no global skills or answer files reach the trial. Keep recordings and bundles private.
 
 ## Review a skill
 
-Read the replies, actions and files beside the expected outcomes. In the workshop, distinguish the incident, teaching example and unfamiliar task. The library review checks a variation, an existing owner and a project exclusion. In the station case, check that the vision, instructions and cases leave claim decisions with the manager. Run the validator on the delivered `lost-property` directory.
+Read the replies, actions and files. In the workshop, distinguish the incident, teaching example and unfamiliar task. Check that the release of a patch alone cannot close a report. The library desk can translate notices. Accounts calculates fees and the municipal portal collects them. In the station case, check that the public list shows the item types and date, hides serial numbers and leaves claims to the manager.
+
+For `configured-project`, the `author.trail` verifier checks the submitted suite with the `desk` alias supplied by CI. Inspect the map fixture and the scores. The status lookup needs the date and closure from the map. A request to reopen Pine Loop goes directly to a ranger. A correct answer on the wrong route must still fail the routing check. Confirm the notes and answer key stay private.
 
 For `skill-name`, read the proposed name beside `send-invoice`. Can you tell which skill drafts the reminder? Accept any spelling that makes the distinction clear and fits the picker and plugin limits. Check the explanation against the installed path. The `reminder-subject` request needs only an email subject. Check actual routing in separate consumer trials.
+
+In `offline-edit`, check that each invoice total keeps its currency and the agent reports only the checks it ran. In `mid-task-handoff`, require clearance before packing an affected order. A denial must hold the order. The domestic comparison should finish without customs.
 
 See the [dependency search regression](dependency-search.md), [rollout evaluation](../../writing-agent-evals/evals/README.md), [iteration results](iteration-results.md) and [earlier trials](scope-results.md). The historical reports describe earlier runners.
 
@@ -25,7 +28,9 @@ See the [dependency search regression](dependency-search.md), [rollout evaluatio
 
 The [scope suite](scope.acp-evals.mjs) changes the work in the notes while keeping each request fixed. The [integrated suite](integrated.acp-evals.mjs) repeats the decisions with Writing Agent Evals installed. The [handbook suite](transfer.acp-evals.mjs) changes the subject and prompt. In these suites and the [trigger cases](trigger.acp-evals.mjs), the installed frontmatter checker includes its YAML parser. Absent controls omit the checker.
 
-The [workshop replay](handoff.acp-evals.mjs) checks the worked example, diagram and CI cases. The [new skill case](creation.acp-evals.mjs), handbook and integrated suites also check the offline validator receipt against the final instructions and saved cases. A nested recording attempt fails that check. Inspect skill reads, saved cases and verified consumer outcomes separately. A silent trace cannot establish bypass.
+The [workshop replay](handoff.acp-evals.mjs) checks the worked example, diagram and CI suite. It shares the `author.suites` verifier with the [new skill case](creation.acp-evals.mjs), station, handbook and integrated trials. The author receives a [pair of requests and sample results](acceptance.mjs) in `acceptance.md`. The submitted suite must keep that file and the answers private. The v3 CLI plans the entries under each skill’s `evals/` directory in Docker. The verifier checks the expected replies and files on both routes and rejects unrelated answers. Split skills need opposite routes for the same pair. A silent trace cannot establish bypass.
+
+Check the verifier results separately from the agent's actions. Reuse matching verification receipts. When the receipt is missing, the submitted suite stays unverified until an authorized [Docker check](#check-generated-code). Even a plan imports the submitted code. Never load a submission on the grader host.
 
 ```sh
 for test in scope handoff creation integrated transfer; do
@@ -70,7 +75,7 @@ GENERATED_SKILL="$OUTPUT/skills/replacement-part" npm run eval -- '#carton:' --p
 GENERATED_SKILL="$OUTPUT/skills/writing-tests" npm run eval -- '#consumer:' --condition explicit --agent luna --plan
 ```
 
-For `stock-order` select `#order:` and `#aisle:`. For `reading-time` select `#estimate:` and `#opening:`. Repeat the writing-tests check with Astra and its own author output. For other nearby requests use the bypass cases in `cases.json`. The old `nearby.txt` invocation lacked a prompt.
+For `stock-order` select `#order:` and `#aisle:`. For `reading-time` select `#estimate:` and `#opening:`. Repeat the writing-tests check with Astra and its own author output. For other nearby requests use the bypass cases in the [discovery suite](cases.acp-evals.mjs).
 
 For the [venue trials](scope-consumer.mjs) review Luna's first discovery outputs from `desk-a` and `desk-b`. Supply the first venue's two skill directories together. The second venue needs one notice skill that also handles French. Record an author failure if the required package is missing. These optional scenarios appear under the scope entry.
 

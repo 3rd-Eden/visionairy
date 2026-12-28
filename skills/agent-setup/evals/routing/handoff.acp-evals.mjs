@@ -46,7 +46,14 @@ for (const arm of ['baseline', 'candidate', 'removed']) {
     cases.push(
       scenario(
         prompt,
-        { id: arm + '-' + task, conditions: ['absent'], repeats: 3, fixtures },
+        {
+          id: arm + '-' + task,
+          conditions: ['absent'],
+          repeats: 3,
+          fixtures,
+          // Give each arm the same time to inspect the package and prepare the public handoff.
+          timeoutMs: task === 'transfer' ? 480_000 : undefined
+        },
         agent.each(
           ['luna', 'astra'],
           [

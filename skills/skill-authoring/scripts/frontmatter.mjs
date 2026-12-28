@@ -10,8 +10,8 @@ const portableFields = new Set([
   'allowed-tools'
 ]);
 
-/** Check the source or portable fields against the installed directory name. */
-export function frontmatter(text, directory, { plugin, portable, 'emit-portable': emitPortable } = {}) {
+/** Read the fields and instructions common to source and installed skills. */
+export function readSkill(text, directory) {
   const header = /^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m.exec(text);
   if (!header || header.index !== 0) assert.fail('Start the file with a delimited YAML frontmatter block');
   let fields;
@@ -33,13 +33,19 @@ export function frontmatter(text, directory, { plugin, portable, 'emit-portable'
     assert.fail('name must contain 1–64 lowercase letters, digits or single internal hyphens');
   }
   if (name !== directory.normalize('NFKC')) assert.fail('name must match its parent directory');
-  if (plugin !== undefined && [...`${plugin}:${name}`].length > 64) {
-    assert.fail(`${plugin}:${name} exceeds the 64-character limit for OpenAI plugin submissions`);
-  }
-
   const description = fields.get('description');
   if (typeof description !== 'string' || !description.trim() || [...description].length > 1024) {
     assert.fail('description must contain 1–1024 characters of text');
+  }
+
+  return { fields, name, description, body: text.slice(header[0].length) };
+}
+
+/** Check the source or portable fields against the installed directory name. */
+export function frontmatter(text, directory, { plugin, portable, 'emit-portable': emitPortable } = {}) {
+  const { fields, name, description, body } = readSkill(text, directory);
+  if (plugin !== undefined && [...`${plugin}:${name}`].length > 64) {
+    assert.fail(`${plugin}:${name} exceeds the 64-character limit for OpenAI plugin submissions`);
   }
   for (const [key, value] of fields) {
     if (key === 'when_to_use' && !portable) continue;
@@ -76,7 +82,7 @@ export function frontmatter(text, directory, { plugin, portable, 'emit-portable'
     fields.delete('when_to_use');
     const yaml = stringify(fields, { compat: 'yaml-1.1', lineWidth: 0 });
 
-    return '---\n' + yaml + '---\n' + text.slice(header[0].length);
+    return '---\n' + yaml + '---\n' + body;
   }
 
   return Object.fromEntries(fields);

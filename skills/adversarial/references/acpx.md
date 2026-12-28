@@ -6,10 +6,10 @@ Check `command -v acpx-session` first. In a trusted checkout with acp-evals v3 i
 acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"
 ```
 
-Only when the client is missing, use the published 2.1.0 fallback for this one-shot command. Codex, Claude Code, OpenCode, Cursor, Grok Build, and Copilot have temporary session settings. Gemini uses a private profile with an environment API key. Other Gemini sign-ins and unrecognized adapters can retain reviews.
+Only when the client is missing, use the v3 package below. This can download the package. Codex, Claude Code, OpenCode, Cursor, Grok Build and Copilot use temporary session settings. Gemini uses a private profile with an environment API key. Other Gemini sign-ins and unrecognized adapters can retain reviews. Local settings cannot guarantee deletion by a hosted service.
 
 ```sh
-npx --yes --package=acp-evals@2.1.0 -- acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"
+npx --yes --package=acp-evals@3.0.0 -- acpx-session "$adapter" --model "$reviewer" --approve-reads --non-interactive-permissions deny --format quiet -- -f "$prompt_file"
 ```
 
 A package lookup failure or a socket error before startup means the model never received the request. If the budget allows one call and a turn may have started, stop and report the uncertainty. Do not retry a completed review.

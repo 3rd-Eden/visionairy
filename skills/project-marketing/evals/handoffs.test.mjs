@@ -215,6 +215,21 @@ test('a later theme correction overrides the earlier direction', async function 
   );
 });
 
+test('a stage cue in the example can carry the theme', async function cues() {
+  const rule = score('marketing.theme');
+  for (const [text, active] of [
+    ["Read the next stage cue.\n\n```js\nrelay(['Stand by', 'Lights up']);\n```", true],
+    ['The status indicator lights up.', false],
+    ['Read a stage cue. Try relay([1, 2]).', false]
+  ]) {
+    for (const id of ['theme-in-prose', 'theme-retired']) {
+      const input = { files: { 'README.md': text }, scenario: { id } };
+      const result = await evaluate(rule, input, { config });
+      assert.equal(result.status, active === (id === 'theme-in-prose') ? 'passed' : 'failed', text);
+    }
+  }
+});
+
 test('one credit can end a public guide and must stay out of an agent prompt', async function credit() {
   const text = 'Take the 20:45 train.';
   const signed = text + '\n\n🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)';

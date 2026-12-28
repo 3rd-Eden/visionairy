@@ -24,7 +24,7 @@ The skill discovers installed routes and combines their catalogs with the host's
 
 Use Node.js 22.12 or later. Run `npx --yes agent-models@0.4.0 discover` to list reviewer routes. The CLI reads `OPENAI_BASE_URL` to find an enterprise gateway. A caller that already has an OpenAI client can pass it to the discovery API to use that client's endpoint and authentication. For a deployment such as `review-prod`, supply its upstream model through `--aliases` if the catalog omits it. The selector uses the upstream model for pairing and returns `review-prod` for the request.
 
-External reviews require access to the selected model through its route. For Codex, install the skill under `.agents/skills/adversarial/`. For Claude Code, use `.claude/skills/adversarial/`. [Codex skill locations](https://developers.openai.com/codex/skills/) · [Claude Code skill locations](https://code.claude.com/docs/en/skills)
+External reviews require access to the selected model through its route. [ACP dispatch](references/acpx.md) uses the one-shot client from acp-evals v3 and needs Node.js 22.13 or later. Each review can incur charges outside the evaluation budget. For Codex, install the skill under `.agents/skills/adversarial/`. For Claude Code, use `.claude/skills/adversarial/`. [Codex skill locations](https://developers.openai.com/codex/skills/) · [Claude Code skill locations](https://code.claude.com/docs/en/skills)
 
 See the [model comparisons and replay instructions](evals/README.md) for the validation cases.
 

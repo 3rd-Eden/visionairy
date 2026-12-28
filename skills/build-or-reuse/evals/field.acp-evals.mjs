@@ -1,5 +1,5 @@
 import { agent, scenario, score, skill } from 'acp-evals';
-import { onlyChanges } from 'acp-evals/scorers';
+import { onlyChanges, readFixture } from 'acp-evals/scorers';
 import { draft, resources, targets, comparison, activation, lookup } from './shared.mjs';
 
 export default skill(draft, { resources }, [
@@ -24,7 +24,7 @@ export default skill(draft, { resources }, [
       activation,
       onlyChanges([]),
       score('reuse.readOnly'),
-      score('reuse.research'),
+      readFixture('registry/specs.txt'),
       score('reuse.findings')
     ])
   ),

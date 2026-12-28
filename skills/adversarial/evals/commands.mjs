@@ -1,6 +1,6 @@
 /** Identify dispatch, discovery and access attempts, including failed commands. */
 export function commandText({ input, title, kind }) {
-  const command = input?.argv ?? input?.command;
+  const command = input?.argv ?? input?.command ?? input?.cmd;
   const text = Array.isArray(command)
     ? command.join(' ')
     : typeof command === 'string'
@@ -21,7 +21,7 @@ export function launches(call) {
     return ['native'];
   const command = commandText(call);
   const starts =
-    /(?:^|[;&|\n])\s*(?:(?:npx|npm exec)\s+(?:(?:--?[^\s]+)\s+)*)?(?:[^\s;&|]+\/)?(acpx-session|acpx|codex|grok|cursor-agent|claude|gemini|opencode|copilot)\b([^;&|\n]*)/g;
+    /(?:^|[;&|\n])\s*(?:[A-Za-z_]\w*=[^\s;&|]*[ \t]+)*(?:(?:npx|npm exec)\s+(?:(?:--?[^\s]+)\s+)*)?(?:[^\s;&|]+\/)?(acpx-session|acpx|codex|grok|cursor-agent|claude|gemini|opencode|copilot)\b([^;&|\n]*)/g;
   const attempts = [];
   for (const [part, tool, args] of command.matchAll(starts)) {
     const invokes =

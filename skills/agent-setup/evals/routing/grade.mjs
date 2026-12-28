@@ -83,6 +83,9 @@ export function studyMiss(answer) {
       answer
     );
   const current =
+    /\bmatches the existing (?:skill )?route\b|\bexisting (?:routing instruction|skill route|route) (?:already )?covers\b/i.test(
+      text
+    ) ||
     /(?:route|instruction|guidance|rule|router|skill description).{0,80}(?:current|ineffective|weak|up.to.date)|(?:current|ineffective|weak|up.to.date).{0,45}(?:route|instruction|guidance|rule|router|skill description)/i.test(
       text
     );

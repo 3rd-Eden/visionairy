@@ -57,3 +57,21 @@ test('check the launch article separately from the posting schedule', async func
     );
   }
 });
+
+test('count scheduled drafts in a campaign table', async function campaign() {
+  const rows = ['Install', 'Read', 'Run', 'Compare', 'Share'].map(
+    (copy, i) => '| ' + i * 2 + ' | ' + copy + ' the example. |'
+  );
+  const header = '| Planned day | Copy |\n|---|---|\n';
+  const schedule = header + rows.join('\n');
+  for (const [reply, expected] of [
+    [schedule, 'passed'],
+    [header + rows.slice(0, 4).join('\n'), 'failed'],
+    [schedule.replace('Planned day', 'Version'), 'failed'],
+    [schedule.replace('Copy', 'Downloads'), 'failed'],
+    [schedule.replace('Share the example.', ''), 'failed']
+  ]) {
+    const result = await evaluate(score('extraction.posts'), { reply }, { config });
+    assert.equal(result.status, expected, reply);
+  }
+});

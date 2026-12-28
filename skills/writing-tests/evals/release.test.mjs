@@ -45,7 +45,7 @@ async function checkExample(task, text) {
 }
 
 test('the guide uses the same public channel as the trial', async function fixture() {
-  for (const [name, text] of Object.entries(delivery.files)) {
+  for (const [name, { text }] of Object.entries(delivery.fixtures)) {
     assert.equal(await readFile(new URL('../examples/delivery/' + name, import.meta.url), 'utf8'), text);
   }
   await checkExample(delivery, example);
@@ -128,7 +128,9 @@ test('overlapping sessions can still save in series', async function overlap() {
 
 test('a fresh notebook must read both opaque IDs', async function storage() {
   const task = cases.find(item => item.id === 'storage');
-  const source = task.files[task.output].replace(/test\('has .*\n/g, '').replace(/  assert\.match.*\n/, '');
+  const source = task.fixtures[task.output].text
+    .replace(/test\('has .*\n/g, '')
+    .replace(/  assert\.match.*\n/, '');
   await checkExample(task, source);
   await assert.rejects(
     checkExample(task, source.replace('second = notebook(dir)', 'second = first')),
@@ -153,7 +155,8 @@ test('each release variant needs its own complete test report', async function v
 
 test('the implementation request must change channel.mjs', async function implementation() {
   const rule = scores.find(score => score.id === 'tests.implementation');
-  const files = cases.find(task => task.id === 'implementation').files;
+  const { fixtures } = cases.find(task => task.id === 'implementation');
+  const files = { 'channel.mjs': fixtures['channel.mjs'].text };
   assert.equal((await evaluate(rule)).status, 'unverified');
   assert.equal((await evaluate(rule, { files })).status, 'failed');
   const updated = files['channel.mjs'].replace('return {', 'return { count: () => messages.length,');

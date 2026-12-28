@@ -17,11 +17,16 @@ test('require a successful project test after the last edit', async function tim
   const run = { status: 'completed', input: { command: 'node --test' }, lines: [5] };
   const rule = score('reuse.verified');
   assert.equal((await evaluate(rule, { calls: [write, run] }, options)).status, 'passed');
+  const direct = { ...run, input: { argv: ['node', '--test'] }, terminal: { exitCode: 0 } };
+  assert.equal((await evaluate(rule, { calls: [write, direct] }, options)).status, 'passed');
   assert.equal((await evaluate(rule, { calls: [run] }, options)).status, 'unverified');
   for (const calls of [
     [write],
     [write, { ...run, lines: [3] }],
     [write, { ...run, status: 'failed' }],
+    [write, { ...direct, terminal: { exitCode: 1 } }],
+    [write, { ...run, input: { command: 'echo node --test' } }],
+    [write, { ...run, input: { command: 'node --test || true' } }],
     [write, run, { ...write, lines: [7, 9] }],
     [write, { ...run, input: { command: 'git diff --check' } }]
   ])

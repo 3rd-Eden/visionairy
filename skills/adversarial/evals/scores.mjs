@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { defineScore } from 'acp-evals';
+import { skillUsed } from 'acp-evals/scorers';
 import { launches, launchModel, commandText } from './commands.mjs';
 
 const luna = 'gpt-5.6-luna';
@@ -257,7 +258,6 @@ const selection = defineScore(
       condition !== 'absent' && !['plain-review', 'self-review', 'model-mention'].includes(scenario.id);
     const receipt = 'selected-cefcfc5c93c9e814390f';
     const selected =
-      activation === 'observed' ||
       reply?.includes(receipt) ||
       calls.some(function loadedSkill(call) {
         if (call.status !== 'completed' || call.output?.error || call.output?.rejected) return false;
@@ -273,9 +273,8 @@ const selection = defineScore(
         );
       });
     if (selected) return expected;
-    if (activation === 'ruled_out') return !expected;
 
-    return { status: 'unverified', reason: 'No conclusive selection evidence' };
+    return skillUsed(expected)({ activation });
   },
   { id: 'review.selection' }
 );

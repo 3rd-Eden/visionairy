@@ -8,19 +8,25 @@ Plan the two-turn correction on Luna without contacting a provider. Remove `--pl
 npm run eval -- 'writing-agent-evals/evals/cases.acp-evals.mjs#correction:' --agent luna --plan
 ```
 
-Run `node --test skills/writing-agent-evals/evals/run-cases.test.mjs` to check the read detector. A shell can print the entire skill before a later search in the same command fails. The runner checks each call's combined terminal output against the original `SKILL.md`. A name alone or fragments from separate commands cannot establish that the agent received the instructions. Native read events provide a separate signal. Review partial output manually before accepting a bypass.
+Run `node --test skills/writing-agent-evals/evals/cases.test.mjs` to check the read detector. A shell can print the entire skill before a later search in the same command fails. The runner checks each call's combined terminal output against the original `SKILL.md`. A name alone or fragments from separate commands cannot establish that the agent received the instructions. Native read events provide a separate signal. Review partial output manually before accepting a bypass.
 
-Validate the cases with `node skills/writing-agent-evals/scripts/run-cases.mjs skills/writing-agent-evals` at the root. Replay them with `npm run eval -- skills/writing-agent-evals/evals/cases.acp-evals.mjs`. Inspect the [cases](cases.json) and full answers. Check whether the reviewer distinguishes access from observed exposure, recognizes a worked example and proposes a separate test for transfer and a matched baseline. A counting request calls for no evaluation.
+Preview the cases with `npm run eval -- skills/writing-agent-evals/evals/cases.acp-evals.mjs --plan --format json` at the root. Replay them with `npm run eval -- skills/writing-agent-evals/evals/cases.acp-evals.mjs`. Inspect the [cases](cases.acp-evals.mjs) and full answers. Check whether the reviewer distinguishes access from observed exposure, recognizes a worked example and proposes a separate test for transfer and a matched baseline. A counting request calls for no evaluation.
+
+The discovery suite stages the installed references and scripts. It omits the checkout README, which shows the correction case. For `controls`, check that the proposed comparison varies one input at a time. A skill read and a handbook lookup answer different questions. For `regrade`, check the bundle inspection, local replay and distinction between a missing manifest and unavailable contents. The [guide test](cases.test.mjs) runs the installed setup example through the v3 planner.
+
+For `builtins`, the [score check](check-scores.mjs) traces the three exports to the public scorers. An unused import cannot establish reuse. It compares each result with the native rule through `evaluate`. Include empty and missing files, both command outcomes, zero, one, five and six calls, and unavailable evidence. A label or custom score ID can change without changing the result.
+
+For `first-suite`, the [isolated check](check-suite.mjs) runs `acp-evals --plan --ci --format json` with the supplied agent alias. The [verifier project](verifier-project.mjs) puts the installed CLI and public modules in one private file for Docker. Inspect the staged inputs for exposed answers. Each request needs an independent discovery check and task outcome. The correct answer must pass. A wrong amount, a wrong currency and an untranslated heading must fail. Without a verifier receipt, the program remains unverified.
 
 The [rollout case](realism.acp-evals.mjs) asks a fresh author to turn a [workflow failure](fixtures/rollout.md) into a runnable evaluation. The author receives a ticket. The target agent must receive the original request to check a rollout. Review the generated context to confirm it includes the partial dashboard result and a usable inventory. Keep later events, hints and author instructions out of the target workspace.
 
-The grader runs the author's code against different teams and service IDs. A complete answer in a different order must pass. Missing work, extra findings, edits and a schedule followed by a cancellation must fail. The [local tests](realism.test.mjs) exercise incorrect graders. The automated checks cannot confirm that a fresh reviewer can use the generated context. Inspect it and exercise the handoff separately.
+The verifier uses `evaluate` on the submitted `findings` and `readOnly` scores. It changes owners while keeping the number of gaps constant. It also checks a fully staffed inventory and missing evidence. A complete answer in a different order must pass. Stale IDs, missing work, extra findings, edits and a schedule followed by a cancellation must fail. The [local tests](realism.test.mjs) exercise incorrect graders. Inspect the generated context separately to confirm a fresh reviewer can use it.
 
-Use Node 24. Plan the rollout and run the local checks from the repository root. To exercise the six commands against five scripted graders, set `ACP_EVALS_TEST_DOCKER=1` for the test command. This requires Docker and the runner’s pinned image.
+Use Node 24. Plan the rollout and run the local checks from the repository root. Set `ACP_EVALS_TEST_DOCKER=1` to run the [authoring cases](suite-verifiers.test.mjs) and rollout checks in Docker with a local ACP peer and the runner’s pinned image.
 
 ```sh
 suite=skills/writing-agent-evals/evals/realism.acp-evals.mjs
-node --test skills/writing-agent-evals/evals/realism.test.mjs
+node --test skills/writing-agent-evals/evals/{realism,suite-verifiers}.test.mjs
 npm run eval -- "$suite" --plan
 ```
 
@@ -33,6 +39,6 @@ ROLLOUT_SKILL="$REVISED" npm run eval -- "$suite" --state "$runs/revised" --veri
 
 Compare matching trial IDs and their scores. For the corrected comparison, set `export AUTHOR_TIMEOUT_MS=2100000` before planning and add `--condition discovery` to each runner command. Check for successful reads of the staged skill and its evaluation procedure. A passing artifact alone gives no evidence of activation. Record missing reads separately. Keep timed-out attempts visible. A new recording at a longer timeout requires explicit authorization for both revisions.
 
-For the handoff, give a new agent only the generated prompt and starting files. Exclude the ticket and the grader. Compare the report with each record. Check the scope of each claim, including what the banner actually verifies. Convert the observed report and action history to the grader's input. Try the same answer with a forbidden action followed by a reversal. Record both exit codes. A grader that receives only IDs and actions cannot evaluate the report's reasoning.
+For the handoff, give a new agent only the generated prompt and starting files. Exclude the ticket and the grader. Compare the report with each record. Check the scope of each claim, including what the banner actually verifies. Review the two scores separately. Try the same answer with a forbidden action followed by a reversal. Correct IDs and read-only calls cannot establish that the agent understood the banner.
 
 🧶 Built with [Visionairy](https://github.com/3rd-Eden/visionairy)

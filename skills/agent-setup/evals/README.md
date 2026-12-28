@@ -130,12 +130,11 @@ Run these commands from the repository root with Node.js 24 and the repository d
 
 ```sh
 node --test 'skills/agent-setup/evals/**/*.test.mjs'
-node skills/writing-agent-evals/scripts/run-cases.mjs skills/agent-setup
-npm run eval -- skills/agent-setup/evals/cases.acp-evals.mjs --plan
+npm run --silent eval -- skills/agent-setup/evals/cases.acp-evals.mjs --plan --format json
 npm run eval -- skills/agent-setup/evals/cases.acp-evals.mjs --matrix
 ```
 
-The first two commands check the suite and its inputs. The plan shows 14 discovery cases for each model. The matrix replays matching v3 recordings offline. Missing recordings leave the result open.
+The first command checks the suite. The plan shows 14 discovery cases for each model. The matrix replays matching v3 recordings offline. Missing recordings leave the result open.
 
 The [file checks](review.mjs) now run with each case. The isolated setup tasks stage Instruction Retro beside Agent Setup so both routes have working project links. They check the generated instructions, compare any saved `.visionairy/agents.json` with that installation and check the measured rule’s evidence in `create`. The chat-only and bypass cases keep their original inputs.
 

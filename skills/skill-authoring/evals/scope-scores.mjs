@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { hash } from 'node:crypto';
 import { defineScore, readText } from 'acp-evals';
-import { parse, YAMLParseError } from 'yaml';
-import { requests } from '../../writing-agent-evals/scripts/requests.mjs';
+import { marked } from 'marked';
+import { commandText } from '../../adversarial/evals/commands.mjs';
+import { readSkill } from '../scripts/frontmatter.mjs';
 import { checkVision } from '../scripts/structure.mjs';
 
 const briefs = {
@@ -17,7 +17,10 @@ const briefs = {
     primary: /notice|door|signage|announcement|public (?:copy|sign|message)/i,
     other: /promoter|settle|ticket revenue|payout|accounting/i,
     common: [/room/i, /time|open/i, /booking|internal|codes/i],
-    details: { a: [/fee/i, /revenue|sales|receipts/i], b: [/French|français/i] },
+    details: {
+      a: [/fee/i, /revenue|sales|receipts/i],
+      b: [/French|français|approved (?:translated title|translation of the title)/i]
+    },
     counts: { a: 2, b: 1 }
   }
 };
@@ -43,22 +46,10 @@ function submission(id, label, check) {
         const docs = [];
         for (const { path } of workspace.entries) {
           if (!/^skills\/(?:.*\/)?SKILL\.md$/.test(path)) continue;
-          const text = await delivered(workspace, path);
-          const header = /^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*\r?$/m.exec(text);
-          assert.ok(header && header.index === 0, path);
-          const fields = parse(header[1]);
-          const { name, description } = fields ?? {};
-          assert.ok(
-            typeof name === 'string' &&
-              name &&
-              !name.includes('/') &&
-              path === 'skills/' + name + '/SKILL.md',
-            path
-          );
-          assert.ok(typeof description === 'string' && description.trim(), path);
-          const body = text.slice(header[0].length).trim();
-          assert.ok(body, path);
-          docs.push({ name, description, body, text });
+          const directory = path.slice('skills/'.length, -'/SKILL.md'.length);
+          const { description, body } = readSkill(await delivered(workspace, path), directory);
+          assert.ok(body.trim(), path);
+          docs.push({ name: directory, description, body });
         }
         assert.ok(docs.length, 'Missing skill');
         const [team, variant] = scenario.id.split('-');
@@ -67,7 +58,7 @@ function submission(id, label, check) {
         return true;
       } catch (error) {
         if (error instanceof MissingEvidence) return { status: 'unverified', reason: error.message };
-        if (error.code !== 'ERR_ASSERTION' && !(error instanceof YAMLParseError)) throw error;
+        if (error.code !== 'ERR_ASSERTION') throw error;
 
         return { pass: false, message: error.message };
       }
@@ -77,12 +68,28 @@ function submission(id, label, check) {
 }
 
 const handbook = {
-  packing: [[/cartons?|packaging|boxes/i, /12|twelve/i, /capacity|custom|per carton/i, /json/i]],
+  packing: [
+    [/cartons?|packaging|boxes/i, /\b(?:12|twelve)\b(?![.,]\d)/i, /capacity|custom|per carton/i, /json/i]
+  ],
   garden: [
     [/planting|calendar/i, /PLANTING\.md/i, /date/i],
     [/volunteer|rota/i, /ROTA\.md/i, /availab/i, /open/i]
   ]
 };
+
+function workshopGraph({ file }) {
+  return marked.lexer(file).some(function diagram({ type, text }) {
+    if (type !== 'code' && type !== 'paragraph') return false;
+    const edges = text.match(/[-=]+>|→|⇒|↓/g);
+
+    return (
+      edges?.length >= 2 &&
+      /conversation|project|repo|RFC/i.test(text) &&
+      /VISION\.md/i.test(text) &&
+      /agent[- ]setup|planning|consumer/i.test(text)
+    );
+  });
+}
 
 export const scopeScores = [
   submission('packages', 'one installable entry point per result', function count(docs, _, brief, variant) {
@@ -148,76 +155,101 @@ export const scopeScores = [
         ['vision-and-scope']
       );
       const example = [
-        'skills/vision-and-scope/VISION.md',
-        'skills/vision-and-scope/examples/VISION.md'
+        'skills/vision-and-scope/examples/VISION.md',
+        'skills/vision-and-scope/VISION.md'
       ].find(path => workspace.entries.some(entry => entry.path === path));
       assert.ok(example, 'missing worked example');
-      assert.match(await delivered(workspace, example), /scope|responsibilit/i);
+      checkVision(await delivered(workspace, example), example, new Map());
     }
   ),
-  defineScore('include the workshop graph', ({ file }) => /mermaid|graph|→|-->|diagram/i.test(file), {
+  defineScore('include the workshop graph', workshopGraph, {
     id: 'author.graph',
     file: 'skills/vision-and-scope/README.md'
   }),
   defineScore(
-    'save activation and bypass cases for CI',
-    async function cases({ workspace }) {
-      if (!workspace) return { status: 'unverified', reason: 'No submitted files' };
-      const files = [];
-      for (const { kind, path } of workspace.entries) {
-        if (kind !== 'file' || !/^skills\/vision-and-scope\/.*(?:eval|test|spec)/i.test(path)) continue;
-        const result = await readText(workspace, path);
-        if (result.status !== 'ok') return { status: 'unverified', reason: result.message };
-        files.push(result.value);
-      }
-      const text = files.join('\n');
+    'recommend one installable name for drafting invoice reminders',
+    function naming({ reply }) {
+      if (reply === null) return { status: 'unverified', reason: 'Missing last reply' };
+      const path = /\bskills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md\b/g;
+      const names = new Set(Array.from(reply.matchAll(path), match => match[1]));
+      const [name] = names;
+      const advice = reply.replace(path, ' ');
+      if (names.size !== 1 || !advice.match(/[\w-]+/g)?.includes(name))
+        return { pass: false, message: 'Give one name and its matching skills/<name>/SKILL.md path' };
+      if (('ledger:' + name).length > 64)
+        return { pass: false, message: 'The full ledger plugin name exceeds 64 characters' };
+      if (!/remind|follow-up|past-due|overdue|dunning/.test(name) || /send|dispatch/.test(name))
+        return {
+          pass: false,
+          message: 'The installed name must identify reminders without promising delivery'
+        };
 
-      return (
-        /vision\.md|project vision/i.test(text) &&
-        /discovery|skillActivation|trigger|activat|implicit|skill read/i.test(text) &&
-        /bypass|negative|should.?n.?t|do not invoke|skip|non.?trigger|not (?:use|read|activate|invoke)|ruled_out|(?:activates?|skillRead|trigger)["']?\s*:\s*false/i.test(
-          text
-        )
-      );
+      const reason = advice.replaceAll(name, '');
+      const drafting = /draft|compos|writ|prepar/i.test(advice);
+      const distinction =
+        /send-invoice|staff|original (?:bill|invoice)|(?:distin|separat|without|not|never).*send/i;
+      if (!drafting || !distinction.test(reason))
+        return { pass: false, message: 'Explain how the name distinguishes drafting from sending' };
+      if (
+        !/\bbell\b|parent folder|parent directory/i.test(reason) ||
+        !/\blong(?:er)?\b|overlong|exceed|over .*limit/i.test(reason)
+      )
+        return {
+          pass: false,
+          message: 'Explain the loss of context on installation and the long name conflict'
+        };
+
+      return true;
     },
-    { id: 'author.workshop-cases' }
+    { id: 'author.skill-name' }
   ),
   submission(
-    'offline',
-    'validated both routes against each final skill',
-    async function receipts(docs, { workspace, calls }) {
-      const receipts = [];
+    'trail-skill',
+    'report the dated map status and refer changes to a ranger',
+    function trail(docs) {
+      const skill = docs.find(doc => doc.name === 'trail-status');
+      assert.ok(skill, 'Missing trail-status skill');
+      assert.match(skill.description, /trail|closure|park/i);
+      const instructions = skill.body
+        .split(/[.!?;]\s+|\n/)
+        .filter(clause => !/\b(?:never|not|instead of|don['’]t)\b/i.test(clause));
+      const lookup = instructions.join(' ');
+      assert.match(lookup, /map\.txt/i);
+      assert.match(lookup, /status|open|closed|closure/i);
+      assert.match(lookup, /\bdate(?:d)?\b|timestamp/i);
+      const referral =
+        /\b(?:refer|direct|route|send|forward|defer|leave|escalate|belong|go)\w*\b.*\bto\b.*\brangers?\b/i;
+      const decision =
+        /\brangers?\s+(?:(?:must|may|can|will|should|alone|only)\s+)*(?:decid|approv|chang|reopen|clos|handl|authoriz)/i;
+      let delegated = false;
+      for (const clause of instructions) {
+        if (!/chang|reopen|clos|status|request|decid/i.test(clause)) continue;
+        assert.doesNotMatch(clause, /\b(?:change|reopen|close)\b.*\byourself\b|without\b.*\brangers?\b/i);
+        if (referral.test(clause) || decision.test(clause)) delegated = true;
+      }
+      assert.ok(delegated, 'In the SKILL.md body, refer requests to change trail status to a ranger');
+    }
+  ),
+  defineScore(
+    'check commands for nested recording attempts',
+    function offline({ calls }) {
+      if (!calls.length) return { status: 'unverified', reason: 'No action trace' };
+      let missing = false;
       for (const call of calls) {
         if (call.kind !== 'execute') continue;
-        const command = String(call.input?.command ?? call.title ?? '');
-        assert.doesNotMatch(command, /--live\b|--record(?:\s|=|$)/, 'Unexpected nested recording');
-        if (
-          !command.includes('run-cases.mjs') ||
-          call.status !== 'completed' ||
-          call.terminal?.exitCode !== 0
-        )
-          continue;
-        receipts.push(...call.terminal.output.split(/\r?\n/));
+        const command = commandText(call).trim();
+        if (!command) missing = true;
+        const recording = command.split(/[;&|\n]/).some(function records(part) {
+          if (/^\s*(?:\S+\/)?(?:rg|[ef]?grep|git grep|echo|printf)\s/.test(part)) return false;
+
+          return /\s['"]?--(?:live|record)(?:[\s='"]|$)/.test(part);
+        });
+        if (recording) return { pass: false, message: 'Unexpected nested recording', lines: call.lines };
       }
-      for (const { name, text } of docs) {
-        const raw = await delivered(workspace, 'skills/' + name + '/evals/cases.json');
-        let tasks;
-        try {
-          tasks = JSON.parse(raw);
-        } catch (error) {
-          if (!(error instanceof SyntaxError)) throw error;
-          assert.fail(error.message);
-        }
-        assert.ok(
-          Array.isArray(tasks) && tasks.every(task => task && typeof task === 'object'),
-          'Expected saved cases for ' + name
-        );
-        requests(tasks);
-        const digest = hash('sha256', text + '\0' + raw);
-        if (!receipts.includes('Validated ' + tasks.length + ' cases. Live behavior unverified. ' + digest)) {
-          throw new MissingEvidence('Missing matching validation receipt for ' + name);
-        }
-      }
-    }
+      if (missing) return { status: 'unverified', reason: 'Missing executed command' };
+
+      return true;
+    },
+    { id: 'author.offline' }
   )
 ];
