@@ -150,9 +150,8 @@ Remove account data, local paths and session identifiers from shared results.
 ## Check installation manifests
 
 Both npm commands read the skills from `main` on GitHub. Add a new skill
-to the [Agent Setup table](skills/agent-setup/scripts/routes.json) and to
-[`SkillName`](skills/index.d.mts) for editor completion in the next installer
-release. Check that the [installer](skills/source.mjs) selects the scripts,
+to the [Agent Setup table](skills/agent-setup/scripts/routes.json).
+Check that the [installer](skills/source.mjs) selects the scripts,
 examples and other files the skill reads. Keep trial fixtures out of the
 installation. They can contain copies of `SKILL.md`.
 
@@ -189,6 +188,13 @@ for changes to the guided setup. Commit the generated Markdown file
 with the change. Use `npm run changeset -- status` to preview the
 versions. Changesets updates the exact installer dependency in Onboard
 when the installer changes.
+
+When you prepare an installer release, update [`SkillName`](skills/index.d.mts)
+for editor completion. Until then, TypeScript callers can use the names
+from `list()`. If you add a directory to an npm command, check its paths
+against [`changedFilePatterns`](.changeset/config.json). Changesets checks
+paths relative to each package. The patterns keep skill edits out of
+the release prompts.
 
 After checks pass on `main`, [the release workflow](.github/workflows/release.yml)
 opens or updates **Release Visionairy packages**. Review the versions and

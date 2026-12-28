@@ -1,6 +1,12 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
+  "changedFilePatterns": [
+    "*",
+    "assets/**",
+    "agent-setup/scripts/{maintenance,renderer,template}.mjs",
+    "skill-authoring/scripts/frontmatter.mjs"
+  ],
   "access": "public",
   "changelog": "@changesets/cli/changelog",
   "privatePackages": { "version": false, "tag": false },

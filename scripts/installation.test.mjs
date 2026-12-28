@@ -16,6 +16,10 @@ import { install, list, skillPath } from '@visionairy/skills';
 const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
 const wizard = join(root, 'packages/onboard/cli.mjs');
+const names = globSync('*/SKILL.md', { cwd: join(root, 'skills') })
+  .map(dirname)
+  .sort();
+const installAll = new RegExp('Install ' + names.length + ' skills');
 const upstream = 'https://github.com/3rd-Eden/visionairy.git';
 
 // Use a real local main branch. Forbid network access even if the installer uses the wrong URL.
@@ -145,6 +149,44 @@ function terminal(t, cwd, executable, { cols = 100, rows = 30, env = {}, args = 
 }
 
 describe('Project skill installation', { concurrency: true }, function installation() {
+  test('Changesets requests release notes for npm commands and ignores skill edits', async function releases(t) {
+    const cwd = await project(t);
+    const options = { cwd, env: { PATH: process.env.PATH, ...mirror(cwd) } };
+    const cli = join(root, 'node_modules/.bin/changeset');
+    const status = ['status', '--since', 'HEAD', '--output', 'plan.json'];
+    const commands = [
+      'skills/source.mjs',
+      'skills/agent-setup/scripts/template.mjs',
+      'packages/onboard/cli.mjs'
+    ];
+    const content = ['skills/project-marketing/SKILL.md', 'skills/agent-setup/scripts/routes.json'];
+    for (const file of [
+      '.changeset/config.json',
+      'package.json',
+      'package-lock.json',
+      'skills/package.json',
+      'packages/onboard/package.json',
+      ...commands,
+      ...content
+    ])
+      await cp(join(root, file), join(cwd, file));
+    await exec('git', ['init', '--quiet', '--template=', '--initial-branch=main'], options);
+    await exec('git', ['add', 'packages'], options);
+    await saveSkills(cwd);
+    for (const file of content) await appendFile(join(cwd, file), '\n');
+    await exec(cli, status, options);
+    assert.deepEqual(JSON.parse(await readFile(join(cwd, 'plan.json'))).releases, []);
+    for (const file of commands) {
+      await appendFile(join(cwd, file), '\n');
+      await assert.rejects(
+        exec(cli, status, options),
+        error => error.code === 1 && /no changesets were found/.test(error.stdout + error.stderr),
+        file
+      );
+      await cp(join(root, file), join(cwd, file));
+    }
+  });
+
   test('the two packed commands install all public skills, support files and working routes from Git', async function release(t) {
     const [consumer, cwd] = await Promise.all([project(t), project(t)]);
     const cache = join(consumer, 'empty-cache');
@@ -302,7 +344,7 @@ describe('Project skill installation', { concurrency: true }, function installat
       async function search(t) {
         const cwd = await project(t);
         const session = terminal(t, cwd, onboard);
-        const intro = await session.see(/Install 19 skills/);
+        const intro = await session.see(installAll);
         assert.match(intro, /🧶/);
         assert.match(intro, /Visionairy/);
         assert.match(session.raw, /\x1b\[31m/);
@@ -343,9 +385,8 @@ describe('Project skill installation', { concurrency: true }, function installat
     assert.equal(plan.dryRun, true);
     assert.equal(plan.instructions, 'create');
     assert.deepEqual(readdirSync(cwd), ['VISION.md']);
-    const names = globSync('*/SKILL.md', { cwd: join(root, 'skills') }).map(dirname);
     assert.ok(names.includes('agent-setup'));
-    assert.deepEqual(available.map(skill => skill.name).sort(), names.sort());
+    assert.deepEqual(available.map(skill => skill.name).sort(), names);
 
     await t.test(
       'the installed README example runs and editor types match the catalog',
@@ -361,7 +402,8 @@ describe('Project skill installation', { concurrency: true }, function installat
         const caller = [
           "import { list, skillPath, type SkillName } from '@visionairy/skills';",
           code,
-          'const folders = ' + JSON.stringify(folders) + ' satisfies Record<SkillName, string>;',
+          'const discovered = ' + JSON.stringify(folders) + ';',
+          'const folders: Record<SkillName, string> = discovered;',
           'const name: SkillName = result.skills[0].name;',
           'const commit: string = result.revision;',
           'const selection = (await list()).map(skill => skill.name);',
@@ -475,7 +517,7 @@ describe('Project skill installation', { concurrency: true }, function installat
   test('the Codex listing matches every skill that Enter installs on the first run', async function firstRun(t) {
     const cwd = await project(t);
     const session = terminal(t, cwd, wizard, { cols: 120, rows: 32 });
-    await session.see(/Install 19 skills/);
+    await session.see(installAll);
     await session.see(/Tab Codex preview/, 'p');
     const listing = await session.see(/Codex preview.*Tab paths/s, '\t');
     const entries = Array.from(listing.matchAll(/- (\S+): \(file: r1\/(\S+)\)/g), match => match.slice(1));
@@ -484,10 +526,10 @@ describe('Project skill installation', { concurrency: true }, function installat
       entries.map(([name]) => name),
       catalog.map(skill => skill.name).sort()
     );
-    await session.see(/Install 19 skills/, '\r');
+    await session.see(installAll, '\r');
     assert.deepEqual(readdirSync(cwd), []);
     const done = await session.see(/\$vision-and-scope/, '\r');
-    assert.match(done, /19 skills ready for Codex/);
+    assert.match(done, new RegExp(names.length + ' skills ready for Codex'));
     const instructions = readFileSync(join(cwd, 'AGENTS.md'), 'utf8');
     for (const [name, file] of entries) {
       assert.ok(existsSync(join(cwd, '.agents/skills', file)), name);
@@ -509,7 +551,7 @@ describe('Project skill installation', { concurrency: true }, function installat
   test('choose multiple tasks, correct an empty search and go back from a preview', async function pick(t) {
     const cwd = await project(t);
     const session = terminal(t, cwd, wizard, { cols: 80, rows: 24, args: ['--no-motion'] });
-    const intro = await session.see(/Install 19 skills/);
+    const intro = await session.see(installAll);
     assert.match(intro, /Visionairy/);
     await session.see(/Search/, '/');
     await session.see(/No matches/, 'nothing-found');
@@ -549,7 +591,7 @@ describe('Project skill installation', { concurrency: true }, function installat
   test('narrow monochrome terminals keep the main action and allow cancellation from a folder edit', async function narrow(t) {
     const cwd = await project(t);
     const session = terminal(t, cwd, wizard, { cols: 40, rows: 16, env: { NO_COLOR: '1' } });
-    const initial = await session.see(/Install 19 skills/);
+    const initial = await session.see(installAll);
     assert.match(initial, /Visionairy/);
     await session.see(/Search/, 'f');
     await session.see(/1 match\b/, 'coverage');
