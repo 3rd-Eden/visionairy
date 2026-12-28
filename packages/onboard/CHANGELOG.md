@@ -1,5 +1,12 @@
 # @visionairy/onboard
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [86fa645]
+  - @visionairy/skills@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
