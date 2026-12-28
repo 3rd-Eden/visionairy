@@ -168,8 +168,27 @@ npm pack --dry-run \
   --workspace @visionairy/onboard
 ```
 
-For a release, match the installer version in the setup dependency.
-Release the installer first so npm can resolve it for setup.
+### Release the npm packages
+
+Run `npm run changeset` with each change that affects users. Select
+`@visionairy/skills` for installed skill files or installer changes and
+`@visionairy/onboard` for the setup experience. Commit the generated
+Markdown file with the change. Use `npm run changeset -- status` to
+preview the versions. Changesets updates the exact installer dependency
+in Onboard when the installer changes.
+
+After checks pass on `main`, [the release workflow](.github/workflows/release.yml)
+opens or updates **Release Visionairy packages**. Review the versions and
+changelogs. Merge that pull request to publish the new versions to npm.
+To retry after a failure, run **Release packages** on `main` in Actions.
+
+For the first release, set the Actions secret `NPM_TOKEN` to a short-lived
+granular token with write access to the `@visionairy` scope and permission
+to bypass 2FA for publishing. After the first release, configure
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for
+both packages. Use GitHub Actions, owner `3rd-Eden`, repository `visionairy`
+and workflow `release.yml`. Leave the environment blank. Remove the secret
+and revoke the token once both packages trust the workflow.
 
 Run `npm test` after changing the plugin manifests. The marketplace tests
 check the shared skill paths and keep the plugin and APM versions aligned

@@ -57,11 +57,14 @@
     "onboard": "node packages/onboard/cli.mjs",
     "test:discovery": "node --test skills/synthetic-developer-testing/evals/installed.test.mjs",
     "test:dx": "node --test skills/synthetic-developer-testing/evals/examples.test.mjs",
-    "eval": "acp-evals"
+    "eval": "acp-evals",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
   },
   "devDependencies": {
     "@agentclientprotocol/sdk": "1.9.0",
     "@biomejs/biome": "2.6.11",
+    "@changesets/cli": "3.2.0",
     "@lydell/node-pty": "1.2.0-beta.19",
     "@xterm/headless": "6.0.0",
     "acorn": "8.15.0",
