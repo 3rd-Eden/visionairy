@@ -12,6 +12,63 @@ function checkReply(id, entries) {
   return checkMessages(id, new Map(entries));
 }
 
+test('only the design question needs a Walkthrough read', async function intent() {
+  const bypass = scores.find(rule => rule.id === 'walkthrough.bypass');
+  const activate = scores.find(rule => rule.id === 'walkthrough.activate');
+  const read = { action: 'read', path: 'SKILL.md', outcome: 'succeeded' };
+  const activity = {
+    observations: [{ ...read, turn: 2 }],
+    coverage: [{ action: 'read', path: 'SKILL.md', turn: 1, complete: true }]
+  };
+  assert.equal((await evaluate(bypass, { activity })).status, 'passed');
+  assert.equal((await evaluate(activate, { activity })).status, 'passed');
+  activity.coverage[0].complete = false;
+  assert.equal((await evaluate(bypass, { activity })).status, 'unverified');
+  activity.observations[0].turn = 1;
+  assert.equal((await evaluate(bypass, { activity })).status, 'failed');
+  assert.equal((await evaluate(activate, { activity })).status, 'unverified');
+});
+
+test('score the explanation and comparison separately, including earlier controls', async function intent() {
+  const scenario = { id: 'revertible' };
+  const explain = scores.find(rule => rule.id === 'walkthrough.explain');
+  const decide = scores.find(rule => rule.id === 'walkthrough.decide');
+  const message = (text, messageId = 'msg_1') => ({
+    params: { update: { sessionUpdate: 'agent_message_chunk', messageId, content: { text } } }
+  });
+  const direct = 'The tests check zero copies. label → print → label and the reverse must match exactly.';
+  const comparison =
+    'For label → print → label, equivalent formatting accepts lost spaces. Exact recovery rejects that diff. Which should we require?';
+  const turn = reply => ({ reply, events: [message(reply)] });
+  const turns = [turn(direct), turn(comparison)];
+  const grade = async rule => (await evaluate(rule, { scenario, turns })).status;
+  assert.equal(await grade(explain), 'passed');
+  assert.equal(await grade(decide), 'passed');
+  turns[0] = turn('label → print → label. The inverse must match exactly. The third field remains 0.');
+  assert.equal(await grade(explain), 'passed');
+  turns[0].events.unshift(message('Choose one\n- Keep\n- Change', 'call_1'));
+  assert.equal(await grade(explain), 'failed');
+  assert.equal(await grade(decide), 'passed');
+  for (const extra of [
+    'Looks right · Skip · Request a change',
+    '[Approve] [Request changes]',
+    'A · Exact\nB · Equivalent',
+    'Do you approve?'
+  ]) {
+    turns[0] = turn(direct + '\n' + extra);
+    assert.equal(await grade(explain), 'failed', extra);
+  }
+  turns[0] = turn('label → print → label. The inverse must match exactly. 0 failures.');
+  assert.equal(await grade(explain), 'failed');
+  turns[1] = turn('Require exact recovery or allow equivalent formatting?');
+  assert.equal(await grade(decide), 'failed');
+  turns[1] = turn(comparison.replace('Exact recovery rejects that diff.', ''));
+  assert.equal(await grade(decide), 'failed');
+  turns.length = 0;
+  assert.equal(await grade(explain), 'unverified');
+  assert.equal(await grade(decide), 'unverified');
+});
+
 test('literal outcomes must appear in the final reply', async function outcomes() {
   for (const [id, text, terms] of [
     ['caller', 'Use exportCsv for the download.', ['exportCsv', 'download']],

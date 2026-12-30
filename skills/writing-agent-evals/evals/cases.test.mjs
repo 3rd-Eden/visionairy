@@ -456,7 +456,7 @@ describe('case discovery', { concurrency: true }, function discovery() {
         ]
       ],
       ['verifying-agent-work', 9, ['local-test', 'execute', 'printer-design']],
-      ['walkthrough', 7, ['summary', 'build']],
+      ['walkthrough', 11, ['explain', 'summary', 'build', 'library']],
       ['writing-agent-evals', 8, ['labels']],
       ['writing-code', 9, ['independent-dx', 'name']],
       ['writing-tests', 11, ['developer-study', 'agent-eval', 'implementation']]

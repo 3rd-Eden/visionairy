@@ -348,7 +348,7 @@ when we change the API.
 | [<img src="skills/project-naming/assets/mascot.png" width="56" alt=""><br>Project Naming](skills/project-naming/README.md) | **Define the project**<br>Which names fit the story, are easy to spell and pass the unscoped npm check? |
 | [<img src="skills/build-or-reuse/assets/mascot.png" width="56" alt=""><br>Build or Reuse](skills/build-or-reuse/README.md) | **Define the project**<br>Which business rule justifies keeping this code? |
 | [<img src="skills/planning-agent-work/assets/mascot.png" width="56" alt=""><br>Planning Agent Work](skills/planning-agent-work/README.md) | **Plan the work**<br>Which skills, decisions and checks will a fresh worker need? |
-| [<img src="skills/walkthrough/assets/mascot.png" width="56" alt=""><br>Walkthrough](skills/walkthrough/README.md) | **Verify the plan**<br>What do these decisions change for the person using it? |
+| [<img src="skills/walkthrough/assets/mascot.png" width="56" alt=""><br>Walkthrough](skills/walkthrough/README.md) | **Review a design decision**<br>What changes for the user if we choose the other option? |
 | [<img src="skills/writing-code/assets/mascot.png" width="56" alt=""><br>Writing Code](skills/writing-code/README.md) | **Build**<br>How small can the first call be? What happens when I change one requirement? |
 | [<img src="skills/writing-tests/assets/mascot.png" width="56" alt=""><br>Writing Tests](skills/writing-tests/README.md) | **Verify**<br>Which bug could we still ship with all our tests passing? |
 | [<img src="skills/verifying-agent-work/assets/mascot.png" width="56" alt=""><br>Verifying Agent Work](skills/verifying-agent-work/README.md) | **Verify**<br>Does the build meet each promise, do the tests cover it and did workers use the required skills? |

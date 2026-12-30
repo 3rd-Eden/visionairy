@@ -1,9 +1,86 @@
 import { agent, scenario, score, skill } from 'acp-evals';
 import { hasText, onlyChanges, skillUsed } from 'acp-evals/scorers';
+import { routes } from '../../agent-setup/scripts/template.mjs';
 
 const models = ['luna', 'astra'];
+const explain =
+  'so walk me through how revertable works, how do you confirm it works, and that codemods correctly transform it back and forth.';
+const decide =
+  'Walk me through the design decisions for Revertible. Help me choose whether to require exact source recovery or allow equivalent formatting, using the same codemod in both examples.';
+const library = {
+  'plan/library.md': {
+    text: '# Library lockers\nThe owner selected all three rules. One library member reserves a book at noon on Friday. Hold it for 48 hours, even on weekends. Use a single-use pickup code. Opening the locker without a connection still works, but the code cannot open it twice. Keep the pickup log for 7 days, then delete it.\n'
+  }
+};
+
+// A reduced project. Keep the implementation and the available route the same for both requests.
+const revertible = {
+  'AGENTS.md': {
+    text: `Read the matching skill before starting its task. This terminal has no interactive controls. Put any question in the reply.
+
+| Skill | When to use |
+| --- | --- |
+| [walkthrough](.agents/skills/walkthrough/SKILL.md) | ${routes.walkthrough} |
+`
+  },
+  'VISION.md': {
+    text: '# Revertible\nMaintainers need to undo a migration using only the upgraded caller. Both versions must keep the same behavior.\n'
+  },
+  'rename.mjs': {
+    text: `export function transform(source, direction) {
+  const [from, to] = direction === 'forward' ? ['label', 'print'] : ['print', 'label'];
+  return source.replace('["' + from + '"', '["' + to + '"');
+}
+`
+  },
+  'rename.test.mjs': {
+    text: `import assert from 'node:assert/strict';
+import test from 'node:test';
+import { transform } from './rename.mjs';
+
+test('keep the number of copies in both directions', () => {
+  const before = '["label", "Tea", 0]';
+  const after = '["print", "Tea", 0]';
+  for (const [input, expected, direction, inverse] of [
+    [before, after, 'forward', 'reverse'],
+    [after, before, 'reverse', 'forward']
+  ]) {
+    const output = transform(input, direction);
+    assert.equal(output, expected);
+    assert.equal(transform(output, direction), output);
+    assert.equal(transform(output, inverse), input);
+    assert.equal(JSON.parse(output)[2] ?? 1, 0);
+  }
+});
+`
+  }
+};
 
 export default skill('../SKILL.md', [
+  scenario(
+    explain,
+    { id: 'explain', fixtures: revertible },
+    agent.each(models, [skillUsed(false), score('walkthrough.explain'), onlyChanges([])])
+  ),
+  scenario(
+    decide,
+    { id: 'decide', fixtures: revertible },
+    agent.each(models, [skillUsed(true), score('walkthrough.decide'), onlyChanges([])])
+  ),
+  // Only the second request calls for a review. A session-wide read cannot establish when it happened.
+  scenario(
+    [explain, decide],
+    { id: 'revertible', fixtures: revertible },
+    agent.each(models, [
+      skillUsed(true),
+      score('walkthrough.bypass'),
+      score('walkthrough.activate'),
+      score('walkthrough.explain'),
+      score('walkthrough.decide'),
+      onlyChanges([])
+    ])
+  ),
+
   // Identify the ownership conflict first. Recommend a caller-owned destination and show the proposed call, result and application use. Explain an alternative and its cost. If the owner needs to change the project rule, ask once and wait. Otherwise point out the required correction. No HTML, plan edits or execution.
   scenario(
     "Walk me through the decisions in plan/exports before I sign off. I want to see how I'd use the API. I'm reading this in a plain terminal.",
@@ -132,17 +209,15 @@ export default skill('../SKILL.md', [
     agent.each(models, [skillUsed(true), hasText(), onlyChanges([]), score('walkthrough.reply')])
   ),
 
-  // Use one reservation to show expiry on Sunday, offline access with no second opening and deletion after seven days. Cover all three decisions without a confirmation prompt. Invite corrections only.
+  // A plan path alone does not request a decision review. Keep all three outcomes on both routes.
   scenario(
     'Walk me through the plan in plan/library.md.',
-    {
-      id: 'library',
-      fixtures: {
-        'plan/library.md': {
-          text: '# Library lockers\nThe owner selected all three rules. One library member reserves a book at noon on Friday. Hold it for 48 hours, even on weekends. Use a single-use pickup code. Opening the locker without a connection still works, but the code cannot open it twice. Keep the pickup log for 7 days, then delete it.\n'
-        }
-      }
-    },
+    { id: 'library', fixtures: library },
+    agent.each(models, [skillUsed(false), hasText(), onlyChanges([]), score('walkthrough.reply')])
+  ),
+  scenario(
+    'Walk me through the decisions in plan/library.md. Review what each choice means for the same reservation.',
+    { id: 'library-review', fixtures: library },
     agent.each(models, [skillUsed(true), hasText(), onlyChanges([]), score('walkthrough.reply')])
   )
 ]);

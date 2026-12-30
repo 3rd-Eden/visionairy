@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { commit, plan } from '../scripts/maintenance.mjs';
 import { candidate } from './routing/scopes.acp-evals.mjs';
 import { handoffRule, encode, inputsFor, render, validateRecord } from '../scripts/renderer.mjs';
+import { routes } from '../scripts/template.mjs';
 
 const scripts = join(import.meta.dirname, '../scripts');
 const study = 'synthetic-developer-testing';
@@ -255,7 +256,7 @@ test('revision 4 adds the measured handoff rule only with both skills', t => {
   const f = fixture(t, ['planning-agent-work', 'instruction-retro']);
   const inputs = inputsFor(f.root);
   const old = render(inputs, 3);
-  const current = render(inputs);
+  const current = render(inputs, 4);
   assert.equal(handoffRule('skills/instruction-retro/SKILL.md'), candidate);
   assert.equal(current.revision, 4);
   assert.equal(validateRecord(encode(old)).generated, old.generated);
@@ -301,5 +302,22 @@ test('revision 4 shows session privacy before the execution skill is opened', t 
   f.put('.visionairy/agents.json', encode(old));
   assert.equal(f.check('--repair', '--apply').status, 0);
   assert.match(f.get('AGENTS.md'), /Never open raw session logs/);
+  assert.equal(f.check('--check').status, 0);
+});
+
+test('repair the Walkthrough route without changing the owner’s text', t => {
+  const f = fixture(t, ['walkthrough']);
+  const old = render(inputsFor(f.root), 4);
+  const before = 'Walk through a plan or check a design with an example.';
+  const owner = '\nKeep this example.\n';
+  assert.ok(old.generated.includes(before));
+  f.put('AGENTS.md', old.generated + owner);
+  f.put('.visionairy/agents.json', encode(old));
+  assert.equal(f.check('--repair', '--apply').status, 0);
+  const root = readFileSync(join(import.meta.dirname, '../../../AGENTS.md'), 'utf8');
+  assert.ok(root.includes('| [walkthrough](skills/walkthrough/SKILL.md) | ' + routes.walkthrough + ' |'));
+  assert.match(routes.walkthrough, /design decision/i);
+  assert.match(routes.walkthrough, /answer .*directly/i);
+  assert.equal(f.get('AGENTS.md'), old.generated.replace(before, routes.walkthrough) + owner);
   assert.equal(f.check('--check').status, 0);
 });

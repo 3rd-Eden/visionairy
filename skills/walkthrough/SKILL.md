@@ -1,14 +1,18 @@
 ---
 name: walkthrough
 metadata:
-  visionairy-folder: explain-design-decisions
-description: Use for “Walk me through the decisions in this plan”, “Walk me through plan/” or “Help me understand why we chose this design”. Explain the decisions in an existing plan, proposal or completed change through one real example per topic. Use before approval and after implementation, even when the user links a directory or asks for no interview. Skip short summaries, plan edits, execution and build verification.
+  visionairy-folder: review-design-decisions
+description: Help the owner make or review a design decision. Compare the consequences of each choice with the same example. Skip this skill for explanations of how code works or how to check it. Answer those directly, even if the user says “walk me through”.
 when_to_use: >-
-  Invoke for “Walk me through the decisions in this plan [plan](plan/)” or “Show me what this API will feel like”.
-  Skip this skill for “Summarize the plan in two lines” (answer directly), “Revise the plan” (planning-agent-work), “Start the approved plan” (executing-agent-work) or “Check the finished build” (verifying-agent-work).
+  Invoke for “Walk me through the decisions in this plan” or “Should Invite send the email or show a preview first?”
+  Skip this skill for “Walk me through how Invite works and how the tests check it” and summaries (answer directly), plan edits (planning-agent-work), execution (executing-agent-work) and build verification (verifying-agent-work).
 ---
 
-**Cover the whole requested plan, one decision at a time.** A bare skill mention in a planning chat or fork means the latest plan from that conversation. Use its saved files when available. Include every topic in the first response. Agreement advances locally. Ask only about an unresolved decision that needs the owner.
+**Identify the choice the owner wants to make or review.** Look for a request to compare options, check design assumptions or review the consequences of a decision. “Walk me through”, a plan link or a request for an example alone is insufficient.
+
+If the user wants to understand current behavior or checks, answer directly. Trace one example through the implementation and explain what the checks establish. Stop there. Omit the decision preview, picker, approval prompts and requests for corrections.
+
+For a decision review, cover each requested choice in the first response. A bare `$walkthrough` in a planning chat or fork requests a review of the latest plan. Use its saved files when available. Ask only about an unresolved decision that needs the owner.
 
 ## Prepare quietly
 
@@ -78,7 +82,7 @@ The payment service reuses the first receipt when the request ID matches.
 
 ## Ask only when the owner needs to decide
 
-If a fact or project rule settles it, demonstrate it. If the user asks to check assumptions together, identify the business choice the evidence cannot settle. For example, an unavailable service rules out a live request. Only the owner can say if the customer can wait until service resumes. Ask that question once, with the recommended outcome first. Keep it separate from preview navigation. If the user only wants an explanation, flag gaps and finish. If the design itself is missing, ask for it.
+If a fact or project rule settles it, demonstrate it. If the user asks to check assumptions together, identify the business choice the evidence cannot settle. For example, an unavailable service rules out a live request. Only the owner can say if the customer can wait until service resumes. Ask that question once, with the recommended outcome first. Keep it separate from preview navigation. For a review without questions, flag gaps and finish. If the design itself is missing, ask for it.
 
 For an unresolved conflict or consequential choice, show the recommended outcome first. Explain a credible alternative using the same input and its cost. Add a third only if it changes the result. Ask one question about the outcome.
 

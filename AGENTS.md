@@ -20,7 +20,7 @@ Read and follow the linked skill when the request matches its use.
 | [project-naming](skills/project-naming/SKILL.md) | Choose a name or check its spelling before publication. |
 | [build-or-reuse](skills/build-or-reuse/SKILL.md) | Decide what to build, reuse or stop maintaining. |
 | [planning-agent-work](skills/planning-agent-work/SKILL.md) | Create or revise an implementation plan, schedule or worker handoff. |
-| [walkthrough](skills/walkthrough/SKILL.md) | “Walk me through the decisions in this plan.” Explain or check a design through an example, even when the user links a directory. |
+| [walkthrough](skills/walkthrough/SKILL.md) | Help the owner make or review a design decision. Answer “walk me through how this works” and questions about existing checks directly. |
 | [executing-agent-work](skills/executing-agent-work/SKILL.md) | Start or resume work on an approved plan. Read this skill before inspecting plan files. Never open raw session logs. Use the Instruction Retro prompt extractor only. |
 | [writing-code](skills/writing-code/SKILL.md) | Design an API, implement a feature, fix a bug or refactor code. |
 | [writing-tests](skills/writing-tests/SKILL.md) | Write, review or debug software tests and check coverage. |
