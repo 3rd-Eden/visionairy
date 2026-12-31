@@ -1,5 +1,11 @@
 # @visionairy/skills
 
+## 0.1.3
+
+### Patch Changes
+
+- 860144a: When you install or update `use-subscriptions`, the project instructions now ask the agent to try Gezellig before it starts an independent task. Local-only tasks stay local. Use Gezellig 2.2 or later for usage reports and assignments.
+
 ## 0.1.2
 
 ### Patch Changes
