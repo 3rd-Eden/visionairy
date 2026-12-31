@@ -1,6 +1,6 @@
 {
   "name": "@visionairy/skills",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Install Visionairy skills in project folders that describe each task. Keep the same skill names across agents.",
   "type": "module",
   "license": "MIT",
