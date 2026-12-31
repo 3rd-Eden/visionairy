@@ -239,23 +239,25 @@ test('a local rule with invalid UTF-8 blocks repair without rewriting bytes', t 
   }
 });
 
-test('repair the previous subscription route without changing owner instructions', t => {
+test('repair the previous subscription routes without changing owner instructions', async function subscriptions(t) {
   const f = fixture(t, ['use-subscriptions']);
-  const old = render(inputsFor(f.root), 2);
-  assert.match(old.generated, /allocate spare capacity/);
-  f.put('AGENTS.md', old.generated + '\nKeep this.\n');
-  f.put('.visionairy/agents.json', encode(old));
-  assert.equal(f.check('--repair', '--apply').status, 0);
-  assert.match(f.get('AGENTS.md'), /Before starting independent work/);
-  assert.match(f.get('AGENTS.md'), /Keep this/);
-  assert.equal(f.check('--check').status, 0);
+  for (const [revision, trigger] of [[2, /allocate spare capacity/], [4, /Before starting independent work/]]) {
+    const old = render(inputsFor(f.root), revision);
+    assert.match(old.generated, trigger);
+    f.put('AGENTS.md', old.generated + '\nKeep this.\n');
+    f.put('.visionairy/agents.json', encode(old));
+    assert.equal(f.check('--repair', '--apply').status, 0);
+    assert.match(f.get('AGENTS.md'), /read this skill before opening inputs.*try Gezellig once.*Skip local-only work/);
+    assert.match(f.get('AGENTS.md'), /Keep this/);
+    assert.equal(f.check('--check').status, 0);
+  }
 });
 
 test('revision 4 adds the measured handoff rule only with both skills', t => {
   const f = fixture(t, ['planning-agent-work', 'instruction-retro']);
   const inputs = inputsFor(f.root);
   const old = render(inputs, 3);
-  const current = render(inputs);
+  const current = render(inputs, 4);
   assert.equal(handoffRule('skills/instruction-retro/SKILL.md'), candidate);
   assert.equal(current.revision, 4);
   assert.equal(validateRecord(encode(old)).generated, old.generated);

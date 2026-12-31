@@ -1,22 +1,24 @@
-# Can Schmear or CodexBar replace the subscription scripts?
+# Historical comparison of Schmear and CodexBar
+
+This record describes the former ACP worker. [Gezellig now runs assignments](../README.md#commands). The skill no longer installs either package.
 
 Tested with Node 24.9 on macOS arm64.
 
-**Use Schmear for worker execution.** Its standard delegate sends the prompt before the caller can check the final session settings. The lower-level [withAcp function](https://github.com/kevin1chun/schmear/blob/v0.9.1/src/acp.ts) accepts a callback. We use that callback to apply the checks in the live session.
+**Former decision.** The previous runtime used Schmear for worker execution. Its standard delegate sends the prompt before the caller can check the final session settings. The lower-level [withAcp function](https://github.com/kevin1chun/schmear/blob/v0.9.1/src/acp.ts) accepts a callback. We use that callback to apply the checks in the live session.
 
 ## What moved
 
 | Responsibility | Owner after the change |
 | --- | --- |
-| Executable lookup, worker environment, process launch, initialization, timeout cleanup and shutdown | [Schmear 0.9.1](../scripts/worker.mjs). Its Grok and Cursor adapters provide launch settings. The Copilot command uses the same process runner. |
+| Executable lookup, worker environment, process launch, initialization, timeout cleanup and shutdown | Schmear 0.9.1. Its Grok and Cursor adapters provide launch settings. The Copilot command uses the same process runner. |
 | Session lifetime, prompt and reply text | [ACP SDK 2.12.1](https://github.com/agentclientprotocol/typescript-sdk) through `withSession`, `prompt` and `readText`. This replaces the temporary acpx store, shutdown block and stream loop. |
-| Plan coverage, identity and quota | [Provider checks](../scripts/provider.mjs) use agent-models, the native CLI and the Copilot SDK. The worker must confirm the selected model and standard speed. A second reading must still pass before the prompt. |
-| Reserve and ordering | [Local policy](../scripts/policy.mjs). The required strict cutoff and reset comparison differ from the router defaults. |
+| Plan coverage, identity and quota | Provider checks use agent-models, the native CLI and the Copilot SDK. The worker must confirm the selected model and standard speed. A second reading must still pass before the prompt. |
+| Reserve and ordering | Local policy. The required strict cutoff and reset comparison differ from the router defaults. |
 | File permissions | The skill checks the reported paths and returns a one-time permission decision. The worker can have native tools that never ask for permission. |
 
 The old provider had 262 lines. It now has 220 plus 25 for the worker integration. The 39 command lines and 48 policy lines are unchanged. **Runtime code went from 349 to 332 lines.** These counts include blank lines, comments and adjacent cleanup. The worker regression test and fixture add 42 net test lines. The change removes acpx from this skill and adds two direct dependencies. The installation here added 96 packages and removed 18. The benefit is fewer worker operations to maintain. There is no measured saving in total repository lines or long-term cost.
 
-**Upgrade cost.** Schmear ships internal modules under `dist/`. Those paths have no public compatibility guarantee. The imports are isolated in [worker.mjs](../scripts/worker.mjs) and pinned in [package.json](../scripts/package.json). The npm package requires macOS or Linux and Node 22.18 or later. Run the [worker contract test](../scripts/subscription.test.mjs) before changing either pin. Prefer a public session callback when available.
+**Upgrade cost.** Schmear ships internal modules under `dist/`. Those paths have no public compatibility guarantee. The imports are isolated in worker.mjs and pinned in package.json. The npm package requires macOS or Linux and Node 22.18 or later. Run the worker contract test before changing either pin. Prefer a public session callback when available.
 
 ## Controlled comparison
 
@@ -26,7 +28,7 @@ The original acpx script and the new Schmear integration gave the same decisions
 
 The default case supplied a weekly Premium plan, 40% left, reset in 48 hours and Grok 4.7 with Fast on. The test recorded the actual session settings when the worker received the prompt. Schmear used a non-Grok driver and a pinned model. CodexBar used the Grok CLI source and `guard --min-remaining 5`. Its guard only decides whether a threshold passes.
 
-| Change from the default case | Current script | Schmear delegate | CodexBar guard |
+| Change from the default case | Former script | Schmear delegate | CodexBar guard |
 | --- | --- | --- | --- |
 | None | Sent with Fast off | Sent with Fast on | Allowed |
 | Exactly 5% left | Skipped | Sent | Allowed |

@@ -2,11 +2,11 @@
 
 ## Vision
 
-Developers can see what their subscriptions cover and use spare capacity for an independent assignment while keeping control of cost and acceptance.
+Developers can see what their subscriptions cover and use the available allowance for independent assignments in the order they choose.
 
 ## Problem
 
-A listed model may require extra payment. A plan with a large remaining balance can still be behind pace for its next reset.
+A listed model may require extra payment. An agent that holds back part of a plan or changes the order can leave included usage unused.
 
 ## Principles
 

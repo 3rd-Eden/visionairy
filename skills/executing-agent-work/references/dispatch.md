@@ -26,7 +26,7 @@ Require a callable worker option or confirmation for this account and route. Exc
 
 ## Send one packet
 
-For an eligible subscription assignment, use the installed `use-subscriptions` helper with `run --optional` and the selected route, model and permitted files. Record its receipt. If no plan qualifies or launch fails before submission, check for partial changes and continue with eligible native routes. A failed submission follows the escalation rule.
+For an eligible subscription assignment, follow `use-subscriptions`. Send the packet on stdin with `npx gezellig run --stdin --json`. Name each input with `--read` and each permitted edit with `--write`. Respect explicit provider or model restrictions. Record the provider, model, any overage warning and the result. If no plan qualifies or launch fails before submission, check for partial changes and continue with eligible native routes. A failed submission follows the escalation rule.
 
 For native workers use the host launch tool. Specify the selected model and effort when permitted. On Codex choose `fork_turns: "none"`. On other hosts start a clean session without shared history. A host that fixes the worker model can still create fresh workers. Confirm that the fixed model qualifies, then record the limitation.
 

@@ -2,31 +2,41 @@
 name: use-subscriptions
 metadata:
   visionairy-folder: check-usage-and-delegate
-description: Automatically offload independent coding, test writing, documentation and research to spare Grok Build, Cursor or Copilot capacity before starting locally or choosing another worker. Check usage on request. Skip this skill for local-only work and second opinions (adversarial).
+description: Before doing an independent assignment, delegate it through Gezellig in the user's configured order. Use this for one task too, even when the user does not mention a subscription. Check remaining usage, resets and model coverage. Skip local-only work and second opinions.
 when_to_use: >-
   Invoke for “Update the CLI guide while I work on the parser” or “how much Copilot usage is left?”
-  Skip this skill for “do this yourself” and work locally. Send requests for a second opinion to the adversarial skill.
-compatibility: macOS or Linux, Node.js 22.18 or later, npm and a signed-in Grok or GitHub Copilot CLI. Cursor also needs a matching Grok account.
+  Skip this skill for “do this yourself”. Use adversarial for a second opinion.
+compatibility: Node.js 22.13 or later, npm and Gezellig 2.2 or later. Assignments require an enabled subscription and a supported sign-in.
 ---
 
-If you are the delegated worker, do the assigned work yourself. Never delegate it again.
+If you are the delegated worker, do the work yourself. Never delegate it again.
 
-Before starting work or choosing a native worker, identify tasks with clear inputs and a result you can check separately. When the host, project and user permit delegation and data sharing, send each eligible task through `run --optional` even if nobody mentioned a subscription. A single independent task qualifies. Workers can read, search and edit named files. Keep shell commands and verification local. Skip dispatch for tightly coupled work, restricted inputs or tasks that need unavailable tools. Keep coordination and acceptance local. Work locally for “do this yourself”. Use adversarial for second opinions.
+For independent work, start with [Delegate an assignment](#delegate-an-assignment). A usage report is only needed when the user asks for one.
 
-Run commands from the project directory. Replace SKILL with this skill's directory. If dependencies are missing, run `npm install --prefix SKILL/scripts --omit=optional --ignore-scripts --no-package-lock` once.
+## Check usage
 
-For usage or model questions run `node SKILL/scripts/subscription.mjs status` or `node SKILL/scripts/subscription.mjs models`. Report remaining percentages, resets and any unknowns. Stop without launching a worker.
+If the user asks only for a command, give it without running it. For a status check, run `npx gezellig usage --json` in the project directory. To limit account checks, repeat `--provider ID` for each requested account. For example, use `npx gezellig usage --provider openrouter --json`. Count Cursor and Grok Build once. Both names select the shared `grok` allowance.
 
-For questions about plan restrictions, read the relevant entry in the [provider catalog](references/providers.md). Give its review date. Only the live checks can confirm account coverage and remaining usage.
+Read each provider’s `windows`, `modelWindows`, `models` and `descriptions`. Report remaining percentages, request counts when present and reset times. Identify errors, disabled accounts and unknown limits. Report possible overage separately from actual charges. A failed check can leave other usable rows. For plan restrictions, consult the [provider catalog](references/providers.md) and give its review date. Only live evidence confirms current coverage. Stop without sending a prompt or changing settings.
 
-Run one command per independent assignment. It checks usage and selects the plan with the most spare capacity relative to its reset. It prefers the newest covered Grok. Give the worker the file change itself and the acceptance checks. Use one `--write FILE` per target. Omit it for read-only work.
+## Delegate an assignment
+
+Check whether the user, project and host permit delegation and data sharing. If you can supply the inputs, name the permitted writes and verify the result separately, **run `npx gezellig run --stdin --json` once before doing the task locally or selecting a native worker**. Keep restricted inputs, tightly coupled work and tasks that require shell access local. Skip dispatch for “do this yourself”. Use adversarial for second opinions.
+
+Give the worker the task and acceptance criteria on stdin. Add `--read FILE` for each input and `--write FILE` for each allowed edit. Each existing write target also supplies its text. Use individual workspace files with existing parent directories. Leave out `--write` for a read-only task. Keep secrets out of the prompt and files.
 
 ```sh
-node SKILL/scripts/subscription.mjs run --write docs/errors.md <<'TASK'
-Document the exit codes in cli.js. Update only docs/errors.md and cite each branch.
+npx gezellig run --stdin --json --read cli.js --write docs/errors.md <<'TASK'
+Document the exit code in cli.js. Update only docs/errors.md.
 TASK
 ```
 
-Use `--optional` for automatic dispatch so plans behind pace stay in reserve. Pass `--reserve N` to override the 5% reserve at the user's request. Respect explicit `--route grok-build|cursor|copilot` and `--model ID` restrictions. Never use Fast, Auto or paid extras.
+Let Gezellig choose the first eligible subscription on the route. By default it uses the full included allowance. Never hold usage back based on time until reset. Only add `--provider ID`, `--optional --model provider/model` or `--reserve N` when the user requests that restriction. Keep any configured reserve.
 
-Run independent assignments in parallel with disjoint writes. Keep secrets out of assignments. Exit 0 returns JSON. Exit 1 means no eligible subscription. Exit 2 means an input or execution error. On failure check for partial edits. Follow the active plan’s fallback and escalation rules or finish locally when permitted. Check returned claims and diffs and run relevant tests before accepting work.
+Relay a receipt’s `warning` about possible paid overage. The warning alone does not disqualify an account. Never change the route, enable paid extras or retry with weaker limits to get a worker.
+
+Run independent tasks in parallel only with disjoint writes and sufficient budget. Keep coordination, shell commands and acceptance local.
+
+- Exit 0 (`completed`) gives the provider, full model ID and reply. Inspect the changes and test the result before accepting it.
+- Exit 1 (`skipped`) gives the reason. No assignment was sent. Continue locally when permitted.
+- Exit 2 (`failed`), a missing receipt or a launch error requires a check for partial edits before recovery. Follow the active plan’s fallback and escalation rules. If permitted, finish locally.
