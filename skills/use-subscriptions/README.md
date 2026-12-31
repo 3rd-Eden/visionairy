@@ -2,94 +2,74 @@
 
 [All skills](https://github.com/3rd-Eden/visionairy#the-skills) · [Install the full set](https://github.com/3rd-Eden/visionairy#install-the-full-skill-set) · [Vision](VISION.md) · [Instructions](SKILL.md)
 
-![A weekly plan with 35% left and one day to go has more to spare than one with 70% left and six days to go.](assets/use-subscriptions.png)
-
-I’ve already paid for the subscription. How much work can I give another agent before the allowance resets?
+I’ve already paid for Grok and Codex. How do I use Grok until it runs out, then give the next task to Codex?
 
 **In progress.** [Try the skill](https://github.com/3rd-Eden/visionairy#try-a-skill-in-progress) and check the quota report against your provider’s usage screen. If the numbers disagree, [tell us](https://github.com/3rd-Eden/visionairy/blob/main/CONTRIBUTING.md#give-feedback-on-a-skill) which allowance and reset time you saw. Leave account details out.
 
-[Use Subscriptions](SKILL.md) compares remaining quota with time until reset, chooses a covered model and sends it one assignment. Several workers can run at once if their edits stay in separate files. The agent that assigned the work checks the result.
-
-When the project routes independent work to this skill, you can ask for the work directly. The coordinator checks spare capacity before choosing a worker. It keeps commands and verification local. Say “do this yourself” to keep the whole task local.
+[Use Subscriptions](SKILL.md) asks [Gezellig](https://github.com/3rd-Eden/gezellig) how much you have left. A balance check sends no prompt. For independent work, Gezellig tries your configured order and tells the editor which model took the assignment. The editor checks the result.
 
 ## Try it
 
-> While I check what archive.get(id) returns, use a subscription to find every caller of our wrapper. Report the file, line and what each caller expects when the record is missing. Leave the files alone.
+> While I work on the parser, update docs/errors.md with the exit codes in cli.js. Leave the code alone.
 
-That gives [Build or Reuse](../build-or-reuse/README.md) the other half of the decision. Can every caller use the dependency directly? For a second opinion on the decision itself, use [Adversarial](../adversarial/README.md).
+The editor supplies `cli.js` and grants edits to `docs/errors.md`. It checks the diff and the exit codes before accepting the change. If no subscription qualifies, the editor can finish locally. Say “do this yourself” to keep the whole task local. For a second opinion, use [Adversarial](../adversarial/README.md).
 
-Check what you can share before you send a task. Ask how much quota is left to check usage without launching a worker.
-
-If you still need to decide which changes can run together, [Planning Agent Work](../planning-agent-work/README.md) gives each worker a handoff and identifies shared files. [Executing Agent Work](../executing-agent-work/README.md) checks capacity again when it assigns the work and keeps track of the result.
+To check a balance, ask “How much do I have left on Grok and Copilot?” You should see the remaining allowance and next reset for each account. If one check fails, you should still see the other balance.
 
 ## Setup
 
-Use Node.js 22.18 or later and npm on macOS or Linux. Schmear 0.9.1 does not support native Windows. Sign in to Grok Build or GitHub Copilot CLI. The skill uses each CLI's current account. It does not need a separate model API key.
+**The following commands require the upcoming Gezellig 2.2.0 release.** Use Node.js 22.13 or later with npm. After release, run `npm install gezellig` in your project to keep a local copy. The skill needs no separate install for workers.
 
-From the skill directory, install the script dependencies. Repeat this step when upgrading from the acpx version. The Copilot SDK uses the installed CLI, so you can omit the bundled runtimes.
-
-```sh
-npm install --prefix scripts --omit=optional --ignore-scripts --no-package-lock
-```
+Use [Gezellig setup](https://github.com/3rd-Eden/gezellig/blob/main/USAGE.md#first-run) to sign in and choose subscriptions. Check which files you can share. To prevent extra charges, turn off paid extras at the provider.
 
 ## Commands
 
-Run these examples from the project root. Change the path if you installed the skill elsewhere.
+From the project directory, check only the accounts you need. Use `npx gezellig usage --json` for all enabled allowances.
 
 ```sh
-script=.agents/skills/use-subscriptions/scripts/subscription.mjs
-node "$script" status
-node "$script" models
-node "$script" select --reserve 10
-node "$script" models --route cursor
-node "$script" run --optional <<'TASK'
-Find all callers of parseHeader. Report which callers depend on empty values.
-TASK
-node "$script" run --write test/header.test.js <<'TASK'
-Read src/header.js. Add regression tests for empty and missing values.
-Edit only test/header.test.js. Report the cases you added.
+npx gezellig usage --json \
+  --provider grok \
+  --provider copilot
+```
+
+Cursor and Grok Build share a weekly allowance. Either filter returns it once as `grok`. A separate Cursor SDK key cannot fund these assignments.
+
+To try the example in a scratch directory, create a file named `cli.js` containing `if (!process.argv[2]) process.exit(2)`. Create the `docs` directory. The following command can consume subscription capacity and change `docs/errors.md`.
+
+```sh
+npx gezellig run --stdin --json \
+  --read cli.js \
+  --write docs/errors.md <<'TASK'
+Document the exit code in cli.js.
+Update only docs/errors.md.
 TASK
 ```
 
-| Command | Result |
+Only the named text files go with the task. An existing write target supplies its current contents. Omit `--write` for a read-only assignment. The worker has no shell. Keep tests and acceptance in your editor.
+
+| Result | Next step |
 | --- | --- |
-| `status` | Remaining percentages, reset times, pace, exclusions and preferred model |
-| `models` | Status with the covered candidates for each account |
-| `select` | One route and model, or reasons to keep the work local |
-| `run` | Fresh selection, ACP configuration check, second quota check and one worker reply |
+| `completed` (0) | Check the provider, model and reply. Inspect the diff and verify the result. |
+| `skipped` (1) | Read the reason. No assignment was sent. Continue locally if permitted. |
+| `failed` (2) | Check for partial edits before continuing. |
 
-Only `run` sends a prompt. It reads the assignment from standard input. All commands print JSON on success. Exit 1 means selection found no eligible model. Exit 2 indicates invalid input or a failed operation. A failed worker can leave partial edits. Check its output before continuing locally.
+## How Gezellig chooses
 
-- Use `--reserve N` to override `SUBSCRIPTION_RESERVE`. The default is 5 percent. The range is 0 through 100. At or below the reserve, the script skips the pool. Zero still excludes exhausted pools.
-- Use `--route grok-build`, `--route cursor` or `--route copilot` to restrict the account route. Use `--model ID` to require an exact candidate. A restriction cannot add coverage.
-- Use `--optional` for extra work that can stay local when every eligible plan is behind pace.
-- Repeat `--write FILE` for each output. Give paths to files in the workspace with existing parent directories. Leave it out for research.
+Gezellig uses `auto` from [gezellig.config.js](https://github.com/3rd-Eden/gezellig/blob/main/USAGE.md#configure-gezellig) or the saved route. An empty list keeps automatic work local. The first eligible model wins. An assignment never switches accounts after launch.
 
-## How the editor chooses
+Set `auto: ['grok', 'codex']` to use Grok first. With 1% left on Grok and 80% on Codex, Grok still gets the task. At zero, the next task goes to Codex if it qualifies. When Grok resets, it has priority again.
 
-The script subtracts the fraction of time left in the current period from the fraction of the spendable allowance left. It selects the highest result. For example, a plan with 35% left and one day before a weekly reset can beat a plan with 70% left and six days before reset. This comparison does not assume that one Copilot credit buys the same work as one percent of Grok usage.
+The default reserve is zero. To keep a percentage for other work, set `SUBSCRIPTION_RESERVE` or pass `--reserve N` for one assignment. A receipt can contain a `warning` about possible overage. The assignment can still run. Concurrent jobs can see the same balance and a turn can cross the limit.
 
-```text
-spare = (remaining percent - reserve) / (100 - reserve) - time left / period length
-```
+If you explicitly choose `strategy: 'reset'`, Gezellig tries the plan that resets first. This example shows that setting.
 
-A negative result means the plan is behind pace. The script prefers the newest eligible Grok version on the selected plan. Otherwise it uses the first eligible catalog entry. It checks the exact model again in the ACP session. Unknown or stale quota, exhausted pools, unsupported plans, Auto and Fast are ineligible.
+![With earliest reset first, the plan that resets tomorrow takes priority over one that resets in six days.](assets/use-subscriptions.png)
 
 ## Provider evidence
 
-See the [provider catalog](references/providers.md) for subscription benefits, free models, quota checks and restrictions on unattended work. It also lists possible integrations beyond the three routes below.
+See the [provider catalog](references/providers.md) for plan restrictions and the dates of the research. A catalog entry alone cannot establish eligibility. Gezellig checks current coverage, the model, remaining allowance and overage before it sends work.
 
-- **Grok Build** uses `grok usage --json` and the [agent-models](https://www.npmjs.com/package/agent-models) catalog. A catalog entry alone cannot establish plan coverage. For weekly Plus, Premium, Super and Ultra plans, intersect the current catalog with the [documented included models](https://docs.grok.com/build/agents-window/models-and-pricing). Update the coverage set in [provider.mjs](scripts/provider.mjs) when coverage changes. The worker must confirm the selected ID and disable Fast. If the speed control is absent, only [Grok 4.7 on Plus](https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-7) qualifies because that plan fixes the model at standard speed.
-- **Cursor** can share the Grok pool. The default comparison counts this pool once through Grok Build. Use `--route cursor` to request the Cursor adapter. It requires both CLIs, matching personal account IDs, no team memberships and an explicit standard-speed ACP model ID. A Cursor-only installation cannot verify remaining usage through this implementation.
-- **GitHub Copilot** uses the [SDK quota and catalog methods](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing) through the local CLI. It reads the monthly premium interaction pool, including credit-based billing. It excludes custom providers, disabled models and entries without applicable billing data. Unlimited chat and completion counters cannot establish a coding budget. Session rate limits can still block a request.
-
-Use the [Grok spending controls](https://docs.grok.com/x-subscription/usage-limits) or the corresponding provider controls to limit charges. The reserve controls when work can start. It cannot stop a running job at the threshold. Concurrent jobs can see the same balance. The skill does not change billing settings.
-
-[Schmear](https://github.com/kevin1chun/schmear/tree/v0.9.1) starts and stops the ACP worker. The skill uses its session callback to confirm the model, disable Fast and check quota again before sending the prompt. It needs no separate Schmear setup or MCP server. The Copilot CLI starts through the same callback with its own command arguments.
-
-The skill approves read and search requests and checks every reported edit path against the assignment. It rejects other permission requests. The adapter can have native tools that do not request ACP permission. Use a trusted workspace and check the diff. The provider can retain its own session history.
-
-See [evaluation](evals/README.md) for the tests and results. The [Schmear and CodexBar comparison](evals/reuse.md) explains which checks each tool can replace.
+[Planning Agent Work](../planning-agent-work/README.md) identifies independent changes. [Executing Agent Work](../executing-agent-work/README.md) records the assignment and checks the result. See the [evaluation guide](evals/README.md) for the tests and results.
 
 ## Provider sources for maintainers
 
@@ -97,7 +77,7 @@ See [evaluation](evals/README.md) for the tests and results. The [Schmear and Co
 <summary>Open the provider catalog and source links</summary>
 
 
-Check the linked plan, terms and usage documentation before changing an integration. Record the review date and regional scope when an offer changes. Keep an expired route in the closing section if older guidance still recommends it. Do not copy a promotional price or model list into the [provider checks](scripts/provider.mjs) without a current coverage test.
+Check the linked plan, terms and usage documentation before changing an integration. Record the review date and regional scope when an offer changes. Keep an expired route in the closing section if older guidance still recommends it. Do not copy a promotional price or model list into Gezellig without a current coverage test.
 
 The NVIDIA example used `POST https://integrate.api.nvidia.com/v1/chat/completions` for Nemotron 3.5 Super VL.
 

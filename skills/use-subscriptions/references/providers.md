@@ -4,7 +4,7 @@ Reviewed on 12 December 2026 for `use-subscriptions`.
 
 This catalog covers 123 plans, programs and access routes across providers and regions. One provider can have several entries. Some entries explain why a service cannot supply capacity. Prices are in US dollars unless stated otherwise. The review used public documentation and provider terms. Individual accounts and model calls were outside its scope.
 
-**Current support.** The [script](../scripts/subscription.mjs) supports Grok Build, Cursor with a matching Grok account, and GitHub Copilot. All other entries are research for potential integrations. No installation or subscription is assumed.
+**Current support.** This is a research catalog. Check `npx gezellig usage --json` for the installed providers and accounts. Gezellig checks which models can handle unattended work on the configured route.
 
 ## Find a plan
 
@@ -26,11 +26,11 @@ This catalog covers 123 plans, programs and access routes across providers and r
 
 ## How to evaluate a route
 
-1. **Identify the account and plan.** Use `agent-models` discovery for candidates. Keep the provider checks in this skill. Match the account, region, supported client and exact model to the plan. A model list alone cannot confirm coverage.
+1. **Identify the account and plan.** Run `npx gezellig usage --provider ID --json` for the selected account. Match the account, region, supported client and exact model to the plan. A model list alone cannot confirm coverage.
 2. **Check the assignment.** Confirm that the provider permits unattended use and the repository permits this provider to process the files. Check retention, model training and geographic restrictions. Never enable data sharing or accept new billing terms to get a free allowance.
 3. **Check every charge.** Require standard speed and a fixed model. Exclude Auto, Fast mode, paid fallback and additional purchases. Check helper models, tools and retries. The word *Flash* in a model name does not select Fast mode.
 4. **Read the balance before sending a prompt.** Record the account, shared pool, unit, limit, amount left, reset time and time of observation for each window. A dashboard entry indicates a place to check manually. A rate limit measures throughput. Neither establishes an automatic balance check. Treat missing or stale data as unknown.
-5. **Compare eligible pools once.** Use the configured reserve (default 5%). Subtract the fraction of time left in the period from the fraction of spendable quota left. Prefer the highest score. For a provider with several windows, use the lowest score across them. Reject the route if any window is at or below reserve. Concurrent jobs can see the same balance. A reserve cannot stop a job already in progress.
+5. **Keep the configured order.** Use `npx gezellig run --stdin --json`. A fixed route uses the first eligible subscription until it runs out or reaches a reserve the user set. The default reserve is zero. Report any overage warning. It does not show that the user has spent money. Concurrent jobs can see the same balance.
 6. **Keep the work local if a check fails.** A trial, application, account sign-in or positive cash balance alone cannot authorize delegation. Recheck the selected model and quota before work starts.
 
 ### Where to start
@@ -79,7 +79,7 @@ Free, Student, Pro, Pro+, Max and organization plans include the CLI. Credits an
 
 **Agent** · Quota CLI
 
-Plus, Premium, Super and Ultra share weekly first-party capacity across eligible Grok products. Third-party models cost extra. Read `grok usage --json` on supported clients. Match the weekly plan with covered models and force standard speed. Count a matching Cursor account once. The Cursor route requires both CLIs, matching personal IDs, no team memberships and an explicit standard-speed model in the agent session.
+Plus, Premium, Super and Ultra share weekly first-party capacity across eligible Grok products. Third-party models cost extra. Use `npx gezellig usage --json --provider grok` for the shared allowance. Count it once. The `cursor` filter selects the same pool through Grok Build. A Cursor SDK key uses separate billing.
 
 ### Kiro
 
