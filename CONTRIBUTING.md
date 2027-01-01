@@ -63,7 +63,7 @@ requiring this repository's hand-maintained instructions to be generated.
 See the [consumer CI example](README.md#check-generated-instructions-in-ci).
 Live behavioral evaluations remain separate.
 
-Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model.
+Check locally and replay compatible recordings first. The [evaluation policy](AGENTS.md#evaluation-limits) requests live trials when you create a skill or change its behavior here. Honor an offline request. For other tasks, stay offline unless the user requests live evaluations. Report missing or stale evidence.
 
 For router changes, `npm run test:discovery` checks the [installed cases](skills/agent-setup/evals/README.md#check-developer-study-routing).
 For developer studies, `npm run test:dx` checks the [code examples](skills/synthetic-developer-testing/README.md#check-the-examples-in-a-report).
@@ -111,11 +111,12 @@ needs a new recording.
 For new cases, follow the [suite example](skills/writing-agent-evals/evals/cases.acp-evals.mjs).
 Use built-in checks or register named scores and verifiers in the project
 settings. Test scores offline with `evaluate` from `acp-evals/testing`.
-Run generated programs only through reviewed verifiers. Missing command
-results stay unverified unless you authorize `--verify` with Docker and the
-runner’s pinned image installed locally. This flag starts no agents.
+Run generated programs only through reviewed verifiers. For a skill build,
+use `--verify` with the local Docker daemon and the runner’s pinned image.
+This flag starts no agents. If the sandbox is unavailable, report which
+results remain unverified. Keep submissions off the host.
 
-### Record only on explicit request
+### Record a skill build
 
 Check the plan, permissions and account access first. Live runs use
 `codex-acp` with the current sign-in in a temporary profile. The adapter
@@ -124,19 +125,22 @@ reasoning and a three-minute default timeout. Only cases that need child
 agents use `luna-dispatch` or `astra-dispatch` with a five-minute default.
 Check the plan for suite overrides and allow for any nested calls.
 
-Keep the whole task within two sessions. A standalone command gets its
-own allowance. For multiple commands or workers, the host must issue one
+Use two sessions per task unless the user sets another limit. Select the
+most important missing or stale case for the changed skill. Reuse matching
+recordings. If other cases remain, report them without an approval prompt.
+One command can use the task allowance directly. For multiple commands
+or workers, the host must issue one
 grant with `npm run --silent eval -- grant --max-sessions 2` and pass the
 printed ID as `ACP_EVALS_TASK` with the same private state directory to
 every invocation. The grant limits runner sessions. It cannot cap calls
 made inside a session. Count those separately.
 
-For an explicitly requested development recording, preview one Luna trial
-as above. Replace `--plan` with `--live --max-sessions 1`. For requested
-acceptance, preview a matched Luna and Astra pair and use
-`--live --max-sessions 2` within the remaining allowance. These commands
-can spend money. They reuse matching recordings. Only add `--fresh` after
-previewing it and confirming that the request covers new attempts.
+For acceptance, preview a matched GPT-6 Luna and GPT-6.3 Astra pair.
+Run the selected case with `--live --max-sessions 2` within the remaining
+allowance. Add `--verify` for reviewed program checks. Report each model
+separately. For a development recording, select one Luna trial and use
+`--live --max-sessions 1`. These commands can spend money. Use `--fresh`
+only when the user requests a new attempt over an existing recording.
 
 See the [Skill Authoring trials](skills/skill-authoring/evals/README.md)
 for generated skills and the [rollout case](skills/writing-agent-evals/evals/README.md)

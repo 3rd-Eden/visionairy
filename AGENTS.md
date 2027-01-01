@@ -81,7 +81,11 @@ discoverable in the full install. Keep its name and path when it graduates.
 
 ## Evaluation limits
 
-Check locally and replay compatible recordings by default. Only an explicit user request for new live evaluations authorizes provider calls. Apply this limit to workers, nested evaluations and retries. Never record to fill a gap. Report missing or stale evidence. For an explicitly requested development recording, select one Luna trial. For requested acceptance trials, use the same cases on GPT-6 Luna and GPT-6.3 Astra. Report results separately for each model. A request to test or verify alone does not authorize recording.
+**Run live evaluations when you create a skill or change its behavior here.** This is the owner’s standing request for those provider calls and the [isolated Docker checks](CONTRIBUTING.md#run-the-evaluations) for generated code. Do not ask again. Honor an offline request or a narrower limit.
+
+Run local checks and replay compatible recordings first. Use the [two-session task allowance](CONTRIBUTING.md#record-a-skill-build) for the most important missing or stale case unless the user sets another limit. For acceptance, run the same case on GPT-6 Luna and GPT-6.3 Astra. Report each model separately. For a development trial, use one Luna session. Count workers, nested trials and retries against the same allowance. Report gaps without asking to increase the budget.
+
+For reviews, documentation, artwork or a request to test or verify alone, stay offline unless the user requests live evaluations.
 
 ## Before you finish
 

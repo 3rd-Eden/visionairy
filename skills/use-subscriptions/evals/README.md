@@ -16,7 +16,7 @@ An unverified trial can have a current recording. Check the individual scores be
 
 ## Live comparison
 
-Follow the [shared session limit](../../../CONTRIBUTING.md#record-only-on-explicit-request). A matched run needs two sessions, one on GPT-6 Luna and one on GPT-6.3 Astra. Use a signed-in Codex ACP adapter and make a build of Gezellig that supports `run --stdin` available to `npx` in the isolated workspaces. Confirm the command resolves there before starting either session.
+Follow the [shared session limit](../../../CONTRIBUTING.md#record-a-skill-build). A matched run needs two sessions, one on GPT-6 Luna and one on GPT-6.3 Astra. Use a signed-in Codex ACP adapter and make a build of Gezellig that supports `run --stdin` available to `npx` in the isolated workspaces. Confirm the command resolves there before starting either session.
 
 Use a private empty route and empty credential store for the entire run. The empty route keeps the trial from launching a nested worker. This example uses the first sample of the automatic case.
 
