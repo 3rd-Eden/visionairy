@@ -43,6 +43,8 @@ If a private helper has one caller, keep the work in that caller. Calling it twi
 
 Let types and documentation describe the caller’s contract. Check external data where it enters the system. Keep the business rules visible. When a simpler design breaks compatibility, show the old and new calls and the version impact. Respect any compatibility constraints the project sets.
 
+Want to test the next API change before you ship this one? Invoke [Reversible Codemods](../reversible-codemods/README.md) with `$reversible-codemods`. It checks whether a tool can upgrade the caller, preserve its behavior and restore the original source.
+
 If a feature seems to need a new adapter, pause before writing it. [Build or Reuse](../build-or-reuse/README.md) checks the API and who owns the missing operation. If our package should provide it and we can change it, test the fix in that package and try the original call again. A change to a product rule alone stays with the caller.
 
 ## Try it outside the checkout

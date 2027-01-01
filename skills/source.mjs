@@ -12,6 +12,7 @@ const patterns = [
   '*/SKILL.md',
   '*/VISION.md',
   '*/LICENSE',
+  '*/agents/openai.yaml',
   '*/references/**',
   '*/scripts/*.{mjs,js,json,html,grit}',
   '*/examples/**',

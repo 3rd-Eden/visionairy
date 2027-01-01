@@ -14,6 +14,7 @@ const installed = {};
 for (const { name } of catalog) {
   if (name === 'synthetic-developer-testing') continue;
   const parts = ['SKILL.md', 'VISION.md'];
+  if (name === 'reversible-codemods') parts.push('agents/openai.yaml', 'scripts', 'examples');
   if (!['draft-and-judge', 'vision-and-scope', 'walkthrough'].includes(name)) parts.push('references');
   if (
     [

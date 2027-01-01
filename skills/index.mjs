@@ -2,6 +2,7 @@ import { hash } from 'node:crypto';
 import { lstatSync, realpathSync, statSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { join, posix } from 'node:path';
+import { parse } from 'yaml';
 import { apply, current } from './files.mjs';
 import { discover, safePath } from './agent-setup/scripts/renderer.mjs';
 import { isPortableName, isTaskFolder } from './agent-setup/scripts/template.mjs';
@@ -176,6 +177,11 @@ function installSkills(
     let action = !previous ? 'add' : from === path ? 'keep' : 'move';
     const paths = files.get(name);
     const pending = outputs.size;
+    const policy = paths.get('agents/openai.yaml');
+    const manual =
+      agent === 'claude-code' &&
+      policy &&
+      parse(policy.toString())?.policy?.allow_implicit_invocation === false;
 
     // Check every managed file before changing any skill. Other project files stay in place.
     const verified = new Map();
@@ -198,7 +204,11 @@ function installSkills(
       const before = verified.has(destination) ? verified.get(destination) : current(root, destination);
       let after = contents;
       if (file.endsWith('.md')) {
-        after = Buffer.from(after.toString().replaceAll('.agents/skills/' + name, path));
+        let text = contents.toString().replaceAll('.agents/skills/' + name, path);
+        // Keep host-specific fields out of the shared skill header.
+        if (manual && file === 'SKILL.md')
+          text = text.replace(/^---[ \t]*(\r?\n)/, '$&disable-model-invocation: true$1');
+        after = Buffer.from(text);
       }
       hashes[file] = hash('sha256', after);
       if (before && !verified.has(destination)) {

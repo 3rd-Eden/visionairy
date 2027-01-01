@@ -23,6 +23,7 @@ Read and follow the linked skill when the request matches its use.
 | [walkthrough](skills/walkthrough/SKILL.md) | Help the owner make or review a design decision. Answer “walk me through how this works” and questions about existing checks directly. |
 | [executing-agent-work](skills/executing-agent-work/SKILL.md) | Start or resume work on an approved plan. Read this skill before inspecting plan files. Never open raw session logs. Use the Instruction Retro prompt extractor only. |
 | [writing-code](skills/writing-code/SKILL.md) | Design an API, implement a feature, fix a bug or refactor code. |
+| [reversible-codemods](skills/reversible-codemods/SKILL.md) | Leave this file closed unless the user invokes `$reversible-codemods` or its host equivalent in the current request. |
 | [writing-tests](skills/writing-tests/SKILL.md) | Write, review or debug software tests and check coverage. |
 | [verifying-agent-work](skills/verifying-agent-work/SKILL.md) | Check the finished build and its tests against the agreed plan. |
 | [research-isolation](skills/research-isolation/SKILL.md) | Run independent research or check whether prior work or clues could bias a trial. |
