@@ -4,15 +4,15 @@
 
 ![The yarn teacher points a tiny gloved hand at A on the blackboard. Preview sends no email. B sends the invitation immediately.](assets/walkthrough.png)
 
-**I clicked Invite. Did we just email 400 people?**
+**Should Invite email 400 people or show me the guest list first?**
 
-That’s a good question to ask while we still have a plan. Walkthrough shows what your agent thinks will happen. Each example shows a decision and its consequences. If the plan already answers the question, you can finish without a single popup.
+Walkthrough helps you make or review a design decision. Try the same guest list with both choices. You can see when you lose the chance to cancel. If the plan already settles the choice, you can review its consequences without a vote.
 
 ## Try it
 
 Mention `$walkthrough` in Codex or `/walkthrough` in Claude Code. Give your agent a plan or paste this example. The agent sees the proposal and relevant project files. It can show a local preview with sample data. It sends no invitations and leaves project files alone.
 
-> Walk me through this proposal before we build it. Our VISION.md says organizers control when guests get email. The plan says an organizer can select 400 guests and click Invite. Show me how that would work.
+> Walk me through the design decision before we build it. Our VISION.md says organizers control when guests get email. I select 400 guests and click Invite. Should I see a preview or should the app send the invitations immediately?
 
 > **I recommend a preview.** You get one last chance to catch a wrong guest list.
 >
@@ -45,7 +45,7 @@ Now the same click gives you a link and sends zero emails. If you give the partn
 
 ## Use your own plan
 
-> $walkthrough Show me what the caller supplies in plan/recognizers.
+> $walkthrough Review the choice of input in plan/recognizers. What changes for the caller if we accept a file path instead of a syntax tree?
 
 [Planning Agent Work](../planning-agent-work/README.md) supplies the plan. Walkthrough checks what happened since it was written. If the team has already built the change, expect to see what worked before, what breaks and how to adapt. A completed build can still teach you something.
 
@@ -61,9 +61,13 @@ In a planning chat or a fork, you can invoke Walkthrough on its own. It uses the
 
 Only **Request a change** opens a text box. Describe the correction and choose **Send to chat**. In a standalone preview, copy the reply and paste it into chat. The agent can then show the corrected example and continue the review.
 
-Some skill lists show only names and paths. If a natural request gets a summary, mention `$walkthrough` explicitly. You can still ask for a walkthrough after the build.
+Some skill lists show only names and paths. If you ask for a decision review and get a summary, mention `$walkthrough` explicitly. You can also review a design decision after the build.
 
 ## When to skip it
+
+> Walk me through how Invite works today. How do the tests check when the email goes out?
+
+Your agent can trace one click through the code and show which test checks the mail service. That question needs a direct answer. Walkthrough stays closed. You get no approval buttons or request to choose a design.
 
 Ask for a summary if you just need the meeting notes. Use [Executing Agent Work](../executing-agent-work/README.md) to start an approved plan and [Verifying Agent Work](../verifying-agent-work/README.md) to check a finished build.
 

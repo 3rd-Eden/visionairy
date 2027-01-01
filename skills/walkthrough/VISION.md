@@ -18,14 +18,14 @@ A summary can list every component while hiding a broken import, a second charge
 
 ### In scope
 
-- Explain a design, plan or completed change through concrete examples. Cover each requested decision, including failures and compatibility where relevant.
+- Help the owner make or review design decisions in a proposal, plan or completed change. Show the consequences of each choice with the same concrete example.
 - Ask about consequential choices only when the evidence leaves them open. Replay a corrected example and identify the affected part of the plan.
 
 ### Out of scope
 
 - Treat navigation, silence or agreement on one example as approval of the whole plan.
 - Edit the plan, run it or certify a build. Planning Agent Work, Executing Agent Work and Verifying Agent Work own those tasks.
-- Turn a request for a short summary into a decision review.
+- Turn a summary or an explanation of how something works or how to check it into a decision review.
 
 ## Success criteria
 

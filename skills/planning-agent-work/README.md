@@ -18,7 +18,7 @@ In an empty project with the skill installed, copy [this VISION.md](examples/rec
 
 Open the plan. Our [project vision](examples/recognizers/VISION.md) leaves parsing with the caller. A worker can take a syntax tree as input. If its assignment tells it to load and run the example project, the plan has already gone wrong.
 
-Before you run the goal, try [Walkthrough](../walkthrough/README.md) with `$walkthrough Show me one call from this plan.` Can the caller pass a syntax tree directly? A file path would leave the worker to open and parse the file. Bring any corrections back here to revise the plan.
+Before you run the goal, try [Walkthrough](../walkthrough/README.md) with `$walkthrough Review the choice between a syntax tree and a file path for the same call.` Can the caller pass a syntax tree directly? A file path would leave the worker to open and parse the file. Bring any corrections back here to revise the plan.
 
 Check three things in `plan/recognizers/` before you hand it over.
 

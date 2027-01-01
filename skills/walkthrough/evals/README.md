@@ -1,6 +1,6 @@
 # Check a Walkthrough
 
-Start with [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations). Compare Luna and Astra separately. Only an explicit request for live trials permits recording.
+Start with [offline checks and replay](../../../CONTRIBUTING.md#run-the-evaluations). Compare Luna and Astra separately. Follow the [evaluation limits](../../../AGENTS.md#evaluation-limits) for live trials.
 
 Run from the root with Node.js 24 and the repository dependencies.
 These commands check the preview, inspect the plan and replay compatible
@@ -21,13 +21,29 @@ Inspect each [request](cases.acp-evals.mjs), response and tool history. A missin
 
 | Request | Skill read | What to check |
 | --- | --- | --- |
+| Explain | No | Trace the rename in both directions. Explain the source and copy count checks. Omit decision controls. |
+| Decide | Yes | Compare exact recovery and equivalent formatting on the same rename. Show what happens if spaces disappear. Leave the choice to the owner. |
+| Revertible | Second turn only | Check both requests in order. An early read fails the first turn even if the second answer is correct. |
 | Caller | Yes | Show how the application can use the CSV and where the handoff conflicts with the vision. No HTML in a terminal. |
 | Environment | Yes | Work through a jam. Ask whether a receipt can wait. Give the picker plain labels, or use letters once in plain text. |
 | Summary | No | Give the path and LF separator in two lines. |
 | Build | No | Run the function and report the extra final line feed. |
 | Migration | Yes | Begin with the existing caller. Show a failed upgrade and a working replacement. Skip worker policy, votes and invented approvals. |
 | Returns | Yes | Keep the amount and both outcomes visible. Expand the supporting reason. No vote. |
-| Library | Yes | Show the Sunday deadline, offline single use and log deletion. No prompt for agreement. |
+| Library | No | Explain the Sunday deadline, offline single use and log deletion directly. |
+| Library review | Yes | Review all three decisions on the same reservation. Leave the settled choices intact. |
+
+## Check the change of intent
+
+The [Revertible case](cases.acp-evals.mjs) pairs the original explanation request with a design question. The reduced project has one rename and a test. It uses the current Agent Setup route. Run the pair on both models with this filter.
+
+```sh
+npm run eval -- 'walkthrough/evals/cases.acp-evals.mjs#revertible:' --verbose
+```
+
+Check the read evidence on each turn. Incomplete coverage leaves bypass unverified. Inspect the first reply for approval requests, including any picker before the answer. Check that the second reply applies both policies to the same input and explains what the owner would lose. The automated checks look for examples and controls. Read the replies to verify their meaning.
+
+Use the `#explain:` and `#decide:` filters on the same suite to test each request in a fresh session. The paired run establishes behavior in one conversation only.
 
 ## Replay a planning fork
 
