@@ -29,14 +29,6 @@ for (const { name } of catalog) {
     ].includes(name)
   )
     parts.push('scripts');
-  if (name === 'use-subscriptions')
-    parts.push(
-      'scripts/package.json',
-      'scripts/policy.mjs',
-      'scripts/provider.mjs',
-      'scripts/subscription.mjs',
-      'scripts/worker.mjs'
-    );
   for (const part of parts) installed['.agents/skills/' + name + '/' + part] = '../../' + name + '/' + part;
 }
 

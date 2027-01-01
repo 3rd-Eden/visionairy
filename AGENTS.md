@@ -28,7 +28,7 @@ Read and follow the linked skill when the request matches its use.
 | [research-isolation](skills/research-isolation/SKILL.md) | Run independent research or check whether prior work or clues could bias a trial. |
 | [adversarial](skills/adversarial/SKILL.md) | Get a second opinion from another model. |
 | [draft-and-judge](skills/draft-and-judge/SKILL.md) | Have two providers draft independently and a third judge or combine their work. |
-| [use-subscriptions](skills/use-subscriptions/SKILL.md) | Before starting independent work or choosing a worker, use spare subscription capacity when delegation is permitted. Also check usage on request. |
+| [use-subscriptions](skills/use-subscriptions/SKILL.md) | For an independent task, even one file, read this skill before opening inputs. If delegation is allowed, try Gezellig once before working locally. Skip local-only work. Also use this skill for subscription usage. |
 | [synthetic-developer-testing](skills/synthetic-developer-testing/SKILL.md) | Assess developer experience from study notes or recorded sessions, including how developers choose packages, use the project or recover from errors. |
 | [project-marketing](skills/project-marketing/SKILL.md) | Write public guides or package copy, review visual identity, build project showcases or produce and assess launch campaigns. |
 | [agent-setup](skills/agent-setup/SKILL.md) | Set up a project for agents and create its first AGENTS.md. |
