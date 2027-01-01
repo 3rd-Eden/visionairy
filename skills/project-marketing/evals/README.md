@@ -110,7 +110,7 @@ npm run eval -- --cwd skills/project-marketing/evals/seeded --plan
 npm run eval -- --cwd skills/project-marketing/evals/seeded --matrix
 ```
 
-The default batch preserves the original two prompts for replay. For a new comparison, generate one key with `node -e "console.log(require('node:crypto').randomBytes(12).toString('hex'))"`. Set `MARKETING_BATCH` to that value for both the plan and the run. Save the key with the results. Follow the [live recording limits](../../../CONTRIBUTING.md#record-only-on-explicit-request). Never select a key after looking at the drafts.
+The default batch preserves the original two prompts for replay. For a new comparison, generate one key with `node -e "console.log(require('node:crypto').randomBytes(12).toString('hex'))"`. Set `MARKETING_BATCH` to that value for both the plan and the run. Save the key with the results. Follow the [live recording limits](../../../CONTRIBUTING.md#record-a-skill-build). Never select a key after looking at the drafts.
 
 The pair checks the earlier post and both source problems. It uses `readReference` for the example and voice guides and the [single-post instructions](../references/post.md). When the runner cannot attribute a read to a staged guide and lacks complete coverage, the result stays unverified.
 
@@ -130,7 +130,7 @@ npm run --silent eval -- --cwd "$suite" --matrix --format json >"$report"
 node "$suite/results.mjs" "$report"
 ```
 
-These commands start no providers. The full comparison needs 240 sessions without reusable evidence. The repository’s default allowance cannot cover that run. Use the [recording rules](../../../CONTRIBUTING.md#record-only-on-explicit-request) and the user's explicit limit. Keep development runs separate.
+These commands start no providers. The full comparison needs 240 sessions without reusable evidence. The repository’s default allowance cannot cover that run. Use the [recording rules](../../../CONTRIBUTING.md#record-a-skill-build) and the user's explicit limit. Keep development runs separate.
 
 The runner requires every required check to pass. Keep that verdict. The [task report](acceptance/results.mjs) also measures the 90% target. Require 108 verified task results out of 120 on each model and nine matched pairs out of ten with both assignments correct. Missing repeats, wrong models and incomplete task checks stay in the denominator. One repeat contributes one observation regardless of the number of checks. Inspect the results against the saved expectations before a release. To reject a false positive, supply a second JSON file mapping each trial ID to the reviewer's reason. A review cannot promote a miss.
 
