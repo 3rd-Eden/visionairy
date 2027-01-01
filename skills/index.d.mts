@@ -13,6 +13,7 @@ export type SkillName =
   | 'project-marketing'
   | 'project-naming'
   | 'research-isolation'
+  | 'reversible-codemods'
   | 'skill-authoring'
   | 'synthetic-developer-testing'
   | 'use-subscriptions'

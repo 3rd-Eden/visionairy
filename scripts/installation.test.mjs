@@ -375,6 +375,16 @@ describe('Project skill installation', { concurrency: true }, function installat
     assert.ok(router.startsWith('Read [VISION.md](VISION.md)'));
     assert.equal(globSync('.agents/**/SKILL.md', { cwd }).length, names.length);
 
+    const manual = plan.skills.find(skill => skill.name === 'reversible-codemods');
+    const policy = parse(await readFile(join(cwd, manual.path, 'agents/openai.yaml'), 'utf8'));
+    assert.equal(policy.policy.allow_implicit_invocation, false);
+    assert.ok(router.includes('Leave this file closed unless the user invokes `$reversible-codemods`'));
+    assert.ok(existsSync(join(cwd, manual.path, 'examples/check.mjs')));
+    assert.ok(existsSync(join(cwd, manual.path, 'scripts/round-trip.mjs')));
+    assert.ok(existsSync(join(cwd, manual.path, 'scripts/sandbox.mjs')));
+    assert.ok(existsSync(join(cwd, manual.path, 'examples/behavior.mjs')));
+    assert.ok(!existsSync(join(cwd, manual.path, 'evals')));
+
     const files = ['VISION.md'];
     for (const { name, folder } of available) {
       const source = readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8');
@@ -716,6 +726,18 @@ describe('Project skill installation', { concurrency: true }, function installat
     assert.equal(readFileSync(join(cwd, old, 'notes.txt'), 'utf8'), 'Owner file');
     assert.ok(!existsSync(join(cwd, old, 'SKILL.md')));
     assert.equal((await install(selection)).instructions, 'keep');
+  });
+
+  test('Claude Code requires an explicit command only for manual skills', async function manual(t) {
+    const cwd = await project(t);
+    const options = { cwd, agent: 'claude-code', skills: ['reversible-codemods', 'writing-code'] };
+    const result = await install(options);
+    for (const { name, path } of result.skills) {
+      const source = await readFile(join(cwd, path, 'SKILL.md'), 'utf8');
+      const header = parse(source.split('---')[1]);
+      assert.equal(header['disable-model-invocation'], name === 'reversible-codemods' ? true : undefined);
+    }
+    assert.ok((await install(options)).skills.every(skill => skill.action === 'keep'));
   });
 
   test('owner instructions survive a partial install for a flat host', async function owner(t) {

@@ -7,6 +7,7 @@
     "walkthrough": "Help the owner make or review a design decision. Answer “walk me through how this works” and questions about existing checks directly.",
     "executing-agent-work": "Start or resume work on an approved plan. Read this skill before inspecting plan files. Never open raw session logs. Use the Instruction Retro prompt extractor only.",
     "writing-code": "Design an API, implement a feature, fix a bug or refactor code.",
+    "reversible-codemods": "Leave this file closed unless the user invokes `$reversible-codemods` or its host equivalent in the current request.",
     "writing-tests": "Write or debug software tests or check coverage.",
     "verifying-agent-work": "Check a finished build against the agreed plan.",
     "research-isolation": "Run independent research or check a trial for bias.",

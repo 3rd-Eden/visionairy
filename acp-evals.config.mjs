@@ -11,6 +11,7 @@ import { scores as retro } from './skills/instruction-retro/evals/review.mjs';
 import { scores as planning } from './skills/planning-agent-work/evals/scores.mjs';
 import { scores as marketing } from './skills/project-marketing/evals/check-handoffs.mjs';
 import { scores as naming } from './skills/project-naming/evals/scores.mjs';
+import { verifiers as codemodChecks } from './skills/reversible-codemods/evals/verifiers.mjs';
 import { scores as authoring, verifiers as authoringChecks } from './skills/skill-authoring/evals/grade.mjs';
 import { scores as study } from './skills/synthetic-developer-testing/evals/discovery.mjs';
 import { scores as subscriptions } from './skills/use-subscriptions/evals/scores.mjs';
@@ -63,5 +64,5 @@ export default defineConfig({
     writingEvals,
     testWriting
   ],
-  verifiers: [reuseChecks, authoringChecks, graderChecks, testWritingChecks]
+  verifiers: [reuseChecks, codemodChecks, authoringChecks, graderChecks, testWritingChecks]
 });

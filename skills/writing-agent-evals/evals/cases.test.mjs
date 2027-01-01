@@ -396,6 +396,36 @@ describe('case discovery', { concurrency: true }, function discovery() {
       }
     );
 
+    await t.test('stage the real manual route and its neighbors for both design requests', async function manual() {
+      const cwd = join(state, 'manual');
+      await mkdir(cwd);
+      const skills = ['writing-code', 'reversible-codemods', 'writing-tests'];
+      const result = await install({ cwd, skills, flat: true, instructions: true });
+      const receipt = JSON.parse(await readFile(join(cwd, '.visionairy/skills.json'), 'utf8'));
+      const expected = { 'AGENTS.md': hash('sha256', await readFile(join(cwd, 'AGENTS.md'))) };
+      for (const { name, path } of result.skills) {
+        for (const [file, digest] of Object.entries(receipt.skills[name].files))
+          expected[path + '/' + file] = digest;
+      }
+      const prefix = 'skills/reversible-codemods/evals/';
+      const pair = matrix.filter(trial => trial.suite === prefix + 'installed.acp-evals.mjs');
+      assert.equal(pair.length, 4);
+      for (const { id, staged, scores, scenario, agent } of pair) {
+        const original = matrix.find(trial =>
+          trial.id === id.replace('installed.acp-evals.mjs', 'cases.acp-evals.mjs')
+        );
+        assert.deepEqual(scenario, original.scenario);
+        assert.deepEqual(agent, original.agent);
+        assert.deepEqual(scores.slice(0, original.scores.length), original.scores);
+        const actual = {};
+        for (const { path, kind, digest } of staged) {
+          if (kind === 'file') actual[path] = digest;
+        }
+        const brief = original.staged.find(entry => entry.path === 'brief.md');
+        assert.deepEqual(actual, { ...expected, 'brief.md': brief.digest }, id);
+      }
+    });
+
     const trials = matrix.filter(trial => trial.suite.endsWith('/evals/cases.acp-evals.mjs'));
     const remaining = new Map(trials.map(trial => [trial.id, trial]));
     let sessions = 0;
@@ -440,6 +470,7 @@ describe('case discovery', { concurrency: true }, function discovery() {
         ]
       ],
       ['research-isolation', 8, ['incident', 'summary']],
+      ['reversible-codemods', 6, ['words-only', 'design-plain']],
       ['skill-authoring', 10, ['decide', 'loan-notice', 'reminder-subject']],
       [
         'synthetic-developer-testing',
